@@ -49,7 +49,9 @@ export function isDarkTheme(): boolean {
             const rgb = parseRgbComponents(bgVal);
             if (rgb) return calculatePerceivedLuminance(rgb[0], rgb[1], rgb[2]) < 0.5;
         }
-    } catch {}
+    } catch {
+        // getComputedStyle can throw on detached nodes; fall through to the media query.
+    }
 
     if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) return true;
     return false;

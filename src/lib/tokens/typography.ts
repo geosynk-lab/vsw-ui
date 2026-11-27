@@ -1,14 +1,18 @@
-/** Text styles. Sizes follow the majority of the repos (caption 0.75rem, body2 0.875rem, body1 1rem). */
+/**
+ * Text styles in px. The VertiGIS host sets the root font size to 10px, so rem values shrink
+ * (0.75rem = 7.5px); each repo tuned its own rem values against that, which is one cause of drift.
+ * Host reference: body text 14px, small text 12px.
+ */
 export const FONT_SIZE = {
-    h5: "1.5rem",
-    h6: "1.25rem",
-    subtitle1: "1rem",
-    subtitle2: "0.875rem",
-    body1: "1rem",
-    body2: "0.875rem",
-    caption: "0.75rem",
-    overline: "0.75rem",
-    button: "0.875rem",
+    h5: "24px",
+    h6: "20px",
+    subtitle1: "16px",
+    subtitle2: "14px",
+    body1: "16px",
+    body2: "14px", // host body text
+    caption: "12px", // host small text
+    overline: "12px",
+    button: "14px",
 } as const;
 
 export const FONT_WEIGHT = {

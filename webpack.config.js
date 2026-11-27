@@ -19,7 +19,8 @@ const isProduction = process.env.NODE_ENV === "production";
 const certDir = path.join(import.meta.dirname, "certs");
 const keyFile = path.join(certDir, "key.pem");
 const certFile = path.join(certDir, "cert.pem");
-const hasCert = fs.existsSync(keyFile) && fs.existsSync(certFile);
+// DEV_HTTP=1 serves plain http on localhost (e.g. for a preview browser that does not trust the dev cert).
+const hasCert = process.env.DEV_HTTP !== "1" && fs.existsSync(keyFile) && fs.existsSync(certFile);
 
 export default merge(defaultWebpackConfig, {
     // 1. Filesystem caching to dramatically speed up rebuild times

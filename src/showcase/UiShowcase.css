@@ -1,0 +1,37 @@
+/* Showcase-only drawing. Values come from tokens passed in as custom properties (see parts/cssVars.ts). */
+.vsui-showcase {
+    height: 100%;
+    overflow: auto;
+    box-sizing: border-box;
+    padding: var(--vsui-pad, 24px);
+    background: var(--primaryBackground, #ffffff);
+    color: var(--primaryForeground, #212121);
+}
+.vsui-showcase-section + .vsui-showcase-section {
+    border-top: 1px solid var(--primaryBorder, #e0e0e0);
+    padding-top: 24px;
+}
+.vsui-muted { color: var(--secondaryForeground, #666666); }
+.vsui-label { min-width: 88px; }
+.vsui-grid { display: grid; gap: 12px; }
+.vsui-grid-swatch { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.vsui-grid-icon { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.vsui-icon-cell { padding: 8px; border: 1px solid var(--secondaryBorder, #eeeeee); border-radius: var(--borderRadius, 4px); }
+.vsui-swatch {
+    flex: none; width: 32px; height: 32px;
+    background: var(--swatch);
+    border: 1px solid var(--primaryBorder, #e0e0e0);
+    border-radius: var(--borderRadiusSm, 2px);
+}
+.vsui-bar { display: block; height: 12px; width: var(--size); background: var(--primaryAccent, #007ac2); }
+.vsui-radius {
+    width: 56px; height: 40px;
+    border: 2px solid var(--primaryAccent, #007ac2);
+    border-radius: var(--radius);
+}
+.vsui-control {
+    width: 96px; height: var(--height);
+    border: 1px dashed var(--secondaryForeground, #666666);
+    border-radius: var(--borderRadius, 4px);
+}
+.vsui-elevation { padding: 16px 24px; box-shadow: var(--shadow); }

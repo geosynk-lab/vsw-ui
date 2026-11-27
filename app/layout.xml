@@ -1,4 +1,4 @@
-<layout xmlns="https://geocortex.com/layout/v1" id="layout-4f5dc45c">
+<layout xmlns="https://geocortex.com/layout/v1" xmlns:custom="custom.beb8aeed" id="layout-4f5dc45c">
     <split id="split-a5817a92" resizable="true" config="root">
         <tabs xmlns="https://geocortex.com/layout/web/v1" id="tabs-543112c0" config="589a9171-58ec-426f-8d3c-c9360652a9ba" grow="0" width="30.714285714285715">
             <workflow xmlns="https://geocortex.com/layout/v1" id="workflow-3581b6f4" active="false" config="workflow-config-1"/>
@@ -9,7 +9,8 @@
             <layer-list xmlns="https://geocortex.com/layout/v1" id="layer-list-826e9f3a" config="c1aa340a-8a4c-4034-b397-f46157b14217" models="#map-primary" active="true"/>
         </tabs>
         <stack id="stack-050de4f1" config="4a24e1d3-4476-4d68-b9cd-477d07659b38">
-            <map id="map-primary" config="default" grow="60">
+            <custom:ui-showcase id="ui-showcase" grow="70"/>
+            <map id="map-primary" config="default" grow="30">
                 <search id="search-2557a463" config="search-config-1" width="20" slot="top-end"/>
                 <button id="button-3c133eaf" config="a4f5334d-96c3-41e9-983e-75f10fc8b1c8"/>
                 <button id="button-9119cbb6" config="931927bb-e741-4ae8-ba08-e22b3daf8aa1"/>

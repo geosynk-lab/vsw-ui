@@ -7,5 +7,10 @@ export default defineConfig([
     {
         // Add your custom rules or other eslint config overrides here.
         rules: {}
+    },
+    {
+        // vsw-ui owns the MUI theme (implementation_plan.md, decision D4), so its package code may use MUI subpaths.
+        files: ["src/lib/**/*.{ts,tsx}"],
+        rules: { "no-restricted-imports": "off" }
     }
 ]);

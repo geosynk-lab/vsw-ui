@@ -74,7 +74,7 @@ bundled copy would duplicate MUI and break the theme).
 | Pill chip, avatar | `radius.pill` / `radius.round` |
 | Icon size | 16px in controls · 20px standalone icon button · 24px empty states |
 | Spacing scale | 8px grid: 4, 8, 12, 16, 24, 32 (pim `SPACING`) |
-| Text | caption 0.75rem · body2 0.875rem · body1 1rem (pim / majority) |
+| Text | **px, not rem** — host root is 10px. caption 12px · body2 14px (host body) · body1 16px · h6 20px · h5 24px; theme sets `htmlFontSize` from the real root |
 | Gap inside a control (icon ↔ label) | 8px |
 
 One radius name per step (`sm / md / lg / pill / round`). No `Large` / `Lg` aliases.

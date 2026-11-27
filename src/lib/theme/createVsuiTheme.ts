@@ -1,0 +1,59 @@
+import { createTheme, type Theme } from "@mui/material/styles";
+
+import { COLOR, FONT_FAMILY, FONT_SIZE, FONT_WEIGHT, LINE_HEIGHT, RADIUS_ROLE } from "../tokens";
+
+/**
+ * The one MUI theme for every app. Cosmetics live here; components keep `sx` to layout and spacing.
+ * Component-specific overrides are added next to each component as it is built (step 4).
+ */
+export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()): Theme {
+    return createTheme({
+        palette: { mode: isDark ? "dark" : "light" },
+        spacing: 8,
+        shape: { borderRadius: 4 },
+        typography: {
+            // MUI converts its built-in px sizes to rem with this; the host root is 10px, not 16px.
+            htmlFontSize,
+            fontFamily: FONT_FAMILY,
+            h5: { fontSize: FONT_SIZE.h5, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight },
+            h6: { fontSize: FONT_SIZE.h6, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight },
+            subtitle1: { fontSize: FONT_SIZE.subtitle1, fontWeight: FONT_WEIGHT.semibold },
+            subtitle2: { fontSize: FONT_SIZE.subtitle2, fontWeight: FONT_WEIGHT.semibold },
+            body1: { fontSize: FONT_SIZE.body1, lineHeight: LINE_HEIGHT.normal },
+            body2: { fontSize: FONT_SIZE.body2, lineHeight: LINE_HEIGHT.normal },
+            caption: { fontSize: FONT_SIZE.caption },
+            overline: { fontSize: FONT_SIZE.overline, fontWeight: FONT_WEIGHT.semibold, letterSpacing: "0.06em" },
+            button: { fontSize: FONT_SIZE.button, fontWeight: FONT_WEIGHT.semibold, textTransform: "none" },
+        },
+        components: {
+            MuiTypography: {
+                // Subtitles are not headings; a real heading sets `component`.
+                defaultProps: { variantMapping: { subtitle1: "div", subtitle2: "div" } },
+                styleOverrides: { root: { color: "inherit" } },
+            },
+            MuiPaper: {
+                styleOverrides: {
+                    root: { backgroundImage: "none", backgroundColor: COLOR.surface.primary, color: COLOR.text.primary },
+                    rounded: { borderRadius: RADIUS_ROLE.surface },
+                    outlined: { borderColor: COLOR.border.primary },
+                },
+            },
+            MuiCard: {
+                defaultProps: { variant: "outlined" },
+                styleOverrides: { root: { borderRadius: RADIUS_ROLE.surface, boxShadow: "none" } },
+            },
+            MuiDivider: {
+                styleOverrides: { root: { borderColor: COLOR.border.separator } },
+            },
+        },
+    });
+}
+
+/** The document's root font size in px (10 in the VertiGIS host), or 16 outside a browser. */
+export function rootFontSize(): number {
+    if (typeof document === "undefined") return 16;
+    const px = parseFloat(window.getComputedStyle(document.documentElement).fontSize);
+    return Number.isFinite(px) && px > 0 ? px : 16;
+}
+
+export default createVsuiTheme;

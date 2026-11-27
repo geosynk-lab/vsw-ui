@@ -1,6 +1,8 @@
-import * as React from "react";
 import { useTheme } from "@mui/material/styles";
-import { isDarkTheme } from "../utils/themeDetection";
+import * as React from "react";
+
+ 
+import { isDarkTheme } from "./themeDetection";
 
 export function useIsDarkTheme(): boolean {
     const theme = useTheme();
