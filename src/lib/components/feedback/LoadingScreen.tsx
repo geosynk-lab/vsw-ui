@@ -28,7 +28,7 @@ export interface LoadingScreenProps {
     className?: string;
 }
 
-const SEGMENTS = 28;
+const SEGMENTS = 40;
 
 const STEP_TEXT: Record<LoadingStepStatus, string> = {
     waiting: "Waiting…",
@@ -117,11 +117,11 @@ export function LoadingScreen({
                             </Box>
                         )}
                     </Stack>
-                    <Stack direction="row" alignItems="baseline" className={["vsui-ls-figure", failed && "vsui-ls-figure-err"].filter(Boolean).join(" ")}>
+                    <Stack direction="row" alignItems="baseline" spacing={SPACE.xs} className={["vsui-ls-figure", failed && "vsui-ls-figure-err"].filter(Boolean).join(" ")}>
                         <Typography variant="h5" component="span" className="vsui-ls-num">
                             {failed ? `${received}` : `${pct}`}
                         </Typography>
-                        <Typography variant="caption" component="span" color="text.secondary">
+                        <Typography variant="body2" component="span" className="vsui-ls-unit">
                             {failed ? `/${steps.length}` : "%"}
                         </Typography>
                     </Stack>
@@ -147,17 +147,21 @@ export function LoadingScreen({
                         aria-valuenow={pct}
                         className="vsui-ls-strip"
                     >
-                        {Array.from({ length: SEGMENTS }, (_v, i) => {
-                            const segState =
-                                i < filledSegments
-                                    ? failed && i === filledSegments - 1
-                                        ? "error"
-                                        : "done"
-                                    : i === filledSegments && !done && !failed
-                                      ? "next"
-                                      : "idle";
-                            return <span key={i} className={`vsui-ls-seg vsui-ls-seg-${segState}`} />;
-                        })}
+                        <Box className="vsui-ls-lots">
+                            {Array.from({ length: SEGMENTS }, (_v, i) => {
+                                const segState =
+                                    i < filledSegments
+                                        ? failed && i === filledSegments - 1
+                                            ? "error"
+                                            : "done"
+                                        : i === filledSegments && !done && !failed
+                                          ? "next"
+                                          : "idle";
+                                return <span key={i} className={`vsui-ls-seg vsui-ls-seg-${segState}`} />;
+                            })}
+                        </Box>
+                        <span className="vsui-ls-centre" aria-hidden="true" />
+                        {!done && !failed && <span className="vsui-ls-centre-move" aria-hidden="true" />}
                         {!done && !failed && <span className="vsui-ls-sweep" aria-hidden="true" />}
                     </Box>
                 </Stack>

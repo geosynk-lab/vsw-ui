@@ -32,6 +32,7 @@ export const headerClassRules = {
         overflow: "hidden",
         "&.vsui-panel-icon-md": { width: 36, height: 36 },
         "&.vsui-panel-icon-sm": { width: 28, height: 28 },
+        "&.vsui-panel-icon-strong": { backgroundColor: COLOR.text.primary, color: COLOR.surface.primary },
         "& img": { width: "70%", height: "70%", objectFit: "contain" },
     },
 } as const;

@@ -14,22 +14,34 @@ export interface ItemCardProps {
     title: string;
     /** Bold code before the title (lot / package id). */
     code?: string;
+    /** Bold code suffix appended directly to the title (e.g. `ETSA-6100-` + `000003`). */
+    codeSuffix?: string;
     /** Second line (caption). */
     subtitle?: string;
     /** Third line (caption, muted): chainage, dates, counts. */
     meta?: string;
     /** Status line above the title: a coloured dot and text. */
     status?: { label: string; tone: BadgeTone };
+    /** Coloured left stripe matching `status.tone` (or an explicit tone). */
+    statusStripe?: boolean | BadgeTone;
     /** Icon tile on the left. */
     icon?: PanelIconSource;
     /** Colour swatch on the left (layer / lot colour). */
     swatch?: string;
+    /** Softly tint the card surface with a lot/layer colour (AA-safe via color-mix). */
+    tintColor?: string;
     /** StatusBadges at the top right. */
     badges?: React.ReactNode;
     /** IconButtons at the right. They never trigger the card's click. */
     actions?: React.ReactNode;
     /** A small indicator icon at the far right (e.g. has geometry). */
     indicator?: IconName;
+    /** Renders `indicator` inside a tinted square status tile (e.g. mapped vs unmapped). */
+    indicatorTone?: BadgeTone;
+    /** Accessible tooltip/label for the trailing indicator. */
+    indicatorLabel?: string;
+    /** Hide the automatic expand chevron (e.g. when a trailing tile replaces it). */
+    hideChevron?: boolean;
     /** Search text to highlight in code, title and subtitle. */
     highlight?: string;
     onClick?: () => void;
@@ -50,7 +62,11 @@ export interface ItemCardProps {
  * title → 1 line; + subtitle → 2; + status or meta → 3.
  */
 export function ItemCard(props: ItemCardProps): React.ReactElement {
-    const { title, code, subtitle, meta, status, icon, swatch, badges, actions, indicator, highlight, onClick, selected, disabled, children, density = "normal", className } = props;
+    const {
+        title, code, codeSuffix, subtitle, meta, status, statusStripe, icon, swatch, tintColor,
+        badges, actions, indicator, indicatorTone, indicatorLabel, hideChevron, highlight,
+        onClick, selected, disabled, children, density = "normal", className,
+    } = props;
     const [innerOpen, setInnerOpen] = React.useState(props.defaultExpanded ?? false);
     const expandable = children !== undefined;
     const open = props.expanded ?? innerOpen;
@@ -60,17 +76,24 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
     };
     const handleClick = onClick ?? (expandable ? toggle : undefined);
     const bodyId = React.useId();
+    const stripeTone: BadgeTone | undefined = statusStripe === true ? status?.tone : (statusStripe || undefined);
+    const fullTitle = [code, `${title}${codeSuffix ?? ""}`].filter(Boolean).join(" ");
 
     const classes = [
         "vsui-item-card",
         `vsui-density-${density}`,
         handleClick && "vsui-clickable",
         selected && "vsui-selected",
+        open && expandable && "vsui-expanded",
+        stripeTone && `vsui-status-stripe vsui-stripe-${stripeTone}`,
+        tintColor && "vsui-tinted",
         disabled && "vsui-disabled",
         className,
     ]
         .filter(Boolean)
         .join(" ");
+
+    const showChevron = expandable && !onClick && !hideChevron;
 
     const head = (
         <Stack direction="row" spacing={SPACE.md} alignItems="flex-start" flex={1} minWidth={0} padding={density === "compact" ? SPACE.sm : SPACE.md}>
@@ -83,13 +106,24 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
                         {status.label}
                     </span>
                 )}
-                <Typography variant="body2" component="div" noWrap title={code ? `${code} ${title}` : title} className="vsui-card-title">
+                <Typography variant="body2" component="div" noWrap title={fullTitle} className="vsui-card-title">
                     {code && (
                         <span className="vsui-card-code">
                             <HighlightText text={code} query={highlight} />{" "}
                         </span>
                     )}
-                    <HighlightText text={title} query={highlight} />
+                    {codeSuffix ? (
+                        <>
+                            <span className="vsui-card-prefix">
+                                <HighlightText text={title} query={highlight} />
+                            </span>
+                            <span className="vsui-card-code">
+                                <HighlightText text={codeSuffix} query={highlight} />
+                            </span>
+                        </>
+                    ) : (
+                        <HighlightText text={title} query={highlight} />
+                    )}
                 </Typography>
                 {subtitle && (
                     <Typography variant="caption" component="div" noWrap={density === "compact"} title={density === "compact" ? subtitle : undefined} className="vsui-card-subtitle">
@@ -102,15 +136,19 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
                     </Typography>
                 )}
             </Stack>
-            {(badges ?? indicator ?? expandable) && (
+            {(badges ?? indicator ?? showChevron) && (
                 <Stack direction="row" spacing={SPACE.xs} alignItems="center">
                     {badges}
                     {indicator && (
-                        <span className="vsui-card-indicator">
+                        <span
+                            className={indicatorTone ? `vsui-card-indicator-tile vsui-tone-${indicatorTone}` : "vsui-card-indicator"}
+                            title={indicatorLabel}
+                            aria-label={indicatorLabel}
+                        >
                             <Icon name={indicator} size="sm" />
                         </span>
                     )}
-                    {expandable && !onClick && (
+                    {showChevron && (
                         <span className={`vsui-card-chevron${open ? " vsui-open" : ""}`}>
                             <Icon name="expand" size="sm" />
                         </span>
@@ -121,7 +159,7 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
     );
 
     return (
-        <div className={classes}>
+        <div className={classes} style={tintColor ? ({ "--vsui-card-tint": tintColor } as React.CSSProperties) : undefined}>
             <Stack direction="row" alignItems="flex-start">
                 {handleClick ? (
                     <ButtonBase

@@ -87,13 +87,11 @@ export function DateRangePopover({
                             setPickingEnd(false);
                             if (fromParsed) setViewYM({ year: fromParsed.year, month: fromParsed.month });
                         }}
+                        aria-label="Start date"
                         className={["vsui-cal-range-pill", !pickingEnd && "vsui-active"].filter(Boolean).join(" ")}
                     >
-                        <Typography variant="caption" color="text.secondary" component="span">
-                            From
-                        </Typography>
                         <Typography variant="caption" component="span" noWrap>
-                            {fromParsed ? formatDisplayDate(value.from, false) : "Pick start"}
+                            {fromParsed ? formatDisplayDate(value.from, false) : "Start date"}
                         </Typography>
                     </ButtonBase>
                     <Icon name="next" size="sm" />
@@ -103,13 +101,11 @@ export function DateRangePopover({
                             setPickingEnd(true);
                             if (toParsed) setViewYM({ year: toParsed.year, month: toParsed.month });
                         }}
+                        aria-label="End date"
                         className={["vsui-cal-range-pill", pickingEnd && "vsui-active"].filter(Boolean).join(" ")}
                     >
-                        <Typography variant="caption" color="text.secondary" component="span">
-                            To
-                        </Typography>
                         <Typography variant="caption" component="span" noWrap>
-                            {toParsed ? formatDisplayDate(value.to, false) : "Pick end"}
+                            {toParsed ? formatDisplayDate(value.to, false) : "End date"}
                         </Typography>
                     </ButtonBase>
                 </Stack>

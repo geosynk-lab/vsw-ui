@@ -1,4 +1,4 @@
-import { Stack, TableCell, TableSortLabel } from "@mui/material";
+import { Box, Stack, TableCell, TableSortLabel } from "@mui/material";
 import { flexRender, type Header } from "@tanstack/react-table";
 import type * as React from "react";
 
@@ -69,19 +69,28 @@ export function GridHeaderCell<R>({
                 direction="row"
                 alignItems="center"
                 spacing={SPACE.xs}
-                justifyContent={def?.align === "right" ? "flex-end" : "flex-start"}
+                width="100%"
+                minWidth={0}
                 draggable={canDrag}
                 onDragStart={() => canDrag && onDragStart(h.column.id)}
                 onDragEnd={onDragEnd}
                 className={canDrag ? "vsui-col-draggable" : undefined}
             >
-                {h.column.getCanSort() ? (
-                    <TableSortLabel active={Boolean(sorted)} direction={sorted || "asc"} onClick={h.column.getToggleSortingHandler()}>
-                        {flexRender(h.column.columnDef.header, h.getContext())}
-                    </TableSortLabel>
-                ) : (
-                    flexRender(h.column.columnDef.header, h.getContext())
-                )}
+                <Box
+                    display="flex"
+                    alignItems="center"
+                    flex={1}
+                    minWidth={0}
+                    justifyContent={def?.align === "right" ? "flex-end" : "flex-start"}
+                >
+                    {h.column.getCanSort() ? (
+                        <TableSortLabel active={Boolean(sorted)} direction={sorted || "asc"} onClick={h.column.getToggleSortingHandler()}>
+                            {flexRender(h.column.columnDef.header, h.getContext())}
+                        </TableSortLabel>
+                    ) : (
+                        flexRender(h.column.columnDef.header, h.getContext())
+                    )}
+                </Box>
                 {def && h.column.getCanFilter() && <ColumnFilter column={h.column} kind={def.filter === "select" ? "select" : "text"} header={def.header} />}
             </Stack>
             {canDrag && h.column.getCanResize() && (

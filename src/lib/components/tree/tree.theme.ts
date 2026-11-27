@@ -1,5 +1,8 @@
-import { focusRingInset } from "../../theme/states";
-import { COLOR, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX } from "../../tokens";
+import { CONTROL_HOVER, SURFACE_HOVER, focusRingInset } from "../../theme/states";
+import { COLOR, FONT_WEIGHT, MOTION, RADIUS_ROLE, SPACE_PX } from "../../tokens";
+
+const branchGuide = `color-mix(in srgb, ${COLOR.text.primary} 22%, transparent)`;
+const leafGuide = `color-mix(in srgb, ${COLOR.text.primary} 12%, transparent)`;
 
 export const treeClassRules = {
     ".vsui-tree, .vsui-tree-group, .vsui-tree-item": {
@@ -8,8 +11,10 @@ export const treeClassRules = {
         padding: 0,
     },
     ".vsui-tree-header": {
+        position: "relative",
         borderRadius: RADIUS_ROLE.control,
-        "&:hover": { backgroundColor: `color-mix(in srgb, ${COLOR.text.primary} 5%, transparent)` },
+        transition: `background-color ${MOTION.fast} ${MOTION.ease}`,
+        "&:hover": { backgroundColor: SURFACE_HOVER },
     },
     ".vsui-tree-hit": {
         flex: 1,
@@ -25,9 +30,24 @@ export const treeClassRules = {
         fontWeight: FONT_WEIGHT.medium,
     },
     ".vsui-tree-kind": { color: COLOR.text.secondary },
-    ".vsui-tree-chevron": { display: "inline-flex", color: COLOR.text.secondary, transition: "transform 120ms" },
+    ".vsui-tree-chevron": { display: "inline-flex", color: COLOR.text.secondary, transition: `transform ${MOTION.fast} ${MOTION.ease}` },
     ".vsui-tree-chevron.vsui-open": { transform: "rotate(90deg)" },
     ".vsui-tree-chevron.vsui-hidden": { visibility: "hidden" },
+    ".vsui-tree-end": {
+        display: "inline-flex",
+        alignItems: "center",
+        gap: SPACE_PX.xs,
+        padding: `2px ${SPACE_PX.sm} 2px ${SPACE_PX.xs}`,
+        color: COLOR.text.secondary,
+        borderRadius: RADIUS_ROLE.control,
+        flexShrink: 0,
+    },
+    ".vsui-tree-count": {
+        minWidth: "3ch",
+        textAlign: "right",
+        fontVariantNumeric: "tabular-nums",
+        color: COLOR.text.secondary,
+    },
     // Children sit under the group with a guide line, indented one step per level.
     ".vsui-tree-children": {
         listStyle: "none",
@@ -38,5 +58,33 @@ export const treeClassRules = {
         paddingTop: SPACE_PX.xs,
         paddingBottom: SPACE_PX.xs,
         borderInlineStart: `1px solid ${COLOR.border.secondary}`,
+    },
+    // Category variant (Add Design discipline → sub-category → files tree).
+    ".vsui-tree-category": {
+        "& .vsui-tree-header[data-top='true']": {
+            backgroundColor: COLOR.surface.secondary,
+            padding: `2px 0 2px ${SPACE_PX.xs}`,
+            "&:hover": { backgroundColor: CONTROL_HOVER },
+        },
+        "& .vsui-tree-header[data-branched='true']::before": {
+            content: '""',
+            position: "absolute",
+            insetInlineStart: `-${SPACE_PX.sm}`,
+            top: "50%",
+            width: SPACE_PX.sm,
+            height: 2,
+            backgroundColor: branchGuide,
+        },
+        "& .vsui-tree-header[data-branched='true'] .vsui-panel-icon": {
+            backgroundColor: `color-mix(in srgb, ${COLOR.text.primary} 11%, ${COLOR.surface.primary})`,
+        },
+        "& .vsui-tree-children": {
+            marginInlineStart: SPACE_PX.sm,
+            paddingInlineStart: SPACE_PX.sm,
+            borderInlineStart: `2px solid ${branchGuide}`,
+        },
+        "& .vsui-tree-children.vsui-tree-leaves": {
+            borderInlineStartColor: leafGuide,
+        },
     },
 } as const;

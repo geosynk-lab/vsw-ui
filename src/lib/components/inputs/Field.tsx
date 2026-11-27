@@ -37,7 +37,7 @@ export function Field({
 }: FieldProps): React.ReactElement {
     const message = error ?? helperText;
     return (
-        <Stack spacing={SPACE.xs} className={["vsui-field", className].filter(Boolean).join(" ")}>
+        <Stack spacing={SPACE.xs} width="100%" minWidth={0} className={["vsui-field", className].filter(Boolean).join(" ")}>
             {label && (
                 <FormLabel id={labelId} htmlFor={htmlFor} required={required} error={Boolean(error)} disabled={disabled}>
                     {label}

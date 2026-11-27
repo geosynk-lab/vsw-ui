@@ -1,37 +1,12 @@
 import { Box, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
+import { LotMappingCardDemo } from "./LotAndDesignDemos";
 import { LOT_ROWS, STATUS_TONE } from "./sampleData";
-import type { SampleLot } from "./sampleData";
-import { GroupTree, IconButton, ItemCard, ListRow, OptionCard, OptionCardGroup, SearchField, SPACE, StatCard, StatGrid, StatusBadge } from "../../lib";
-import type { TreeGroup } from "../../lib";
+import { IconButton, ItemCard, ListRow, OptionCard, OptionCardGroup, SearchField, SPACE, StatCard, StatGrid, StatusBadge } from "../../lib";
 import { ShowcaseGroup, ShowcaseSection } from "../parts/ShowcaseSection";
 
 const zoom = <IconButton icon="zoomTo" label="Zoom to lot" size="sm" />;
-
-const TREE: TreeGroup<SampleLot>[] = [
-    {
-        id: "p04",
-        kind: "Package",
-        label: "P-04 Northern carriageway",
-        icon: "layers",
-        count: 4,
-        actions: <IconButton icon="zoomTo" label="Zoom to package" size="sm" />,
-        groups: [
-            { id: "p04-base", kind: "Layer", label: "Base course", count: 2, items: LOT_ROWS.slice(0, 2) },
-            { id: "p04-wear", kind: "Layer", label: "Wearing course", count: 2, items: LOT_ROWS.slice(2, 4) },
-        ],
-    },
-    {
-        id: "p05",
-        kind: "Package",
-        label: "P-05 Ramp A",
-        icon: "layers",
-        count: 25,
-        items: Array.from({ length: 25 }, (_v, i) => ({ ...LOT_ROWS[i % LOT_ROWS.length], id: `LOT-2${String(i).padStart(2, "0")}` })),
-    },
-    { id: "p06", kind: "Package", label: "P-06 Not started", icon: "layers", count: 0 },
-];
 
 export function CardsTreeSection(): React.ReactElement {
     const [q, setQ] = React.useState("base");
@@ -117,30 +92,7 @@ export function CardsTreeSection(): React.ReactElement {
                 </StatGrid>
             </ShowcaseGroup>
 
-            <Stack direction="row" spacing={SPACE.xl} useFlexGap flexWrap="wrap" alignItems="flex-start">
-                <ShowcaseGroup title="GroupTree · ListRow items">
-                    <Box className="vsui-panel-frame vsui-panel-frame-scroll">
-                        <GroupTree
-                            label="Lots by package"
-                            groups={TREE}
-                            itemKey={r => r.id}
-                            pageSize={10}
-                            renderItem={r => <ListRow title={r.id} meta={r.title} density="sm" badges={<StatusBadge tone={STATUS_TONE[r.status]} label={r.status} />} onClick={() => undefined} />}
-                        />
-                    </Box>
-                </ShowcaseGroup>
-                <ShowcaseGroup title="GroupTree · ItemCard items">
-                    <Box className="vsui-panel-frame vsui-panel-frame-scroll">
-                        <GroupTree
-                            label="Lots by package (cards)"
-                            groups={TREE.slice(0, 1)}
-                            defaultOpen="all"
-                            itemKey={r => r.id}
-                            renderItem={r => <ItemCard density="compact" code={r.id} title={r.title} subtitle={r.chainage} actions={zoom} onClick={() => undefined} />}
-                        />
-                    </Box>
-                </ShowcaseGroup>
-            </Stack>
+            <LotMappingCardDemo />
         </ShowcaseSection>
     );
 }
