@@ -79,18 +79,39 @@ bundled copy would duplicate MUI and break the theme).
 
 One radius name per step (`sm / md / lg / pill / round`). No `Large` / `Lg` aliases.
 
-## 6. Showcase contents
+## 6. Catalogue (from `docs/inventory.md`)
 
-Each section renders the real `src/lib` component, in light and dark side by side, with hover / focus /
-disabled / loading states:
+Every component is shown in the showcase with **all its variants × sizes × states** side by side:
+default · hover · focus-visible · active/selected · disabled · loading (where it applies).
+Hover and focus are forced in the showcase with a `vsui-force-*` class, which the theme styles exactly
+like the real state, so the showcase is the visual spec.
 
-1. Foundations: colour swatches, spacing scale, radius, typography, icon sizes
-2. Buttons: primary, secondary, ghost, danger × sm / md × text / text + icon / icon only / loading / disabled
-3. Inputs: SearchBar (plain, with clear, with filter button), SearchableSelect, text field
-4. Filters: FilterPanel (search → groups → Apply / Clear), active-filter chips
-5. Badges and chips: status badges, counts, removable chips
-6. Layout pieces: Toolbar, PanelHeader, ListRow
-7. States: EmptyState, LoadingState, ErrorState
+| Group | Components | Variants / states shown |
+|---|---|---|
+| Buttons | `Button` | primary (filled) · **secondary (outlined, default)** · ghost (text) · danger · × sm 28 / md 32 · text only / icon + text / text + end icon · loading · disabled · full width |
+| | `IconButton` | ghost (default) · outlined · primary · danger · × sm / md · required `label` → tooltip + aria-label · selected (toggle) |
+| | `ButtonBar` | footer actions: secondary left of primary, right aligned; with destructive action on the left |
+| | `ToggleGroup` | segmented control, text / icon / icon + text, exclusive, full width |
+| Inputs | `TextField` | default · with helper · error · disabled · multiline |
+| | `SearchField` | plain · with clear · with filter button + active-filter count · loading |
+| | `Select`, `SearchableSelect` | single · multi with chips · empty · disabled |
+| | `Checkbox`, `Switch`, `RadioGroup` | checked · unchecked · indeterminate · disabled · with label |
+| | `Slider` | single · range · with marks · disabled |
+| Tags | `Chip` | filter chip (selected / not) · removable · with icon |
+| | `StatusBadge` | info · success · warning · error · neutral · count badge |
+| Feedback | `InlineMessage` (Alert) | info · success · warning · error · with action |
+| | `LoadingState`, `EmptyState`, `ErrorState` | spinner · skeleton rows · linear · empty with action · error with retry |
+| | `Tooltip` | top (default) |
+| Structure | `PanelHeader` | title · subtitle · actions · back button |
+| | `Toolbar` | search + filter + actions; dense |
+| | `SectionHeader` | collapsible (replaces hand-built `ButtonBase` headers) · with count · with action |
+| | `ListRow` | title · meta · leading icon · trailing actions · selected · hover · disabled |
+| | `Card`, `Tabs`, `DataTable` (compact, sortable), `Dialog` (title + content + `ButtonBar`), `Menu` | |
+| Templates | `SidebarPanelTemplate` | PanelHeader → Toolbar (search + filters) → list of ListRow → ButtonBar footer; with loading / empty / error |
+| | `DialogTemplate`, `DetailTemplate` | form dialog; detail view with sections |
+
+Plus **`COMPONENTS.md`**: a "for X use Y" guide for people and AI agents (e.g. "a clickable row → `ListRow`,
+never `ButtonBase`"; "a destructive action → `Button variant="danger"`"), linked from the template `AGENTS.md`.
 
 ## 7. Steps (each one is verified before the next)
 
@@ -100,7 +121,7 @@ disabled / loading states:
 | 1 | Install deps, align to MUI v7, set peerDependencies, `start.sh` runs | app opens on localhost |
 | 2 | Port pim tokens into `src/lib/tokens`, apply role mapping (§5), single radius names | `tsc` + lint pass |
 | 3 | Theme + `Icon` wrapper (D2) | showcase Foundations section renders, light + dark |
-| 4 | Components, one per task, each added to the showcase as it is built | visual check + `tsc` + lint |
+| 4 | Components in groups (Buttons → Inputs → Tags → Feedback → Structure → Templates), each added to the showcase with all states, plus `COMPONENTS.md` | measured in the running host + `tsc` + lint + `verify:styles` |
 | 5 | Lint rules: no hex / px outside `tokens/`, no direct `@mui/icons-material` / `lucide-react` import outside `src/lib/icons/`, no direct MUI import of wrapped components | rules fail on a seeded violation |
 | 6 | Package build + `pnpm pack`; install the `.tgz` in a **copy** of pim | pim builds, one MUI copy in bundle |
 | 7 | Publish `@geosynk/vsw-ui` (semantic-release) | version on registry |

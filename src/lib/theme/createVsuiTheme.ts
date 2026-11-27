@@ -1,5 +1,6 @@
 import { createTheme, type Theme } from "@mui/material/styles";
 
+import { componentThemeOverrides } from "../components/themeOverrides";
 import { COLOR, FONT_FAMILY, FONT_SIZE, FONT_WEIGHT, LINE_HEIGHT, RADIUS_ROLE } from "../tokens";
 
 /**
@@ -45,6 +46,10 @@ export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()):
             MuiDivider: {
                 styleOverrides: { root: { borderColor: COLOR.border.separator } },
             },
+            MuiTooltip: {
+                defaultProps: { placement: "top", arrow: true },
+            },
+            ...componentThemeOverrides,
         },
     });
 }

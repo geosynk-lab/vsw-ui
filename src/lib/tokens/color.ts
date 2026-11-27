@@ -2,6 +2,20 @@
  * Colour tokens. Each one reads a VertiGIS host CSS variable and falls back to a light-theme value,
  * so it follows the app's branding and light / dark theme. Ported from pim (generic tokens only).
  */
+/** The host's alert colour set for one status (Red, Amber, Green, Gray). */
+function status(host: string, base: string) {
+    const solid = `var(--alert${host}Background, ${base})`;
+    return {
+        solid,
+        onSolid: `var(--alert${host}Foreground, #ffffff)`,
+        solidHover: `var(--alert${host}BackgroundHover, #ffffff)`,
+        onSolidHover: `var(--alert${host}ForegroundHover, ${base})`,
+        border: `var(--alert${host}Border, ${base})`,
+        text: `var(--alert${host}BorderHover, ${base})`,
+        subtle: `color-mix(in srgb, ${solid} 12%, var(--primaryBackground, #ffffff))`,
+    };
+}
+
 export const COLOR = {
     surface: {
         primary: "var(--primaryBackground, #ffffff)",
@@ -36,27 +50,40 @@ export const COLOR = {
         itemHover: "var(--itemHoverBackground, rgba(0, 0, 0, 0.04))",
         itemSelected: "var(--itemSelectedBackground, rgba(0, 122, 194, 0.12))",
     },
-    /** Secondary button (outlined). */
+    /** Secondary button (outlined) — the default button. */
     button: {
         bg: "var(--buttonBackground, #ffffff)",
         bgHover: "var(--buttonBackgroundHover, #ffc709)",
+        bgDisabled: "var(--buttonBackgroundDisabled, #ffffff)",
         border: "var(--buttonBorder, #000000)",
+        borderHover: "var(--buttonBorderHover, #000000)",
+        borderDisabled: "var(--buttonBorderDisabled, #404040)",
         fg: "var(--buttonForeground, #000000)",
         fgHover: "var(--buttonForegroundHover, #000000)",
+        fgDisabled: "var(--buttonForegroundDisabled, #404040)",
     },
     /** Primary button (filled). */
     emphasizedButton: {
         bg: "var(--emphasizedButtonBackground, #ffc709)",
         bgHover: "var(--emphasizedButtonBackgroundHover, #ff721b)",
+        bgDisabled: "var(--emphasizedButtonBackgroundDisabled, #808080)",
         border: "var(--emphasizedButtonBorder, #000000)",
+        borderHover: "var(--emphasizedButtonBorderHover, #000000)",
+        borderDisabled: "var(--emphasizedButtonBorderDisabled, #404040)",
         fg: "var(--emphasizedButtonForeground, #000000)",
         fgHover: "var(--emphasizedButtonForegroundHover, #000000)",
+        fgDisabled: "var(--emphasizedButtonForegroundDisabled, #404040)",
     },
+    /**
+     * Status colours. In the host, --alert*Background is the STRONG colour and --alert*Foreground the text on it
+     * (white). `solid` / `onSolid` are that pair; `text` is the status colour for text on the panel;
+     * `subtle` is a pale tint for message backgrounds. (pim treated --alert*Background as a pale tint — wrong polarity.)
+     */
     status: {
-        error: { bg: "var(--alertRedBackground, #fdecea)", fg: "var(--alertRedForeground, #c62828)", border: "var(--alertRedBorder, #f5c2c7)" },
-        success: { bg: "var(--alertGreenBackground, #edf7ed)", fg: "var(--alertGreenForeground, #2e7d32)", border: "var(--alertGreenBorder, #c3e6cb)" },
-        warning: { bg: "var(--alertAmberBackground, #fff4e5)", fg: "var(--alertAmberForeground, #b24100)", border: "var(--alertAmberBorder, #ffeeba)" },
-        info: { bg: "var(--alertGrayBackground, #e8f4fd)", fg: "var(--alertGrayForeground, #01579b)", border: "var(--alertGrayBorder, #bee5eb)" },
+        error: status("Red", "#b22222"),
+        warning: status("Amber", "#bf5300"),
+        success: status("Green", "#008040"),
+        info: status("Gray", "#2c2c2c"),
     },
 } as const;
 

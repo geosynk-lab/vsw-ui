@@ -6,6 +6,7 @@ import type * as React from "react";
 import { SPACE, VsuiThemeProvider } from "../lib";
 import type { UiShowcaseModel } from "./UiShowcaseModel";
 import { ShowcaseErrorBoundary } from "./parts/ShowcaseErrorBoundary";
+import { ButtonsSection } from "./sections/ButtonsSection";
 import { FoundationsSection } from "./sections/FoundationsSection";
 import { IconsSection } from "./sections/IconsSection";
 import "./UiShowcase.css";
@@ -19,6 +20,7 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
             <VsuiThemeProvider>
                 <ShowcaseErrorBoundary>
                     <Stack spacing={SPACE.xl} className="vsui-showcase">
+                        <ButtonsSection />
                         <FoundationsSection />
                         <IconsSection />
                     </Stack>

@@ -35,3 +35,14 @@
     border-radius: var(--borderRadius, 4px);
 }
 .vsui-elevation { padding: 16px 24px; box-shadow: var(--shadow); }
+.vsui-matrix {
+    display: grid;
+    grid-template-columns: 88px repeat(var(--cols), minmax(max-content, 1fr));
+    gap: 12px 16px;
+    align-items: center;
+    justify-items: start;
+}
+.vsui-matrix-cell { display: flex; align-items: center; }
+.vsui-narrow { max-width: 360px; }
+.vsui-frame { padding: 16px; border: 1px dashed var(--primaryBorder, #e0e0e0); border-radius: var(--borderRadiusLg, 8px); }
+.vsui-tooltip-anchor { display: inline-flex; }
