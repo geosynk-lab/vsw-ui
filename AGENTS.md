@@ -1,5 +1,11 @@
 # Repository Agent Directives
 
+> **vsw-ui first.** This repo is the shared UI package. Before adding or changing UI, read
+> [COMPONENTS.md](COMPONENTS.md) ("for X use Y" and the hard rules) and check the showcase
+> (`DEV_HTTP=1 PORT=3011 npm start`). A new component or variant goes in `src/lib/`, gets its look in a
+> `*.theme.ts` next to it, and is added to the showcase with all its states. Evidence for the catalogue:
+> [docs/inventory.md](docs/inventory.md).
+
 <!-- vertigis-web-sdk:start -->
 # VertiGIS Studio Web SDK Development Directives
 

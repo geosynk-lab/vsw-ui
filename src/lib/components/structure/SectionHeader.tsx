@@ -1,0 +1,78 @@
+import { ButtonBase, Collapse, Stack, Typography } from "@mui/material";
+import * as React from "react";
+
+import { Icon } from "../../icons";
+import { SPACE } from "../../tokens";
+
+export interface SectionProps {
+    title: string;
+    /** Number of items, shown after the title. */
+    count?: number;
+    /** Controls on the right of the header (an IconButton or a ghost Button). */
+    action?: React.ReactNode;
+    /** Collapsible when given. */
+    defaultOpen?: boolean;
+    /** Controlled open state. */
+    open?: boolean;
+    onToggle?: (open: boolean) => void;
+    children: React.ReactNode;
+    className?: string;
+}
+
+/** A titled, optionally collapsible group inside a panel. Replaces hand-built ButtonBase group headers. */
+export function Section({ title, count, action, defaultOpen, open, onToggle, children, className }: SectionProps): React.ReactElement {
+    const collapsible = defaultOpen !== undefined || open !== undefined;
+    const [inner, setInner] = React.useState(defaultOpen ?? true);
+    const isOpen = open ?? inner;
+    const id = React.useId();
+    const toggle = (): void => {
+        setInner(!isOpen);
+        onToggle?.(!isOpen);
+    };
+
+    const heading = (
+        <>
+            {collapsible && (
+                <span className="vsui-section-chevron">
+                    <Icon name="expand" size="sm" />
+                </span>
+            )}
+            <Typography variant="overline" component="span" flex={1}>
+                {title}
+                {count !== undefined && <span className="vsui-section-count"> · {count}</span>}
+            </Typography>
+        </>
+    );
+
+    return (
+        <Stack className={["vsui-section", className].filter(Boolean).join(" ")}>
+            <Stack direction="row" alignItems="center" spacing={SPACE.xs} minHeight={32}>
+                {collapsible ? (
+                    <ButtonBase
+                        className="vsui-section-header vsui-clickable"
+                        aria-expanded={isOpen}
+                        aria-controls={id}
+                        onClick={toggle}
+                        disableRipple
+                    >
+                        <Stack direction="row" alignItems="center" spacing={SPACE.xs} flex={1} paddingX={SPACE.xs} minHeight={32}>
+                            {heading}
+                        </Stack>
+                    </ButtonBase>
+                ) : (
+                    <Stack direction="row" alignItems="center" spacing={SPACE.xs} flex={1} paddingX={SPACE.xs} className="vsui-section-header">
+                        {heading}
+                    </Stack>
+                )}
+                {action}
+            </Stack>
+            {collapsible ? (
+                <Collapse in={isOpen} id={id}>
+                    {children}
+                </Collapse>
+            ) : (
+                children
+            )}
+        </Stack>
+    );
+}

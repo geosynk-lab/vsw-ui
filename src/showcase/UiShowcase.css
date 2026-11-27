@@ -51,3 +51,11 @@
 .vsui-field-label { font-weight: 600; }
 .vsui-narrow-wide { max-width: 560px; }
 .vsui-grid-state { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+.vsui-panel-frame {
+    width: 360px; height: 600px;
+    border: 1px solid var(--primaryBorder, #e0e0e0);
+    border-radius: var(--borderRadiusLg, 8px);
+    overflow: hidden;
+    box-shadow: var(--shadowPrimary, 0 1px 3px rgba(0,0,0,0.12));
+}
+.vsui-panel-frame-short { height: auto; }

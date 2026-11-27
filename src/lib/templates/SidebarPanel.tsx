@@ -1,0 +1,67 @@
+import { Stack } from "@mui/material";
+import type * as React from "react";
+
+import { EmptyState, ErrorState, LoadingState } from "../components/feedback";
+import type { EmptyStateProps, ErrorStateProps } from "../components/feedback";
+import { PanelHeader } from "../components/structure";
+import type { PanelHeaderProps } from "../components/structure";
+import { SPACE } from "../tokens";
+
+export type PanelState = "ready" | "loading" | "empty" | "error";
+
+export interface SidebarPanelProps extends PanelHeaderProps {
+    /** A Toolbar (search + filters) under the header. */
+    toolbar?: React.ReactNode;
+    /** Which view the body shows. `ready` shows children. */
+    state?: PanelState;
+    loadingLabel?: string;
+    empty?: EmptyStateProps;
+    error?: ErrorStateProps;
+    /** A ButtonBar pinned to the bottom. */
+    footer?: React.ReactNode;
+    /** Body padding; lists of ListRow usually want `dense` (8px). */
+    padding?: "dense" | "normal";
+    children?: React.ReactNode;
+}
+
+/**
+ * The standard side panel: PanelHeader → Toolbar → scrolling body → ButtonBar footer.
+ * Loading, empty and error views are built in, so every panel shows them the same way.
+ */
+export function SidebarPanel({
+    toolbar,
+    state = "ready",
+    loadingLabel,
+    empty = { title: "Nothing here yet" },
+    error = {},
+    footer,
+    padding = "normal",
+    children,
+    className,
+    ...header
+}: SidebarPanelProps): React.ReactElement {
+    const body =
+        state === "loading" ? (
+            <LoadingState variant="skeleton" label={loadingLabel} />
+        ) : state === "empty" ? (
+            <EmptyState {...empty} />
+        ) : state === "error" ? (
+            <ErrorState {...error} />
+        ) : (
+            children
+        );
+    return (
+        <Stack height="100%" minHeight={0} className={["vsui-sidebar-panel", className].filter(Boolean).join(" ")}>
+            <PanelHeader {...header} />
+            {toolbar}
+            <Stack flex={1} minHeight={0} overflow="auto" padding={padding === "dense" ? SPACE.sm : SPACE.lg} spacing={SPACE.lg} className="vsui-panel-body">
+                {body}
+            </Stack>
+            {footer && (
+                <Stack paddingX={SPACE.lg} paddingY={SPACE.md} className="vsui-panel-footer">
+                    {footer}
+                </Stack>
+            )}
+        </Stack>
+    );
+}

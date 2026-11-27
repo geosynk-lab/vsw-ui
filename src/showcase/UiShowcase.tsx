@@ -10,7 +10,9 @@ import { ButtonsSection } from "./sections/ButtonsSection";
 import { FoundationsSection } from "./sections/FoundationsSection";
 import { IconsSection } from "./sections/IconsSection";
 import { InputsSection } from "./sections/InputsSection";
+import { StructureSection } from "./sections/StructureSection";
 import { FeedbackSection, TagsSection } from "./sections/TagsFeedbackSections";
+import { TemplatesSection } from "./sections/TemplatesSection";
 import "./UiShowcase.css";
 
 export type UiShowcaseProps = LayoutElementProperties<UiShowcaseModel>;
@@ -26,6 +28,8 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
                         <InputsSection />
                         <TagsSection />
                         <FeedbackSection />
+                        <StructureSection />
+                        <TemplatesSection />
                         <FoundationsSection />
                         <IconsSection />
                     </Stack>
