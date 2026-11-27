@@ -1,4 +1,4 @@
-import { Badge, CircularProgress, InputAdornment } from "@mui/material";
+import { ButtonBase, CircularProgress, InputAdornment, Tooltip } from "@mui/material";
 import type * as React from "react";
 
 import { Icon } from "../../icons";
@@ -17,13 +17,18 @@ export interface SearchFieldProps {
     disabled?: boolean;
     /** Shows a filter button at the end. */
     onFilterClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
-    /** Number of active filters, shown on the filter button. */
+    /** Number of active filters, shown inside the filter button. */
     activeFilters?: number;
+    /** Clears all filters. With it, hovering the count turns it into ×. */
+    onClearFilters?: () => void;
     onSubmit?: (value: string) => void;
     className?: string;
 }
 
-/** The one search box: search icon, clear button once there is text, optional filter button with a count. */
+/**
+ * The one search box: search icon, clear button once there is text, optional filter button.
+ * With active filters the filter button becomes a pill [filter | count]; the count turns into × on hover to clear them.
+ */
 export function SearchField({
     value,
     onChange,
@@ -34,9 +39,38 @@ export function SearchField({
     disabled,
     onFilterClick,
     activeFilters = 0,
+    onClearFilters,
     onSubmit,
     className,
 }: SearchFieldProps): React.ReactElement {
+    const filters =
+        onFilterClick &&
+        (activeFilters > 0 ? (
+            <span className="vsui-filter-pill">
+                <Tooltip title={`Filters (${activeFilters} active)`}>
+                    <ButtonBase disableRipple disabled={disabled} onClick={onFilterClick} className="vsui-filter-pill-main" aria-label={`Filters, ${activeFilters} active`}>
+                        <Icon name="filter" size="sm" />
+                    </ButtonBase>
+                </Tooltip>
+                {onClearFilters ? (
+                    <Tooltip title="Clear filters">
+                        <ButtonBase disableRipple disabled={disabled} onClick={onClearFilters} className="vsui-filter-pill-count vsui-clearable" aria-label={`Clear ${activeFilters} filters`}>
+                            <span className="vsui-count-num">{activeFilters}</span>
+                            <span className="vsui-count-x">
+                                <Icon name="close" size="sm" />
+                            </span>
+                        </ButtonBase>
+                    </Tooltip>
+                ) : (
+                    <span className="vsui-filter-pill-count" aria-hidden>
+                        <span className="vsui-count-num">{activeFilters}</span>
+                    </span>
+                )}
+            </span>
+        ) : (
+            <IconButton icon="filter" label="Filters" size="sm" onClick={onFilterClick} disabled={disabled} className="vsui-in-field" />
+        ));
+
     return (
         <TextField
             type="search"
@@ -58,20 +92,8 @@ export function SearchField({
                     endAdornment: (
                         <InputAdornment position="end">
                             {loading && <CircularProgress size={14} color="inherit" aria-label="Searching" />}
-                            {value && !loading && (
-                                <IconButton icon="clear" label="Clear search" size="sm" onClick={() => onChange("")} />
-                            )}
-                            {onFilterClick && (
-                                <Badge badgeContent={activeFilters} className="vsui-count-badge" overlap="rectangular">
-                                    <IconButton
-                                        icon="filter"
-                                        label={activeFilters ? `Filters (${activeFilters} active)` : "Filters"}
-                                        size="sm"
-                                        selected={activeFilters > 0}
-                                        onClick={onFilterClick}
-                                    />
-                                </Badge>
-                            )}
+                            {value && !loading && <IconButton icon="clear" label="Clear search" size="sm" onClick={() => onChange("")} className="vsui-in-field" />}
+                            {filters}
                         </InputAdornment>
                     ),
                 },

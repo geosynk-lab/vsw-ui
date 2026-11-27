@@ -23,6 +23,7 @@ function Note({ children }: { children: React.ReactNode }): React.ReactElement {
 }
 
 export function StructureSection(): React.ReactElement {
+    const [filterCount, setFilterCount] = React.useState(2);
     const [q, setQ] = React.useState("");
     const [tab, setTab] = React.useState<"details" | "tests" | "files">("details");
     const [selected, setSelected] = React.useState("LOT-104");
@@ -49,7 +50,7 @@ export function StructureSection(): React.ReactElement {
                         }
                     />
                     <Toolbar divided end={<IconButton icon="sort" label="Sort" />}>
-                        <SearchField value={q} onChange={setQ} placeholder="Search lots" onFilterClick={() => undefined} activeFilters={1} />
+                        <SearchField value={q} onChange={setQ} placeholder="Search lots" onFilterClick={() => undefined} activeFilters={filterCount} onClearFilters={() => setFilterCount(0)} />
                     </Toolbar>
                     <PanelHeader title="LOT-104" subtitle="Wearing course — ramp A" onBack={() => undefined} actions={<IconButton icon="openExternal" label="Open in TeamBinder" />} />
                 </Stack>

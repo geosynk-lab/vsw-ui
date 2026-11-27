@@ -1,4 +1,4 @@
-import { focusRing } from "../../theme/states";
+import { focusRingInset } from "../../theme/states";
 import { COLOR, RADIUS_ROLE, SPACE_PX } from "../../tokens";
 
 const hoverBg = `color-mix(in srgb, ${COLOR.text.primary} 4%, ${COLOR.surface.primary})`;
@@ -21,8 +21,8 @@ export const cardClassRules = {
         "&.vsui-clickable:hover, &.vsui-force-hover": { backgroundColor: hoverBg, borderColor: COLOR.text.secondary },
         "&.vsui-selected": { borderColor: COLOR.accent.primary, boxShadow: `inset 3px 0 0 ${COLOR.emphasizedButton.bg}` },
         "&.vsui-disabled": { opacity: 0.55 },
-        "& .vsui-card-hit": { flex: 1, minWidth: 0, display: "flex", justifyContent: "flex-start", textAlign: "left", color: "inherit", font: "inherit" },
-        "& .vsui-card-hit.Mui-focusVisible, &.vsui-force-focus .vsui-card-hit": { ...focusRing, outlineOffset: -2, borderRadius: RADIUS_ROLE.surface },
+        "& .vsui-card-hit": { flex: 1, minWidth: 0, display: "flex", justifyContent: "flex-start", textAlign: "left", color: "inherit" },
+        "& .vsui-card-hit.Mui-focusVisible, &.vsui-force-focus .vsui-card-hit": { ...focusRingInset, borderRadius: RADIUS_ROLE.surface },
         "& .vsui-card-title": { fontWeight: 500 },
         "& .vsui-card-code": { fontWeight: 700 },
         "& .vsui-card-subtitle": { color: COLOR.text.primary },

@@ -47,7 +47,6 @@ export const tagThemeOverrides = {
                 fontWeight: FONT_WEIGHT.bold,
                 backgroundColor: COLOR.text.primary,
                 color: COLOR.surface.primary,
-                ".vsui-count-badge &": { top: 4, right: 4 },
             },
         },
     },

@@ -40,6 +40,7 @@ function TextFieldStates(): React.ReactElement {
 }
 
 export function InputsSection(): React.ReactElement {
+    const [filterCount, setFilterCount] = React.useState(2);
     const [q, setQ] = React.useState("pavement");
     const [q2, setQ2] = React.useState("");
     const [status, setStatus] = React.useState<"open" | "progress" | "closed" | "">("");
@@ -66,7 +67,7 @@ export function InputsSection(): React.ReactElement {
                 <Box className="vsui-grid vsui-grid-field">
                     <SearchField value={q2} onChange={setQ2} placeholder="Search lots" />
                     <SearchField value={q} onChange={setQ} placeholder="Search lots" />
-                    <SearchField value={q} onChange={setQ} placeholder="Search lots" onFilterClick={() => undefined} activeFilters={2} />
+                    <SearchField value={q} onChange={setQ} placeholder="Search lots" onFilterClick={() => undefined} activeFilters={filterCount} onClearFilters={() => setFilterCount(0)} />
                     <SearchField value={q2} onChange={setQ2} placeholder="Search lots" onFilterClick={() => undefined} />
                     <SearchField value={q} onChange={setQ} placeholder="Search lots" loading />
                     <SearchField value={q2} onChange={setQ2} placeholder="Search (small)" size="sm" />

@@ -1,4 +1,4 @@
-import { focusRing } from "../../theme/states";
+import { focusRingInset } from "../../theme/states";
 import { COLOR, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX } from "../../tokens";
 
 export const treeClassRules = {
@@ -12,9 +12,8 @@ export const treeClassRules = {
         justifyContent: "flex-start",
         textAlign: "left",
         color: COLOR.text.primary,
-        font: "inherit",
         borderRadius: RADIUS_ROLE.control,
-        "&.Mui-focusVisible": { ...focusRing, outlineOffset: -2 },
+        "&.Mui-focusVisible": focusRingInset,
     },
     ".vsui-tree-label": { fontWeight: FONT_WEIGHT.semibold },
     ".vsui-tree-group[data-depth='1'] .vsui-tree-label, .vsui-tree-group[data-depth='2'] .vsui-tree-label": { fontWeight: FONT_WEIGHT.medium },

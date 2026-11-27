@@ -1,4 +1,4 @@
-import { FOCUS, HOVER, focusRing } from "../../theme/states";
+import { FOCUS, HOVER, focusRingInset } from "../../theme/states";
 import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX } from "../../tokens";
 
 const rowHover = `color-mix(in srgb, ${COLOR.text.primary} 6%, transparent)`;
@@ -24,7 +24,7 @@ export const structureThemeOverrides = {
                 color: COLOR.text.secondary,
                 "&.Mui-selected": { color: COLOR.text.primary, fontWeight: FONT_WEIGHT.semibold },
                 [HOVER]: { color: COLOR.text.primary, backgroundColor: rowHover },
-                [FOCUS]: { ...focusRing, outlineOffset: -2 },
+                [FOCUS]: focusRingInset,
             },
         },
     },
@@ -80,11 +80,11 @@ export const structureClassRules = {
         color: COLOR.text.primary,
         "&.vsui-clickable": { cursor: "pointer" },
         "&.vsui-clickable:hover, &.vsui-force-hover": { backgroundColor: rowHover },
-        "&.Mui-focusVisible, &:focus-visible, &.vsui-force-focus": { ...focusRing, outlineOffset: -2 },
+        "&.Mui-focusVisible, &:focus-visible, &.vsui-force-focus": focusRingInset,
         "&.vsui-selected": { backgroundColor: COLOR.interactive.itemSelected },
         "&.Mui-disabled, &.vsui-disabled": { opacity: 0.55, cursor: "default" },
     },
-    ".vsui-list-row .vsui-row-hit": { flex: 1, minWidth: 0, justifyContent: "flex-start", textAlign: "left", borderRadius: "inherit", color: "inherit", font: "inherit" },
+    ".vsui-list-row .vsui-row-hit": { flex: 1, minWidth: 0, justifyContent: "flex-start", textAlign: "left", borderRadius: "inherit", color: "inherit" },
     ".vsui-list-row .vsui-row-leading": { color: COLOR.text.secondary, display: "inline-flex" },
     ".vsui-section-header .vsui-section-chevron": { display: "inline-flex", color: COLOR.text.secondary, transition: "transform 120ms" },
     ".vsui-section-header[aria-expanded='false'] .vsui-section-chevron": { transform: "rotate(-90deg)" },

@@ -146,3 +146,47 @@ export const inputThemeOverrides = {
         },
     },
 } as const;
+
+const IN_FIELD = 24; // buttons inside a 32px field: 4px of space above, below and to the right
+const pillHover = `color-mix(in srgb, ${COLOR.emphasizedButton.fg} 12%, ${COLOR.emphasizedButton.bg})`;
+
+/** Buttons inside the search field and the [filter | count] pill. */
+export const searchClassRules = {
+    ".vsui-search .MuiOutlinedInput-root.MuiInputBase-adornedEnd": { paddingRight: SPACE_PX.xs },
+    ".vsui-search .MuiInputAdornment-positionEnd": { gap: 2, marginLeft: SPACE_PX.xs },
+    ".vsui-search .vsui-icon-btn.vsui-in-field": { width: IN_FIELD, height: IN_FIELD },
+    ".vsui-search.vsui-size-sm .vsui-icon-btn.vsui-in-field": { width: 20, height: 20 },
+    ".vsui-filter-pill": {
+        display: "inline-flex",
+        alignItems: "stretch",
+        height: IN_FIELD,
+        borderRadius: RADIUS_ROLE.control,
+        overflow: "hidden",
+        backgroundColor: COLOR.emphasizedButton.bg,
+        color: COLOR.emphasizedButton.fg,
+        boxShadow: `inset 0 0 0 1px ${COLOR.emphasizedButton.border}`,
+        "& .vsui-filter-pill-main, & .vsui-filter-pill-count": {
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: "inherit",
+            "&:hover": { backgroundColor: pillHover },
+            "&.Mui-focusVisible": { outline: `2px solid ${COLOR.border.focus}`, outlineOffset: -2 },
+        },
+        "& .vsui-filter-pill-main": { width: IN_FIELD },
+        "& .vsui-filter-pill-count": {
+            minWidth: 20,
+            padding: `0 ${SPACE_PX.xs}`,
+            borderLeft: `1px solid color-mix(in srgb, ${COLOR.emphasizedButton.fg} 25%, transparent)`,
+            fontSize: FONT_SIZE.caption,
+            fontWeight: FONT_WEIGHT.bold,
+            fontVariantNumeric: "tabular-nums",
+        },
+        // The count turns into × on hover / keyboard focus when it can clear the filters.
+        "& .vsui-count-x": { display: "none" },
+        "& .vsui-clearable:hover, & .vsui-clearable.Mui-focusVisible": {
+            "& .vsui-count-num": { display: "none" },
+            "& .vsui-count-x": { display: "inline-flex" },
+        },
+    },
+} as const;

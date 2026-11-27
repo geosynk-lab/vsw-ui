@@ -2,7 +2,7 @@ import type { PartialTheme } from "@nivo/theming";
 import * as React from "react";
 
 import { useIsDarkTheme } from "../theme";
-import { COLOR, FONT_FAMILY, RADIUS_ROLE, SHADOW } from "../tokens";
+import { COLOR, RADIUS_ROLE, SHADOW } from "../tokens";
 
 /** The one Nivo theme: host text colours, 11–12px text, recessive dashed grid, vsw-ui tooltip. Pass to `theme`. */
 export function useNivoTheme(): PartialTheme {
@@ -10,7 +10,7 @@ export function useNivoTheme(): PartialTheme {
     return React.useMemo<PartialTheme>(
         () => ({
             background: "transparent",
-            text: { fontFamily: FONT_FAMILY, fontSize: 11, fill: COLOR.text.secondary, outlineWidth: 0, outlineColor: "transparent" },
+            text: { fontFamily: "inherit", fontSize: 11, fill: COLOR.text.secondary, outlineWidth: 0, outlineColor: "transparent" },
             axis: {
                 domain: { line: { stroke: COLOR.border.primary, strokeWidth: 1 } },
                 legend: { text: { fill: COLOR.text.secondary, fontSize: 12, fontWeight: 600 } },

@@ -1,7 +1,7 @@
 import { createTheme, type Theme } from "@mui/material/styles";
 
 import { componentThemeOverrides } from "../components/themeOverrides";
-import { COLOR, FONT_FAMILY, FONT_SIZE, FONT_WEIGHT, LINE_HEIGHT, RADIUS_ROLE } from "../tokens";
+import { COLOR, FONT_SIZE, FONT_WEIGHT, LINE_HEIGHT, RADIUS_ROLE } from "../tokens";
 
 /**
  * The one MUI theme for every app. Cosmetics live here; components keep `sx` to layout and spacing.
@@ -15,7 +15,8 @@ export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()):
         typography: {
             // MUI converts its built-in px sizes to rem with this; the host root is 10px, not 16px.
             htmlFontSize,
-            fontFamily: FONT_FAMILY,
+            // The host shell owns the font; this is the one allowed font declaration (AGENTS.md).
+            fontFamily: "inherit",
             h5: { fontSize: FONT_SIZE.h5, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight },
             h6: { fontSize: FONT_SIZE.h6, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight },
             subtitle1: { fontSize: FONT_SIZE.subtitle1, fontWeight: FONT_WEIGHT.semibold },
@@ -32,6 +33,10 @@ export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()):
                 defaultProps: { variantMapping: { subtitle1: "div", subtitle2: "div" } },
                 styleOverrides: { root: { color: "inherit" } },
             },
+            // Portals mount inside the host shell so they get its variables and stacking (AGENTS.md).
+            MuiPopover: { defaultProps: { container: hostContainer } },
+            MuiPopper: { defaultProps: { container: hostContainer } },
+            MuiDialog: { defaultProps: { container: hostContainer } },
             MuiPaper: {
                 styleOverrides: {
                     root: { backgroundImage: "none", backgroundColor: COLOR.surface.primary, color: COLOR.text.primary },
@@ -49,6 +54,12 @@ export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()):
             ...componentThemeOverrides,
         },
     });
+}
+
+/** The VertiGIS shell element, so popovers / menus / dialogs render inside it; document body outside the host. */
+export function hostContainer(): HTMLElement | null {
+    if (typeof document === "undefined") return null;
+    return document.querySelector<HTMLElement>(".vsw-app") ?? document.body;
 }
 
 /** The document's root font size in px (10 in the VertiGIS host), or 16 outside a browser. */

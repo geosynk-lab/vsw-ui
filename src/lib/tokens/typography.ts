@@ -26,5 +26,3 @@ export const LINE_HEIGHT = {
     tight: 1.25,
     normal: 1.5,
 } as const;
-
-export const FONT_FAMILY = "var(--defaultFont, inherit)";

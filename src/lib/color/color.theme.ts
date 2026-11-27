@@ -31,7 +31,6 @@ export const colorClassRules = {
         height: CONTROL_HEIGHT.md,
         boxSizing: "border-box",
         padding: `0 ${SPACE_PX.sm}`,
-        fontFamily: "inherit",
         fontSize: FONT_SIZE.body2,
         textTransform: "uppercase",
         color: COLOR.input.fg,

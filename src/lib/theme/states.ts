@@ -9,10 +9,20 @@ export const FOCUS = "&.Mui-focusVisible, &:focus-visible, &.vsui-force-focus";
 export const ACTIVE = "&:active, &.vsui-force-active";
 export const DISABLED = "&.Mui-disabled";
 
-/** One focus ring for every control. */
+/**
+ * One focus ring for every control: a 2px gap in the panel colour, then a 2px ring.
+ * Drawn with box-shadow (not outline) so the gap is even on every side and at the rounded corners,
+ * and bordered variants do not read as a double border.
+ */
 export const focusRing = {
+    outline: "none",
+    boxShadow: `0 0 0 2px ${COLOR.surface.primary}, 0 0 0 4px ${COLOR.border.focus}`,
+} as const;
+
+/** Inset ring for full-width rows and cards, where an outer ring would be clipped by the scroll area. */
+export const focusRingInset = {
     outline: `2px solid ${COLOR.border.focus}`,
-    outlineOffset: "2px",
+    outlineOffset: "-2px",
 } as const;
 
 /** Disabled controls also fade, so the state reads even where the host's disabled colours are close to normal. */
