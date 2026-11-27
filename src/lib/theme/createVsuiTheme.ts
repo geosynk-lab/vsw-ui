@@ -46,9 +46,6 @@ export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()):
             MuiDivider: {
                 styleOverrides: { root: { borderColor: COLOR.border.separator } },
             },
-            MuiTooltip: {
-                defaultProps: { placement: "top", arrow: true },
-            },
             ...componentThemeOverrides,
         },
     });

@@ -1,7 +1,9 @@
+import { GlobalStyles } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
 import * as React from "react";
  
 
+import { globalClassRules } from "../components/themeOverrides";
 import { createVsuiTheme } from "./createVsuiTheme";
 import { useIsDarkTheme } from "./useIsDarkTheme";
 
@@ -9,7 +11,12 @@ import { useIsDarkTheme } from "./useIsDarkTheme";
 export function VsuiThemeProvider({ children }: { children: React.ReactNode }): React.ReactElement {
     const isDark = useIsDarkTheme();
     const theme = React.useMemo(() => createVsuiTheme(isDark), [isDark]);
-    return <ThemeProvider theme={theme}>{children}</ThemeProvider>;
+    return (
+        <ThemeProvider theme={theme}>
+            <GlobalStyles styles={globalClassRules} />
+            {children}
+        </ThemeProvider>
+    );
 }
 
 export default VsuiThemeProvider;
