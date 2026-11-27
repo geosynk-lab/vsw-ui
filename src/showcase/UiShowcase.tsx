@@ -10,6 +10,7 @@ import { ButtonsSection } from "./sections/ButtonsSection";
 import { FoundationsSection } from "./sections/FoundationsSection";
 import { IconsSection } from "./sections/IconsSection";
 import { InputsSection } from "./sections/InputsSection";
+import { FeedbackSection, TagsSection } from "./sections/TagsFeedbackSections";
 import "./UiShowcase.css";
 
 export type UiShowcaseProps = LayoutElementProperties<UiShowcaseModel>;
@@ -23,6 +24,8 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
                     <Stack spacing={SPACE.xl} className="vsui-showcase">
                         <ButtonsSection />
                         <InputsSection />
+                        <TagsSection />
+                        <FeedbackSection />
                         <FoundationsSection />
                         <IconsSection />
                     </Stack>

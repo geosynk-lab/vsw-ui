@@ -49,3 +49,5 @@
 .vsui-grid-field { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px 24px; align-items: start; }
 .vsui-placeholder { color: var(--secondaryForeground, #666666); }
 .vsui-field-label { font-weight: 600; }
+.vsui-narrow-wide { max-width: 560px; }
+.vsui-grid-state { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; align-items: start; }
