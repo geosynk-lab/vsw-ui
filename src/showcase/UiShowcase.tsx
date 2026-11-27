@@ -7,7 +7,11 @@ import { SPACE, VsuiThemeProvider } from "../lib";
 import type { UiShowcaseModel } from "./UiShowcaseModel";
 import { ShowcaseErrorBoundary } from "./parts/ShowcaseErrorBoundary";
 import { ButtonsSection } from "./sections/ButtonsSection";
+import { CardsTreeSection } from "./sections/CardsTreeSection";
+import { ChartsSection, ColorSection } from "./sections/ChartsColorSections";
+import { DataSection } from "./sections/DataSection";
 import { FoundationsSection } from "./sections/FoundationsSection";
+import { HeadersSection } from "./sections/HeadersSection";
 import { IconsSection } from "./sections/IconsSection";
 import { InputsSection } from "./sections/InputsSection";
 import { StructureSection } from "./sections/StructureSection";
@@ -24,11 +28,16 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
             <VsuiThemeProvider>
                 <ShowcaseErrorBoundary>
                     <Stack spacing={SPACE.xl} className="vsui-showcase">
+                        <HeadersSection />
                         <ButtonsSection />
                         <InputsSection />
                         <TagsSection />
                         <FeedbackSection />
                         <StructureSection />
+                        <CardsTreeSection />
+                        <DataSection />
+                        <ChartsSection />
+                        <ColorSection />
                         <TemplatesSection />
                         <FoundationsSection />
                         <IconsSection />

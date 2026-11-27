@@ -1,0 +1,107 @@
+import { Box, Stack, Typography } from "@mui/material";
+import { ResponsiveBar } from "@nivo/bar";
+import { ResponsiveLine } from "@nivo/line";
+import { ResponsivePie } from "@nivo/pie";
+import { ResponsiveScatterPlot } from "@nivo/scatterplot";
+import * as React from "react";
+
+import { IconButton, SPACE, ToggleGroup, useIsDarkTheme } from "../../lib";
+import { ChartCard, CHART_STATUS, chartColors, useNivoTheme } from "../../lib/charts";
+import { ColorField } from "../../lib/color";
+import { ShowcaseSection } from "../parts/ShowcaseSection";
+
+const BAR = ["P-01", "P-02", "P-03", "P-04", "P-05"].map((p, i) => ({ package: p, Passed: 20 + ((i * 7) % 15), Failed: 2 + ((i * 3) % 6) }));
+const LINE_SERIES = ["SP-01", "SP-02", "SP-03"];
+const LINE = LINE_SERIES.map((id, s) => ({ id, data: Array.from({ length: 12 }, (_v, m) => ({ x: `M${m + 1}`, y: -(m * (1.2 + s * 0.6)) - Math.sin(m + s) * 1.5 })) }));
+const LAYERS = ["Base", "Wearing", "Subgrade", "Kerb"];
+const PIE = LAYERS.map((l, i) => ({ id: l, label: l, value: [18, 12, 8, 4][i] }));
+const SCATTER = [{ id: "Tests", data: Array.from({ length: 60 }, (_v, i) => ({ x: 50 + ((i * 17) % 250), y: 92 + ((i * 7) % 9) + Math.sin(i) })) }];
+
+export function ChartsSection(): React.ReactElement {
+    const theme = useNivoTheme();
+    const colors = chartColors(useIsDarkTheme());
+    const [state, setState] = React.useState<"ready" | "loading" | "empty" | "error">("ready");
+    const s = state;
+    const exportBtn = <IconButton icon="download" label="Export chart" size="sm" />;
+    return (
+        <ShowcaseSection
+            id="charts"
+            title="Charts"
+            description="Nivo with one theme (useNivoTheme) and one palette (CHART_COLORS, fixed order). ChartCard gives every chart the same title, legend and loading / empty / error. Import from @geosynk/vsw-ui/charts."
+        >
+            <ToggleGroup label="Chart state" size="sm" value={state} onChange={setState} options={[{ value: "ready", label: "Ready" }, { value: "loading", label: "Loading" }, { value: "empty", label: "Empty" }, { value: "error", label: "Error" }]} />
+            <Box className="vsui-grid vsui-grid-charts">
+                <ChartCard title="Tests by package" subtitle="Pass / fail, last 30 days" state={s} actions={exportBtn} legend={[{ label: "Passed", color: CHART_STATUS.good }, { label: "Failed", color: CHART_STATUS.critical }]}>
+                    <ResponsiveBar
+                        data={BAR}
+                        keys={["Passed", "Failed"]}
+                        indexBy="package"
+                        theme={theme}
+                        colors={[CHART_STATUS.good, CHART_STATUS.critical]}
+                        margin={{ top: 8, right: 8, bottom: 28, left: 36 }}
+                        padding={0.35}
+                        innerPadding={2}
+                        borderRadius={4}
+                        enableLabel={false}
+                        axisLeft={{ tickSize: 0, tickPadding: 6 }}
+                        axisBottom={{ tickSize: 0, tickPadding: 6 }}
+                        enableGridY
+                        role="img"
+                        ariaLabel="Tests by package"
+                    />
+                </ChartCard>
+                <ChartCard title="Settlement" subtitle="mm, by survey point" state={s} actions={exportBtn} legend={LINE_SERIES.map((l, i) => ({ label: l, color: colors[i] }))}>
+                    <ResponsiveLine
+                        data={LINE}
+                        theme={theme}
+                        colors={[...colors]}
+                        margin={{ top: 8, right: 12, bottom: 28, left: 40 }}
+                        yScale={{ type: "linear", min: "auto", max: "auto" }}
+                        lineWidth={2}
+                        pointSize={0}
+                        enableSlices="x"
+                        axisLeft={{ tickSize: 0, tickPadding: 6 }}
+                        axisBottom={{ tickSize: 0, tickPadding: 6 }}
+                        role="img"
+                    />
+                </ChartCard>
+                <ChartCard title="Lots by layer" state={s} legend={PIE.map((p, i) => ({ label: `${p.label} (${p.value})`, color: colors[i] }))}>
+                    <ResponsivePie data={PIE} theme={theme} colors={[...colors]} margin={{ top: 12, right: 12, bottom: 12, left: 12 }} innerRadius={0.6} padAngle={1.5} cornerRadius={2} enableArcLinkLabels={false} arcLabelsSkipAngle={20} arcLabelsTextColor="#ffffff" role="img" />
+                </ChartCard>
+                <ChartCard title="Compaction vs depth" subtitle="% vs mm" state={s}>
+                    <ResponsiveScatterPlot
+                        data={SCATTER}
+                        theme={theme}
+                        colors={[colors[0]]}
+                        nodeSize={8}
+                        margin={{ top: 8, right: 12, bottom: 28, left: 40 }}
+                        xScale={{ type: "linear", min: 0, max: "auto" }}
+                        yScale={{ type: "linear", min: 85, max: 105 }}
+                        axisLeft={{ tickSize: 0, tickPadding: 6 }}
+                        axisBottom={{ tickSize: 0, tickPadding: 6 }}
+                    />
+                </ChartCard>
+            </Box>
+            <Typography variant="caption" className="vsui-muted">
+                Status colours (good / critical) only for status meaning; series use CHART_COLORS in order. A single series needs no legend; 2+ always show one.
+            </Typography>
+        </ShowcaseSection>
+    );
+}
+
+export function ColorSection(): React.ReactElement {
+    const [a, setA] = React.useState("#2a78d6");
+    const [b, setB] = React.useState("#e3494880");
+    const [c, setC] = React.useState("#ffc709");
+    return (
+        <ShowcaseSection id="color" title="Colour" description="ColorField: swatch + hex. The swatch opens a picker, presets and recent colours. Import from @geosynk/vsw-ui/color.">
+            <Stack direction="row" spacing={SPACE.xl} useFlexGap flexWrap="wrap" alignItems="flex-start">
+                <ColorField label="Lot colour" value={a} onChange={setA} />
+                <ColorField label="Markup fill (with transparency)" value={b} onChange={setB} alpha helperText="#rrggbbaa" />
+                <ColorField label="Brand presets only" value={c} onChange={setC} presets={["#ffc709", "#ff721b", "#000000", "#ffffff"]} recent={false} />
+                <ColorField label="Disabled" value="#808080" onChange={() => undefined} disabled />
+                <ColorField label="Error" value={a} onChange={setA} error="Pick a darker colour for contrast" />
+            </Stack>
+        </ShowcaseSection>
+    );
+}

@@ -1,0 +1,118 @@
+import { ButtonBase, Collapse, Stack, Typography } from "@mui/material";
+import * as React from "react";
+
+import { Icon } from "../../icons";
+import { SPACE } from "../../tokens";
+import { Button } from "../Button";
+import { PanelIcon } from "../headers/PanelIcon";
+import type { PanelIconSource } from "../headers/PanelIcon";
+import { StatusBadge } from "../tags";
+
+export interface TreeGroup<T> {
+    id: string;
+    label: string;
+    /** Small caption above the label: what kind of group this is ("Package", "Alignment"). */
+    kind?: string;
+    description?: string;
+    icon?: PanelIconSource;
+    /** Shown as a neutral count badge. */
+    count?: number;
+    /** Controls at the right of the group header (never toggle the group). */
+    actions?: React.ReactNode;
+    groups?: TreeGroup<T>[];
+    items?: T[];
+}
+
+export interface GroupTreeProps<T> {
+    groups: TreeGroup<T>[];
+    renderItem: (item: T) => React.ReactNode;
+    itemKey: (item: T) => string;
+    /** Which groups start open: all, only top-level, or none. Default "top". */
+    defaultOpen?: "all" | "top" | "none";
+    /** Items shown per group before "Show more". Default 20. */
+    pageSize?: number;
+    /** Accessible name of the tree. */
+    label: string;
+    className?: string;
+}
+
+/** Groups inside groups (packages → lots, folders → files). Items are ListRow or ItemCard. */
+export function GroupTree<T>({ groups, renderItem, itemKey, defaultOpen = "top", pageSize = 20, label, className }: GroupTreeProps<T>): React.ReactElement {
+    return (
+        <Stack role="tree" aria-label={label} className={["vsui-tree", className].filter(Boolean).join(" ")}>
+            {groups.map(g => (
+                <GroupNode key={g.id} group={g} depth={0} renderItem={renderItem} itemKey={itemKey} defaultOpen={defaultOpen} pageSize={pageSize} />
+            ))}
+        </Stack>
+    );
+}
+
+interface NodeProps<T> extends Pick<GroupTreeProps<T>, "renderItem" | "itemKey" | "pageSize"> {
+    group: TreeGroup<T>;
+    depth: number;
+    defaultOpen: NonNullable<GroupTreeProps<T>["defaultOpen"]>;
+}
+
+function GroupNode<T>({ group, depth, renderItem, itemKey, defaultOpen, pageSize = 20 }: NodeProps<T>): React.ReactElement {
+    const [open, setOpen] = React.useState(defaultOpen === "all" || (defaultOpen === "top" && depth === 0));
+    const [limit, setLimit] = React.useState(pageSize);
+    const id = React.useId();
+    const items = group.items ?? [];
+    const hidden = items.length - limit;
+    const empty = !group.groups?.length && !items.length;
+
+    return (
+        <Stack role="treeitem" aria-expanded={empty ? undefined : open} className="vsui-tree-group" data-depth={Math.min(depth, 4)}>
+            <Stack direction="row" alignItems="center" className="vsui-tree-header">
+                <ButtonBase disableRipple disabled={empty} onClick={() => setOpen(!open)} aria-controls={id} className="vsui-tree-hit">
+                    <Stack direction="row" alignItems="center" spacing={SPACE.sm} flex={1} minWidth={0} paddingX={SPACE.xs} paddingY={SPACE.xs}>
+                        <span className={`vsui-tree-chevron${open ? " vsui-open" : ""}${empty ? " vsui-hidden" : ""}`}>
+                            <Icon name="next" size="sm" />
+                        </span>
+                        {group.icon && <PanelIcon icon={group.icon} size="sm" />}
+                        <Stack flex={1} minWidth={0}>
+                            {group.kind && (
+                                <Typography variant="caption" noWrap className="vsui-tree-kind">
+                                    {group.kind}
+                                </Typography>
+                            )}
+                            <Typography variant="body2" noWrap className="vsui-tree-label">
+                                {group.label}
+                            </Typography>
+                            {group.description && (
+                                <Typography variant="caption" noWrap className="vsui-tree-kind">
+                                    {group.description}
+                                </Typography>
+                            )}
+                        </Stack>
+                        {group.count !== undefined && <StatusBadge label={String(group.count)} />}
+                    </Stack>
+                </ButtonBase>
+                {group.actions && (
+                    <Stack direction="row" spacing={SPACE.xs} paddingRight={SPACE.xs}>
+                        {group.actions}
+                    </Stack>
+                )}
+            </Stack>
+            <Collapse in={open} unmountOnExit id={id}>
+                <Stack role="group" className="vsui-tree-children" spacing={SPACE.xs}>
+                    {group.groups?.map(g => (
+                        <GroupNode key={g.id} group={g} depth={depth + 1} renderItem={renderItem} itemKey={itemKey} defaultOpen={defaultOpen} pageSize={pageSize} />
+                    ))}
+                    {items.slice(0, limit).map(item => (
+                        <div key={itemKey(item)} role="treeitem" className="vsui-tree-item">
+                            {renderItem(item)}
+                        </div>
+                    ))}
+                    {hidden > 0 && (
+                        <Stack direction="row">
+                            <Button variant="ghost" size="sm" onClick={() => setLimit(limit + pageSize)}>
+                                {`Show ${Math.min(hidden, pageSize)} more`}
+                            </Button>
+                        </Stack>
+                    )}
+                </Stack>
+            </Collapse>
+        </Stack>
+    );
+}

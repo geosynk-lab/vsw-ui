@@ -1,0 +1,56 @@
+import { Stack, Typography } from "@mui/material";
+import type * as React from "react";
+
+import { SPACE } from "../../tokens";
+import { IconButton } from "../IconButton";
+import { PanelIcon } from "./PanelIcon";
+import type { PanelIconSource } from "./PanelIcon";
+
+export interface PanelBannerProps {
+    title: string;
+    subtitle?: string;
+    /** The panel's icon. Left of the title; moves to the right end when there is a back button. */
+    icon?: PanelIconSource;
+    /** Shows a back button on the left (drill-down / form views). */
+    onBack?: () => void;
+    backLabel?: string;
+    /** IconButtons on the right. */
+    actions?: React.ReactNode;
+    className?: string;
+}
+
+/**
+ * The brand header at the top of a widget or form (the yellow banner).
+ * One per widget. Inside a panel, below it, use PanelHeader.
+ */
+export function PanelBanner({ title, subtitle, icon, onBack, backLabel = "Back", actions, className }: PanelBannerProps): React.ReactElement {
+    const iconEnd = Boolean(onBack);
+    return (
+        <Stack
+            direction="row"
+            alignItems="center"
+            spacing={SPACE.md}
+            paddingX={SPACE.lg}
+            className={["vsui-banner", subtitle && "vsui-banner-tall", className].filter(Boolean).join(" ")}
+        >
+            {onBack && <IconButton icon="previous" label={backLabel} onClick={onBack} variant="ghost" className="vsui-on-brand" />}
+            {icon && !iconEnd && <PanelIcon icon={icon} />}
+            <Stack flex={1} minWidth={0}>
+                <Typography variant="h6" component="h1" noWrap className="vsui-banner-title">
+                    {title}
+                </Typography>
+                {subtitle && (
+                    <Typography variant="caption" component="div" noWrap className="vsui-banner-subtitle">
+                        {subtitle}
+                    </Typography>
+                )}
+            </Stack>
+            {actions && (
+                <Stack direction="row" spacing={SPACE.xs} className="vsui-on-brand-group">
+                    {actions}
+                </Stack>
+            )}
+            {icon && iconEnd && <PanelIcon icon={icon} />}
+        </Stack>
+    );
+}

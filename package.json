@@ -24,10 +24,19 @@
         "@emotion/styled": "^11.11.0",
         "@mui/icons-material": "^7.3.11",
         "@mui/material": "^7.3.11",
+        "@nivo/bar": "0.99.0",
+        "@nivo/core": "0.99.0",
+        "@nivo/line": "0.99.0",
+        "@nivo/pie": "0.99.0",
+        "@nivo/scatterplot": "0.99.0",
+        "@nivo/theming": "0.99.0",
+        "@tanstack/react-table": "^8.21.3",
+        "@tanstack/react-virtual": "^3.14.28",
         "@vertigis/web": "^5.42.0",
         "@vertigis/web-sdk": "latest",
         "lucide-react": "^1.76.0",
         "prettier": "~3.5.3",
+        "react-colorful": "5.8.1",
         "typescript": "^6.0.3"
     },
     "overrides": {
@@ -45,10 +54,48 @@
     "peerDependencies": {
         "@emotion/react": "^11.11.0",
         "@emotion/styled": "^11.11.0",
-        "@mui/material": "^7.3.11",
         "@mui/icons-material": "^7.3.11",
-        "lucide-react": "^1.76.0",
+        "@mui/material": "^7.3.11",
+        "@nivo/bar": "^0.99.0",
+        "@nivo/core": "^0.99.0",
+        "@nivo/line": "^0.99.0",
+        "@nivo/pie": "^0.99.0",
+        "@nivo/scatterplot": "^0.99.0",
+        "@nivo/theming": "^0.99.0",
+        "@tanstack/react-table": "^8.21.3",
+        "@tanstack/react-virtual": "^3.14.28",
         "@vertigis/web": "^5.42.0",
-        "react": ">=18"
+        "lucide-react": "^1.76.0",
+        "react": ">=18",
+        "react-colorful": "^5.8.1"
+    },
+    "peerDependenciesMeta": {
+        "@tanstack/react-table": {
+            "optional": true
+        },
+        "@tanstack/react-virtual": {
+            "optional": true
+        },
+        "@nivo/core": {
+            "optional": true
+        },
+        "@nivo/theming": {
+            "optional": true
+        },
+        "@nivo/bar": {
+            "optional": true
+        },
+        "@nivo/line": {
+            "optional": true
+        },
+        "@nivo/pie": {
+            "optional": true
+        },
+        "@nivo/scatterplot": {
+            "optional": true
+        },
+        "react-colorful": {
+            "optional": true
+        }
     }
 }

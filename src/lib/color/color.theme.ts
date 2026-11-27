@@ -1,0 +1,45 @@
+import { focusRing } from "../theme/states";
+import { COLOR, CONTROL_HEIGHT, FONT_SIZE, RADIUS_ROLE, SPACE_PX } from "../tokens";
+
+/** A checkerboard under the colour, so transparency is visible. */
+const checker = `repeating-conic-gradient(${COLOR.border.primary} 0% 25%, ${COLOR.surface.primary} 0% 50%) 50% / 8px 8px`;
+const fill = {
+    position: "absolute",
+    inset: 0,
+    backgroundColor: "var(--vsui-color)",
+} as const;
+
+export const colorClassRules = {
+    ".vsui-color-swatch, .vsui-color-chip": {
+        position: "relative",
+        overflow: "hidden",
+        background: checker,
+        border: `1px solid ${COLOR.input.border}`,
+        borderRadius: RADIUS_ROLE.control,
+        "& > span": fill,
+        "&.Mui-focusVisible": focusRing,
+    },
+    ".vsui-color-swatch": { width: CONTROL_HEIGHT.md, height: CONTROL_HEIGHT.md, flex: "none" },
+    ".vsui-color-chip": {
+        width: 24,
+        height: 24,
+        "&.vsui-selected": { outline: `2px solid ${COLOR.text.primary}`, outlineOffset: 1 },
+    },
+    ".vsui-color-grid": { display: "grid", gridTemplateColumns: "repeat(6, 24px)", gap: SPACE_PX.sm },
+    ".vsui-color-input": {
+        width: 110,
+        height: CONTROL_HEIGHT.md,
+        boxSizing: "border-box",
+        padding: `0 ${SPACE_PX.sm}`,
+        fontFamily: "inherit",
+        fontSize: FONT_SIZE.body2,
+        textTransform: "uppercase",
+        color: COLOR.input.fg,
+        backgroundColor: COLOR.input.bg,
+        border: `1px solid ${COLOR.input.border}`,
+        borderRadius: RADIUS_ROLE.control,
+        "&:focus": { outline: "none", borderColor: COLOR.border.focus, boxShadow: `inset 0 0 0 1px ${COLOR.border.focus}` },
+    },
+    ".vsui-color-field.vsui-disabled": { opacity: 0.55 },
+    ".vsui-color-popover .react-colorful": { width: "100%", height: 160 },
+} as const;

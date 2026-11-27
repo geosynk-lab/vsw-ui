@@ -64,6 +64,18 @@ This is the evidence behind the vsw-ui catalogue (`implementation_plan.md` §6).
 | Slider / Slicer | 3 / 2 | 3 / 2 |
 | EmptyState | 3 | 3 |
 
+## Second pass (headers, cards, trees, tables, charts, colour)
+
+| Kind | Where | Anatomy |
+|---|---|---|
+| Brand header / banner | ItpBanner, PanelBanner (pim, design), PimBanner, PavementBanner, MasterListBanner (punchlist), gisannotator | 60px, `--etsaBrandBackground`, radius 4, padding 0 16, gap 12; image icon tile; h6 title; back button moves the icon to the right; subtitle; actions |
+| Item card | LotCard / LotCardNormal / LotCardCompact / LotCardHeader (itp, pavement), PackageCard + CardHeader (pim), PunchlistCard, FileCard (design) | Card + CardActionArea; status row (dot + text); id (bold) + suffix with search highlight; caption title; trailing indicator + zoom; click expands in place (Collapse) |
+| Stat card | StatCard, OverallKpiCards, CoverageStatCards, AllLotsSummaryCards (pavement) | overline label, bold value (optional colour), caption detail, 68px |
+| Group tree | LotGroupTree + GroupingDrawer (itp, pavement), FileGroupTree + GroupHeader + GroupIconTile (design), SearchGroup / LocationGroup (pim), ImageGroupList (photo360) | chevron, icon tile, kind caption + label, count badge, actions, depth indent, "show more" |
+| Data table | TanStack v8.21 in pavement (6 files, virtual rows), punchlist (8, column filters, visibility, virtual), pim (1, visibility, sizing), monitoring (3, global filter, column filters, visibility; v9 alpha) | header cells with sort + filter, column visibility, virtualised body |
+| Charts | Nivo 0.99: pavement Bar ×4, ScatterPlot ×2, Pie, SwarmPlot, heatmap, geo; monitoring Line | `useNivoTheme` in pavement/tokens (host tokens, 11px text, dashed grid) |
+| Colour picker | itp LotColourField (react-colorful HexColorPicker + HexColorInput + recent colours), gisannotator AlphaColorPicker (own HSV + alpha, preset palette) | swatch trigger, popover, hex input, presets, recent, alpha |
+
 ## What this means for the catalogue
 
 - **Secondary (outlined) is the default button**, not primary.

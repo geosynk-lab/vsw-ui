@@ -50,8 +50,32 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Views of the same item (Details / Tests / Files) | `Tabs` | ToggleGroup |
 | Tabular data in a panel | `DataTable` (sortable, numbers right) | MUI `Table` by hand |
 | A modal | `Dialog` (title, close, ButtonBar footer; sm / md / lg) | MUI `Dialog` by hand |
+| The brand header of a widget or form | `PanelBanner` (icon left; with `onBack` the icon moves right; `subtitle`, `actions`) | a yellow `Paper` by hand |
+| A card in a list (lot, package, file, punch item) | `ItemCard` (title → +subtitle → +status / meta = 1, 2, 3 lines; `badges`, `actions`, `selected`, `highlight`, `density="compact"`) | `Card` + `CardActionArea` by hand |
+| A card that opens in place | `ItemCard` with `children` (click toggles) | `Collapse` by hand |
+| A KPI number | `StatCard` inside `StatGrid` | a big `Typography` |
+| Groups inside groups (packages → layers → lots) | `GroupTree` (`renderItem` returns ListRow or ItemCard) | a recursive list by hand |
+| Search text marked in results | `highlight` on ItemCard, or `HighlightText` | `<b>` by hand |
+| A data table with filters / columns / many rows | `DataGrid` from `@geosynk/vsw-ui/data-grid` (TanStack) | `useReactTable` by hand, MUI X DataGrid |
+| A small static table | `DataTable` | |
+| A chart | Nivo `Responsive*` with `theme={useNivoTheme()}` and `chartColors()` inside `ChartCard` (`@geosynk/vsw-ui/charts`) | a Nivo theme per repo, random colours |
+| Pass / fail colours in a chart | `CHART_STATUS` | series colours for status |
+| A colour input | `ColorField` (`alpha` for transparency) from `@geosynk/vsw-ui/color` | `react-colorful` or `<input type="color">` by hand |
 | A list panel | `SidebarPanel` template | |
 | One item's details | `DetailPanel` template | |
+
+## Entry points
+
+- `@geosynk/vsw-ui` — tokens, theme, icons, components, templates.
+- `@geosynk/vsw-ui/data-grid` — needs `@tanstack/react-table` and `@tanstack/react-virtual`.
+- `@geosynk/vsw-ui/charts` — needs `@nivo/core`, `@nivo/theming` and the chart packages you use.
+- `@geosynk/vsw-ui/color` — needs `react-colorful`.
+
+## Charts
+
+- Series colours come from `chartColors(isDark)` in fixed order: series 1 is always slot 1. A 9th series folds into "Other".
+- Two or more series always show a legend (ChartCard does it from `legend`). One axis only — never two y-scales.
+- Status colours (`CHART_STATUS`) only mean status, never "series 4".
 
 ## Sizes
 

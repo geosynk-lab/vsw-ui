@@ -107,6 +107,12 @@ like the real state, so the showcase is the visual spec.
 | | `SectionHeader` | collapsible (replaces hand-built `ButtonBase` headers) · with count · with action |
 | | `ListRow` | title · meta · leading icon · trailing actions · selected · hover · disabled |
 | | `Card`, `Tabs`, `DataTable` (compact, sortable), `Dialog` (title + content + `ButtonBar`), `Menu` | |
+| Headers | `PanelBanner` (brand header) | icon left · no icon · back + icon right · subtitle · actions · long title |
+| Cards | `ItemCard`, `StatCard` | 1 / 2 / 3 lines · status row · leading icon / swatch · badges · actions · selected · expandable · search highlight · compact |
+| Trees | `GroupTree` | nested groups (any depth) · group icon · kind caption · count · actions · show more · items as ListRow or ItemCard |
+| Data (entry `/data-grid`) | `DataGrid` on TanStack v8 | sort · per-column filter · show / hide columns · global search · row selection · virtual rows · dense |
+| Charts (entry `/charts`) | `useNivoTheme`, `CHART_COLORS`, `ChartCard` | Bar · Line · Pie · Scatter in one theme; loading / empty |
+| Colour (entry `/color`) | `ColorField` | swatch + hex · presets · picker (react-colorful) · optional alpha · recent colours |
 | Templates | `SidebarPanelTemplate` | PanelHeader → Toolbar (search + filters) → list of ListRow → ButtonBar footer; with loading / empty / error |
 | | `DialogTemplate`, `DetailTemplate` | form dialog; detail view with sections |
 

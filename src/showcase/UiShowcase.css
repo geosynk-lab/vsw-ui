@@ -59,3 +59,7 @@
     box-shadow: var(--shadowPrimary, 0 1px 3px rgba(0,0,0,0.12));
 }
 .vsui-panel-frame-short { height: auto; }
+.vsui-banner-stack { max-width: 520px; }
+.vsui-grid-cards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+.vsui-grid-charts { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+.vsui-panel-frame-scroll { overflow: auto; padding: 8px; box-sizing: border-box; height: 520px; }
