@@ -1,5 +1,5 @@
 import { DISABLED_OPACITY, FOCUS, HOVER, SURFACE_HOVER, focusRingInset } from "../../theme/states";
-import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, MOTION, RADIUS_ROLE, SPACE_PX, Z_INDEX } from "../../tokens";
+import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, MOTION, RADIUS_ROLE, SHADOW, SPACE_PX, Z_INDEX } from "../../tokens";
 
 export const structureThemeOverrides = {
     MuiTabs: {
@@ -30,6 +30,7 @@ export const structureThemeOverrides = {
         styleOverrides: {
             root: { fontSize: FONT_SIZE.body2, borderBottom: `1px solid ${COLOR.border.secondary}`, padding: `0 ${SPACE_PX.md}`, height: 36 },
             head: { fontSize: FONT_SIZE.caption, fontWeight: FONT_WEIGHT.semibold, color: COLOR.text.secondary, height: 32, backgroundColor: COLOR.surface.secondary },
+            alignRight: { fontVariantNumeric: "tabular-nums" },
             sizeSmall: { height: 28 },
         },
     },
@@ -38,6 +39,8 @@ export const structureThemeOverrides = {
             root: {
                 "&.MuiTableRow-hover:hover, &.vsui-force-hover": { backgroundColor: SURFACE_HOVER },
                 "&.Mui-selected, &.Mui-selected:hover": { backgroundColor: COLOR.interactive.itemSelected },
+                "&.vsui-clickable": { cursor: "pointer" },
+                "&.vsui-clickable:focus-visible": focusRingInset,
             },
         },
     },
@@ -51,7 +54,7 @@ export const structureThemeOverrides = {
         styleOverrides: { primary: { fontSize: FONT_SIZE.body2 } },
     },
     MuiDialog: {
-        styleOverrides: { paper: { borderRadius: RADIUS_ROLE.surface, boxShadow: "var(--shadowElevated, 0 10px 20px rgba(0,0,0,0.19))" } },
+        styleOverrides: { paper: { borderRadius: RADIUS_ROLE.surface, boxShadow: SHADOW.overlay } },
     },
     MuiDialogTitle: {
         styleOverrides: { root: { fontSize: FONT_SIZE.h6, fontWeight: FONT_WEIGHT.semibold, padding: `${SPACE_PX.lg} ${SPACE_PX.lg} ${SPACE_PX.sm}` } },
@@ -66,6 +69,7 @@ export const structureThemeOverrides = {
 
 /** Layout pieces that are not MUI components. */
 export const structureClassRules = {
+    ".vsui-muted": { color: COLOR.text.secondary },
     ".vsui-panel-header": { borderBottom: `1px solid ${COLOR.border.primary}` },
     ".vsui-panel-header .vsui-panel-subtitle, .vsui-list-row .vsui-row-meta, .vsui-section-header .vsui-section-count": {
         color: COLOR.text.secondary,
@@ -90,6 +94,7 @@ export const structureClassRules = {
     ".vsui-panel-footer": { borderTop: `1px solid ${COLOR.border.primary}` },
     ".vsui-sidebar-panel, .vsui-detail-panel": { backgroundColor: COLOR.surface.primary, color: COLOR.text.primary },
     ".vsui-card": { border: `1px solid ${COLOR.border.primary}`, borderRadius: RADIUS_ROLE.surface, backgroundColor: COLOR.surface.primary },
+    ".vsui-table-banded .MuiTableBody-root .MuiTableRow-root:nth-of-type(even):not(.Mui-selected)": { backgroundColor: COLOR.surface.secondary },
     ".vsui-kv-list": { margin: 0, display: "flex", flexDirection: "column" },
     ".vsui-kv-row": { padding: `${SPACE_PX.sm} 0`, borderBottom: `1px solid ${COLOR.border.secondary}` },
     ".vsui-kv-row:last-child": { borderBottom: 0 },
@@ -102,6 +107,34 @@ export const structureClassRules = {
         zIndex: Z_INDEX.drawer,
         backgroundColor: COLOR.surface.primary,
         color: COLOR.text.primary,
+        outline: "none",
+    },
+    ".vsui-breadcrumbs": {
+        "& .MuiBreadcrumbs-ol": { flexWrap: "nowrap", overflow: "hidden" },
+        "& .MuiBreadcrumbs-li": { minWidth: 0, display: "inline-flex", alignItems: "center" },
+        "& .MuiBreadcrumbs-separator": { margin: `0 ${SPACE_PX.xs}`, color: COLOR.text.secondary },
+    },
+    ".vsui-crumb-btn": {
+        display: "inline-flex",
+        alignItems: "center",
+        maxWidth: 160,
+        padding: `2px ${SPACE_PX.xs}`,
+        borderRadius: RADIUS_ROLE.control,
+        color: COLOR.text.secondary,
+        textAlign: "left",
+        "&:hover": { backgroundColor: SURFACE_HOVER, color: COLOR.text.primary },
+        "&.Mui-focusVisible, &:focus-visible": focusRingInset,
+    },
+    ".vsui-crumb-current": { fontWeight: FONT_WEIGHT.semibold, color: COLOR.text.primary, maxWidth: 180 },
+    ".vsui-popover-header": { borderBottom: `1px solid ${COLOR.border.secondary}` },
+    ".vsui-popover-footer": { borderTop: `1px solid ${COLOR.border.secondary}` },
+    ".vsui-selection-bar": {
+        padding: `${SPACE_PX.xs} ${SPACE_PX.md}`,
+        borderRadius: RADIUS_ROLE.control,
+        border: `1px solid ${COLOR.accent.primary}`,
+        backgroundColor: COLOR.interactive.itemSelected,
+        color: COLOR.text.primary,
+        "& .vsui-selection-count": { fontWeight: FONT_WEIGHT.semibold, fontVariantNumeric: "tabular-nums" },
     },
     ".vsui-stepper": { margin: 0, padding: 0, listStyle: "none", width: "100%" },
     ".vsui-step-li": { listStyle: "none" },

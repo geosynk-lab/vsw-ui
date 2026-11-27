@@ -88,7 +88,24 @@ export function DataTable<R>({
                     {sorted.map(r => {
                         const k = rowKey(r);
                         return (
-                            <TableRow key={k} hover={Boolean(onRowClick)} selected={k === selectedKey} onClick={onRowClick && (() => onRowClick(r))} className={onRowClick ? "vsui-clickable" : undefined}>
+                            <TableRow
+                                key={k}
+                                hover={Boolean(onRowClick)}
+                                selected={k === selectedKey}
+                                tabIndex={onRowClick ? 0 : undefined}
+                                onClick={onRowClick ? () => onRowClick(r) : undefined}
+                                onKeyDown={
+                                    onRowClick
+                                        ? e => {
+                                              if (e.key === "Enter" || e.key === " ") {
+                                                  e.preventDefault();
+                                                  onRowClick(r);
+                                              }
+                                          }
+                                        : undefined
+                                }
+                                className={onRowClick ? "vsui-clickable" : undefined}
+                            >
                                 {columns.map(c => (
                                     <TableCell key={c.key} align={c.align}>
                                         {c.render ? c.render(r) : cellText((r as Record<string, unknown>)[c.key])}

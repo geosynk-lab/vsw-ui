@@ -26,11 +26,11 @@ export function PanelHeader({ title, subtitle, icon, iconEnd, onBack, actions, c
             {onBack && <IconButton icon="previous" label="Back" onClick={onBack} />}
             {icon && !iconEnd && <PanelIcon icon={icon} size="sm" />}
             <Stack flex={1} minWidth={0}>
-                <Typography variant="subtitle1" component="h2" noWrap>
+                <Typography variant="subtitle1" component="h2" noWrap title={title}>
                     {title}
                 </Typography>
                 {subtitle && (
-                    <Typography variant="caption" className="vsui-panel-subtitle" noWrap>
+                    <Typography variant="caption" className="vsui-panel-subtitle" noWrap title={subtitle}>
                         {subtitle}
                     </Typography>
                 )}

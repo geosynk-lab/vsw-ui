@@ -23,3 +23,15 @@ export const CHART_SEQUENTIAL = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#2
 export function chartColors(isDark: boolean): readonly string[] {
     return isDark ? CHART_COLORS.dark : CHART_COLORS.light;
 }
+
+/** Picks black or white text with >= 4.5:1 contrast over a hex slice/bar fill. */
+export function chartContrastText(hex: string): "#000000" | "#ffffff" {
+    const clean = hex.trim().replace(/^#/, "");
+    if (clean.length < 6) return "#000000";
+    const [r, g, b] = [0, 2, 4].map(i => {
+        const s = parseInt(clean.slice(i, i + 2), 16) / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    return lum > 0.179 ? "#000000" : "#ffffff";
+}

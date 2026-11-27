@@ -39,7 +39,7 @@ export interface GroupTreeProps<T> {
 /** Groups inside groups (packages → lots, folders → files). Items are ListRow or ItemCard. */
 export function GroupTree<T>({ groups, renderItem, itemKey, defaultOpen = "top", pageSize = 20, label, className }: GroupTreeProps<T>): React.ReactElement {
     return (
-        <Stack role="tree" aria-label={label} className={["vsui-tree", className].filter(Boolean).join(" ")}>
+        <Stack component="ul" aria-label={label} className={["vsui-tree", className].filter(Boolean).join(" ")}>
             {groups.map(g => (
                 <GroupNode key={g.id} group={g} depth={0} renderItem={renderItem} itemKey={itemKey} defaultOpen={defaultOpen} pageSize={pageSize} />
             ))}
@@ -62,9 +62,16 @@ function GroupNode<T>({ group, depth, renderItem, itemKey, defaultOpen, pageSize
     const empty = !group.groups?.length && !items.length;
 
     return (
-        <Stack role="treeitem" aria-expanded={empty ? undefined : open} className="vsui-tree-group" data-depth={Math.min(depth, 4)}>
+        <Stack component="li" className="vsui-tree-group" data-depth={Math.min(depth, 4)}>
             <Stack direction="row" alignItems="center" className="vsui-tree-header">
-                <ButtonBase disableRipple disabled={empty} onClick={() => setOpen(!open)} aria-controls={id} className="vsui-tree-hit">
+                <ButtonBase
+                    disableRipple
+                    disabled={empty}
+                    onClick={() => setOpen(!open)}
+                    aria-expanded={empty ? undefined : open}
+                    aria-controls={empty ? undefined : id}
+                    className="vsui-tree-hit"
+                >
                     <Stack direction="row" alignItems="center" spacing={SPACE.sm} flex={1} minWidth={0} paddingX={SPACE.xs} paddingY={SPACE.xs}>
                         <span className={`vsui-tree-chevron${open ? " vsui-open" : ""}${empty ? " vsui-hidden" : ""}`}>
                             <Icon name="next" size="sm" />
@@ -72,15 +79,15 @@ function GroupNode<T>({ group, depth, renderItem, itemKey, defaultOpen, pageSize
                         {group.icon && <PanelIcon icon={group.icon} size="sm" />}
                         <Stack flex={1} minWidth={0}>
                             {group.kind && (
-                                <Typography variant="caption" noWrap className="vsui-tree-kind">
+                                <Typography variant="caption" noWrap title={group.kind} className="vsui-tree-kind">
                                     {group.kind}
                                 </Typography>
                             )}
-                            <Typography variant="body2" noWrap className="vsui-tree-label">
+                            <Typography variant="body2" noWrap title={group.label} className="vsui-tree-label">
                                 {group.label}
                             </Typography>
                             {group.description && (
-                                <Typography variant="caption" noWrap className="vsui-tree-kind">
+                                <Typography variant="caption" noWrap title={group.description} className="vsui-tree-kind">
                                     {group.description}
                                 </Typography>
                             )}
@@ -94,25 +101,27 @@ function GroupNode<T>({ group, depth, renderItem, itemKey, defaultOpen, pageSize
                     </Stack>
                 )}
             </Stack>
-            <Collapse in={open} unmountOnExit id={id}>
-                <Stack role="group" className="vsui-tree-children" spacing={SPACE.xs}>
-                    {group.groups?.map(g => (
-                        <GroupNode key={g.id} group={g} depth={depth + 1} renderItem={renderItem} itemKey={itemKey} defaultOpen={defaultOpen} pageSize={pageSize} />
-                    ))}
-                    {items.slice(0, limit).map(item => (
-                        <div key={itemKey(item)} role="treeitem" className="vsui-tree-item">
-                            {renderItem(item)}
-                        </div>
-                    ))}
-                    {hidden > 0 && (
-                        <Stack direction="row">
-                            <Button variant="ghost" size="sm" onClick={() => setLimit(limit + pageSize)}>
-                                {`Show ${Math.min(hidden, pageSize)} more`}
-                            </Button>
-                        </Stack>
-                    )}
-                </Stack>
-            </Collapse>
+            {!empty && (
+                <Collapse in={open} unmountOnExit id={id}>
+                    <Stack component="ul" className="vsui-tree-children" spacing={SPACE.xs}>
+                        {group.groups?.map(g => (
+                            <GroupNode key={g.id} group={g} depth={depth + 1} renderItem={renderItem} itemKey={itemKey} defaultOpen={defaultOpen} pageSize={pageSize} />
+                        ))}
+                        {items.slice(0, limit).map(item => (
+                            <li key={itemKey(item)} className="vsui-tree-item">
+                                {renderItem(item)}
+                            </li>
+                        ))}
+                        {hidden > 0 && (
+                            <li className="vsui-tree-item">
+                                <Button variant="ghost" size="sm" onClick={() => setLimit(limit + pageSize)}>
+                                    {`Show ${Math.min(hidden, pageSize)} more`}
+                                </Button>
+                            </li>
+                        )}
+                    </Stack>
+                </Collapse>
+            )}
         </Stack>
     );
 }

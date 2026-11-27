@@ -42,6 +42,9 @@ export function FileField({
     className,
 }: FileFieldProps): React.ReactElement {
     const id = React.useId();
+    const labelId = React.useId();
+    const messageId = React.useId();
+    const hasMessage = Boolean(error ?? helperText);
     const inputRef = React.useRef<HTMLInputElement>(null);
     const [dragging, setDragging] = React.useState(false);
 
@@ -56,12 +59,15 @@ export function FileField({
     };
 
     return (
-        <Field label={label} htmlFor={id} required={required} helperText={helperText} error={error} disabled={disabled} className={className}>
+        <Field label={label} labelId={labelId} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled} className={className}>
             <Stack spacing={SPACE.xs}>
                 <Box
                     component="button"
                     type="button"
                     disabled={disabled}
+                    aria-labelledby={label ? labelId : undefined}
+                    aria-describedby={hasMessage ? messageId : undefined}
+                    aria-invalid={Boolean(error) || undefined}
                     onClick={() => inputRef.current?.click()}
                     onDragOver={e => {
                         e.preventDefault();

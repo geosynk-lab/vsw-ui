@@ -86,11 +86,13 @@ export function ButtonsSection(): React.ReactElement {
                         )
                     }
                 />
-                <Stack direction="row" spacing={SPACE.sm} alignItems="center">
+                <Stack direction="row" spacing={SPACE.sm} alignItems="center" useFlexGap flexWrap="wrap">
                     <IconButton icon="refresh" label="Refresh (md 32)" />
                     <IconButton icon="refresh" label="Refresh (sm 28)" size="sm" />
                     <IconButton icon="more" label="More actions" variant="outlined" />
                     <IconButton icon="more" label="More actions" variant="outlined" size="sm" />
+                    <IconButton icon="filter" label="Active filters" variant="outlined" badge={3} />
+                    <IconButton icon="layers" label="Queued changes" variant="outlined" badge={120} />
                 </Stack>
                 <Note>
                   Every IconButton has a label: it becomes the tooltip (top) and the accessible name. ghost in toolbars and rows;

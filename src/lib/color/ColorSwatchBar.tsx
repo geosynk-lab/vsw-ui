@@ -50,6 +50,8 @@ export function ColorSwatchBar({
     className,
 }: ColorSwatchBarProps): React.ReactElement {
     const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
+    const labelId = React.useId();
+    const messageId = React.useId();
     const currentRgb = baseRgb(value);
     const currentAlpha = alphaHex(value);
     const matchesPreset = colors.some(c => baseRgb(c) === currentRgb);
@@ -57,9 +59,12 @@ export function ColorSwatchBar({
     const shapeClass = variant === "circle" ? "vsui-color-bar-circle" : "";
 
     return (
-        <Field label={label} helperText={helperText} disabled={disabled} className={className}>
+        <Field label={label} labelId={labelId} messageId={messageId} helperText={helperText} disabled={disabled} className={className}>
             <GlobalStyles styles={colorClassRules} />
             <Stack
+                role="group"
+                aria-labelledby={label ? labelId : undefined}
+                aria-describedby={helperText ? messageId : undefined}
                 direction="row"
                 spacing={SPACE.xs}
                 alignItems="center"
@@ -123,7 +128,7 @@ export function ColorSwatchBar({
                                         onClick={() => onChange(nextVal)}
                                         aria-label={`Palette ${c}`}
                                         title={c}
-                                        className={["vsui-color-chip", selected && "vsui-selected"].filter(Boolean).join(" ")}
+                                        className={["vsui-color-chip", shapeClass, selected && "vsui-selected"].filter(Boolean).join(" ")}
                                     >
                                         <span style={{ "--vsui-color": c } as React.CSSProperties} />
                                     </ButtonBase>

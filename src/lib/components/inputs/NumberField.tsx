@@ -46,6 +46,8 @@ export function NumberField({
     className,
 }: NumberFieldProps): React.ReactElement {
     const id = React.useId();
+    const messageId = React.useId();
+    const hasMessage = Boolean(error ?? helperText);
     const [draft, setDraft] = React.useState(String(value));
 
     React.useEffect(() => {
@@ -72,7 +74,7 @@ export function NumberField({
     const atMax = max !== undefined && value >= max;
 
     return (
-        <Field label={label} htmlFor={id} required={required} helperText={helperText} error={error} disabled={disabled}>
+        <Field label={label} htmlFor={id} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled}>
             <Stack
                 direction="row"
                 alignItems="center"
@@ -90,11 +92,13 @@ export function NumberField({
                 />
                 <input
                     id={id}
+                    role="spinbutton"
                     type="text"
                     inputMode="decimal"
                     value={draft}
                     disabled={disabled}
                     aria-invalid={Boolean(error)}
+                    aria-describedby={hasMessage ? messageId : undefined}
                     aria-valuemin={min}
                     aria-valuemax={max}
                     aria-valuenow={value}

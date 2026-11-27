@@ -44,7 +44,11 @@ export function KeyValueList({ items, dense = false, className }: KeyValueListPr
                         {item.label}
                     </Typography>
                     <Stack component="dd" direction="row" spacing={SPACE.xs} alignItems="center" minWidth={0} className="vsui-kv-value">
-                        <Typography variant="body2" noWrap>
+                        <Typography
+                            variant="body2"
+                            noWrap
+                            title={typeof item.value === "string" || typeof item.value === "number" ? String(item.value) : undefined}
+                        >
                             {item.value}
                         </Typography>
                         {item.copyValue && (

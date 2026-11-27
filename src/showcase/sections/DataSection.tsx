@@ -34,8 +34,8 @@ const ROWS: GridRow[] = Array.from({ length: 500 }, (_v, i) => {
 });
 
 const COLUMNS: DataGridColumn<GridRow>[] = [
-    { id: "id", header: "Lot", value: r => r.id, width: 110, hideable: false },
-    { id: "title", header: "Title", value: r => r.title },
+    { id: "id", header: "Lot", value: r => r.id, width: 120, hideable: false },
+    { id: "title", header: "Title", value: r => r.title, width: 260 },
     { id: "package", header: "Package", value: r => r.package, filter: "select", width: 110 },
     { id: "layer", header: "Layer", value: r => r.layer, filter: "select", width: 150 },
     { id: "status", header: "Status", value: r => r.status, filter: "select", width: 140, cell: r => <StatusBadge tone={STATUS_TONE[r.status]} label={r.status} /> },

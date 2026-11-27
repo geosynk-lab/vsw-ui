@@ -24,15 +24,16 @@ export function Toast({
     title,
     tone = "info",
     action,
-    autoHideDuration = 4000,
+    autoHideDuration,
 }: ToastProps): React.ReactElement {
+    const duration = autoHideDuration === undefined ? (action || tone === "error" ? null : 4000) : autoHideDuration;
     return (
         <Snackbar
             open={open}
             onClose={(_e, reason) => {
                 if (reason !== "clickaway") onClose();
             }}
-            autoHideDuration={autoHideDuration}
+            autoHideDuration={duration}
             anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
             className="vsui-toast"
         >

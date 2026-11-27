@@ -5,11 +5,12 @@
 /** The host's alert colour set for one status (Red, Amber, Green, Gray). */
 function status(host: string, base: string) {
     const solid = `var(--alert${host}Background, ${base})`;
+    const onSolid = `var(--alert${host}Foreground, #ffffff)`;
     return {
         solid,
-        onSolid: `var(--alert${host}Foreground, #ffffff)`,
-        solidHover: `var(--alert${host}BackgroundHover, var(--primaryBackground, #ffffff))`,
-        onSolidHover: `var(--alert${host}ForegroundHover, ${base})`,
+        onSolid,
+        solidHover: `var(--alert${host}BackgroundHover, color-mix(in srgb, #000000 18%, ${solid}))`,
+        onSolidHover: `var(--alert${host}ForegroundHover, ${onSolid})`,
         border: `var(--alert${host}Border, ${base})`,
         text: `var(--alert${host}BorderHover, ${base})`,
         subtle: `color-mix(in srgb, ${solid} 12%, var(--primaryBackground, #ffffff))`,

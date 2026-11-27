@@ -1,4 +1,4 @@
-import { COLOR, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX, Z_INDEX } from "../../tokens";
+import { COLOR, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SHADOW, SPACE_PX, Z_INDEX } from "../../tokens";
 
 const alertTone = (c: { subtle: string; text: string; border: string }) => ({
     backgroundColor: c.subtle,
@@ -49,9 +49,8 @@ export const stateViewRules = {
     ".vsui-state-view.vsui-tone-error .vsui-state-icon": { color: COLOR.status.error.text },
     ".vsui-state-view .vsui-state-description": { color: COLOR.text.secondary },
     ".vsui-toast-message": {
-        backgroundColor: COLOR.surface.primary,
-        boxShadow: "var(--shadowElevated, 0 10px 20px rgba(0,0,0,0.19))",
-        minWidth: 260,
+        boxShadow: SHADOW.overlay,
+        minWidth: "min(260px, calc(100vw - 32px))",
         maxWidth: 420,
     },
     ".vsui-progress .vsui-progress-value": { fontVariantNumeric: "tabular-nums", flex: "none" },
@@ -65,9 +64,10 @@ export const stateViewRules = {
         backgroundColor: `color-mix(in srgb, ${COLOR.surface.primary} 76%, transparent)`,
         backdropFilter: "blur(3px)",
         color: COLOR.text.primary,
+        outline: "none",
     },
     ".vsui-busy-card": {
-        boxShadow: "var(--shadowElevated, 0 10px 20px rgba(0,0,0,0.19))",
+        boxShadow: SHADOW.overlay,
         minWidth: 168,
         maxWidth: "100%",
     },
@@ -78,13 +78,14 @@ export const stateViewRules = {
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        width: 40,
-        height: 40,
+        width: 96,
+        height: 96,
         borderRadius: RADIUS_ROLE.surface,
         backgroundColor: COLOR.surface.secondary,
         border: `1px solid ${COLOR.border.primary}`,
         flex: "none",
         overflow: "hidden",
+        "& svg": { fontSize: 72, width: 72, height: 72 },
     },
     ".vsui-busy-icon-base": { display: "inline-flex", color: COLOR.text.disabled },
     ".vsui-busy-icon-fill": {
@@ -119,9 +120,9 @@ export const stateViewRules = {
         position: "relative",
         display: "grid",
         gridTemplateColumns: "repeat(28, 1fr)",
-        gap: 2,
-        height: 16,
-        padding: 3,
+        gap: 3,
+        height: 48,
+        padding: 4,
         borderRadius: RADIUS_ROLE.control,
         backgroundColor: COLOR.surface.secondary,
         border: `1px solid ${COLOR.border.primary}`,

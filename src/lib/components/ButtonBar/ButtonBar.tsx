@@ -19,10 +19,11 @@ export function ButtonBar({ children, start, className }: ButtonBarProps): React
             alignItems="center"
             spacing={SPACE_ROLE.controlGap}
             useFlexGap
+            flexWrap="wrap"
             className={["vsui-button-bar", className].filter(Boolean).join(" ")}
         >
             {start}
-            <Stack direction="row" spacing={SPACE_ROLE.controlGap} useFlexGap marginLeft="auto">
+            <Stack direction="row" spacing={SPACE_ROLE.controlGap} useFlexGap flexWrap="wrap" marginInlineStart="auto">
                 {children}
             </Stack>
         </Stack>

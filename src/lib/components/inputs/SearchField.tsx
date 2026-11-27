@@ -92,7 +92,9 @@ export function SearchField({
                     endAdornment: (
                         <InputAdornment position="end">
                             {loading && <CircularProgress size={14} color="inherit" aria-label="Searching" />}
-                            {value && !loading && <IconButton icon="clear" label="Clear search" size="sm" onClick={() => onChange("")} className="vsui-in-field" />}
+                            {value && !loading && (
+                                <IconButton icon="clear" label="Clear search" size="sm" disabled={disabled} onClick={() => onChange("")} className="vsui-in-field" />
+                            )}
                             {filters}
                         </InputAdornment>
                     ),

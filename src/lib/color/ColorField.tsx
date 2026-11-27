@@ -58,6 +58,8 @@ export function ColorField({ label, value, onChange, alpha = true, presets = DEF
     const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
     const [recents, setRecents] = React.useState<string[]>(() => (recent ? loadRecent() : []));
     const id = React.useId();
+    const messageId = React.useId();
+    const hasMessage = Boolean(error ?? helperText);
 
     const remember = (c: string): void => {
         if (!recent) return;
@@ -77,13 +79,24 @@ export function ColorField({ label, value, onChange, alpha = true, presets = DEF
     );
 
     return (
-        <Field label={label} htmlFor={id} helperText={helperText} error={error} disabled={disabled} className={className}>
+        <Field label={label} htmlFor={id} messageId={messageId} helperText={helperText} error={error} disabled={disabled} className={className}>
             <GlobalStyles styles={colorClassRules} />
             <Stack direction="row" spacing={SPACE.sm} alignItems="center" className={`vsui-color-field${disabled ? " vsui-disabled" : ""}`}>
                 <ButtonBase className="vsui-color-swatch" disabled={disabled} onClick={e => setAnchor(e.currentTarget)} aria-label={`Pick colour, current ${value}`} aria-haspopup="dialog">
                     <span style={{ "--vsui-color": value } as React.CSSProperties} />
                 </ButtonBase>
-                <HexColorInput id={id} prefixed alpha={alpha} color={value} onChange={onChange} onBlur={() => remember(value)} disabled={disabled} className="vsui-color-input" />
+                <HexColorInput
+                    id={id}
+                    prefixed
+                    alpha={alpha}
+                    color={value}
+                    onChange={onChange}
+                    onBlur={() => remember(value)}
+                    disabled={disabled}
+                    aria-invalid={Boolean(error) || undefined}
+                    aria-describedby={hasMessage ? messageId : undefined}
+                    className="vsui-color-input"
+                />
                 {alpha && (
                     <Typography variant="caption" color="text.secondary" className="vsui-color-pct">
                         {alphaPercent(value)}%

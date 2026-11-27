@@ -1,5 +1,5 @@
 import { Stack } from "@mui/material";
-import type * as React from "react";
+import * as React from "react";
 
 import { PanelHeader } from "./PanelHeader";
 import { SPACE } from "../../tokens";
@@ -29,10 +29,47 @@ export function DrawerPanel({
     children,
     className,
 }: DrawerPanelProps): React.ReactElement | null {
+    const drawerRef = React.useRef<HTMLDivElement>(null);
+
+    React.useEffect(() => {
+        if (!open) return;
+        const drawer = drawerRef.current;
+        const parent = drawer?.parentElement;
+        const prevFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+        const siblings = parent
+            ? Array.from(parent.children).filter((el): el is HTMLElement => el !== drawer && el instanceof HTMLElement)
+            : [];
+        const prevInert = siblings.map(el => el.inert);
+        siblings.forEach(el => {
+            el.inert = true;
+        });
+
+        drawer?.focus();
+
+        const handleKeyDown = (e: KeyboardEvent): void => {
+            if (e.key === "Escape") {
+                e.stopPropagation();
+                onClose();
+            }
+        };
+        window.addEventListener("keydown", handleKeyDown);
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+            siblings.forEach((el, idx) => {
+                el.inert = prevInert[idx];
+            });
+            if (prevFocused?.isConnected) prevFocused.focus();
+        };
+    }, [open, onClose]);
+
     if (!open) return null;
     return (
         <Stack
+            ref={drawerRef}
+            tabIndex={-1}
             role="dialog"
+            aria-modal="true"
             aria-label={title}
             height="100%"
             minHeight={0}

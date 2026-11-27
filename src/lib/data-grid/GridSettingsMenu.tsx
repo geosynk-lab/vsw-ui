@@ -2,23 +2,27 @@ import { Divider, Popover, Stack, Typography } from "@mui/material";
 import type { Table } from "@tanstack/react-table";
 import * as React from "react";
 
-import { Button, IconButton, SPACE, ToggleGroup } from "../index";
+import { Button, IconButton, SPACE, Switch, ToggleGroup } from "../index";
 
 export interface GridSettingsMenuProps<R> {
     table: Table<R>;
     dense: boolean;
     onDenseChange: (dense: boolean) => void;
+    banded: boolean;
+    onBandedChange: (banded: boolean) => void;
     hasCustomOrder: boolean;
     onResetOrder: () => void;
     hasCustomSizing: boolean;
     onResetSizing: () => void;
 }
 
-/** Compact settings popover for DataGrid: row density, reset column order/widths, and clear filters. */
+/** Compact settings popover for DataGrid: row density, banded rows, reset column order/widths, and clear filters. */
 export function GridSettingsMenu<R>({
     table,
     dense,
     onDenseChange,
+    banded,
+    onBandedChange,
     hasCustomOrder,
     onResetOrder,
     hasCustomSizing,
@@ -55,6 +59,7 @@ export function GridSettingsMenu<R>({
                             ]}
                         />
                     </Stack>
+                    <Switch label="Banded rows" checked={banded} onChange={onBandedChange} />
                     <Divider />
                     <Stack spacing={SPACE.xs}>
                         <Typography variant="caption" color="text.secondary">

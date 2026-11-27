@@ -1,5 +1,5 @@
 import { Box, CircularProgress, LinearProgress, Paper, Stack, Typography } from "@mui/material";
-import type * as React from "react";
+import * as React from "react";
 
 import { ProgressBar } from "./ProgressBar";
 import { Icon } from "../../icons";
@@ -50,20 +50,50 @@ export function BusyOverlay({
     cancelling = false,
     className,
 }: BusyOverlayProps): React.ReactElement | null {
+    const overlayRef = React.useRef<HTMLDivElement>(null);
+
+    React.useEffect(() => {
+        if (!open) return;
+        const overlay = overlayRef.current;
+        const parent = overlay?.parentElement;
+        if (!parent) return;
+
+        const prevFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        const wasInsideParent = Boolean(prevFocused && parent.contains(prevFocused));
+        const siblings = Array.from(parent.children).filter(
+            (el): el is HTMLElement => el !== overlay && el instanceof HTMLElement
+        );
+        const prevInert = siblings.map(el => el.inert);
+        siblings.forEach(el => {
+            el.inert = true;
+        });
+        if (wasInsideParent) overlay.focus();
+
+        return () => {
+            siblings.forEach((el, idx) => {
+                el.inert = prevInert[idx];
+            });
+            if (wasInsideParent && prevFocused?.isConnected) prevFocused.focus();
+        };
+    }, [open]);
+
     if (!open) return null;
     const isRich = Boolean(progress !== undefined || description || facts?.length || onCancel);
 
     return (
         <Stack
+            ref={overlayRef}
+            tabIndex={-1}
             role="status"
             aria-live="polite"
             aria-busy="true"
+            aria-label={label}
             alignItems="center"
             justifyContent="center"
             padding={SPACE.lg}
             className={["vsui-busy-overlay", className].filter(Boolean).join(" ")}
         >
-            <Paper variant="outlined" className={["vsui-busy-card", isRich && "vsui-busy-card-wide"].filter(Boolean).join(" ")}>
+            <Paper elevation={0} className={["vsui-busy-card", isRich && "vsui-busy-card-wide"].filter(Boolean).join(" ")}>
                 <Stack spacing={SPACE.md} padding={SPACE.lg} alignItems={isRich ? "stretch" : "center"}>
                     <Stack direction={isRich ? "row" : "column"} spacing={SPACE.md} alignItems="center">
                         {icon ? (

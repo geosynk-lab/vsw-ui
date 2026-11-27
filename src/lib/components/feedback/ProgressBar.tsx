@@ -1,5 +1,5 @@
 import { LinearProgress, Stack, Typography } from "@mui/material";
-import type * as React from "react";
+import * as React from "react";
 
 import { SPACE } from "../../tokens";
 
@@ -17,6 +17,7 @@ export interface ProgressBarProps {
 
 /** Determinate progress bar for QA coverage, upload progress, or completion counts. */
 export function ProgressBar({ value, label, detail, tone = "accent", className }: ProgressBarProps): React.ReactElement {
+    const labelId = React.useId();
     const clamped = Math.max(0, Math.min(100, value));
     const summary = detail ?? `${Math.round(clamped)}%`;
     return (
@@ -24,7 +25,7 @@ export function ProgressBar({ value, label, detail, tone = "accent", className }
             {(label || detail) && (
                 <Stack direction="row" justifyContent="space-between" alignItems="baseline" spacing={SPACE.sm}>
                     {label && (
-                        <Typography variant="caption" noWrap>
+                        <Typography id={labelId} variant="caption" noWrap title={label}>
                             {label}
                         </Typography>
                     )}
@@ -33,7 +34,13 @@ export function ProgressBar({ value, label, detail, tone = "accent", className }
                     </Typography>
                 </Stack>
             )}
-            <LinearProgress variant="determinate" value={clamped} aria-label={label ?? "Progress"} />
+            <LinearProgress
+                variant="determinate"
+                value={clamped}
+                aria-labelledby={label ? labelId : undefined}
+                aria-label={label ? undefined : "Progress"}
+                aria-valuetext={summary}
+            />
         </Stack>
     );
 }

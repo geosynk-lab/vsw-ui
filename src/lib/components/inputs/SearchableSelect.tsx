@@ -39,6 +39,8 @@ export type SearchableSelectProps = SingleSearchableSelectProps | MultiSearchabl
 export function SearchableSelect(props: SearchableSelectProps): React.ReactElement {
     const { label, options, placeholder = "Search…", helperText, error, size = "md", disabled, loading, noOptionsText = "No matches", className } = props;
     const id = React.useId();
+    const messageId = React.useId();
+    const hasMessage = Boolean(error ?? helperText);
     const byValue = (v: string): SelectOption | undefined => options.find(o => o.value === v);
 
     const common = {
@@ -54,7 +56,19 @@ export function SearchableSelect(props: SearchableSelectProps): React.ReactEleme
         getOptionDisabled: (o: SelectOption) => Boolean(o.disabled),
         isOptionEqualToValue: (a: SelectOption, b: SelectOption) => a.value === b.value,
         renderInput: (params: React.ComponentProps<typeof MuiTextField>) => (
-            <MuiTextField {...params} hiddenLabel placeholder={placeholder} error={Boolean(error)} className={`vsui-size-${size}`} />
+            <MuiTextField
+                {...params}
+                hiddenLabel
+                placeholder={placeholder}
+                error={Boolean(error)}
+                slotProps={{
+                    htmlInput: {
+                        ...params.inputProps,
+                        "aria-describedby": hasMessage ? messageId : undefined,
+                    },
+                }}
+                className={`vsui-size-${size}`}
+            />
         ),
     };
 
@@ -65,7 +79,7 @@ export function SearchableSelect(props: SearchableSelectProps): React.ReactEleme
     );
 
     return (
-        <Field label={label} htmlFor={id} helperText={helperText} error={error} disabled={disabled}>
+        <Field label={label} htmlFor={id} messageId={messageId} helperText={helperText} error={error} disabled={disabled}>
             {control}
         </Field>
     );

@@ -23,30 +23,13 @@ import {
 } from "../../lib";
 import type { PanelState } from "../../lib";
 import { ShowcaseGroup, ShowcaseSection } from "../parts/ShowcaseSection";
-
-const STARTER_SNIPPET = `import { LayoutElement, type LayoutElementProperties } from "@vertigis/web/components";
-import { Button, ErrorBoundary, SidebarPanel, VsuiThemeProvider } from "@geosynk/vsw-ui";
-
-export default function MyWidget(props: LayoutElementProperties<MyModel>) {
-    return (
-        <LayoutElement {...props}>
-            <VsuiThemeProvider>
-                <ErrorBoundary title="My widget failed">
-                    <SidebarPanel title="Lots" state="ready" footer={<Button variant="primary">Save</Button>}>
-                        {/* Panel body */}
-                    </SidebarPanel>
-                </ErrorBoundary>
-            </VsuiThemeProvider>
-        </LayoutElement>
-    );
-}`;
+import { StarterSnippet } from "../parts/StarterSnippet";
 
 export function TemplatesSection(): React.ReactElement {
     const [state, setState] = React.useState<PanelState>("ready");
     const [q, setQ] = React.useState("");
     const [statusFilter, setStatusFilter] = React.useState<"Open" | "Failed" | null>(null);
     const [drawerOpen, setDrawerOpen] = React.useState(false);
-    const [copiedStarter, setCopiedStarter] = React.useState(false);
     const [open, setOpen] = React.useState<string | null>(null);
     const [tab, setTab] = React.useState<"details" | "tests">("details");
     const rows = LOT_ROWS.filter(r => {
@@ -57,37 +40,13 @@ export function TemplatesSection(): React.ReactElement {
     const lot = LOT_ROWS.find(r => r.id === open);
     const toggleStatus = (status: "Open" | "Failed"): void => setStatusFilter(prev => (prev === status ? null : status));
 
-    const copyStarter = (): void => {
-        if (navigator.clipboard?.writeText) {
-            navigator.clipboard.writeText(STARTER_SNIPPET).catch((): void => undefined);
-        }
-        setCopiedStarter(true);
-        window.setTimeout(() => setCopiedStarter(false), 1400);
-    };
-
     return (
         <ShowcaseSection
             id="templates"
             title="Templates"
             description="Whole panels. Start every new panel from one of these, so header, toolbar, states and footer are the same in every app."
         >
-            <ShowcaseGroup title="Quick start (widget shell)">
-                <Box maxWidth={760} width="100%">
-                    <Section
-                        title="Starter boilerplate (LayoutElement + VsuiThemeProvider + ErrorBoundary)"
-                        defaultOpen={false}
-                        action={
-                            <Button size="sm" variant="ghost" icon={copiedStarter ? "check" : "copy"} onClick={copyStarter}>
-                                {copiedStarter ? "Copied" : "Copy"}
-                            </Button>
-                        }
-                    >
-                        <Typography variant="caption" component="pre" className="vsui-code-block">
-                            {STARTER_SNIPPET}
-                        </Typography>
-                    </Section>
-                </Box>
-            </ShowcaseGroup>
+            <StarterSnippet />
             <ShowcaseGroup title="Body state">
                 <ToggleGroup
                     label="Panel state"

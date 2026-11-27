@@ -20,11 +20,13 @@ export function Toolbar({ children, end, divided, className }: ToolbarProps): Re
             direction="row"
             alignItems="center"
             spacing={SPACE_ROLE.controlGap}
+            useFlexGap
+            flexWrap="wrap"
             paddingX={SPACE.lg}
             paddingY={SPACE.sm}
             className={["vsui-toolbar", divided && "vsui-toolbar-divided", className].filter(Boolean).join(" ")}
         >
-            <Stack flex={1} minWidth={0} direction="row" spacing={SPACE_ROLE.controlGap} alignItems="center">
+            <Stack flex={1} minWidth={140} direction="row" spacing={SPACE_ROLE.controlGap} alignItems="center">
                 {children}
             </Stack>
             {end && (

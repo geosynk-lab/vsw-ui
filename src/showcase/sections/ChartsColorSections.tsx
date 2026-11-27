@@ -6,7 +6,7 @@ import { ResponsiveScatterPlot } from "@nivo/scatterplot";
 import * as React from "react";
 
 import { IconButton, SPACE, ToggleGroup, useIsDarkTheme } from "../../lib";
-import { ChartCard, CHART_STATUS, chartColors, useNivoTheme } from "../../lib/charts";
+import { ChartCard, CHART_STATUS, chartColors, chartContrastText, useNivoTheme } from "../../lib/charts";
 import { ColorField, ColorSwatchBar } from "../../lib/color";
 import { ShowcaseGroup, ShowcaseSection } from "../parts/ShowcaseSection";
 
@@ -63,10 +63,23 @@ export function ChartsSection(): React.ReactElement {
                         axisLeft={{ tickSize: 0, tickPadding: 6 }}
                         axisBottom={{ tickSize: 0, tickPadding: 6 }}
                         role="img"
+                        ariaLabel="Settlement"
                     />
                 </ChartCard>
                 <ChartCard title="Lots by layer" state={s} legend={PIE.map((p, i) => ({ label: `${p.label} (${p.value})`, color: colors[i] }))}>
-                    <ResponsivePie data={PIE} theme={theme} colors={[...colors]} margin={{ top: 12, right: 12, bottom: 12, left: 12 }} innerRadius={0.6} padAngle={1.5} cornerRadius={2} enableArcLinkLabels={false} arcLabelsSkipAngle={20} arcLabelsTextColor="#ffffff" role="img" />
+                    <ResponsivePie
+                        data={PIE}
+                        theme={theme}
+                        colors={[...colors]}
+                        margin={{ top: 12, right: 12, bottom: 12, left: 12 }}
+                        innerRadius={0.6}
+                        padAngle={1.5}
+                        cornerRadius={2}
+                        enableArcLinkLabels={false}
+                        arcLabelsSkipAngle={20}
+                        arcLabelsTextColor={d => chartContrastText(d.color)}
+                        role="img"
+                    />
                 </ChartCard>
                 <ChartCard title="Compaction vs depth" subtitle="% vs mm" state={s}>
                     <ResponsiveScatterPlot
@@ -79,6 +92,8 @@ export function ChartsSection(): React.ReactElement {
                         yScale={{ type: "linear", min: 85, max: 105 }}
                         axisLeft={{ tickSize: 0, tickPadding: 6 }}
                         axisBottom={{ tickSize: 0, tickPadding: 6 }}
+                        role="img"
+                        ariaLabel="Compaction vs depth"
                     />
                 </ChartCard>
             </Box>

@@ -122,19 +122,19 @@ export function InputsSection(): React.ReactElement {
                 </Box>
             </ShowcaseGroup>
 
-            <ShowcaseGroup title="DateField · DateTimeField · DateRangeField">
+            <ShowcaseGroup title="DateField · DateTimeField · DateRangeField (MUI-X-style calendar)">
                 <Box className="vsui-grid vsui-grid-field">
                     <DateField label="Inspection from" value={fromDate} onChange={setFromDate} max={toDate} />
                     <DateField label="Inspection to" value={toDate} onChange={setToDate} min={fromDate} />
                     <DateTimeField label="Inspection date & time" value={inspectionAt} onChange={setInspectionAt} />
                     <DateField label="Required date" value="" onChange={() => undefined} required error="Select an inspection date" />
                     <DateField label="Disabled" value="2026-11-15" onChange={() => undefined} disabled />
-                    <DateRangeField label="Capture date range (dropdown)" value={dateRange} onChange={setDateRange} helperText="Single dropdown with presets + From/To" />
+                    <DateRangeField label="Capture date range (dropdown)" value={dateRange} onChange={setDateRange} helperText="Interactive range calendar + presets" />
                 </Box>
                 <Box className="vsui-narrow-wide">
                     <DateRangeField label="Capture date range (inline)" variant="inline" value={dateRange} onChange={setDateRange} presets />
                 </Box>
-                <Note>Native date and date-time inputs follow Light/Dark color-scheme automatically. Use DateRangeField (default dropdown) in compact toolbars and side panels.</Note>
+                <Note>Custom MUI-X-style calendar popovers with month/year drill-down, continuous range bands, hover preview, Today/Clear actions, and Light/Dark tokens.</Note>
             </ShowcaseGroup>
 
             <ShowcaseGroup title="NumberField (number picker)">

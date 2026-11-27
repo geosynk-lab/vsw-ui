@@ -38,19 +38,21 @@ export function Slider<V extends Value>({
     className,
 }: SliderProps<V>): React.ReactElement {
     const id = React.useId();
+    const messageId = React.useId();
     const shown = Array.isArray(value) ? `${format(value[0])} – ${format(value[1])}` : format(value);
     return (
-        <Field helperText={helperText} disabled={disabled} className={className}>
+        <Field messageId={messageId} helperText={helperText} disabled={disabled} className={className}>
             <Stack direction="row" justifyContent="space-between" alignItems="baseline" spacing={SPACE.sm}>
                 <Typography variant="caption" component="label" id={id} className="vsui-field-label">
                     {label}
                 </Typography>
-                <Typography variant="caption" className="vsui-muted">
+                <Typography variant="caption" color="text.secondary">
                     {shown}
                 </Typography>
             </Stack>
             <MuiSlider
                 aria-labelledby={id}
+                aria-describedby={helperText ? messageId : undefined}
                 value={value}
                 onChange={(_e, v) => onChange(v as V)}
                 min={min}

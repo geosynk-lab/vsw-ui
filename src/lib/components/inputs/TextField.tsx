@@ -17,13 +17,18 @@ export interface TextFieldProps
 
 /** A text input with its label above. Full width by default. */
 export const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>((
-    { label, helperText, error, size = "md", required, disabled, id, onChange, fullWidth = true, className, ...rest },
+    { label, helperText, error, size = "md", required, disabled, id, onChange, fullWidth = true, slotProps, className, ...rest },
     ref
 ) => {
     const autoId = React.useId();
+    const messageId = React.useId();
     const inputId = id ?? autoId;
+    const hasMessage = Boolean(error ?? helperText);
+    const mergedHtmlInput = hasMessage
+        ? { "aria-describedby": messageId, ...slotProps?.htmlInput }
+        : slotProps?.htmlInput;
     return (
-        <Field label={label} htmlFor={inputId} required={required} helperText={helperText} error={error} disabled={disabled}>
+        <Field label={label} htmlFor={inputId} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled}>
             <MuiTextField
                 ref={ref}
                 {...rest}
@@ -35,6 +40,7 @@ export const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>((
                 disabled={disabled}
                 error={Boolean(error)}
                 fullWidth={fullWidth}
+                slotProps={slotProps || hasMessage ? { ...slotProps, htmlInput: mergedHtmlInput } : undefined}
                 onChange={e => onChange?.(e.target.value, e)}
                 className={[`vsui-size-${size}`, className].filter(Boolean).join(" ")}
             />

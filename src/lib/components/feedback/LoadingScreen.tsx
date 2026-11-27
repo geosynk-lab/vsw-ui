@@ -40,26 +40,26 @@ const STEP_TEXT: Record<LoadingStepStatus, string> = {
 function StepGlyph({ status }: { status: LoadingStepStatus }): React.ReactElement {
     if (status === "received") {
         return (
-            <span className="vsui-ls-glyph vsui-ls-glyph-ok" aria-label="Received">
+            <span className="vsui-ls-glyph vsui-ls-glyph-ok" aria-hidden="true">
                 <Icon name="check" size="sm" />
             </span>
         );
     }
     if (status === "error") {
         return (
-            <span className="vsui-ls-glyph vsui-ls-glyph-err" aria-label="Failed">
+            <span className="vsui-ls-glyph vsui-ls-glyph-err" aria-hidden="true">
                 <Icon name="error" size="sm" />
             </span>
         );
     }
     if (status === "loading") {
         return (
-            <span className="vsui-ls-glyph vsui-ls-glyph-spin" aria-label="Loading">
+            <span className="vsui-ls-glyph vsui-ls-glyph-spin" aria-hidden="true">
                 <CircularProgress size={16} />
             </span>
         );
     }
-    return <span className="vsui-ls-glyph vsui-ls-glyph-wait" aria-label="Waiting" />;
+    return <span className="vsui-ls-glyph vsui-ls-glyph-wait" aria-hidden="true" />;
 }
 
 /**
@@ -96,20 +96,19 @@ export function LoadingScreen({
     return (
         <Paper
             variant="outlined"
-            role="status"
-            aria-live="polite"
-            aria-label={failed ? `${heading}. ${sub}` : `${heading} ${pct}%`}
             className={["vsui-loading-screen", className].filter(Boolean).join(" ")}
         >
             <Stack spacing={SPACE.lg} padding={SPACE.lg}>
                 <Stack direction="row" spacing={SPACE.md} alignItems="flex-start" justifyContent="space-between">
                     <Stack spacing={SPACE.xs} flex={1} minWidth={0} alignItems="flex-start">
-                        <Typography variant="h6" component="h2">
-                            {heading}
-                        </Typography>
-                        <Typography variant="body2" color="text.secondary">
-                            {sub}
-                        </Typography>
+                        <Box role="status" aria-live="polite">
+                            <Typography variant="h6" component="h2">
+                                {heading}
+                            </Typography>
+                            <Typography variant="body2" color="text.secondary">
+                                {sub}
+                            </Typography>
+                        </Box>
                         {failed && onRetry && (
                             <Box paddingTop={SPACE.xs}>
                                 <Button icon="refresh" size="sm" onClick={onRetry}>

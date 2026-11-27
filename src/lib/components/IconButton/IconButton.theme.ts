@@ -1,6 +1,10 @@
 import { CONTROL_HEIGHT, RADIUS_ROLE } from "../../tokens";
 import { buttonVariantRules } from "../Button/Button.theme";
 
+export const iconButtonClassRules = {
+    ".vsui-tooltip-anchor": { display: "inline-flex" },
+} as const;
+
 export const iconButtonThemeOverrides = {
     MuiIconButton: {
         defaultProps: { disableRipple: true },

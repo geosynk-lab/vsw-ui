@@ -27,6 +27,7 @@ export const toggleGroupThemeOverrides = {
                 "&.Mui-selected, &.Mui-selected:hover, &.Mui-selected.vsui-force-hover": {
                     backgroundColor: COLOR.emphasizedButton.bg,
                     color: COLOR.emphasizedButton.fg,
+                    borderColor: COLOR.emphasizedButton.border,
                 },
                 [DISABLED]: { color: COLOR.button.fgDisabled, borderColor: COLOR.button.borderDisabled, opacity: DISABLED_OPACITY },
                 [FOCUS]: { ...focusRing, zIndex: Z_INDEX.focus },

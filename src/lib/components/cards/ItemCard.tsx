@@ -83,7 +83,7 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
                         {status.label}
                     </span>
                 )}
-                <Typography variant="body2" component="div" noWrap className="vsui-card-title">
+                <Typography variant="body2" component="div" noWrap title={code ? `${code} ${title}` : title} className="vsui-card-title">
                     {code && (
                         <span className="vsui-card-code">
                             <HighlightText text={code} query={highlight} />{" "}
@@ -92,12 +92,12 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
                     <HighlightText text={title} query={highlight} />
                 </Typography>
                 {subtitle && (
-                    <Typography variant="caption" component="div" noWrap={density === "compact"} className="vsui-card-subtitle">
+                    <Typography variant="caption" component="div" noWrap={density === "compact"} title={density === "compact" ? subtitle : undefined} className="vsui-card-subtitle">
                         <HighlightText text={subtitle} query={highlight} />
                     </Typography>
                 )}
                 {meta && (
-                    <Typography variant="caption" component="div" noWrap className="vsui-card-meta">
+                    <Typography variant="caption" component="div" noWrap title={meta} className="vsui-card-meta">
                         {meta}
                     </Typography>
                 )}

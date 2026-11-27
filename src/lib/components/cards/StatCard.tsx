@@ -18,16 +18,17 @@ export interface StatCardProps {
 
 /** A KPI tile. Put several in a StatGrid. */
 export function StatCard({ label, value, detail, tone, className }: StatCardProps): React.ReactElement {
+    const valueTitle = typeof value === "string" || typeof value === "number" ? String(value) : undefined;
     return (
         <Stack justifyContent="space-between" paddingX={SPACE.md} paddingY={SPACE.sm} className={["vsui-stat-card", tone && `vsui-tone-${tone}`, className].filter(Boolean).join(" ")}>
-            <Typography variant="overline" noWrap className="vsui-stat-label">
+            <Typography variant="overline" noWrap title={label} className="vsui-stat-label">
                 {label}
             </Typography>
-            <Typography variant="h6" component="div" noWrap className="vsui-stat-value">
+            <Typography variant="h6" component="div" noWrap title={valueTitle} className="vsui-stat-value">
                 {value}
             </Typography>
             {detail && (
-                <Typography variant="caption" noWrap className="vsui-stat-detail">
+                <Typography variant="caption" noWrap title={detail} className="vsui-stat-detail">
                     {detail}
                 </Typography>
             )}

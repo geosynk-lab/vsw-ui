@@ -1,4 +1,5 @@
 export * from "./ActiveFilters";
+export * from "./Breadcrumbs";
 export * from "./ConfirmDialog";
 export * from "./DataTable";
 export * from "./Dialog";
@@ -8,7 +9,9 @@ export * from "./Legend";
 export * from "./ListRow";
 export * from "./MenuButton";
 export * from "./PanelHeader";
+export * from "./PopoverPanel";
 export * from "./SectionHeader";
+export * from "./SelectionBar";
 export * from "./Stepper";
 export * from "./Tabs";
 export * from "./Toolbar";

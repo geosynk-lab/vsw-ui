@@ -9,7 +9,9 @@ import { COLOR, FONT_SIZE, FONT_WEIGHT, LINE_HEIGHT, RADIUS_ROLE } from "../toke
  */
 export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()): Theme {
     return createTheme({
-        palette: { mode: isDark ? "dark" : "light" },
+        palette: {
+            mode: isDark ? "dark" : "light",
+        },
         spacing: 8,
         shape: { borderRadius: 4 },
         typography: {
@@ -19,19 +21,25 @@ export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()):
             fontFamily: "inherit",
             h5: { fontSize: FONT_SIZE.h5, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight },
             h6: { fontSize: FONT_SIZE.h6, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight },
-            subtitle1: { fontSize: FONT_SIZE.subtitle1, fontWeight: FONT_WEIGHT.semibold },
-            subtitle2: { fontSize: FONT_SIZE.subtitle2, fontWeight: FONT_WEIGHT.semibold },
+            subtitle1: { fontSize: FONT_SIZE.subtitle1, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight },
+            subtitle2: { fontSize: FONT_SIZE.subtitle2, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight },
             body1: { fontSize: FONT_SIZE.body1, lineHeight: LINE_HEIGHT.normal },
             body2: { fontSize: FONT_SIZE.body2, lineHeight: LINE_HEIGHT.normal },
-            caption: { fontSize: FONT_SIZE.caption },
-            overline: { fontSize: FONT_SIZE.overline, fontWeight: FONT_WEIGHT.semibold, letterSpacing: "0.06em" },
+            caption: { fontSize: FONT_SIZE.caption, lineHeight: LINE_HEIGHT.normal },
+            overline: { fontSize: FONT_SIZE.overline, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight, letterSpacing: "0.06em" },
             button: { fontSize: FONT_SIZE.button, fontWeight: FONT_WEIGHT.semibold, textTransform: "none" },
         },
         components: {
             MuiTypography: {
                 // Subtitles are not headings; a real heading sets `component`.
                 defaultProps: { variantMapping: { subtitle1: "div", subtitle2: "div" } },
-                styleOverrides: { root: { color: "inherit" } },
+                styleOverrides: {
+                    root: { color: "inherit" },
+                },
+                variants: [
+                    { props: { color: "text.secondary" }, style: { color: COLOR.text.secondary } },
+                    { props: { color: "text.disabled" }, style: { color: COLOR.text.disabled } },
+                ],
             },
             // Portals mount inside the host shell so they get its variables and stacking (AGENTS.md).
             MuiPopover: { defaultProps: { container: hostContainer } },

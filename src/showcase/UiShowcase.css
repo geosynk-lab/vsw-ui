@@ -46,11 +46,9 @@ body[data-vsui-theme="dark"] {
     --emphasizedButtonForegroundHover: var(--vsui-dark-eb-fgh, #000000);
     --emphasizedButtonForegroundDisabled: var(--vsui-dark-eb-fgd, #a8b0bc);
     --alertRedBackground: var(--vsui-dark-err-bg, #c93b3b);
-    --alertRedForegroundHover: var(--vsui-dark-err-fg, #ff8585);
-    --alertRedBorderHover: var(--vsui-dark-err-fg, #ff8585);
-    --alertAmberBackground: var(--vsui-dark-warn-bg, #c46200);
+    --alertAmberBackground: var(--vsui-dark-warn-bg, #a65200);
     --alertAmberBorderHover: var(--vsui-dark-warn-fg, #ffb454);
-    --alertGreenBackground: var(--vsui-dark-ok-bg, #1f8a4c);
+    --alertGreenBackground: var(--vsui-dark-ok-bg, #19733f);
     --alertGreenBorderHover: var(--vsui-dark-ok-fg, #6ee09c);
     --alertGrayBackground: var(--vsui-dark-info-bg, #5c6470);
     --alertGrayBorderHover: var(--vsui-dark-info-fg, #cfd5de);
@@ -90,7 +88,13 @@ body[data-vsui-theme="dark"] {
     color: var(--primaryForeground, #212121);
 }
 
-.vsui-showcase-nav-link[aria-current="true"] {
+.vsui-showcase-nav-link:focus-visible,
+.vsui-icon-cell:focus-visible {
+    outline: 2px solid var(--focusBorder, var(--primaryAccent, #007ac2));
+    outline-offset: -2px;
+}
+
+.vsui-showcase-nav-link[aria-current="location"] {
     background: var(--emphasizedButtonBackground, #ffc709);
     color: var(--emphasizedButtonForeground, #000000);
 }
@@ -117,7 +121,6 @@ body[data-vsui-theme="dark"] {
     border-top: 1px solid var(--primaryBorder, #e0e0e0);
     padding-top: 24px;
 }
-.vsui-muted { color: var(--secondaryForeground, #666666); }
 .vsui-label { min-width: 88px; }
 .vsui-grid { display: grid; gap: 12px; min-width: 0; max-width: 100%; }
 .vsui-grid-swatch { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
@@ -173,10 +176,7 @@ body[data-vsui-theme="dark"] {
 .vsui-table-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
 .vsui-narrow { width: 100%; max-width: 360px; }
 .vsui-frame { padding: 16px; border: 1px dashed var(--primaryBorder, #e0e0e0); border-radius: var(--borderRadiusLg, 8px); box-sizing: border-box; }
-.vsui-tooltip-anchor { display: inline-flex; }
 .vsui-grid-field { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px 24px; align-items: start; }
-.vsui-placeholder { color: var(--secondaryForeground, #666666); }
-.vsui-field-label { font-weight: 600; }
 .vsui-narrow-wide { width: 100%; max-width: 560px; }
 .vsui-grid-state { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 24px; align-items: start; }
 .vsui-panel-frame {

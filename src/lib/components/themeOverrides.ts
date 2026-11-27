@@ -1,24 +1,29 @@
 import { reducedMotionRules } from "../tokens";
 import { buttonThemeOverrides } from "./Button/Button.theme";
-import { iconButtonThemeOverrides } from "./IconButton/IconButton.theme";
+import { iconButtonClassRules, iconButtonThemeOverrides } from "./IconButton/IconButton.theme";
 import { toggleGroupThemeOverrides } from "./ToggleGroup/ToggleGroup.theme";
 import { cardClassRules } from "./cards/cards.theme";
 import { feedbackThemeOverrides, stateViewRules } from "./feedback/feedback.theme";
 import { headerClassRules } from "./headers/headers.theme";
-import { inputThemeOverrides, searchClassRules } from "./inputs/inputs.theme";
+import { dateClassRules } from "./inputs/date.theme";
+import { inputFieldClassRules, inputThemeOverrides } from "./inputs/inputs.theme";
+import { searchClassRules } from "./inputs/inputsControls.theme";
 import { structureClassRules, structureThemeOverrides } from "./structure/structure.theme";
 import { statusBadgeRules, tagThemeOverrides } from "./tags/tags.theme";
 import { treeClassRules } from "./tree/tree.theme";
 
 /** Class rules for vsw-ui pieces that are not MUI components (injected once by VsuiThemeProvider). */
 export const globalClassRules = {
+    ...iconButtonClassRules,
     ...statusBadgeRules,
     ...stateViewRules,
     ...structureClassRules,
     ...headerClassRules,
     ...cardClassRules,
     ...treeClassRules,
+    ...inputFieldClassRules,
     ...searchClassRules,
+    ...dateClassRules,
     ...reducedMotionRules,
 };
 

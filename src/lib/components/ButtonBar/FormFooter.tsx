@@ -12,6 +12,7 @@ export interface FormFooterProps {
     onDelete?: () => void;
     onPrint?: () => void;
     saveLabel?: string;
+    savingLabel?: string;
     cancelLabel?: string;
     exitLabel?: string;
     deleteLabel?: string;
@@ -38,6 +39,7 @@ export function FormFooter({
     onDelete,
     onPrint,
     saveLabel = "Save",
+    savingLabel,
     cancelLabel = "Cancel",
     exitLabel = "Exit",
     deleteLabel = "Delete",
@@ -48,6 +50,7 @@ export function FormFooter({
     extra,
     className,
 }: FormFooterProps): React.ReactElement {
+    const busyText = savingLabel ?? (saveLabel === "Save" ? "Saving…" : saveLabel);
     const start = (onDelete || onExit || status) && (
         <Stack direction="row" alignItems="center" spacing={SPACE.sm} useFlexGap>
             {onDelete && (
@@ -61,7 +64,7 @@ export function FormFooter({
                 </Button>
             )}
             {status && (
-                <Typography variant="caption" color="text.secondary" noWrap>
+                <Typography variant="caption" color="text.secondary" noWrap title={status}>
                     {status}
                 </Typography>
             )}
@@ -83,7 +86,7 @@ export function FormFooter({
             )}
             {onSave && (
                 <Button variant="primary" icon="save" onClick={onSave} loading={saving} disabled={!canSave}>
-                    {saving ? "Saving" : saveLabel}
+                    {saving ? busyText : saveLabel}
                 </Button>
             )}
         </ButtonBar>

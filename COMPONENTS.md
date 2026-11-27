@@ -24,7 +24,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | The main action of a view (one) | `Button variant="primary"` | a second primary |
 | Delete / remove / irreversible | `Button variant="danger"` (in a ButtonBar `start`) | red `sx` |
 | A low-emphasis action (Reset, Cancel inline, link-like) | `Button variant="ghost"` | text links styled by hand |
-| An action with only an icon | `IconButton icon label` (label is required) | an icon in a `Button`, `<svg onClick>` |
+| An action with only an icon | `IconButton icon label` (label required, optional `badge`) | an icon in a `Button`, `<svg onClick>` |
 | An on/off icon (show layer, pin) | `IconButton selected` | colour change by hand |
 | Footer actions (dialog, form, panel) | `ButtonBar` (secondary … primary, danger in `start`) | a hand-made flex row |
 | Standard form / editor footer (Cancel, Exit, Print, Delete, Save) | `FormFooter` (`saving`, `canSave`, `status`) | custom `EditorFooter` / `ValidateFooter` |
@@ -35,8 +35,8 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Pick from a long list / type to filter / multi-select | `SearchableSelect` (`limitTags={1}` for compact `+N` counter) | `Autocomplete` from MUI |
 | Text input | `TextField` (label above, hint / error below) | floating MUI labels |
 | Number picker with − / + steppers & unit | `NumberField` (`min`, `max`, `step`, `unit`) | raw `<input type="number">` |
-| Date or date-time input | `DateField` (`withTime` or `DateTimeField`) | external date-picker libraries |
-| Date range picker (single dropdown or inline) | `DateRangeField` (`variant="dropdown" \| "inline"`, `presets`, `withTime`) | two loose date inputs |
+| Date or date-time picker (MUI-X-style calendar) | `DateField` (`withTime` or `DateTimeField`) | raw `<input type="date">`, external pickers |
+| Date range picker (range calendar + presets) | `DateRangeField` (`variant="dropdown" \| "inline"`, `presets`, `withTime`) | two loose date inputs |
 | File upload / attachment dropzone | `FileField` (`accept`, `multiple`, size + remove) | raw `<input type="file">` |
 | A search box | `SearchField` (clear, filter button, count, loading) | `TextField` + icon by hand |
 | Active filter chips + Clear all | `ActiveFilters` | hand-built chip rows |
@@ -64,9 +64,12 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A modal | `Dialog` (title, close, ButtonBar footer; sm / md / lg) | MUI `Dialog` by hand |
 | A delete / confirmation prompt | `ConfirmDialog` (`danger`, `confirmLabel`) | a full `Dialog` by hand |
 | Slide-over filter / sort / grouping sheet inside a panel | `DrawerPanel` (`open`, `onClose`, `footer`) | hand-positioned overlays |
+| Compact anchored filter / options popover | `PopoverPanel` (`anchorEl`, `onClose`, `title`, `footer`) | raw MUI `Popover` |
+| Hierarchical drill-down path (3+ levels) | `Breadcrumbs` (`items`, `maxItems`) | hand-joined `/` strings |
+| Contextual bulk actions for selected rows/cards | `SelectionBar` (`count`, `onClear`, actions) | custom selection banner |
 | Compact multi-step wizard bar (360px panels) | `Stepper` (`steps`, `activeStep`, `onStepClick`) | bulky MUI `Stepper` |
 | Map or chart legend (dot / swatch / line) | `Legend` (`items`, `direction`, click-to-toggle) | hand-built legend rows |
-| Radio-style selectable mode / format card | `OptionCard` (`title`, `description`, `icon`, `selected`) | hand-built selectable `Paper` |
+| Radio-style selectable mode / format card | `OptionCardGroup` + `OptionCard` (`value`, `title`, `description`, `icon`) | hand-built selectable `Paper` |
 | The brand header of a widget or form | `PanelBanner` (icon left; with `onBack` the icon moves right; `subtitle`, `actions`) | a yellow `Paper` by hand |
 | A card in a list (lot, package, file, punch item) | `ItemCard` (title → +subtitle → +status / meta = 1, 2, 3 lines; `badges`, `actions`, `selected`, `highlight`, `density="compact"`) | `Card` + `CardActionArea` by hand |
 | A card that opens in place | `ItemCard` with `children` (click toggles) | `Collapse` by hand |

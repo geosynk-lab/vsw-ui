@@ -51,11 +51,12 @@ export function ToggleGroup<T extends string>({
         >
             {options.map(o => {
                 const iconOnly = !o.label;
+                const isDisabled = Boolean(disabled || o.disabled);
                 const button = (
                     <ToggleButton
                         key={o.value}
                         value={o.value}
-                        disabled={o.disabled}
+                        disabled={isDisabled}
                         aria-label={o.label ?? o.tooltip}
                         className={["vsui-toggle", `vsui-size-${size}`, iconOnly && "vsui-icon-only"].filter(Boolean).join(" ")}
                     >
@@ -65,7 +66,7 @@ export function ToggleGroup<T extends string>({
                 );
                 return iconOnly && o.tooltip ? (
                     <Tooltip key={o.value} title={o.tooltip} placement="top">
-                        {button}
+                        {isDisabled ? <span className="vsui-tooltip-anchor">{button}</span> : button}
                     </Tooltip>
                 ) : (
                     button

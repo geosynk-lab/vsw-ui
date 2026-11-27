@@ -54,7 +54,8 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
 
     const jumpTo = (id: string) => {
         setActiveSection(id);
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     };
 
     return (
@@ -90,7 +91,7 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
                                         component="a"
                                         variant="caption"
                                         href={`#${section.id}`}
-                                        aria-current={activeSection === section.id ? "true" : undefined}
+                                        aria-current={activeSection === section.id ? "location" : undefined}
                                         className="vsui-showcase-nav-link"
                                         onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
                                             e.preventDefault();
@@ -102,7 +103,7 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
                                 ))}
                             </Box>
                         </Stack>
-                        <Stack spacing={SPACE.xl} className="vsui-showcase-content">
+                        <Stack component="main" spacing={SPACE.xl} className="vsui-showcase-content">
                             <TemplatesSection />
                             <HeadersSection />
                             <ButtonsSection />
