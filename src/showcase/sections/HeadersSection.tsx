@@ -1,18 +1,10 @@
-import { Stack, Typography } from "@mui/material";
+import { Stack } from "@mui/material";
 import type * as React from "react";
 
 import { IconButton, PanelBanner, PanelHeader, SPACE } from "../../lib";
-import { ShowcaseGroup, ShowcaseSection } from "../parts/ShowcaseSection";
+import { ShowcaseGroup, ShowcaseNote, ShowcaseSection } from "../parts/ShowcaseSection";
 
 const LOGO = { src: "/favicon.svg" };
-
-function Note({ children }: { children: React.ReactNode }): React.ReactElement {
-    return (
-        <Typography variant="caption" className="vsui-muted">
-            {children}
-        </Typography>
-    );
-}
 
 export function HeadersSection(): React.ReactElement {
     const back = (): void => undefined;
@@ -29,7 +21,7 @@ export function HeadersSection(): React.ReactElement {
                     <PanelBanner title="Pavement conformance" icon="layers" actions={<><IconButton icon="refresh" label="Refresh" /><IconButton icon="settings" label="Settings" /></>} />
                     <PanelBanner title="A long title that does not fit in the banner gets an ellipsis at the end" subtitle="So does a long subtitle that runs past the edge" icon="map" onBack={back} />
                 </Stack>
-                <Note>Icon on the left; with a back button the icon moves to the right end. Icon = a registry name or an image ({"{ src }"}). 60px (64px with a subtitle).</Note>
+                <ShowcaseNote>Icon on the left; with a back button the icon moves to the right end. Icon = a registry name or an image ({"{ src }"}). 60px (64px with a subtitle).</ShowcaseNote>
             </ShowcaseGroup>
             <ShowcaseGroup title="PanelHeader · variants">
                 <Stack className="vsui-panel-frame vsui-panel-frame-short">

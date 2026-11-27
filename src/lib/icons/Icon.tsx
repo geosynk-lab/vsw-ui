@@ -11,21 +11,23 @@ export interface IconProps {
     /** Accessible label. Without it the icon is decorative and hidden from screen readers. */
     title?: string;
     className?: string;
+    /** Forwarded so MUI slots like Chip deleteIcon receive click handlers. */
+    onClick?: React.MouseEventHandler<SVGSVGElement>;
 }
 
 /** The only way an app shows an icon. Size and colour (currentColor) are fixed here. */
-export function Icon({ name, size = "sm", title, className }: IconProps): React.ReactElement {
+export function Icon({ name, size = "sm", title, className, onClick }: IconProps): React.ReactElement {
     const px = ICON_SIZE[size];
     const a11y = title ? { role: "img", "aria-label": title } : { "aria-hidden": true };
     const source = ICONS[name];
 
     if (source.kind === "lucide") {
         const Lucide = source.component;
-        return <Lucide size={px} strokeWidth={ICON_STROKE} color="currentColor" className={className} {...a11y} />;
+        return <Lucide size={px} strokeWidth={ICON_STROKE} color="currentColor" className={className} onClick={onClick} {...a11y} />;
     }
     const Mui = source.component;
     // vertigis-rule-disable NO_COSMETIC_SX -- the icon wrapper is the one place icon size is set
-    return <Mui sx={{ fontSize: px }} htmlColor="currentColor" className={className} {...a11y} />;
+    return <Mui sx={{ fontSize: px }} htmlColor="currentColor" className={className} onClick={onClick} {...a11y} />;
 }
 
 export default Icon;

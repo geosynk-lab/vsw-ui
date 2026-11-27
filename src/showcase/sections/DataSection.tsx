@@ -1,4 +1,4 @@
-import { Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import * as React from "react";
 
 import { STATUS_TONE } from "./sampleData";
@@ -51,18 +51,20 @@ export function DataSection(): React.ReactElement {
         <ShowcaseSection
             id="data-grid"
             title="DataGrid"
-            description="TanStack Table v8 (import from @geosynk/vsw-ui/data-grid). Sort by header, filter per column (text or values), show / hide columns, search, select rows. 500 rows, virtualised."
+            description="TanStack Table v8 (import from @geosynk/vsw-ui/data-grid). Drag column headers to reorder, drag column edges to resize width, sort, filter per column, show / hide columns, toggle density in Settings, search, select rows. 500 rows, virtualised."
         >
             <ShowcaseGroup title="DataGrid">
-                <DataGrid
-                    label="Lots"
-                    columns={COLUMNS}
-                    rows={ROWS}
-                    rowKey={r => r.id}
-                    onSelectionChange={onSelection}
-                    onRowClick={() => undefined}
-                    toolbarEnd={<Button icon="download" disabled={!selected.length}>{selected.length ? `Export ${selected.length}` : "Export"}</Button>}
-                />
+                <Box className="vsui-table-scroll">
+                    <DataGrid
+                        label="Lots"
+                        columns={COLUMNS}
+                        rows={ROWS}
+                        rowKey={r => r.id}
+                        onSelectionChange={onSelection}
+                        onRowClick={() => undefined}
+                        toolbarEnd={<Button icon="download" disabled={!selected.length}>{selected.length ? `Export ${selected.length}` : "Export"}</Button>}
+                    />
+                </Box>
                 <Typography variant="caption" className="vsui-muted">
                     “Updated” starts hidden — add it from Columns. Status, Package and Layer filter by values; text columns filter by “contains”.
                 </Typography>

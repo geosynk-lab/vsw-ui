@@ -7,8 +7,8 @@ import * as React from "react";
 
 import { IconButton, SPACE, ToggleGroup, useIsDarkTheme } from "../../lib";
 import { ChartCard, CHART_STATUS, chartColors, useNivoTheme } from "../../lib/charts";
-import { ColorField } from "../../lib/color";
-import { ShowcaseSection } from "../parts/ShowcaseSection";
+import { ColorField, ColorSwatchBar } from "../../lib/color";
+import { ShowcaseGroup, ShowcaseSection } from "../parts/ShowcaseSection";
 
 const BAR = ["P-01", "P-02", "P-03", "P-04", "P-05"].map((p, i) => ({ package: p, Passed: 20 + ((i * 7) % 15), Failed: 2 + ((i * 3) % 6) }));
 const LINE_SERIES = ["SP-01", "SP-02", "SP-03"];
@@ -90,18 +90,32 @@ export function ChartsSection(): React.ReactElement {
 }
 
 export function ColorSection(): React.ReactElement {
-    const [a, setA] = React.useState("#2a78d6");
+    const [a, setA] = React.useState("#2a78d6ff");
     const [b, setB] = React.useState("#e3494880");
     const [c, setC] = React.useState("#ffc709");
+    const [barCircle, setBarCircle] = React.useState("#eb6834cc");
+    const [barSquare, setBarSquare] = React.useState("#1baf7aff");
     return (
-        <ShowcaseSection id="color" title="Colour" description="ColorField: swatch + hex. The swatch opens a picker, presets and recent colours. Import from @geosynk/vsw-ui/color.">
-            <Stack direction="row" spacing={SPACE.xl} useFlexGap flexWrap="wrap" alignItems="flex-start">
-                <ColorField label="Lot colour" value={a} onChange={setA} />
-                <ColorField label="Markup fill (with transparency)" value={b} onChange={setB} alpha helperText="#rrggbbaa" />
-                <ColorField label="Brand presets only" value={c} onChange={setC} presets={["#ffc709", "#ff721b", "#000000", "#ffffff"]} recent={false} />
-                <ColorField label="Disabled" value="#808080" onChange={() => undefined} disabled />
-                <ColorField label="Error" value={a} onChange={setA} error="Pick a darker colour for contrast" />
-            </Stack>
+        <ShowcaseSection
+            id="color"
+            title="Colour"
+            description="ColorField (swatch + hex + alpha %) and ColorSwatchBar (inline GIS annotation palette + custom alpha picker). Import from @geosynk/vsw-ui/color."
+        >
+            <ShowcaseGroup title="ColorField (with alpha by default)">
+                <Stack direction="row" spacing={SPACE.xl} useFlexGap flexWrap="wrap" alignItems="flex-start">
+                    <ColorField label="Lot colour" value={a} onChange={setA} helperText="Alpha enabled by default (#rrggbbaa)" />
+                    <ColorField label="Markup fill (50%)" value={b} onChange={setB} alpha helperText="#rrggbbaa" />
+                    <ColorField label="Opaque brand presets" value={c} onChange={setC} alpha={false} presets={["#ffc709", "#ff721b", "#000000", "#ffffff"]} recent={false} />
+                    <ColorField label="Disabled" value="#808080ff" onChange={() => undefined} disabled />
+                    <ColorField label="Error" value={a} onChange={setA} error="Pick a darker colour for contrast" />
+                </Stack>
+            </ShowcaseGroup>
+            <ShowcaseGroup title="ColorSwatchBar (GIS annotation style)">
+                <Stack direction="row" spacing={SPACE.xl} useFlexGap flexWrap="wrap" alignItems="flex-start">
+                    <ColorSwatchBar label="Stroke colour (circles + custom alpha)" value={barCircle} onChange={setBarCircle} variant="circle" />
+                    <ColorSwatchBar label="Fill colour (squares + custom alpha)" value={barSquare} onChange={setBarSquare} variant="square" />
+                </Stack>
+            </ShowcaseGroup>
         </ShowcaseSection>
     );
 }

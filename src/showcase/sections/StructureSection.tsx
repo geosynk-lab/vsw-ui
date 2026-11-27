@@ -3,9 +3,30 @@ import * as React from "react";
 
 import { LOT_ROWS, STATUS_TONE } from "./sampleData";
 import type { SampleLot } from "./sampleData";
-import { Button, DataTable, Dialog, IconButton, ListRow, MenuButton, PanelHeader, SearchField, Section, SPACE, StatusBadge, Tabs, TextField, Toolbar } from "../../lib";
-import type { Column } from "../../lib";
-import { ShowcaseGroup, ShowcaseSection } from "../parts/ShowcaseSection";
+import {
+    ActiveFilters,
+    Button,
+    COLOR,
+    ConfirmDialog,
+    DataTable,
+    Dialog,
+    IconButton,
+    KeyValueList,
+    Legend,
+    ListRow,
+    MenuButton,
+    PanelHeader,
+    SearchField,
+    Section,
+    SPACE,
+    StatusBadge,
+    Stepper,
+    Tabs,
+    TextField,
+    Toolbar,
+} from "../../lib";
+import type { ActiveFilterItem, Column } from "../../lib";
+import { ShowcaseGroup, ShowcaseNote as Note, ShowcaseSection } from "../parts/ShowcaseSection";
 
 const COLUMNS: Column<SampleLot>[] = [
     { key: "id", header: "Lot", sortValue: r => r.id, width: 96 },
@@ -14,13 +35,11 @@ const COLUMNS: Column<SampleLot>[] = [
     { key: "tests", header: "Tests", sortValue: r => r.tests, align: "right", width: 72 },
 ];
 
-function Note({ children }: { children: React.ReactNode }): React.ReactElement {
-    return (
-        <Typography variant="caption" className="vsui-muted">
-            {children}
-        </Typography>
-    );
-}
+const INITIAL_FILTERS: ActiveFilterItem[] = [
+    { key: "status", label: "Status", value: "Open" },
+    { key: "package", label: "Package", value: "P-04" },
+    { key: "layer", label: "Layer", value: "Wearing course" },
+];
 
 export function StructureSection(): React.ReactElement {
     const [filterCount, setFilterCount] = React.useState(2);
@@ -28,9 +47,15 @@ export function StructureSection(): React.ReactElement {
     const [tab, setTab] = React.useState<"details" | "tests" | "files">("details");
     const [selected, setSelected] = React.useState("LOT-104");
     const [dialog, setDialog] = React.useState(false);
+    const [confirmOpen, setConfirmOpen] = React.useState(false);
+    const [activeFilters, setActiveFilters] = React.useState<ActiveFilterItem[]>(INITIAL_FILTERS);
+    const [step, setStep] = React.useState(1);
+    const [hiddenLayers, setHiddenLayers] = React.useState<Record<string, boolean>>({});
+    const [dialogTitle, setDialogTitle] = React.useState("Wearing course — ramp A");
+    const [dialogChainage, setDialogChainage] = React.useState("CH 1450–1600");
 
     return (
-        <ShowcaseSection id="structure" title="Structure" description="The pieces a panel is made of. Templates (below) put them together.">
+        <ShowcaseSection id="structure" title="Structure" description="The pieces a panel is made of. Templates put them together.">
             <ShowcaseGroup title="PanelHeader · Toolbar">
                 <Stack className="vsui-panel-frame vsui-panel-frame-short">
                     <PanelHeader
@@ -111,20 +136,35 @@ export function StructureSection(): React.ReactElement {
             </ShowcaseGroup>
 
             <ShowcaseGroup title="DataTable (sortable)">
-                <DataTable label="Lots" columns={COLUMNS} rows={LOT_ROWS} rowKey={r => r.id} onRowClick={r => setSelected(r.id)} selectedKey={selected} />
-                <DataTable label="Lots (dense)" dense columns={COLUMNS} rows={LOT_ROWS.slice(0, 2)} rowKey={r => r.id} />
+                <Stack spacing={SPACE.md}>
+                    <Stack spacing={SPACE.xs}>
+                        <Note>Default density</Note>
+                        <Box className="vsui-table-scroll">
+                            <DataTable label="Lots" columns={COLUMNS} rows={LOT_ROWS} rowKey={r => r.id} onRowClick={r => setSelected(r.id)} selectedKey={selected} />
+                        </Box>
+                    </Stack>
+                    <Stack spacing={SPACE.xs}>
+                        <Note>Dense</Note>
+                        <Box className="vsui-table-scroll">
+                            <DataTable label="Lots (dense)" dense columns={COLUMNS} rows={LOT_ROWS.slice(0, 2)} rowKey={r => r.id} />
+                        </Box>
+                    </Stack>
+                </Stack>
             </ShowcaseGroup>
 
-            <ShowcaseGroup title="Dialog">
-                <Box>
-                    <Button onClick={() => setDialog(true)}>Open dialog</Button>
-                </Box>
+            <ShowcaseGroup title="Dialog · ConfirmDialog">
+                <Stack direction="row" spacing={SPACE.sm} useFlexGap flexWrap="wrap">
+                    <Button onClick={() => setDialog(true)}>Open form dialog</Button>
+                    <Button variant="danger" icon="delete" onClick={() => setConfirmOpen(true)}>
+                        Open confirm dialog
+                    </Button>
+                </Stack>
                 <Dialog
                     open={dialog}
                     onClose={() => setDialog(false)}
                     title="Edit lot LOT-104"
                     startAction={
-                        <Button variant="danger" icon="delete">
+                        <Button variant="danger" icon="delete" onClick={() => { setDialog(false); setConfirmOpen(true); }}>
                             Delete
                         </Button>
                     }
@@ -138,10 +178,111 @@ export function StructureSection(): React.ReactElement {
                     }
                 >
                     <Stack spacing={SPACE.md}>
-                        <TextField label="Title" value="Wearing course — ramp A" />
-                        <TextField label="Chainage" value="CH 1450–1600" helperText="From – to, in metres" />
+                        <TextField label="Title" value={dialogTitle} onChange={setDialogTitle} />
+                        <TextField label="Chainage" value={dialogChainage} onChange={setDialogChainage} helperText="From – to, in metres" />
                     </Stack>
                 </Dialog>
+                <ConfirmDialog
+                    open={confirmOpen}
+                    onClose={() => setConfirmOpen(false)}
+                    onConfirm={() => setConfirmOpen(false)}
+                    title="Delete LOT-104?"
+                    description="This removes LOT-104 and its 6 linked compaction test records. This action cannot be undone."
+                    confirmLabel="Delete lot"
+                    danger
+                />
+            </ShowcaseGroup>
+
+            <ShowcaseGroup title="ActiveFilters">
+                <Stack spacing={SPACE.sm} className="vsui-narrow-wide">
+                    <ActiveFilters
+                        items={activeFilters}
+                        onRemove={key => setActiveFilters(prev => prev.filter(f => f.key !== key))}
+                        onClearAll={() => setActiveFilters([])}
+                    />
+                    {activeFilters.length === 0 && (
+                        <Box>
+                            <Button size="sm" onClick={() => setActiveFilters(INITIAL_FILTERS)}>
+                                Restore sample filters
+                            </Button>
+                        </Box>
+                    )}
+                </Stack>
+                <Note>Pairs with SearchField to show applied filters with one-click removal and Clear all.</Note>
+            </ShowcaseGroup>
+
+            <ShowcaseGroup title="KeyValueList (attribute details)">
+                <Box className="vsui-narrow vsui-frame">
+                    <KeyValueList
+                        items={[
+                            { label: "Lot ID", value: "LOT-104", copyValue: "LOT-104" },
+                            { label: "Chainage", value: "CH 1450–1600", copyValue: "CH 1450–1600" },
+                            { label: "Package", value: "P-04 · Southbound" },
+                            { label: "Area", value: "1,420 m²" },
+                            { label: "Status", value: <StatusBadge tone="warning" label="Open" /> },
+                        ]}
+                    />
+                </Box>
+                <Note>Read-only 2-column attribute rows for DetailPanel and expanded ItemCards, with optional click-to-copy.</Note>
+            </ShowcaseGroup>
+
+            <ShowcaseGroup title="Stepper (multi-step wizard)">
+                <Stack spacing={SPACE.sm} className="vsui-narrow vsui-frame">
+                    <Stepper
+                        activeStep={step}
+                        onStepClick={setStep}
+                        steps={[
+                            { id: "area", label: "Area" },
+                            { id: "options", label: "Options" },
+                            { id: "review", label: "Review" },
+                        ]}
+                    />
+                    <Stack direction="row" spacing={SPACE.sm} justifyContent="space-between">
+                        <Button size="sm" disabled={step === 0} onClick={() => setStep(s => Math.max(0, s - 1))}>
+                            Back
+                        </Button>
+                        <Button size="sm" variant="primary" onClick={() => setStep(s => (s < 2 ? s + 1 : 0))}>
+                            {step < 2 ? "Next" : "Restart"}
+                        </Button>
+                    </Stack>
+                </Stack>
+                <Note>Compact 360px-ready step bar. Completed steps are clickable to jump back.</Note>
+            </ShowcaseGroup>
+
+            <ShowcaseGroup title="Legend (map &amp; chart layers)">
+                <Stack spacing={SPACE.sm} className="vsui-narrow-wide vsui-frame">
+                    <Legend
+                        items={[
+                            {
+                                id: "pass",
+                                label: "Passed",
+                                color: COLOR.status.success.solid,
+                                count: 42,
+                                active: !hiddenLayers.pass,
+                                onClick: () => setHiddenLayers(h => ({ ...h, pass: !h.pass })),
+                            },
+                            {
+                                id: "open",
+                                label: "Open",
+                                color: COLOR.status.warning.solid,
+                                count: 14,
+                                active: !hiddenLayers.open,
+                                onClick: () => setHiddenLayers(h => ({ ...h, open: !h.open })),
+                            },
+                            {
+                                id: "fail",
+                                label: "Failed",
+                                color: COLOR.status.error.solid,
+                                count: 4,
+                                active: !hiddenLayers.fail,
+                                onClick: () => setHiddenLayers(h => ({ ...h, fail: !h.fail })),
+                            },
+                            { id: "align", label: "Alignment", color: COLOR.accent.primary, variant: "line" },
+                            { id: "lot", label: "Lot boundary", color: COLOR.brand.banner, variant: "swatch" },
+                        ]}
+                    />
+                </Stack>
+                <Note>Click items with onClick to toggle visibility. Supports dot, swatch, and line symbols.</Note>
             </ShowcaseGroup>
         </ShowcaseSection>
     );

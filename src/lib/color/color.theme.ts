@@ -1,4 +1,4 @@
-import { focusRing } from "../theme/states";
+import { DISABLED_OPACITY, focusRing } from "../theme/states";
 import { COLOR, CONTROL_HEIGHT, FONT_SIZE, RADIUS_ROLE, SPACE_PX } from "../tokens";
 
 /** A checkerboard under the colour, so transparency is visible. */
@@ -24,7 +24,15 @@ export const colorClassRules = {
         width: 24,
         height: 24,
         "&.vsui-selected": { outline: `2px solid ${COLOR.text.primary}`, outlineOffset: 1 },
+        "&.vsui-color-bar-circle": { borderRadius: "50%" },
     },
+    ".vsui-color-plus": {
+        background: COLOR.surface.secondary,
+        color: COLOR.text.primary,
+        "& .vsui-color-plus-icon": { position: "relative", zIndex: 1 },
+    },
+    ".vsui-color-pct": { fontVariantNumeric: "tabular-nums", flex: "none" },
+    ".vsui-color-bar.vsui-disabled": { opacity: DISABLED_OPACITY },
     ".vsui-color-grid": { display: "grid", gridTemplateColumns: "repeat(6, 24px)", gap: SPACE_PX.sm },
     ".vsui-color-input": {
         width: 110,
@@ -39,6 +47,21 @@ export const colorClassRules = {
         borderRadius: RADIUS_ROLE.control,
         "&:focus": { outline: "none", borderColor: COLOR.border.focus, boxShadow: `inset 0 0 0 1px ${COLOR.border.focus}` },
     },
-    ".vsui-color-field.vsui-disabled": { opacity: 0.55 },
-    ".vsui-color-popover .react-colorful": { width: "100%", height: 160 },
+    ".vsui-color-field.vsui-disabled": { opacity: DISABLED_OPACITY },
+    ".vsui-color-popover .react-colorful": {
+        width: "100%",
+        height: "auto",
+        gap: SPACE_PX.sm,
+        "& .react-colorful__saturation": {
+            height: 132,
+            borderRadius: RADIUS_ROLE.control,
+            borderBottom: 0,
+        },
+        "& .react-colorful__hue, & .react-colorful__alpha": {
+            height: 12,
+            borderRadius: RADIUS_ROLE.chip,
+        },
+        "& .react-colorful__pointer": { width: 16, height: 16 },
+        "& .react-colorful__hue-pointer, & .react-colorful__alpha-pointer": { width: 14, height: 14 },
+    },
 } as const;

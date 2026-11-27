@@ -1,19 +1,11 @@
-import { Box, Stack, Typography } from "@mui/material";
+import { Box, Stack } from "@mui/material";
 import * as React from "react";
 
-import { Button, Chip, EmptyState, ErrorState, InlineMessage, LoadingState, SPACE, StatusBadge } from "../../lib";
-import type { BadgeTone } from "../../lib";
-import { ShowcaseGroup, ShowcaseSection } from "../parts/ShowcaseSection";
+import { BusyLine, BusyOverlay, Button, Chip, EmptyState, ErrorState, InlineMessage, LoadingScreen, LoadingState, ProgressBar, SPACE, StatusBadge, TextField, Toast, ToggleGroup } from "../../lib";
+import type { BadgeTone, LoadingScreenStep, StatusTone } from "../../lib";
+import { ShowcaseGroup, ShowcaseNote as Note, ShowcaseSection } from "../parts/ShowcaseSection";
 
 const TONES: readonly BadgeTone[] = ["neutral", "info", "success", "warning", "error"];
-
-function Note({ children }: { children: React.ReactNode }): React.ReactElement {
-    return (
-        <Typography variant="caption" className="vsui-muted">
-            {children}
-        </Typography>
-    );
-}
 
 export function TagsSection(): React.ReactElement {
     const [filters, setFilters] = React.useState<Record<string, boolean>>({ Open: true, "In progress": false, Closed: false });
@@ -62,8 +54,40 @@ export function TagsSection(): React.ReactElement {
 }
 
 export function FeedbackSection(): React.ReactElement {
+    const [busyMode, setBusyMode] = React.useState<"idle" | "saving" | "printing" | "refreshing">("saving");
+    const [screenMode, setScreenMode] = React.useState<"loading" | "done" | "error">("loading");
+    const [toast, setToast] = React.useState<{ open: boolean; tone: StatusTone; title: string; message: string }>({
+        open: false,
+        tone: "success",
+        title: "Saved",
+        message: "LOT-104 changes were saved.",
+    });
+
+    const showToast = (tone: StatusTone, title: string, message: string): void => {
+        setToast({ open: true, tone, title, message });
+    };
+
+    const loadingSteps: LoadingScreenStep[] =
+        screenMode === "done"
+            ? [
+                  { id: "portal", label: "Portal user & groups", status: "received" },
+                  { id: "lots", label: "Pavement lots layer", status: "received" },
+                  { id: "tests", label: "Compaction test results", status: "received" },
+              ]
+            : screenMode === "error"
+              ? [
+                    { id: "portal", label: "Portal user & groups", status: "received" },
+                    { id: "lots", label: "Pavement lots layer", status: "error" },
+                    { id: "tests", label: "Compaction test results", status: "waiting" },
+                ]
+              : [
+                    { id: "portal", label: "Portal user & groups", status: "received" },
+                    { id: "lots", label: "Pavement lots layer", status: "loading" },
+                    { id: "tests", label: "Compaction test results", status: "waiting" },
+                ];
+
     return (
-        <ShowcaseSection id="feedback" title="Feedback" description="Messages inside a panel, and the loading / empty / error views that replace a panel's content.">
+        <ShowcaseSection id="feedback" title="Feedback" description="Messages inside a panel, transient toasts, progress bars, and the loading / empty / error views that replace a panel's content.">
             <ShowcaseGroup title="InlineMessage · tone">
                 <Stack spacing={SPACE.sm} className="vsui-narrow-wide">
                     <InlineMessage tone="info">Chainage is measured from the start of the alignment.</InlineMessage>
@@ -75,6 +99,95 @@ export function FeedbackSection(): React.ReactElement {
                         The server did not answer. Your changes are kept.
                     </InlineMessage>
                 </Stack>
+            </ShowcaseGroup>
+            <ShowcaseGroup title="Toast (transient feedback)">
+                <Stack direction="row" spacing={SPACE.sm} useFlexGap flexWrap="wrap">
+                    <Button onClick={() => showToast("success", "Saved", "LOT-104 changes were saved.")}>Success toast</Button>
+                    <Button onClick={() => showToast("info", "Copied", "Chainage CH 1450–1600 copied to clipboard.")}>Info toast</Button>
+                    <Button onClick={() => showToast("warning", "Offline", "Changes queued until connection returns.")}>Warning toast</Button>
+                    <Button onClick={() => showToast("error", "Export failed", "Could not reach the report service.")}>Error toast</Button>
+                </Stack>
+                <Note>Auto-dismissing confirmation (bottom-right) for completed actions. For persistent notices, use InlineMessage.</Note>
+                <Toast
+                    open={toast.open}
+                    onClose={() => setToast(t => ({ ...t, open: false }))}
+                    tone={toast.tone}
+                    title={toast.title}
+                    message={toast.message}
+                    action={toast.tone === "success" ? <Button variant="ghost" size="sm" onClick={() => setToast(t => ({ ...t, open: false }))}>Undo</Button> : undefined}
+                />
+            </ShowcaseGroup>
+            <ShowcaseGroup title="ProgressBar (determinate)">
+                <Stack spacing={SPACE.md} className="vsui-narrow-wide">
+                    <ProgressBar label="QA conformance" value={70} detail="42 / 60 lots" />
+                    <ProgressBar label="Passed tests" value={92} detail="92%" tone="success" />
+                    <ProgressBar label="Pending review" value={45} detail="9 / 20 lots" tone="warning" />
+                    <ProgressBar label="Failed compaction" value={18} detail="3 lots" tone="error" />
+                </Stack>
+            </ShowcaseGroup>
+            <ShowcaseGroup title="LoadingScreen (animated data-source startup)">
+                <Stack spacing={SPACE.sm} className="vsui-narrow-wide">
+                    <ToggleGroup
+                        label="Loading screen state"
+                        size="sm"
+                        value={screenMode}
+                        onChange={setScreenMode}
+                        options={[
+                            { value: "loading", label: "Loading (33%)" },
+                            { value: "done", label: "Received (100%)" },
+                            { value: "error", label: "Failed (Retry)" },
+                        ]}
+                    />
+                    <LoadingScreen
+                        steps={loadingSteps}
+                        stripStartLabel="CH 0"
+                        stripEndLabel="CH 4000"
+                        onRetry={() => setScreenMode("loading")}
+                    />
+                </Stack>
+                <Note>Standardized animated startup screen (replaces PavementLoading / DataLoadingCard across Pavement, ITP, Design, and Annotator).</Note>
+            </ShowcaseGroup>
+            <ShowcaseGroup title="BusyOverlay &amp; BusyLine (saving / PDF wait overlay)">
+                <Stack spacing={SPACE.sm} className="vsui-narrow-wide">
+                    <ToggleGroup
+                        label="Busy overlay mode"
+                        size="sm"
+                        value={busyMode}
+                        onChange={setBusyMode}
+                        options={[
+                            { value: "idle", label: "Idle" },
+                            { value: "saving", label: "Saving (animated)" },
+                            { value: "printing", label: "Generating PDF (64%)" },
+                            { value: "refreshing", label: "BusyLine" },
+                        ]}
+                    />
+                    <Box position="relative" overflow="hidden" minHeight={220} className="vsui-frame">
+                        <BusyLine open={busyMode === "refreshing"} label="Refreshing lot list…" />
+                        <Stack spacing={SPACE.sm}>
+                            <TextField label="Lot title" value="Wearing course — ramp A" />
+                            <TextField label="Chainage" value="CH 1450–1600" />
+                            <TextField label="Package" value="P-04 · Southbound" />
+                        </Stack>
+                        <BusyOverlay
+                            open={busyMode === "saving" || busyMode === "printing"}
+                            icon={busyMode === "printing" ? "print" : "save"}
+                            label={busyMode === "printing" ? "Generating PDF…" : "Saving project…"}
+                            description={busyMode === "printing" ? "Capturing map sheet 4 of 6…" : undefined}
+                            progress={busyMode === "printing" ? 64 : undefined}
+                            facts={
+                                busyMode === "printing"
+                                    ? [
+                                          { label: "Document", value: "LOT-104_Package_P04.pdf" },
+                                          { label: "Pages", value: "4 of 6" },
+                                      ]
+                                    : undefined
+                            }
+                            onCancel={busyMode === "printing" ? () => setBusyMode("idle") : undefined}
+                            cancelLabel="Cancel print"
+                        />
+                    </Box>
+                </Stack>
+                <Note>Use BusyOverlay with an animated icon (save/print) and optional progress/facts/cancel whenever the user must wait rather than a tiny button spinner.</Note>
             </ShowcaseGroup>
             <Box className="vsui-grid vsui-grid-state">
                 <ShowcaseGroup title="LoadingState · spinner">

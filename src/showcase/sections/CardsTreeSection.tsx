@@ -3,7 +3,7 @@ import * as React from "react";
 
 import { LOT_ROWS, STATUS_TONE } from "./sampleData";
 import type { SampleLot } from "./sampleData";
-import { GroupTree, IconButton, ItemCard, ListRow, SearchField, SPACE, StatCard, StatGrid, StatusBadge } from "../../lib";
+import { GroupTree, IconButton, ItemCard, ListRow, OptionCard, SearchField, SPACE, StatCard, StatGrid, StatusBadge } from "../../lib";
 import type { TreeGroup } from "../../lib";
 import { ShowcaseGroup, ShowcaseSection } from "../parts/ShowcaseSection";
 
@@ -36,6 +36,7 @@ const TREE: TreeGroup<SampleLot>[] = [
 export function CardsTreeSection(): React.ReactElement {
     const [q, setQ] = React.useState("base");
     const [selected, setSelected] = React.useState("LOT-104");
+    const [exportMode, setExportMode] = React.useState<"pdf" | "csv" | "geojson">("pdf");
     return (
         <ShowcaseSection id="cards" title="Cards and trees" description="ItemCard lines follow the props you pass. GroupTree nests groups at any depth; its items are ListRow or ItemCard.">
             <Box className="vsui-grid vsui-grid-cards">
@@ -83,6 +84,32 @@ export function CardsTreeSection(): React.ReactElement {
                     </Stack>
                 </ShowcaseGroup>
             </Box>
+
+            <ShowcaseGroup title="OptionCard (selectable mode / format)">
+                <Box role="radiogroup" aria-label="Export format" className="vsui-grid vsui-grid-cards">
+                    <OptionCard
+                        icon="print"
+                        title="PDF report"
+                        description="Formatted print sheet with map extent and sign-off table."
+                        selected={exportMode === "pdf"}
+                        onClick={() => setExportMode("pdf")}
+                    />
+                    <OptionCard
+                        icon="download"
+                        title="CSV spreadsheet"
+                        description="Flat tabular export for Excel and TeamBinder import."
+                        selected={exportMode === "csv"}
+                        onClick={() => setExportMode("csv")}
+                    />
+                    <OptionCard
+                        icon="map"
+                        title="GeoJSON"
+                        description="Spatial polygons with lot attributes in WGS84."
+                        selected={exportMode === "geojson"}
+                        onClick={() => setExportMode("geojson")}
+                    />
+                </Box>
+            </ShowcaseGroup>
 
             <ShowcaseGroup title="StatCard · StatGrid">
                 <StatGrid>

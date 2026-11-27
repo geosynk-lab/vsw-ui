@@ -8,7 +8,7 @@ function status(host: string, base: string) {
     return {
         solid,
         onSolid: `var(--alert${host}Foreground, #ffffff)`,
-        solidHover: `var(--alert${host}BackgroundHover, #ffffff)`,
+        solidHover: `var(--alert${host}BackgroundHover, var(--primaryBackground, #ffffff))`,
         onSolidHover: `var(--alert${host}ForegroundHover, ${base})`,
         border: `var(--alert${host}Border, ${base})`,
         text: `var(--alert${host}BorderHover, ${base})`,
@@ -88,8 +88,8 @@ export const COLOR = {
      */
     status: {
         error: status("Red", "#b22222"),
-        warning: status("Amber", "#bf5300"),
-        success: status("Green", "#008040"),
+        warning: status("Amber", "#9e4300"),
+        success: status("Green", "#006e36"),
         info: status("Gray", "#2c2c2c"),
     },
 } as const;

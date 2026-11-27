@@ -36,7 +36,7 @@ export function PanelBanner({ title, subtitle, icon, onBack, backLabel = "Back",
             {onBack && <IconButton icon="previous" label={backLabel} onClick={onBack} variant="ghost" className="vsui-on-brand" />}
             {icon && !iconEnd && <PanelIcon icon={icon} />}
             <Stack flex={1} minWidth={0}>
-                <Typography variant="h6" component="h1" noWrap className="vsui-banner-title">
+                <Typography variant="h6" component="h2" noWrap className="vsui-banner-title">
                     {title}
                 </Typography>
                 {subtitle && (

@@ -1,4 +1,4 @@
-import { FOCUS, HOVER, focusRing } from "../../theme/states";
+import { CONTROL_HOVER, DISABLED_OPACITY, FOCUS, HOVER, focusRing } from "../../theme/states";
 import { COLOR, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX } from "../../tokens";
 
 const tint = (c: string, pct: number): string => `color-mix(in srgb, ${c} ${pct}%, ${COLOR.surface.primary})`;
@@ -22,7 +22,7 @@ export const tagThemeOverrides = {
                 "& .MuiChip-icon": { marginLeft: SPACE_PX.xs, marginRight: `-${SPACE_PX.xs}`, color: "inherit" },
                 "& .MuiChip-deleteIcon": { fontSize: 16, marginRight: SPACE_PX.xs, color: COLOR.text.secondary, "&:hover": { color: COLOR.text.primary } },
                 "&.MuiChip-clickable": {
-                    [HOVER]: { backgroundColor: tint(COLOR.text.primary, 10) },
+                    [HOVER]: { backgroundColor: CONTROL_HOVER },
                     [FOCUS]: focusRing,
                 },
                 "&.vsui-chip-selected": {
@@ -31,7 +31,7 @@ export const tagThemeOverrides = {
                     borderColor: COLOR.emphasizedButton.border,
                     "&.MuiChip-clickable:hover, &.MuiChip-clickable.vsui-force-hover": { backgroundColor: COLOR.emphasizedButton.bgHover },
                 },
-                "&.Mui-disabled": { opacity: 0.55 },
+                "&.Mui-disabled": { opacity: DISABLED_OPACITY },
             },
         },
     },
@@ -43,7 +43,7 @@ export const tagThemeOverrides = {
                 height: 16,
                 padding: "0 4px",
                 borderRadius: RADIUS_ROLE.chip,
-                fontSize: 11,
+                fontSize: FONT_SIZE.caption,
                 fontWeight: FONT_WEIGHT.bold,
                 backgroundColor: COLOR.text.primary,
                 color: COLOR.surface.primary,

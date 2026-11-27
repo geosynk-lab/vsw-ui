@@ -51,6 +51,11 @@ export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()):
             MuiDivider: {
                 styleOverrides: { root: { borderColor: COLOR.border.separator } },
             },
+            MuiInputBase: {
+                styleOverrides: {
+                    input: { colorScheme: isDark ? "dark" : "light" },
+                },
+            },
             ...componentThemeOverrides,
         },
     });

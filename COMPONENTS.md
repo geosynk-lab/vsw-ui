@@ -27,40 +27,58 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | An action with only an icon | `IconButton icon label` (label is required) | an icon in a `Button`, `<svg onClick>` |
 | An on/off icon (show layer, pin) | `IconButton selected` | colour change by hand |
 | Footer actions (dialog, form, panel) | `ButtonBar` (secondary … primary, danger in `start`) | a hand-made flex row |
+| Standard form / editor footer (Cancel, Exit, Print, Delete, Save) | `FormFooter` (`saving`, `canSave`, `status`) | custom `EditorFooter` / `ValidateFooter` |
 | More actions than fit | `MenuButton` (danger items last) | a row of 5 icon buttons |
 | Pick one of 2–4 short options (view, unit) | `ToggleGroup` | Tabs, radio buttons |
 | Pick one of 2–5 options, all visible, with words | `RadioGroup` | |
 | Pick one of a short fixed list | `Select` | |
-| Pick from a long list / type to filter / multi-select | `SearchableSelect` | `Autocomplete` from MUI |
+| Pick from a long list / type to filter / multi-select | `SearchableSelect` (`limitTags={1}` for compact `+N` counter) | `Autocomplete` from MUI |
 | Text input | `TextField` (label above, hint / error below) | floating MUI labels |
+| Number picker with − / + steppers & unit | `NumberField` (`min`, `max`, `step`, `unit`) | raw `<input type="number">` |
+| Date or date-time input | `DateField` (`withTime` or `DateTimeField`) | external date-picker libraries |
+| Date range picker (single dropdown or inline) | `DateRangeField` (`variant="dropdown" \| "inline"`, `presets`, `withTime`) | two loose date inputs |
+| File upload / attachment dropzone | `FileField` (`accept`, `multiple`, size + remove) | raw `<input type="file">` |
 | A search box | `SearchField` (clear, filter button, count, loading) | `TextField` + icon by hand |
+| Active filter chips + Clear all | `ActiveFilters` | hand-built chip rows |
 | A choice applied later (Save / Apply) | `Checkbox` | Switch |
 | A setting that applies at once | `Switch` | Checkbox |
 | A number / range within limits (opacity, chainage) | `Slider` | |
 | A filter pill, a picked value, an active filter | `Chip` (`selected`, `onRemove`) | `StatusBadge` |
 | A read-only status or count | `StatusBadge tone` | `Chip`, coloured text |
 | A message inside a form or panel | `InlineMessage tone` | MUI `Alert`, a red `Typography` |
+| A transient confirmation ("Saved", "Copied") | `Toast` (`tone`, optional `action`) | MUI `Snackbar` by hand |
+| Determinate progress / QA coverage | `ProgressBar` (`value`, `label`, `detail`, `tone`) | bare `LinearProgress` |
 | A panel or list is loading | `LoadingState` (skeleton for lists, spinner for panels, linear for refresh) | a bare `CircularProgress` |
+| Multi-source startup loading page (animated strip + checklist) | `LoadingScreen` (`steps`, `onRetry`) | custom `PavementLoading` / `DataLoadingCard` |
+| Blocking wait overlay for Save / PDF / Export (animated icon + optional progress/facts/cancel) | `BusyOverlay` (`icon="save" \| "print"`, `progress`, `facts`, `onCancel`) or `BusyLine` | custom `SavingOverlay` / `PrintProgressOverlay` |
+| Catching runtime errors in a panel | `ErrorBoundary` (renders `ErrorState` + Retry) | per-repo error boundaries |
 | Nothing to show / no results | `EmptyState` (`icon="search"` for no results) | "No data" text |
 | A panel could not load | `ErrorState onRetry` | an InlineMessage in place of content |
 | The top of a panel | `PanelHeader` (≤ 3 ghost IconButtons, `onBack` for drill-down) | a custom header |
 | Search + view controls under the header | `Toolbar` | |
 | A titled / collapsible group | `Section` (`defaultOpen` makes it collapsible) | `ButtonBase` + `Collapse` |
 | An item in a list | `ListRow` (title, meta, icon, badges, actions, selected) | `ButtonBase` rows, `ListItemButton` |
+| Read-only attribute pairs in a detail view | `KeyValueList` (`items`, `copyValue`, `dense`) | hand-built `Stack` pairs |
 | Views of the same item (Details / Tests / Files) | `Tabs` | ToggleGroup |
 | Tabular data in a panel | `DataTable` (sortable, numbers right) | MUI `Table` by hand |
 | A modal | `Dialog` (title, close, ButtonBar footer; sm / md / lg) | MUI `Dialog` by hand |
+| A delete / confirmation prompt | `ConfirmDialog` (`danger`, `confirmLabel`) | a full `Dialog` by hand |
+| Slide-over filter / sort / grouping sheet inside a panel | `DrawerPanel` (`open`, `onClose`, `footer`) | hand-positioned overlays |
+| Compact multi-step wizard bar (360px panels) | `Stepper` (`steps`, `activeStep`, `onStepClick`) | bulky MUI `Stepper` |
+| Map or chart legend (dot / swatch / line) | `Legend` (`items`, `direction`, click-to-toggle) | hand-built legend rows |
+| Radio-style selectable mode / format card | `OptionCard` (`title`, `description`, `icon`, `selected`) | hand-built selectable `Paper` |
 | The brand header of a widget or form | `PanelBanner` (icon left; with `onBack` the icon moves right; `subtitle`, `actions`) | a yellow `Paper` by hand |
 | A card in a list (lot, package, file, punch item) | `ItemCard` (title → +subtitle → +status / meta = 1, 2, 3 lines; `badges`, `actions`, `selected`, `highlight`, `density="compact"`) | `Card` + `CardActionArea` by hand |
 | A card that opens in place | `ItemCard` with `children` (click toggles) | `Collapse` by hand |
 | A KPI number | `StatCard` inside `StatGrid` | a big `Typography` |
 | Groups inside groups (packages → layers → lots) | `GroupTree` (`renderItem` returns ListRow or ItemCard) | a recursive list by hand |
 | Search text marked in results | `highlight` on ItemCard, or `HighlightText` | `<b>` by hand |
-| A data table with filters / columns / many rows | `DataGrid` from `@geosynk/vsw-ui/data-grid` (TanStack) | `useReactTable` by hand, MUI X DataGrid |
+| A data table with filters / columns / drag-reorder / settings / many rows | `DataGrid` from `@geosynk/vsw-ui/data-grid` (TanStack) | `useReactTable` by hand, MUI X DataGrid |
 | A small static table | `DataTable` | |
 | A chart | Nivo `Responsive*` with `theme={useNivoTheme()}` and `chartColors()` inside `ChartCard` (`@geosynk/vsw-ui/charts`) | a Nivo theme per repo, random colours |
 | Pass / fail colours in a chart | `CHART_STATUS` | series colours for status |
-| A colour input | `ColorField` (`alpha` for transparency) from `@geosynk/vsw-ui/color` | `react-colorful` or `<input type="color">` by hand |
+| A colour input (with alpha) | `ColorField` (`alpha` default true) from `@geosynk/vsw-ui/color` | `react-colorful` or `<input type="color">` by hand |
+| An inline GIS annotation swatch bar | `ColorSwatchBar` (`variant="circle" \| "square"`, `+` alpha picker) from `@geosynk/vsw-ui/color` | hand-built swatch strips |
 | A list panel | `SidebarPanel` template | |
 | One item's details | `DetailPanel` template | |
 
@@ -88,3 +106,21 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 - Buttons say what happens: "Save", "Export CSV", "Delete lot" — not "OK", "Submit", "Yes".
 - Empty states say what is empty and what to do: "No lots yet" + one action.
 - Errors say what failed, plainly, without codes or stack traces, and offer Retry when it can help.
+
+## Data formatting & truncation
+
+- **Numbers & units**: right-align numeric columns in tables, use tabular numerals (`font-variant-numeric: tabular-nums`), put a space before units (`25 m`, `1,420 m²`, except `%` → `95%`), and use an en-dash for ranges (`CH 1450–1600`).
+- **Missing / null values**: render `—` (em-dash), never `"null"`, `"N/A"`, `"undefined"`, or blank space.
+- **Truncation vs wrapping**: truncate single-line titles, codes, and headers with `noWrap` + `minWidth={0}` on the flex parent; let form labels, helper text, descriptions, and error messages wrap naturally.
+
+## Forms & validation
+
+- Validate on blur or submit — not aggressively on the first keystroke — and clear a field error as soon as the user fixes it.
+- Show field-level errors on the input (`error="..."`) and server/network failures in an `InlineMessage` at the top of the form.
+- Prevent double-submits with `FormFooter` `saving` (plus `BusyOverlay` for slow saves/prints).
+
+## Elevation, stacking & motion
+
+- **Border OR shadow, never both**: flat surfaces inside a panel use a `1px` border (`COLOR.border.primary`) with no drop shadow; only floating surfaces (`Dialog`, `ConfirmDialog`, `Menu`, `Popover`, `Toast`) use `SHADOW.overlay`.
+- **Stacking (`Z_INDEX`)**: use `Z_INDEX` (`focus: 1`, `sticky: 5`, `overlay: 10`, `drawer: 12`, `topbar: 20`) — never invent `zIndex: 9999` that covers MUI portals or VertiGIS host chrome.
+- **Motion (`MOTION`)**: use `MOTION.fast` (`120ms`) / `MOTION.normal` (`180ms`) with `MOTION.ease`; always respect `prefers-reduced-motion: reduce`.

@@ -29,6 +29,8 @@ export interface MultiSearchableSelectProps extends BaseProps {
     multiple: true;
     value: string[];
     onChange: (value: string[]) => void;
+    /** Max visible chips before collapsing the rest into a "+N" counter chip (e.g. 1). */
+    limitTags?: number;
 }
 
 export type SearchableSelectProps = SingleSearchableSelectProps | MultiSearchableSelectProps;
@@ -57,7 +59,7 @@ export function SearchableSelect(props: SearchableSelectProps): React.ReactEleme
     };
 
     const control = isMulti(props) ? (
-        <MultiAutocomplete common={common} value={props.value} onChange={props.onChange} byValue={byValue} />
+        <MultiAutocomplete common={common} value={props.value} onChange={props.onChange} byValue={byValue} limitTags={props.limitTags} />
     ) : (
         <SingleAutocomplete common={common} props={props} byValue={byValue} />
     );
@@ -91,19 +93,44 @@ interface MultiProps {
     value: string[];
     onChange: (value: string[]) => void;
     byValue: (v: string) => SelectOption | undefined;
+    limitTags?: number;
 }
 
-function MultiAutocomplete({ common, value, onChange, byValue }: MultiProps): React.ReactElement {
+function MultiAutocomplete({ common, value, onChange, byValue, limitTags }: MultiProps): React.ReactElement {
+    const compact = limitTags !== undefined;
     return (
         <Autocomplete
             {...common}
+            className={[common.className, compact && "vsui-compact-multi"].filter(Boolean).join(" ")}
             multiple
             disableCloseOnSelect
             value={value.map(byValue).filter((o): o is SelectOption => Boolean(o))}
             onChange={(_e, next) => onChange(next.map(o => o.value))}
-            renderValue={(selected, getItemProps) =>
-                selected.map((o, index) => <Chip {...getItemProps({ index })} key={o.value} size="small" label={o.label} className="vsui-chip" />)
-            }
+            renderValue={(selected, getItemProps) => {
+                const visible = compact && selected.length > limitTags ? selected.slice(0, limitTags) : selected;
+                const extra = selected.length - visible.length;
+                return (
+                    <>
+                        {visible.map((o, index) => (
+                            <Chip
+                                {...getItemProps({ index })}
+                                key={o.value}
+                                size="small"
+                                label={o.label}
+                                className={compact ? "vsui-chip vsui-chip-trunc" : "vsui-chip"}
+                            />
+                        ))}
+                        {extra > 0 && (
+                            <Chip
+                                size="small"
+                                label={`+${extra}`}
+                                title={selected.slice(visible.length).map(o => o.label).join(", ")}
+                                className="vsui-chip vsui-chip-selected vsui-chip-count"
+                            />
+                        )}
+                    </>
+                );
+            }}
         />
     );
 }

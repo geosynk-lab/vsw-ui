@@ -1,9 +1,9 @@
-import { Box, Stack, Typography } from "@mui/material";
+import { Box, Stack } from "@mui/material";
 import * as React from "react";
 
-import { Button, ButtonBar, IconButton, SPACE, ToggleGroup } from "../../lib";
+import { Button, ButtonBar, FormFooter, IconButton, SPACE, ToggleGroup } from "../../lib";
 import type { ButtonVariant, IconButtonVariant } from "../../lib";
-import { ShowcaseGroup, ShowcaseSection } from "../parts/ShowcaseSection";
+import { ShowcaseGroup, ShowcaseNote as Note, ShowcaseSection } from "../parts/ShowcaseSection";
 import { STATES, StateMatrix, stateProps } from "../parts/StateMatrix";
 import type { ShowState } from "../parts/StateMatrix";
 
@@ -12,18 +12,11 @@ const BUTTON_STATES: readonly ShowState[] = [...STATES, "loading"];
 const ICON_VARIANTS: readonly IconButtonVariant[] = ["ghost", "outlined", "primary", "danger"];
 const ICON_STATES: readonly ShowState[] = [...STATES, "selected"];
 
-function Note({ children }: { children: React.ReactNode }): React.ReactElement {
-    return (
-        <Typography variant="caption" className="vsui-muted">
-            {children}
-        </Typography>
-    );
-}
-
 export function ButtonsSection(): React.ReactElement {
     const [view, setView] = React.useState<"list" | "map" | "table">("list");
     const [unit, setUnit] = React.useState<"m" | "km">("m");
     const [period, setPeriod] = React.useState<"day" | "week" | "month">("week");
+    const [saving, setSaving] = React.useState(false);
 
     return (
         <ShowcaseSection
@@ -128,6 +121,15 @@ export function ButtonsSection(): React.ReactElement {
                     </ButtonBar>
                 </Stack>
                 <Note>Right aligned: secondary, then the one primary last. A destructive or reset action sits apart on the left.</Note>
+            </ShowcaseGroup>
+
+            <ShowcaseGroup title="FormFooter (standard form / editor actions)">
+                <Stack spacing={SPACE.md} className="vsui-narrow-wide vsui-frame">
+                    <FormFooter status="Unsaved changes" onCancel={() => undefined} onSave={() => setSaving(s => !s)} saving={saving} />
+                    <FormFooter onExit={() => undefined} onPrint={() => undefined} onSave={() => undefined} saveLabel="Apply" />
+                    <FormFooter onDelete={() => undefined} onCancel={() => undefined} onSave={() => undefined} canSave={false} />
+                </Stack>
+                <Note>Standardizes Cancel, Exit, Print, Delete, and Save (with loading &amp; dirty state) across every editor and form panel.</Note>
             </ShowcaseGroup>
 
             <ShowcaseGroup title="ToggleGroup (segmented)">

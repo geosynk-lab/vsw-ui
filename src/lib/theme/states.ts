@@ -27,3 +27,7 @@ export const focusRingInset = {
 
 /** Disabled controls also fade, so the state reads even where the host's disabled colours are close to normal. */
 export const DISABLED_OPACITY = 0.55;
+
+/** Shared hover tints so interactive rows/cards and controls feel identical in Light and Dark themes. */
+export const SURFACE_HOVER = `color-mix(in srgb, ${COLOR.text.primary} 6%, transparent)`;
+export const CONTROL_HOVER = `color-mix(in srgb, ${COLOR.text.primary} 8%, transparent)`;

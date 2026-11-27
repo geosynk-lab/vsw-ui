@@ -1,3 +1,4 @@
+import { reducedMotionRules } from "../tokens";
 import { buttonThemeOverrides } from "./Button/Button.theme";
 import { iconButtonThemeOverrides } from "./IconButton/IconButton.theme";
 import { toggleGroupThemeOverrides } from "./ToggleGroup/ToggleGroup.theme";
@@ -18,6 +19,7 @@ export const globalClassRules = {
     ...cardClassRules,
     ...treeClassRules,
     ...searchClassRules,
+    ...reducedMotionRules,
 };
 
 /** Every component's theme rules, merged into createVsuiTheme. Add each new component's rules here. */

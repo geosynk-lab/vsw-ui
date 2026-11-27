@@ -4,15 +4,15 @@
  * Host reference: body text 14px, small text 12px.
  */
 export const FONT_SIZE = {
-    h5: "24px",
-    h6: "20px",
-    subtitle1: "16px",
-    subtitle2: "14px",
-    body1: "16px",
-    body2: "14px", // host body text
+    h5: "20px",
+    h6: "16px",
+    subtitle1: "14px",
+    subtitle2: "13px",
+    body1: "14px",
+    body2: "13px", // compact host body text
     caption: "12px", // host small text
     overline: "12px",
-    button: "14px",
+    button: "13px",
 } as const;
 
 export const FONT_WEIGHT = {

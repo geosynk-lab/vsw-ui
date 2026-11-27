@@ -1,0 +1,193 @@
+import { Box, CircularProgress, Divider, Paper, Stack, Typography } from "@mui/material";
+import type * as React from "react";
+
+import { Icon } from "../../icons";
+import { SPACE } from "../../tokens";
+import { Button } from "../Button";
+
+export type LoadingStepStatus = "waiting" | "loading" | "received" | "error";
+
+export interface LoadingScreenStep {
+    id: string;
+    label: string;
+    status: LoadingStepStatus;
+}
+
+export interface LoadingScreenProps {
+    steps: readonly LoadingScreenStep[];
+    /** Override heading; defaults to automatic loading / done / failed copy. */
+    title?: string;
+    subtitle?: string;
+    /** Optional labels above the animated progress strip. */
+    stripStartLabel?: string;
+    stripEndLabel?: string;
+    stripCaption?: string;
+    /** Shows a Retry button when any step has status "error" and none are loading. */
+    onRetry?: () => void;
+    retryLabel?: string;
+    className?: string;
+}
+
+const SEGMENTS = 28;
+
+const STEP_TEXT: Record<LoadingStepStatus, string> = {
+    waiting: "Waiting…",
+    loading: "Loading…",
+    received: "Received",
+    error: "Failed",
+};
+
+function StepGlyph({ status }: { status: LoadingStepStatus }): React.ReactElement {
+    if (status === "received") {
+        return (
+            <span className="vsui-ls-glyph vsui-ls-glyph-ok" aria-label="Received">
+                <Icon name="check" size="sm" />
+            </span>
+        );
+    }
+    if (status === "error") {
+        return (
+            <span className="vsui-ls-glyph vsui-ls-glyph-err" aria-label="Failed">
+                <Icon name="error" size="sm" />
+            </span>
+        );
+    }
+    if (status === "loading") {
+        return (
+            <span className="vsui-ls-glyph vsui-ls-glyph-spin" aria-label="Loading">
+                <CircularProgress size={16} />
+            </span>
+        );
+    }
+    return <span className="vsui-ls-glyph vsui-ls-glyph-wait" aria-label="Waiting" />;
+}
+
+/**
+ * Standardized animated startup / data-source loading screen (ported from Pavement / ITP / Design / Annotator).
+ * Displays a hero percentage, animated segmented strip, and per-source status checklist with Retry on failure.
+ */
+export function LoadingScreen({
+    steps,
+    title,
+    subtitle,
+    stripStartLabel = "Start",
+    stripEndLabel = "Ready",
+    stripCaption,
+    onRetry,
+    retryLabel = "Retry",
+    className,
+}: LoadingScreenProps): React.ReactElement {
+    const received = steps.filter(s => s.status === "received").length;
+    const anyLoading = steps.some(s => s.status === "loading");
+    const failed = steps.some(s => s.status === "error") && !anyLoading;
+    const done = steps.length > 0 && received === steps.length;
+    const pct = steps.length ? Math.round((received / steps.length) * 100) : 0;
+    const filledSegments = Math.round((pct / 100) * SEGMENTS);
+
+    const heading = title ?? (failed ? "Failed to load" : done ? "All data received" : "Loading data sources…");
+    const sub =
+        subtitle ??
+        (failed
+            ? "One or more data sources did not answer. Retry to reconnect."
+            : done
+              ? "Opening your workspace…"
+              : "Connecting to layers and project services…");
+
+    return (
+        <Paper
+            variant="outlined"
+            role="status"
+            aria-live="polite"
+            aria-label={failed ? `${heading}. ${sub}` : `${heading} ${pct}%`}
+            className={["vsui-loading-screen", className].filter(Boolean).join(" ")}
+        >
+            <Stack spacing={SPACE.lg} padding={SPACE.lg}>
+                <Stack direction="row" spacing={SPACE.md} alignItems="flex-start" justifyContent="space-between">
+                    <Stack spacing={SPACE.xs} flex={1} minWidth={0} alignItems="flex-start">
+                        <Typography variant="h6" component="h2">
+                            {heading}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary">
+                            {sub}
+                        </Typography>
+                        {failed && onRetry && (
+                            <Box paddingTop={SPACE.xs}>
+                                <Button icon="refresh" size="sm" onClick={onRetry}>
+                                    {retryLabel}
+                                </Button>
+                            </Box>
+                        )}
+                    </Stack>
+                    <Stack direction="row" alignItems="baseline" className={["vsui-ls-figure", failed && "vsui-ls-figure-err"].filter(Boolean).join(" ")}>
+                        <Typography variant="h5" component="span" className="vsui-ls-num">
+                            {failed ? `${received}` : `${pct}`}
+                        </Typography>
+                        <Typography variant="caption" component="span" color="text.secondary">
+                            {failed ? `/${steps.length}` : "%"}
+                        </Typography>
+                    </Stack>
+                </Stack>
+
+                <Stack spacing={SPACE.xs}>
+                    <Stack direction="row" justifyContent="space-between" alignItems="center">
+                        <Typography variant="caption" color="text.secondary">
+                            {stripStartLabel}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary" className="vsui-ls-caption">
+                            {stripCaption ?? (failed ? "Indexing stopped" : `${received} of ${steps.length} sources received`)}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                            {stripEndLabel}
+                        </Typography>
+                    </Stack>
+                    <Box
+                        role="progressbar"
+                        aria-label={heading}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={pct}
+                        className="vsui-ls-strip"
+                    >
+                        {Array.from({ length: SEGMENTS }, (_v, i) => {
+                            const segState =
+                                i < filledSegments
+                                    ? failed && i === filledSegments - 1
+                                        ? "error"
+                                        : "done"
+                                    : i === filledSegments && !done && !failed
+                                      ? "next"
+                                      : "idle";
+                            return <span key={i} className={`vsui-ls-seg vsui-ls-seg-${segState}`} />;
+                        })}
+                        {!done && !failed && <span className="vsui-ls-sweep" aria-hidden="true" />}
+                    </Box>
+                </Stack>
+
+                <Divider />
+
+                <Stack spacing={SPACE.sm}>
+                    {steps.map(step => (
+                        <Stack key={step.id} direction="row" spacing={SPACE.sm} alignItems="center">
+                            <StepGlyph status={step.status} />
+                            <Typography
+                                variant="body2"
+                                flex={1}
+                                minWidth={0}
+                                noWrap
+                                color={step.status === "waiting" ? "text.secondary" : undefined}
+                            >
+                                {step.label}
+                            </Typography>
+                            <Typography
+                                variant="caption"
+                                className={`vsui-ls-state vsui-ls-state-${step.status}`}
+                            >
+                                {STEP_TEXT[step.status]}
+                            </Typography>
+                        </Stack>
+                    ))}
+                </Stack>
+            </Stack>
+        </Paper>
+    );
+}

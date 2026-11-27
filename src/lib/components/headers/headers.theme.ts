@@ -15,7 +15,7 @@ export const headerClassRules = {
         "&.vsui-banner-tall": { height: 64, minHeight: 64 },
         "& .vsui-banner-title": { fontWeight: FONT_WEIGHT.semibold, lineHeight: 1.2 },
         "& .vsui-banner-subtitle": { opacity: 0.8 },
-        "& .vsui-on-brand, & .vsui-on-brand-group .vsui-icon-btn": {
+        "& .vsui-icon-btn.vsui-on-brand, & .vsui-on-brand-group .vsui-icon-btn": {
             color: COLOR.brand.bannerText,
             "&:hover, &.vsui-force-hover": { backgroundColor: onBrandHover },
         },

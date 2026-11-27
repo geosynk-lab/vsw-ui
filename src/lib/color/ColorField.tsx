@@ -29,12 +29,20 @@ function saveRecent(list: string[]): void {
     }
 }
 
+function alphaPercent(hex: string): number {
+    if (hex.length === 9) {
+        const a = parseInt(hex.slice(7, 9), 16);
+        if (!Number.isNaN(a)) return Math.round((a / 255) * 100);
+    }
+    return 100;
+}
+
 export interface ColorFieldProps {
     label?: string;
-    /** #rrggbb, or #rrggbbaa when `alpha` is on. */
+    /** #rrggbb, or #rrggbbaa when `alpha` is on (default true). */
     value: string;
     onChange: (value: string) => void;
-    /** Adds a transparency slider and #rrggbbaa values. */
+    /** Adds a transparency slider and #rrggbbaa values. Default true. */
     alpha?: boolean;
     presets?: string[];
     /** Remembers the last colours picked (this browser only). Default true. */
@@ -45,8 +53,8 @@ export interface ColorFieldProps {
     className?: string;
 }
 
-/** The one colour input: swatch + hex field; the swatch opens presets, a picker and recent colours. */
-export function ColorField({ label, value, onChange, alpha, presets = DEFAULT_COLOR_PRESETS, recent = true, helperText, error, disabled, className }: ColorFieldProps): React.ReactElement {
+/** The one colour input: swatch + hex field; the swatch opens presets, a picker with alpha, and recent colours. */
+export function ColorField({ label, value, onChange, alpha = true, presets = DEFAULT_COLOR_PRESETS, recent = true, helperText, error, disabled, className }: ColorFieldProps): React.ReactElement {
     const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
     const [recents, setRecents] = React.useState<string[]>(() => (recent ? loadRecent() : []));
     const id = React.useId();
@@ -76,6 +84,11 @@ export function ColorField({ label, value, onChange, alpha, presets = DEFAULT_CO
                     <span style={{ "--vsui-color": value } as React.CSSProperties} />
                 </ButtonBase>
                 <HexColorInput id={id} prefixed alpha={alpha} color={value} onChange={onChange} onBlur={() => remember(value)} disabled={disabled} className="vsui-color-input" />
+                {alpha && (
+                    <Typography variant="caption" color="text.secondary" className="vsui-color-pct">
+                        {alphaPercent(value)}%
+                    </Typography>
+                )}
             </Stack>
             <Popover open={Boolean(anchor)} anchorEl={anchor} onClose={close} anchorOrigin={{ vertical: "bottom", horizontal: "left" }}>
                 <Stack spacing={SPACE.md} padding={SPACE.md} width={232} className="vsui-color-popover">

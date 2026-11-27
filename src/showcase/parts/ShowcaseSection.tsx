@@ -1,6 +1,7 @@
 import { Stack, Typography } from "@mui/material";
 import type * as React from "react";
 
+import { ShowcaseErrorBoundary } from "./ShowcaseErrorBoundary";
 import { SPACE } from "../../lib";
 
 export interface ShowcaseSectionProps {
@@ -10,22 +11,24 @@ export interface ShowcaseSectionProps {
     children: React.ReactNode;
 }
 
-/** A titled block of the showcase. */
+/** A titled block of the showcase. Each section has its own ErrorBoundary. */
 export function ShowcaseSection({ id, title, description, children }: ShowcaseSectionProps): React.ReactElement {
     return (
-        <Stack component="section" id={id} spacing={SPACE.md} className="vsui-showcase-section">
-            <Stack spacing={SPACE.xs}>
-                <Typography variant="h6" component="h2">
-                    {title}
-                </Typography>
-                {description && (
-                    <Typography variant="body2" className="vsui-muted">
-                        {description}
+        <ShowcaseErrorBoundary>
+            <Stack component="section" id={id} spacing={SPACE.md} className="vsui-showcase-section">
+                <Stack spacing={SPACE.xs}>
+                    <Typography variant="h6" component="h2">
+                        {title}
                     </Typography>
-                )}
+                    {description && (
+                        <Typography variant="body2" className="vsui-muted">
+                            {description}
+                        </Typography>
+                    )}
+                </Stack>
+                {children}
             </Stack>
-            {children}
-        </Stack>
+        </ShowcaseErrorBoundary>
     );
 }
 
@@ -38,5 +41,14 @@ export function ShowcaseGroup({ title, children }: { title: string; children: Re
             </Typography>
             {children}
         </Stack>
+    );
+}
+
+/** Shared muted caption helper for usage notes inside showcase groups. */
+export function ShowcaseNote({ children }: { children: React.ReactNode }): React.ReactElement {
+    return (
+        <Typography variant="caption" className="vsui-muted">
+            {children}
+        </Typography>
     );
 }

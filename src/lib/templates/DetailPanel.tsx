@@ -1,9 +1,12 @@
 import { Stack } from "@mui/material";
 import type * as React from "react";
 
+import { EmptyState, ErrorState, LoadingState } from "../components/feedback";
+import type { EmptyStateProps, ErrorStateProps } from "../components/feedback";
 import { PanelHeader, Tabs } from "../components/structure";
 import type { TabItem } from "../components/structure";
 import { SPACE } from "../tokens";
+import type { PanelState } from "./SidebarPanel";
 
 export interface DetailPanelProps<T extends string> {
     title: string;
@@ -15,6 +18,11 @@ export interface DetailPanelProps<T extends string> {
     tabs?: TabItem<NoInfer<T>>[];
     tab?: T;
     onTabChange?: (value: NoInfer<T>) => void;
+    /** Which view the body shows. `ready` shows children. */
+    state?: PanelState;
+    loadingLabel?: string;
+    empty?: EmptyStateProps;
+    error?: ErrorStateProps;
     footer?: React.ReactNode;
     /** Usually a stack of Section. */
     children: React.ReactNode;
@@ -22,7 +30,34 @@ export interface DetailPanelProps<T extends string> {
 }
 
 /** One item's details after drilling in from a list: back, title, badges, optional tabs, sections. */
-export function DetailPanel<T extends string>({ title, subtitle, onBack, actions, badges, tabs, tab, onTabChange, footer, children, className }: DetailPanelProps<T>): React.ReactElement {
+export function DetailPanel<T extends string>({
+    title,
+    subtitle,
+    onBack,
+    actions,
+    badges,
+    tabs,
+    tab,
+    onTabChange,
+    state = "ready",
+    loadingLabel,
+    empty = { title: "Nothing here yet" },
+    error = {},
+    footer,
+    children,
+    className,
+}: DetailPanelProps<T>): React.ReactElement {
+    const body =
+        state === "loading" ? (
+            <LoadingState variant="spinner" label={loadingLabel} />
+        ) : state === "empty" ? (
+            <EmptyState {...empty} />
+        ) : state === "error" ? (
+            <ErrorState {...error} />
+        ) : (
+            children
+        );
+
     return (
         <Stack height="100%" minHeight={0} className={["vsui-detail-panel", className].filter(Boolean).join(" ")}>
             <PanelHeader title={title} subtitle={subtitle} onBack={onBack} actions={actions} />
@@ -37,7 +72,7 @@ export function DetailPanel<T extends string>({ title, subtitle, onBack, actions
                 </Stack>
             )}
             <Stack flex={1} minHeight={0} overflow="auto" padding={SPACE.lg} spacing={SPACE.lg} className="vsui-panel-body">
-                {children}
+                {body}
             </Stack>
             {footer && (
                 <Stack paddingX={SPACE.lg} paddingY={SPACE.md} className="vsui-panel-footer">

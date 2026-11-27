@@ -1,7 +1,5 @@
-import { DISABLED, DISABLED_OPACITY, FOCUS, HOVER, focusRing } from "../../theme/states";
-import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX } from "../../tokens";
-
-const ghostHover = `color-mix(in srgb, ${COLOR.text.primary} 8%, transparent)`;
+import { CONTROL_HOVER, DISABLED, DISABLED_OPACITY, FOCUS, HOVER, focusRing } from "../../theme/states";
+import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX, Z_INDEX } from "../../tokens";
 
 export const toggleGroupThemeOverrides = {
     MuiToggleButtonGroup: {
@@ -25,13 +23,13 @@ export const toggleGroupThemeOverrides = {
                 "&.vsui-size-sm": { height: CONTROL_HEIGHT.sm, padding: `0 ${SPACE_PX.sm}` },
                 "&.vsui-icon-only.vsui-size-md": { width: CONTROL_HEIGHT.md, padding: 0 },
                 "&.vsui-icon-only.vsui-size-sm": { width: CONTROL_HEIGHT.sm, padding: 0 },
-                [HOVER]: { backgroundColor: ghostHover },
+                [HOVER]: { backgroundColor: CONTROL_HOVER },
                 "&.Mui-selected, &.Mui-selected:hover, &.Mui-selected.vsui-force-hover": {
                     backgroundColor: COLOR.emphasizedButton.bg,
                     color: COLOR.emphasizedButton.fg,
                 },
                 [DISABLED]: { color: COLOR.button.fgDisabled, borderColor: COLOR.button.borderDisabled, opacity: DISABLED_OPACITY },
-                [FOCUS]: { ...focusRing, zIndex: 1 },
+                [FOCUS]: { ...focusRing, zIndex: Z_INDEX.focus },
             },
         },
     },

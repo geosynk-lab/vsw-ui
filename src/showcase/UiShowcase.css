@@ -1,22 +1,140 @@
 /* Showcase-only drawing. Values come from tokens passed in as custom properties (see parts/cssVars.ts). */
 .vsui-showcase {
     height: 100%;
+    width: 100%;
     overflow: auto;
     box-sizing: border-box;
-    padding: var(--vsui-pad, 24px);
     background: var(--primaryBackground, #ffffff);
     color: var(--primaryForeground, #212121);
 }
+
+/* Simulated VertiGIS host dark theme when toggled in the showcase (also synced to .vsw-app / body for portals). */
+.vsui-showcase[data-vsui-theme="dark"],
+.vsw-app[data-vsui-theme="dark"],
+body[data-vsui-theme="dark"] {
+    color-scheme: dark;
+    --primaryBackground: var(--vsui-dark-bg, #1b1e23);
+    --secondaryBackground: var(--vsui-dark-bg-2, #252932);
+    --primaryBackgroundDisabled: var(--vsui-dark-bg-dis, #22262e);
+    --primaryForeground: var(--vsui-dark-fg, #f0f2f5);
+    --secondaryForeground: var(--vsui-dark-fg-2, #a8b0bc);
+    --disabledForeground: var(--vsui-dark-fg-dis, #737b87);
+    --primaryBorder: var(--vsui-dark-b1, #383e4a);
+    --secondaryBorder: var(--vsui-dark-b2, #2d323d);
+    --inputBorder: var(--vsui-dark-in-b, #6b7380);
+    --inputBorderDisabled: var(--vsui-dark-in-bd, #484f5c);
+    --primaryAccent: var(--vsui-dark-acc, #4da6ff);
+    --primaryAccentHover: var(--vsui-dark-acc-h, #75bbff);
+    --itemHoverBackground: rgba(255, 255, 255, 0.06);
+    --itemSelectedBackground: rgba(77, 166, 255, 0.18);
+    --buttonBackground: var(--vsui-dark-btn-bg, #252932);
+    --buttonBackgroundHover: var(--vsui-dark-btn-bgh, #ffc709);
+    --buttonBackgroundDisabled: var(--vsui-dark-btn-bgd, #22262e);
+    --buttonBorder: var(--vsui-dark-btn-b, #8b94a3);
+    --buttonBorderHover: var(--vsui-dark-btn-bh, #ffc709);
+    --buttonBorderDisabled: var(--vsui-dark-btn-bd, #484f5c);
+    --buttonForeground: var(--vsui-dark-btn-fg, #f0f2f5);
+    --buttonForegroundHover: var(--vsui-dark-btn-fgh, #000000);
+    --buttonForegroundDisabled: var(--vsui-dark-btn-fgd, #737b87);
+    --emphasizedButtonBackground: var(--vsui-dark-eb-bg, #ffc709);
+    --emphasizedButtonBackgroundHover: var(--vsui-dark-eb-bgh, #ff991f);
+    --emphasizedButtonBackgroundDisabled: var(--vsui-dark-eb-bgd, #484f5c);
+    --emphasizedButtonBorder: var(--vsui-dark-eb-b, #ffc709);
+    --emphasizedButtonBorderHover: var(--vsui-dark-eb-bh, #ff991f);
+    --emphasizedButtonBorderDisabled: var(--vsui-dark-eb-bd, #484f5c);
+    --emphasizedButtonForeground: var(--vsui-dark-eb-fg, #000000);
+    --emphasizedButtonForegroundHover: var(--vsui-dark-eb-fgh, #000000);
+    --emphasizedButtonForegroundDisabled: var(--vsui-dark-eb-fgd, #a8b0bc);
+    --alertRedBackground: var(--vsui-dark-err-bg, #c93b3b);
+    --alertRedForegroundHover: var(--vsui-dark-err-fg, #ff8585);
+    --alertRedBorderHover: var(--vsui-dark-err-fg, #ff8585);
+    --alertAmberBackground: var(--vsui-dark-warn-bg, #c46200);
+    --alertAmberBorderHover: var(--vsui-dark-warn-fg, #ffb454);
+    --alertGreenBackground: var(--vsui-dark-ok-bg, #1f8a4c);
+    --alertGreenBorderHover: var(--vsui-dark-ok-fg, #6ee09c);
+    --alertGrayBackground: var(--vsui-dark-info-bg, #5c6470);
+    --alertGrayBorderHover: var(--vsui-dark-info-fg, #cfd5de);
+}
+
+.vsui-showcase-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--primaryBackground, #ffffff);
+    border-bottom: 1px solid var(--primaryBorder, #e0e0e0);
+    padding: 8px var(--vsui-pad, 16px);
+}
+
+.vsui-showcase-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 4px 0 2px;
+    scrollbar-width: thin;
+}
+
+.vsui-showcase-nav-link {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: var(--borderRadius, 4px);
+    color: var(--secondaryForeground, #666666);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.vsui-showcase-nav-link:hover {
+    background: var(--itemHoverBackground, rgba(0, 0, 0, 0.04));
+    color: var(--primaryForeground, #212121);
+}
+
+.vsui-showcase-nav-link[aria-current="true"] {
+    background: var(--emphasizedButtonBackground, #ffc709);
+    color: var(--emphasizedButtonForeground, #000000);
+}
+
+.vsui-showcase-content {
+    padding: var(--vsui-pad, 24px);
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.vsui-showcase-section {
+    min-width: 0;
+    max-width: 100%;
+    scroll-margin-top: 96px;
+}
+
+.vsui-showcase-section > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
 .vsui-showcase-section + .vsui-showcase-section {
     border-top: 1px solid var(--primaryBorder, #e0e0e0);
     padding-top: 24px;
 }
 .vsui-muted { color: var(--secondaryForeground, #666666); }
 .vsui-label { min-width: 88px; }
-.vsui-grid { display: grid; gap: 12px; }
-.vsui-grid-swatch { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-.vsui-grid-icon { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
-.vsui-icon-cell { padding: 8px; border: 1px solid var(--secondaryBorder, #eeeeee); border-radius: var(--borderRadius, 4px); }
+.vsui-grid { display: grid; gap: 12px; min-width: 0; max-width: 100%; }
+.vsui-grid-swatch { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.vsui-grid-icon { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+.vsui-icon-cell {
+    padding: 8px;
+    border: 1px solid var(--secondaryBorder, #eeeeee);
+    border-radius: var(--borderRadius, 4px);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    text-align: center;
+}
+.vsui-icon-cell:hover {
+    border-color: var(--primaryBorder, #e0e0e0);
+    background: var(--itemHoverBackground, rgba(0, 0, 0, 0.04));
+}
 .vsui-swatch {
     flex: none; width: 32px; height: 32px;
     background: var(--swatch);
@@ -35,31 +153,97 @@
     border-radius: var(--borderRadius, 4px);
 }
 .vsui-elevation { padding: 16px 24px; box-shadow: var(--shadow); }
+.vsui-matrix-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
 .vsui-matrix {
     display: grid;
     grid-template-columns: 88px repeat(var(--cols), minmax(max-content, 1fr));
     gap: 12px 16px;
     align-items: center;
     justify-items: start;
+    width: max-content;
+    min-width: 100%;
 }
+.vsui-matrix-row { display: contents; }
 .vsui-matrix-cell { display: flex; align-items: center; }
-.vsui-narrow { max-width: 360px; }
-.vsui-frame { padding: 16px; border: 1px dashed var(--primaryBorder, #e0e0e0); border-radius: var(--borderRadiusLg, 8px); }
+.vsui-table-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
+.vsui-narrow { width: 100%; max-width: 360px; }
+.vsui-frame { padding: 16px; border: 1px dashed var(--primaryBorder, #e0e0e0); border-radius: var(--borderRadiusLg, 8px); box-sizing: border-box; }
 .vsui-tooltip-anchor { display: inline-flex; }
-.vsui-grid-field { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px 24px; align-items: start; }
+.vsui-grid-field { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px 24px; align-items: start; }
 .vsui-placeholder { color: var(--secondaryForeground, #666666); }
 .vsui-field-label { font-weight: 600; }
-.vsui-narrow-wide { max-width: 560px; }
-.vsui-grid-state { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+.vsui-narrow-wide { width: 100%; max-width: 560px; }
+.vsui-grid-state { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 24px; align-items: start; }
 .vsui-panel-frame {
-    width: 360px; height: 600px;
+    width: min(360px, 100%);
+    max-width: 100%;
+    height: 600px;
     border: 1px solid var(--primaryBorder, #e0e0e0);
     border-radius: var(--borderRadiusLg, 8px);
     overflow: hidden;
     box-shadow: var(--shadowPrimary, 0 1px 3px rgba(0,0,0,0.12));
+    box-sizing: border-box;
 }
 .vsui-panel-frame-short { height: auto; }
-.vsui-banner-stack { max-width: 520px; }
-.vsui-grid-cards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; align-items: start; }
-.vsui-grid-charts { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+.vsui-banner-stack { width: 100%; max-width: 520px; }
+.vsui-grid-cards { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 24px; align-items: start; }
+.vsui-grid-charts { grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 16px; }
 .vsui-panel-frame-scroll { overflow: auto; padding: 8px; box-sizing: border-box; height: 520px; }
+.vsui-layout-stage {
+    width: 100%;
+    max-width: 560px;
+    min-height: 152px;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px dashed var(--primaryBorder, #e0e0e0);
+    border-radius: var(--borderRadiusLg, 8px);
+    background: var(--secondaryBackground, #f5f5f5);
+}
+.vsui-layout-item {
+    padding: 8px 12px;
+    border: 1px solid var(--primaryBorder, #e0e0e0);
+    border-radius: var(--borderRadius, 4px);
+    background: var(--primaryBackground, #ffffff);
+    box-sizing: border-box;
+}
+.vsui-layout-item-tall { padding: 16px 12px; }
+.vsui-layout-code {
+    display: block;
+    padding: 8px 12px;
+    border-radius: var(--borderRadius, 4px);
+    background: var(--secondaryBackground, #f5f5f5);
+    color: var(--primaryForeground, #212121);
+    overflow-x: auto;
+    white-space: nowrap;
+}
+.vsui-code-block {
+    display: block;
+    margin: 0;
+    padding: 12px;
+    border-radius: var(--borderRadius, 4px);
+    background: var(--secondaryBackground, #f5f5f5);
+    color: var(--primaryForeground, #212121);
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.5;
+}
+.vsui-layout-scroll-demo {
+    height: 160px;
+    border: 1px solid var(--primaryBorder, #e0e0e0);
+    border-radius: var(--borderRadius, 4px);
+    overflow: hidden;
+    background: var(--primaryBackground, #ffffff);
+}
+.vsui-layout-bar {
+    background: var(--secondaryBackground, #f5f5f5);
+    border-bottom: 1px solid var(--primaryBorder, #e0e0e0);
+}
+.vsui-layout-bar:last-child {
+    border-bottom: 0;
+    border-top: 1px solid var(--primaryBorder, #e0e0e0);
+}

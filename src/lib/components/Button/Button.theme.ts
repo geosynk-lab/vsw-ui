@@ -1,4 +1,4 @@
-import { DISABLED, DISABLED_OPACITY, FOCUS, HOVER, focusRing } from "../../theme/states";
+import { CONTROL_HOVER, DISABLED, DISABLED_OPACITY, FOCUS, HOVER, focusRing } from "../../theme/states";
 import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX } from "../../tokens";
 
 interface Palette {
@@ -21,7 +21,6 @@ const paint = (p: Palette) => ({
     [DISABLED]: { backgroundColor: p.bgDisabled, color: p.fgDisabled, borderColor: p.borderDisabled, opacity: DISABLED_OPACITY },
 });
 
-const ghostHover = `color-mix(in srgb, ${COLOR.text.primary} 8%, transparent)`;
 const err = COLOR.status.error;
 
 /** The look of every vsw-ui button variant and size. Used by Button and IconButton. */
@@ -43,10 +42,10 @@ export const buttonVariantRules = {
         backgroundColor: "transparent",
         color: COLOR.text.primary,
         borderColor: "transparent",
-        [HOVER]: { backgroundColor: ghostHover },
+        [HOVER]: { backgroundColor: CONTROL_HOVER },
         [DISABLED]: { color: COLOR.text.disabled, opacity: DISABLED_OPACITY },
     },
-    "&.vsui-variant-outlined": paint({ ...COLOR.button, bgHover: ghostHover, fgHover: COLOR.button.fg }),
+    "&.vsui-variant-outlined": paint({ ...COLOR.button, bgHover: CONTROL_HOVER, fgHover: COLOR.button.fg }),
     "&.vsui-selected": {
         backgroundColor: COLOR.emphasizedButton.bg,
         color: COLOR.emphasizedButton.fg,
