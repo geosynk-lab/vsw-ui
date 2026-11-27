@@ -1,0 +1,35 @@
+import { FormHelperText, FormLabel, Stack } from "@mui/material";
+import type * as React from "react";
+
+import { SPACE } from "../../tokens";
+
+export interface FieldProps {
+    /** Visible label above the control. */
+    label?: string;
+    /** id of the control the label is for. */
+    htmlFor?: string;
+    required?: boolean;
+    /** Hint under the control. Replaced by `error` when there is one. */
+    helperText?: string;
+    /** Error message. Shows in red under the control. */
+    error?: string;
+    disabled?: boolean;
+    children: React.ReactNode;
+    className?: string;
+}
+
+/** Label above, control, then hint or error below. Every vsw-ui input uses this layout. */
+export function Field({ label, htmlFor, required, helperText, error, disabled, children, className }: FieldProps): React.ReactElement {
+    const message = error ?? helperText;
+    return (
+        <Stack spacing={SPACE.xs} className={["vsui-field", className].filter(Boolean).join(" ")}>
+            {label && (
+                <FormLabel htmlFor={htmlFor} required={required} error={Boolean(error)} disabled={disabled}>
+                    {label}
+                </FormLabel>
+            )}
+            {children}
+            {message && <FormHelperText error={Boolean(error)}>{message}</FormHelperText>}
+        </Stack>
+    );
+}

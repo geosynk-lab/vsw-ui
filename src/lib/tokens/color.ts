@@ -46,6 +46,13 @@ export const COLOR = {
         banner: "var(--etsaBrandBackground, #ffc709)",
         bannerText: "var(--etsaBrandForeground, #000000)",
     },
+    input: {
+        bg: "var(--primaryBackground, #ffffff)",
+        fg: "var(--primaryForeground, #212121)",
+        border: "var(--inputBorder, #575757)",
+        borderDisabled: "var(--inputBorderDisabled, #a1a1a1)",
+        placeholder: "var(--secondaryForeground, #666666)",
+    },
     interactive: {
         itemHover: "var(--itemHoverBackground, rgba(0, 0, 0, 0.04))",
         itemSelected: "var(--itemSelectedBackground, rgba(0, 122, 194, 0.12))",

@@ -9,6 +9,7 @@ import { ShowcaseErrorBoundary } from "./parts/ShowcaseErrorBoundary";
 import { ButtonsSection } from "./sections/ButtonsSection";
 import { FoundationsSection } from "./sections/FoundationsSection";
 import { IconsSection } from "./sections/IconsSection";
+import { InputsSection } from "./sections/InputsSection";
 import "./UiShowcase.css";
 
 export type UiShowcaseProps = LayoutElementProperties<UiShowcaseModel>;
@@ -21,6 +22,7 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
                 <ShowcaseErrorBoundary>
                     <Stack spacing={SPACE.xl} className="vsui-showcase">
                         <ButtonsSection />
+                        <InputsSection />
                         <FoundationsSection />
                         <IconsSection />
                     </Stack>

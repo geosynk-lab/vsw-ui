@@ -46,3 +46,6 @@
 .vsui-narrow { max-width: 360px; }
 .vsui-frame { padding: 16px; border: 1px dashed var(--primaryBorder, #e0e0e0); border-radius: var(--borderRadiusLg, 8px); }
 .vsui-tooltip-anchor { display: inline-flex; }
+.vsui-grid-field { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px 24px; align-items: start; }
+.vsui-placeholder { color: var(--secondaryForeground, #666666); }
+.vsui-field-label { font-weight: 600; }

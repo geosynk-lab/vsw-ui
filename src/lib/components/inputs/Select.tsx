@@ -1,0 +1,51 @@
+import { MenuItem } from "@mui/material";
+import type * as React from "react";
+
+import { TextField } from "./TextField";
+import type { ControlSize } from "../../tokens";
+
+export interface SelectOption<T extends string = string> {
+    value: T;
+    label: string;
+    disabled?: boolean;
+}
+
+export interface SelectProps<T extends string> {
+    label?: string;
+    options: SelectOption<NoInfer<T>>[];
+    /** "" shows the placeholder. */
+    value: T | "";
+    onChange: (value: NoInfer<T>) => void;
+    placeholder?: string;
+    helperText?: string;
+    error?: string;
+    size?: ControlSize;
+    disabled?: boolean;
+    required?: boolean;
+    className?: string;
+}
+
+/** Pick one of a fixed list (up to ~15 options). Longer or searchable lists → SearchableSelect. */
+export function Select<T extends string>({ options, value, onChange, placeholder = "Select…", ...rest }: SelectProps<T>): React.ReactElement {
+    return (
+        <TextField
+            {...rest}
+            select
+            value={value}
+            onChange={v => onChange(v as T)}
+            slotProps={{
+                select: {
+                    displayEmpty: true,
+                    renderValue: (v: unknown) =>
+                        v === "" ? <span className="vsui-placeholder">{placeholder}</span> : (options.find(o => o.value === v)?.label ?? (typeof v === "string" ? v : "")),
+                },
+            }}
+        >
+            {options.map(o => (
+                <MenuItem key={o.value} value={o.value} disabled={o.disabled}>
+                    {o.label}
+                </MenuItem>
+            ))}
+        </TextField>
+    );
+}
