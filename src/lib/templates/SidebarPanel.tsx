@@ -19,8 +19,8 @@ export interface SidebarPanelProps extends PanelHeaderProps {
     error?: ErrorStateProps;
     /** A ButtonBar pinned to the bottom. */
     footer?: React.ReactNode;
-    /** Body padding; lists of ListRow usually want `dense` (8px). */
-    padding?: "dense" | "normal";
+    /** Body padding; `dense` (8px) for ListRow, `normal` (16px, default), `none` (0) when outer shell pads. */
+    padding?: "none" | "dense" | "normal";
     children?: React.ReactNode;
 }
 
@@ -54,7 +54,14 @@ export function SidebarPanel({
         <Stack height="100%" minHeight={0} className={["vsui-sidebar-panel", className].filter(Boolean).join(" ")}>
             <PanelHeader {...header} />
             {toolbar}
-            <Stack flex={1} minHeight={0} overflow="auto" padding={padding === "dense" ? SPACE.sm : SPACE.lg} spacing={SPACE.lg} className="vsui-panel-body">
+            <Stack
+                flex={1}
+                minHeight={0}
+                overflow="auto"
+                padding={padding === "none" ? 0 : padding === "dense" ? SPACE.sm : SPACE.lg}
+                spacing={SPACE.lg}
+                className="vsui-panel-body"
+            >
                 {body}
             </Stack>
             {footer && (

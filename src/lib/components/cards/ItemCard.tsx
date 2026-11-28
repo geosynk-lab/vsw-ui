@@ -95,8 +95,17 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
 
     const showChevron = expandable && !onClick && !hideChevron;
 
+    const pad = density === "compact" ? SPACE.sm : SPACE.md;
     const head = (
-        <Stack direction="row" spacing={SPACE.md} alignItems="flex-start" flex={1} minWidth={0} padding={density === "compact" ? SPACE.sm : SPACE.md}>
+        <Stack
+            direction="row"
+            spacing={SPACE.sm}
+            alignItems="flex-start"
+            flex={1}
+            minWidth={0}
+            padding={pad}
+            paddingRight={actions ? SPACE.xs : pad}
+        >
             {swatch && <span className="vsui-swatch-dot" aria-hidden style={{ "--vsui-swatch": swatch } as React.CSSProperties} />}
             {icon && <PanelIcon icon={icon} size="sm" />}
             <Stack flex={1} minWidth={0} spacing={0}>
@@ -176,7 +185,7 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
                     head
                 )}
                 {actions && (
-                    <Stack direction="row" spacing={SPACE.xs} padding={SPACE.xs} paddingTop={density === "compact" ? SPACE.xs : SPACE.sm}>
+                    <Stack direction="row" spacing={SPACE.xs} alignItems="center" paddingRight={SPACE.sm} paddingY={density === "compact" ? SPACE.xs : SPACE.sm}>
                         {actions}
                     </Stack>
                 )}

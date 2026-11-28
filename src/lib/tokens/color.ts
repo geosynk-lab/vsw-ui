@@ -3,17 +3,18 @@
  * so it follows the app's branding and light / dark theme. Ported from pim (generic tokens only).
  */
 /** The host's alert colour set for one status (Red, Amber, Green, Gray). */
-function status(host: string, base: string) {
+function status(host: string, base: string, darkKey: string) {
     const solid = `var(--alert${host}Background, ${base})`;
     const onSolid = `var(--alert${host}Foreground, #ffffff)`;
+    const text = `var(--alert${host}BorderHover, var(--vsui-status-${darkKey}, ${base}))`;
     return {
         solid,
         onSolid,
         solidHover: `var(--alert${host}BackgroundHover, color-mix(in srgb, #000000 18%, ${solid}))`,
         onSolidHover: `var(--alert${host}ForegroundHover, ${onSolid})`,
-        border: `var(--alert${host}Border, ${base})`,
-        text: `var(--alert${host}BorderHover, ${base})`,
-        subtle: `color-mix(in srgb, ${solid} 12%, var(--primaryBackground, #ffffff))`,
+        border: `var(--alert${host}Border, var(--vsui-status-${darkKey}, ${base}))`,
+        text,
+        subtle: `color-mix(in srgb, ${text} 14%, var(--primaryBackground, #ffffff))`,
     };
 }
 
@@ -26,8 +27,8 @@ export const COLOR = {
     },
     text: {
         primary: "var(--primaryForeground, #212121)",
-        secondary: "var(--secondaryForeground, #666666)",
-        disabled: "var(--disabledForeground, #9e9e9e)",
+        secondary: "var(--secondaryForeground, var(--vsui-fg-2, #595959))",
+        disabled: "var(--disabledForeground, var(--vsui-fg-dis, #8c8c8c))",
         inverse: "var(--primaryBackground, #ffffff)",
     },
     border: {
@@ -52,10 +53,10 @@ export const COLOR = {
         fg: "var(--primaryForeground, #212121)",
         border: "var(--inputBorder, #575757)",
         borderDisabled: "var(--inputBorderDisabled, #a1a1a1)",
-        placeholder: "var(--secondaryForeground, #666666)",
+        placeholder: "var(--secondaryForeground, var(--vsui-fg-2, #595959))",
     },
     interactive: {
-        itemHover: "var(--itemHoverBackground, rgba(0, 0, 0, 0.04))",
+        itemHover: "var(--itemHoverBackground, color-mix(in srgb, var(--primaryForeground, #212121) 6%, transparent))",
         itemSelected: "var(--itemSelectedBackground, rgba(0, 122, 194, 0.12))",
     },
     /** Secondary button (outlined) — the default button. */
@@ -88,10 +89,10 @@ export const COLOR = {
      * `subtle` is a pale tint for message backgrounds. (pim treated --alert*Background as a pale tint — wrong polarity.)
      */
     status: {
-        error: status("Red", "#b22222"),
-        warning: status("Amber", "#9e4300"),
-        success: status("Green", "#006e36"),
-        info: status("Gray", "#2c2c2c"),
+        error: status("Red", "#b22222", "error"),
+        warning: status("Amber", "#9e4300", "warning"),
+        success: status("Green", "#006e36", "success"),
+        info: status("Gray", "#2c2c2c", "info"),
     },
 } as const;
 

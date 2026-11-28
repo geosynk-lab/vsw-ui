@@ -37,7 +37,7 @@ export const cardClassRules = {
         "&.vsui-disabled": { opacity: DISABLED_OPACITY },
         "& .vsui-card-hit": { flex: 1, minWidth: 0, display: "flex", justifyContent: "flex-start", textAlign: "left", color: "inherit" },
         "& .vsui-card-hit.Mui-focusVisible, &.vsui-force-focus .vsui-card-hit": { ...focusRingInset, borderRadius: RADIUS_ROLE.surface },
-        "& .vsui-card-title": { fontWeight: FONT_WEIGHT.medium },
+        "& .vsui-card-title": { fontWeight: FONT_WEIGHT.semibold },
         "& .vsui-card-prefix": { fontWeight: FONT_WEIGHT.regular, color: COLOR.text.secondary },
         "& .vsui-card-code": { fontWeight: FONT_WEIGHT.bold },
         "& .vsui-card-subtitle": { color: COLOR.text.primary },

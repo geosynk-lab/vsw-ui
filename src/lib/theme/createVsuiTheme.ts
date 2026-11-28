@@ -11,6 +11,9 @@ export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()):
     return createTheme({
         palette: {
             mode: isDark ? "dark" : "light",
+            text: isDark
+                ? { primary: "#f0f2f5", secondary: "#a8b0bc", disabled: "#7c8492" }
+                : { primary: "#212121", secondary: "#595959", disabled: "#8c8c8c" },
         },
         spacing: 8,
         shape: { borderRadius: 4 },

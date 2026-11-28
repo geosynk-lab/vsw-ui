@@ -8,7 +8,6 @@ export function useIsDarkTheme(): boolean {
     const theme = useTheme();
     const [isDark, setIsDark] = React.useState<boolean>(() => {
         if (theme?.palette?.mode === "dark") return true;
-        if (theme?.palette?.mode === "light") return false;
         return isDarkTheme();
     });
 
@@ -17,12 +16,8 @@ export function useIsDarkTheme(): boolean {
             setIsDark(true);
             return;
         }
-        if (theme?.palette?.mode === "light") {
-            setIsDark(false);
-            return;
-        }
 
-        const updateDark = () => {
+        const updateDark = (): void => {
             setIsDark(isDarkTheme());
         };
 
