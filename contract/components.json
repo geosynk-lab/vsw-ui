@@ -1,0 +1,733 @@
+{
+  "$comment": "The vsw-ui contract: every public component, what it is for, and the imports it replaces. Checked against the real exports by scripts/check-contract.mjs; read by @geosynk/vsw-ui/eslint and the VertiGIS skill validator (UI_IMPORT).",
+  "version": 1,
+  "package": "@geosynk/vsw-ui",
+  "allowed": {
+    "$comment": "Layout and text primitives apps may import from @mui/material directly.",
+    "@mui/material": [
+      "Box",
+      "Stack",
+      "Grid",
+      "Container",
+      "Typography",
+      "Divider",
+      "Paper",
+      "Card",
+      "CardContent",
+      "CardMedia",
+      "Tooltip",
+      "Collapse",
+      "Fade",
+      "Grow",
+      "Link",
+      "List",
+      "Menu",
+      "MenuItem",
+      "ClickAwayListener",
+      "Portal",
+      "useMediaQuery"
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "An action with a label (secondary by default; variant primary, ghost or danger)",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Button",
+            "ButtonBase",
+            "LoadingButton"
+          ]
+        },
+        {
+          "module": "@mui/lab",
+          "imports": [
+            "LoadingButton"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IconButton",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "An action with only an icon; label is required; optional count badge",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "IconButton",
+            "Badge"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ButtonBar",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Footer actions of a dialog, form or panel (secondary ... primary, danger in start)",
+      "replaces": []
+    },
+    {
+      "name": "FormFooter",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Standard form or editor footer (Cancel, Save, Delete) with saving state",
+      "replaces": []
+    },
+    {
+      "name": "MenuButton",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "More actions than fit in a toolbar (danger items last)",
+      "replaces": []
+    },
+    {
+      "name": "ToggleGroup",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Pick one of 2-4 short options (view, unit)",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "ToggleButton",
+            "ToggleButtonGroup"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RadioGroup",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Pick one of 2-5 options, all visible, with words",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "RadioGroup",
+            "Radio"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Select",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Pick one of a short fixed list",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Select",
+            "NativeSelect"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SearchableSelect",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Pick from a long list, type to filter, or multi-select",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Autocomplete"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TextField",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Text input with label above and hint or error below",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "TextField",
+            "InputBase",
+            "OutlinedInput",
+            "FilledInput",
+            "Input",
+            "FormHelperText",
+            "InputLabel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NumberField",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Number input with steppers, limits and unit",
+      "replaces": []
+    },
+    {
+      "name": "DateField",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Date or date-time picker",
+      "replaces": [
+        {
+          "module": "@mui/x-date-pickers"
+        },
+        {
+          "module": "@mui/x-date-pickers-pro"
+        }
+      ]
+    },
+    {
+      "name": "DateTimeField",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Date and time picker",
+      "replaces": []
+    },
+    {
+      "name": "DateRangeField",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Date range picker with presets",
+      "replaces": []
+    },
+    {
+      "name": "FileField",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "File upload or attachment dropzone",
+      "replaces": []
+    },
+    {
+      "name": "SearchField",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A search box with clear, filter button, count and loading",
+      "replaces": []
+    },
+    {
+      "name": "ActiveFilters",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Active filter chips with Clear all",
+      "replaces": []
+    },
+    {
+      "name": "Field",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Label, hint and error around a custom control",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "FormControl",
+            "FormLabel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A choice applied later (Save / Apply)",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Checkbox"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Switch",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A setting that applies at once",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Switch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Slider",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A number or range within limits",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Slider"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chip",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A filter pill, a picked value or an active filter",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Chip"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StatusBadge",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A read-only status or count",
+      "replaces": []
+    },
+    {
+      "name": "InlineMessage",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A message inside a form or panel",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Alert",
+            "AlertTitle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Toast",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A transient confirmation (Saved, Copied)",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Snackbar",
+            "SnackbarContent"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ProgressBar",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Determinate progress with label and detail",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "LinearProgress"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LoadingState",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A panel or list is loading (skeleton, spinner or linear)",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "CircularProgress",
+            "Skeleton"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LoadingScreen",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Multi-source startup loading page with checklist",
+      "replaces": []
+    },
+    {
+      "name": "BusyOverlay",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Blocking wait overlay for save, print or export",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Backdrop"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BusyLine",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Thin busy indicator for a refresh",
+      "replaces": []
+    },
+    {
+      "name": "ErrorBoundary",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Catch runtime errors in a panel (renders ErrorState with Retry)",
+      "replaces": []
+    },
+    {
+      "name": "EmptyState",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Nothing to show or no results",
+      "replaces": []
+    },
+    {
+      "name": "ErrorState",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A panel could not load (with Retry)",
+      "replaces": []
+    },
+    {
+      "name": "PanelHeader",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "The top of a panel (up to 3 ghost icon buttons, back for drill-down)",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "AppBar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PanelBanner",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "The brand header of a widget or form",
+      "replaces": []
+    },
+    {
+      "name": "PanelIcon",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "The icon tile used in panel headers and banners",
+      "replaces": []
+    },
+    {
+      "name": "Toolbar",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Search and view controls under the header",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Toolbar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Section",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A titled or collapsible group",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Accordion",
+            "AccordionSummary",
+            "AccordionDetails"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ListRow",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "An item in a list (title, meta, icon, badges, actions, selected)",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "ListItem",
+            "ListItemButton",
+            "ListItemText",
+            "ListItemIcon",
+            "ListItemAvatar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "KeyValueList",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Read-only attribute pairs in a detail view",
+      "replaces": []
+    },
+    {
+      "name": "Tabs",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Views of the same item (Details / Tests / Files)",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Tabs",
+            "Tab"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dialog",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A modal with title, close and ButtonBar footer",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Dialog",
+            "DialogTitle",
+            "DialogContent",
+            "DialogContentText",
+            "DialogActions"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ConfirmDialog",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A delete or confirmation prompt",
+      "replaces": []
+    },
+    {
+      "name": "DrawerPanel",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Slide-over filter, sort or grouping sheet inside a panel",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Drawer",
+            "SwipeableDrawer"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PopoverPanel",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Compact anchored filter or options popover",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Popover"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Breadcrumbs",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Hierarchical drill-down path (3+ levels)",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Breadcrumbs"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SelectionBar",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Contextual bulk actions for selected rows or cards",
+      "replaces": []
+    },
+    {
+      "name": "Stepper",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Compact multi-step wizard bar",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Stepper",
+            "Step",
+            "StepLabel",
+            "StepButton",
+            "MobileStepper"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Legend",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Map or chart legend (dot, swatch or line)",
+      "replaces": []
+    },
+    {
+      "name": "OptionCardGroup",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Radio-style group of selectable mode or format cards",
+      "replaces": []
+    },
+    {
+      "name": "OptionCard",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "One selectable mode or format card inside OptionCardGroup",
+      "replaces": []
+    },
+    {
+      "name": "ItemCard",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A card in a list (lot, package, file) or a card that opens in place",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "CardActionArea"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StatCard",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A KPI number",
+      "replaces": []
+    },
+    {
+      "name": "StatGrid",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "The grid that holds StatCards",
+      "replaces": []
+    },
+    {
+      "name": "GroupTree",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Groups inside groups (packages, layers, items)",
+      "replaces": [
+        {
+          "module": "@mui/x-tree-view"
+        }
+      ]
+    },
+    {
+      "name": "HighlightText",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Search text marked in results",
+      "replaces": []
+    },
+    {
+      "name": "DataTable",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A small static table (sortable, numbers right)",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Table",
+            "TableBody",
+            "TableCell",
+            "TableContainer",
+            "TableHead",
+            "TableRow",
+            "TableFooter",
+            "TablePagination",
+            "TableSortLabel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SidebarPanel",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Template for a list panel (header, toolbar, states, footer)",
+      "replaces": []
+    },
+    {
+      "name": "DetailPanel",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Template for one item's details",
+      "replaces": []
+    },
+    {
+      "name": "Icon",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Any icon, by registry name",
+      "replaces": [
+        {
+          "module": "@mui/icons-material"
+        },
+        {
+          "module": "lucide-react"
+        },
+        {
+          "module": "react-icons"
+        },
+        {
+          "module": "@fortawesome/react-fontawesome"
+        }
+      ]
+    },
+    {
+      "name": "VsuiThemeProvider",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "The theme for every vsw-ui app (host tokens, MUI overrides, portal container)",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "CssBaseline",
+            "ThemeProvider"
+          ]
+        },
+        {
+          "module": "@mui/material/styles",
+          "imports": [
+            "ThemeProvider",
+            "createTheme"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DataGrid",
+      "entry": "@geosynk/vsw-ui/data-grid",
+      "useFor": "A data table with filters, columns, drag-reorder, settings or many rows",
+      "replaces": [
+        {
+          "module": "@mui/x-data-grid"
+        },
+        {
+          "module": "@mui/x-data-grid-pro"
+        },
+        {
+          "module": "@mui/x-data-grid-premium"
+        },
+        {
+          "module": "@tanstack/react-table"
+        }
+      ]
+    },
+    {
+      "name": "ChartCard",
+      "entry": "@geosynk/vsw-ui/charts",
+      "useFor": "The frame for a Nivo chart (title, legend, states); use useNivoTheme() and chartColors()",
+      "replaces": [
+        {
+          "module": "@mui/x-charts"
+        }
+      ]
+    },
+    {
+      "name": "ColorField",
+      "entry": "@geosynk/vsw-ui/color",
+      "useFor": "A colour input with optional alpha",
+      "replaces": [
+        {
+          "module": "react-colorful"
+        }
+      ]
+    },
+    {
+      "name": "ColorSwatchBar",
+      "entry": "@geosynk/vsw-ui/color",
+      "useFor": "Inline GIS annotation swatch bar with alpha picker",
+      "replaces": []
+    }
+  ],
+  "internal": {}
+}

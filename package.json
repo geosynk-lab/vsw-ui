@@ -31,10 +31,15 @@
             "import": "./dist/color/index.js",
             "default": "./dist/color/index.js"
         },
+        "./eslint": "./eslint/index.js",
+        "./contract/components.json": "./contract/components.json",
+        "./COMPONENTS.md": "./COMPONENTS.md",
         "./package.json": "./package.json"
     },
     "files": [
         "dist",
+        "contract",
+        "eslint",
         "COMPONENTS.md",
         "README.md"
     ],
@@ -51,7 +56,8 @@
         "skills:add": "npx --yes skills add geosynk-lab/vertigis-sdk-skills -y",
         "typecheck": "tsc --noEmit",
         "build:lib": "tsup && tsc -p tsconfig.lib.json",
-        "prepack": "pnpm run build:lib"
+        "prepack": "pnpm run build:lib",
+        "check:contract": "node scripts/check-contract.mjs && node scripts/test-eslint-gate.mjs"
     },
     "devDependencies": {
         "@emotion/react": "^11.11.0",

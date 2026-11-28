@@ -87,6 +87,11 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 
 ## Entry points
 
+- `@geosynk/vsw-ui/eslint` — ESLint preset that blocks the imports vsw-ui replaces (MUI controls, MUI X DataGrid and
+  date pickers, icon libraries, hand-built TanStack tables), each with a message naming the vsw-ui component. Add it
+  last in the app's `eslint.config.js`: `export default [...sdkConfig, ...vswUi];`
+- `@geosynk/vsw-ui/contract/components.json` — the same catalogue as data: every component, its entry point, what it
+  is for and which imports it replaces. The VertiGIS skill validator reads it (`"profile": "vsw-ui"`).
 - `@geosynk/vsw-ui` — tokens, theme, icons, components, templates.
 - `@geosynk/vsw-ui/data-grid` — needs `@tanstack/react-table` and `@tanstack/react-virtual`.
 - `@geosynk/vsw-ui/charts` — needs `@nivo/core`, `@nivo/theming` and the chart packages you use.
