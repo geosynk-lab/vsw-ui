@@ -2,42 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "rule": "COMPONENT_CSS_PAIR",
-      "file": "src/lib/components/ButtonBar/ButtonBar.tsx",
-      "snippet": "return (",
-      "count": 1
-    },
-    {
-      "rule": "COMPONENT_CSS_PAIR",
-      "file": "src/lib/components/ButtonBar/FormFooter.tsx",
-      "snippet": "return (",
-      "count": 1
-    },
-    {
-      "rule": "COMPONENT_CSS_PAIR",
-      "file": "src/lib/icons/Icon.tsx",
-      "snippet": "return <Lucide size={px} strokeWidth={ICON_STROKE} color=\"currentColor\" className={className} onClick={onClick} {...a11y} />;",
-      "count": 1
-    },
-    {
-      "rule": "COMPONENT_CSS_PAIR",
-      "file": "src/lib/templates/DetailPanel.tsx",
-      "snippet": "return (",
-      "count": 1
-    },
-    {
-      "rule": "COMPONENT_CSS_PAIR",
-      "file": "src/lib/templates/SidebarPanel.tsx",
-      "snippet": "return (",
-      "count": 1
-    },
-    {
-      "rule": "COMPONENT_CSS_PAIR",
-      "file": "src/lib/theme/VsuiThemeProvider.tsx",
-      "snippet": "return (",
-      "count": 1
-    },
-    {
       "rule": "FILE_LENGTH_TARGET",
       "file": "src/lib/components/cards/ItemCard.tsx",
       "snippet": "import { ButtonBase, Collapse, Stack, Typography } from \"@mui/material\";",
@@ -170,21 +134,9 @@
       "count": 1
     },
     {
-      "rule": "INLINE_SX",
-      "file": "src/lib/icons/Icon.tsx",
-      "snippet": "return <Mui sx={{ fontSize: px }} htmlColor=\"currentColor\" className={className} onClick={onClick} {...a11y} />;",
-      "count": 1
-    },
-    {
-      "rule": "INLINE_SX_LAYOUT",
-      "file": "src/showcase/sections/LayoutSection.tsx",
-      "snippet": "<Box",
-      "count": 1
-    },
-    {
-      "rule": "INLINE_SX_LAYOUT",
-      "file": "src/showcase/sections/LayoutSection.tsx",
-      "snippet": "{`<Box sx={{ display: \"grid\", gridTemplateColumns: \"${GRID_TEMPLATES[gridMode].label}\", gap: SPACE.md }}>`}",
+      "rule": "MARGIN_LEAKAGE",
+      "file": "src/showcase/sections/LotAndDesignDemos.tsx",
+      "snippet": "<Stack direction=\"row\" spacing={SPACE.xs} marginLeft=\"auto\">",
       "count": 1
     },
     {
@@ -257,6 +209,12 @@
       "rule": "RAW_HTML_TEXT",
       "file": "src/lib/components/tags/StatusBadge.tsx",
       "snippet": "<span className={classes}>",
+      "count": 1
+    },
+    {
+      "rule": "SPACING_TOKENS_DECLARED",
+      "file": "src/lib/tokens/spacing.ts",
+      "snippet": "/**",
       "count": 1
     },
     {
