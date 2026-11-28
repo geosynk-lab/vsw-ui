@@ -646,13 +646,10 @@
     {
       "name": "Icon",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "Any icon, by registry name",
+      "useFor": "Standard UI icons by registry name (domain-specific lucide-react icons may be passed as a ReactElement)",
       "replaces": [
         {
           "module": "@mui/icons-material"
-        },
-        {
-          "module": "lucide-react"
         },
         {
           "module": "react-icons"

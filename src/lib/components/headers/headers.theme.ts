@@ -19,7 +19,7 @@ export const headerClassRules = {
             color: COLOR.brand.bannerText,
             "&:hover, &.vsui-force-hover": { backgroundColor: onBrandHover },
         },
-        "& .vsui-panel-icon": { backgroundColor: COLOR.surface.primary, color: COLOR.text.primary },
+        "& .vsui-panel-icon": { backgroundColor: "transparent", color: COLOR.brand.bannerText, "& img": { width: "100%", height: "100%" } },
     },
     ".vsui-panel-icon": {
         display: "inline-flex",

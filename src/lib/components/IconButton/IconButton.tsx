@@ -2,13 +2,13 @@ import { Badge, IconButton as MuiIconButton, Tooltip, type IconButtonProps as Mu
 import * as React from "react";
 
 import { Icon } from "../../icons";
-import type { IconName } from "../../icons";
+import type { IconProp } from "../../icons";
 import type { ControlSize } from "../../tokens";
 
 export type IconButtonVariant = "ghost" | "outlined" | "primary" | "danger";
 
 export interface IconButtonProps extends Omit<MuiIconButtonProps, "children" | "color" | "size" | "aria-label"> {
-    icon: IconName;
+    icon: IconProp;
     /** Required. Shown as the tooltip and read by screen readers. */
     label: string;
     /** ghost (default, in toolbars and rows) · outlined (stands alone) · primary · danger. */

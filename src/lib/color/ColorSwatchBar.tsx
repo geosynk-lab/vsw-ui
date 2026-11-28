@@ -18,6 +18,8 @@ export interface ColorSwatchBarProps {
     /** Shows a "+" button at the end of the bar to pick any custom colour + opacity. Default true. */
     allowCustom?: boolean;
     variant?: "circle" | "square";
+    /** sm (20px) for dense single-row toolbars · md (24px, default). */
+    size?: "sm" | "md";
     helperText?: string;
     disabled?: boolean;
     className?: string;
@@ -45,6 +47,7 @@ export function ColorSwatchBar({
     alpha = true,
     allowCustom = true,
     variant = "circle",
+    size = "md",
     helperText,
     disabled,
     className,
@@ -57,9 +60,10 @@ export function ColorSwatchBar({
     const matchesPreset = colors.some(c => baseRgb(c) === currentRgb);
     const Picker = alpha ? HexAlphaColorPicker : HexColorPicker;
     const shapeClass = variant === "circle" ? "vsui-color-bar-circle" : "";
+    const sizeClass = size === "sm" ? "vsui-color-bar-sm" : "";
 
-    return (
-        <Field label={label} labelId={labelId} messageId={messageId} helperText={helperText} disabled={disabled} className={className}>
+    const content = (
+        <>
             <GlobalStyles styles={colorClassRules} />
             <Stack
                 role="group"
@@ -70,7 +74,7 @@ export function ColorSwatchBar({
                 alignItems="center"
                 useFlexGap
                 flexWrap="wrap"
-                className={["vsui-color-bar", disabled && "vsui-disabled"].filter(Boolean).join(" ")}
+                className={["vsui-color-bar", sizeClass, disabled && "vsui-disabled", !label && !helperText && className].filter(Boolean).join(" ")}
             >
                 {colors.map(c => {
                     const selected = baseRgb(c) === currentRgb;
@@ -138,6 +142,14 @@ export function ColorSwatchBar({
                     </Stack>
                 </Stack>
             </Popover>
+        </>
+    );
+
+    if (!label && !helperText) return content;
+
+    return (
+        <Field label={label} labelId={labelId} messageId={messageId} helperText={helperText} disabled={disabled} className={className}>
+            {content}
         </Field>
     );
 }

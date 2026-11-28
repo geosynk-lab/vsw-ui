@@ -2,13 +2,13 @@ import { ListItemIcon, ListItemText, Menu, MenuItem } from "@mui/material";
 import * as React from "react";
 
 import { Icon } from "../../icons";
-import type { IconName } from "../../icons";
+import type { IconProp } from "../../icons";
 import { Button } from "../Button";
 import { IconButton } from "../IconButton";
 
 export interface MenuAction {
     label: string;
-    icon?: IconName;
+    icon?: IconProp;
     onClick: () => void;
     disabled?: boolean;
     /** Destructive: shown last, in the error colour. */

@@ -58,13 +58,41 @@ import UndoOutlined from "@mui/icons-material/UndoOutlined";
 import VisibilityOffOutlined from "@mui/icons-material/VisibilityOffOutlined";
 import VisibilityOutlined from "@mui/icons-material/VisibilityOutlined";
 import WarningAmberOutlined from "@mui/icons-material/WarningAmberOutlined";
-import { Lasso, Ruler, Spline, type LucideIcon } from "lucide-react";
+import {
+    Cloud,
+    CloudCog,
+    Crosshair,
+    Image,
+    Infinity as InfinityIcon,
+    Lasso,
+    Magnet,
+    MousePointer2,
+    PenTool,
+    Ruler,
+    Spline,
+    Stamp,
+    type LucideIcon,
+} from "lucide-react";
+import * as React from "react";
 
-/** One icon per action, in every app. MUI Outlined first; lucide only where MUI has no fitting icon. */
-export type IconSource = { kind: "mui"; component: SvgIconComponent } | { kind: "lucide"; component: LucideIcon };
+type StrokeIcon = (props: { size: number; className?: string; onClick?: React.MouseEventHandler<SVGSVGElement> } & React.SVGAttributes<SVGSVGElement>) => React.ReactElement;
+
+const strokeBar = (height: number): StrokeIcon => ({ size, ...rest }) =>
+    React.createElement(
+        "svg",
+        { width: size, height: size, viewBox: "0 0 16 16", fill: "currentColor", ...rest },
+        React.createElement("rect", { x: 2, y: (16 - height) / 2, width: 12, height, rx: height / 2 })
+    );
+
+/** One icon per action, in every app. MUI Outlined first; lucide or custom SVG where MUI has no fitting icon. */
+export type IconSource =
+    | { kind: "mui"; component: SvgIconComponent }
+    | { kind: "lucide"; component: LucideIcon }
+    | { kind: "svg"; component: StrokeIcon };
 
 const mui = (component: SvgIconComponent): IconSource => ({ kind: "mui", component });
 const lucide = (component: LucideIcon): IconSource => ({ kind: "lucide", component });
+const svg = (component: StrokeIcon): IconSource => ({ kind: "svg", component });
 
 export const ICONS = {
     // Actions
@@ -128,11 +156,23 @@ export const ICONS = {
     measure: lucide(Ruler),
     selectArea: lucide(Lasso),
     // Annotation & Markup
+    cursor: lucide(MousePointer2),
+    freehand: lucide(PenTool),
     pin: mui(PlaceOutlined),
     polyline: mui(PolylineOutlined),
     polygon: mui(PentagonOutlined),
     rectangle: mui(CropSquareOutlined),
     circle: mui(RadioButtonUncheckedOutlined),
+    cloud: lucide(Cloud),
+    revisionCloud: lucide(CloudCog),
+    stamp: lucide(Stamp),
+    crosshair: lucide(Crosshair),
+    image: lucide(Image),
+    snap: lucide(Magnet),
+    continuous: lucide(InfinityIcon),
+    strokeThin: svg(strokeBar(1.5)),
+    strokeMed: svg(strokeBar(3)),
+    strokeThick: svg(strokeBar(5)),
     drawLine: lucide(Spline),
     arrow: mui(NorthEastOutlined),
     text: mui(TextFieldsOutlined),

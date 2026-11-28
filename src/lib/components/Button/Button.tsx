@@ -2,7 +2,7 @@ import { Button as MuiButton, type ButtonProps as MuiButtonProps } from "@mui/ma
 import * as React from "react";
 
 import { Icon } from "../../icons";
-import type { IconName } from "../../icons";
+import type { IconProp } from "../../icons";
 import type { ControlSize } from "../../tokens";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
@@ -12,10 +12,10 @@ export interface ButtonProps extends Omit<MuiButtonProps, "variant" | "color" | 
     variant?: ButtonVariant;
     /** md 32px (default) · sm 28px for dense rows. */
     size?: ControlSize;
-    /** Icon before the label. */
-    icon?: IconName;
+    /** Icon before the label (registry name or custom ReactElement). */
+    icon?: IconProp;
     /** Icon after the label (e.g. `expand` on a menu button, `openExternal` on a link). */
-    endIcon?: IconName;
+    endIcon?: IconProp;
     /** Shows a spinner in place of the icon and disables the button. */
     loading?: boolean;
 }

@@ -11,7 +11,6 @@ const BAD = {
     "aliased MUI IconButton": 'import { IconButton as Btn } from "@mui/material";',
     "deep MUI import": 'import Button from "@mui/material/Button";',
     "icon library": 'import AddIcon from "@mui/icons-material/Add";',
-    "lucide icons": 'import { Plus } from "lucide-react";',
     "date pickers": 'import { DatePicker } from "@mui/x-date-pickers/DatePicker";',
     "own theme": 'import { createTheme } from "@mui/material/styles";',
     "hand-built table": 'import { useReactTable } from "@tanstack/react-table";',
@@ -19,6 +18,7 @@ const BAD = {
 const GOOD = {
     "vsw-ui DataGrid": 'import { DataGrid } from "@geosynk/vsw-ui/data-grid";',
     "vsw-ui controls": 'import { Button, IconButton, Icon } from "@geosynk/vsw-ui";',
+    "domain lucide icon": 'import { Cloud } from "lucide-react";',
     "MUI layout": 'import { Box, Stack, Typography, Tooltip } from "@mui/material";',
     "MUI styles hook": 'import { useTheme } from "@mui/material/styles";',
     "SDK hook": 'import { useWatchAndRerender } from "@vertigis/web/ui";',

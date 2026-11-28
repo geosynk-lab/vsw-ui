@@ -33,6 +33,7 @@ export const colorClassRules = {
     },
     ".vsui-color-pct": { fontVariantNumeric: "tabular-nums", flex: "none" },
     ".vsui-color-bar.vsui-disabled": { opacity: DISABLED_OPACITY },
+    ".vsui-color-bar.vsui-color-bar-sm .vsui-color-chip": { width: 20, height: 20 },
     ".vsui-color-grid": {
         display: "grid",
         gridTemplateColumns: "repeat(6, 1fr)",

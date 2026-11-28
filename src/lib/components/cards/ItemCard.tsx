@@ -2,7 +2,7 @@ import { ButtonBase, Collapse, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
 import { Icon } from "../../icons";
-import type { IconName } from "../../icons";
+import type { IconProp } from "../../icons";
 import { SPACE } from "../../tokens";
 import { PanelIcon } from "../headers/PanelIcon";
 import type { PanelIconSource } from "../headers/PanelIcon";
@@ -35,7 +35,7 @@ export interface ItemCardProps {
     /** IconButtons at the right. They never trigger the card's click. */
     actions?: React.ReactNode;
     /** A small indicator icon at the far right (e.g. has geometry). */
-    indicator?: IconName;
+    indicator?: IconProp;
     /** Renders `indicator` inside a tinted square status tile (e.g. mapped vs unmapped). */
     indicatorTone?: BadgeTone;
     /** Accessible tooltip/label for the trailing indicator. */

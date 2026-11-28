@@ -2,14 +2,14 @@ import { ToggleButton, ToggleButtonGroup, Tooltip } from "@mui/material";
 import type * as React from "react";
 
 import { Icon } from "../../icons";
-import type { IconName } from "../../icons";
+import type { IconProp } from "../../icons";
 import type { ControlSize } from "../../tokens";
 
 export interface ToggleOption<T extends string> {
     value: T;
     /** Visible text. Without it the option is icon-only and `icon` + `tooltip` are required. */
     label?: string;
-    icon?: IconName;
+    icon?: IconProp;
     /** Tooltip and accessible name for an icon-only option. */
     tooltip?: string;
     disabled?: boolean;

@@ -8,8 +8,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 1. **Import UI from `@geosynk/vsw-ui` only.** Do not import `Button`, `IconButton`, `TextField`, `Chip`, `Alert`,
    `ToggleButton`, `Tabs`, `Dialog` or `ButtonBase` from `@mui/material` in an app. Layout primitives
    (`Box`, `Stack`, `Typography`) from MUI are fine.
-2. **No icon library imports.** Use `<Icon name="…" />` or a component's `icon` prop. Missing icon → add a name to
-   `src/lib/icons/registry.ts` (MUI Outlined first, lucide only if MUI has none).
+2. **Use `<Icon name="…" />` for standard actions.** For domain-specific icons not in `src/lib/icons/registry.ts` (e.g. discipline or specialty CAD icons), pass a `lucide-react` element or custom SVG directly to any component's `icon` prop (`IconProp`). Do not import `@mui/icons-material`, `react-icons`, or FontAwesome directly.
 3. **No colours, radii, font sizes or shadows in app code.** Not in `sx`, not in `style`, not in CSS. If a look is
    missing, add a variant to vsw-ui. Spacing uses `SPACE` / `SPACE_ROLE` (8px grid).
 4. **Every new panel starts from a template** (`SidebarPanel` or `DetailPanel`). Never hand-build loading, empty or

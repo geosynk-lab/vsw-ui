@@ -2,15 +2,15 @@ import { ButtonBase, Stack, Typography } from "@mui/material";
 import type * as React from "react";
 
 import { Icon } from "../../icons";
-import type { IconName } from "../../icons";
+import type { IconProp } from "../../icons";
 import { SPACE } from "../../tokens";
 
 export interface ListRowProps {
     title: string;
     /** Second line: ids, dates, counts. */
     meta?: string;
-    /** Icon on the left. */
-    icon?: IconName;
+    /** Icon on the left (registry name or custom ReactElement). */
+    icon?: IconProp;
     /** Any element on the left instead of an icon (avatar, swatch). */
     leading?: React.ReactNode;
     /** Badges on the right (StatusBadge). */
