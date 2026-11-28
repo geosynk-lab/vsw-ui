@@ -1,0 +1,20 @@
+{
+  "wrapperLibraries": ["@geosynk/vsw-ui"],
+  "overrides": [
+    {
+      "files": ["src/showcase/**"],
+      "off": ["HARDCODED_COLOR", "TOKEN_REALIAS", "HARDCODED_SPACING", "REDUNDANT_INHERITED_TOKEN", "COMPONENT_CSS_PAIR"],
+      "reason": "Showcase is a dev harness, never shipped: it simulates the host theme (light/dark host variables) and renders sample colour data."
+    },
+    {
+      "files": ["src/lib/charts/palette.ts"],
+      "off": ["HARDCODED_COLOR"],
+      "reason": "Chart series palette is a token source: Nivo draws on canvas and cannot read CSS variables."
+    },
+    {
+      "files": ["src/lib/color/ColorField.tsx"],
+      "off": ["HARDCODED_COLOR"],
+      "reason": "Preset swatches are values the user picks (data), not the control's own styling."
+    }
+  ]
+}

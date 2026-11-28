@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "rule": "COMPONENT_CSS_PAIR",
+      "file": "src/lib/components/ButtonBar/ButtonBar.tsx",
+      "snippet": "return (",
+      "count": 1
+    },
+    {
+      "rule": "COMPONENT_CSS_PAIR",
+      "file": "src/lib/components/ButtonBar/FormFooter.tsx",
+      "snippet": "return (",
+      "count": 1
+    },
+    {
+      "rule": "COMPONENT_CSS_PAIR",
+      "file": "src/lib/icons/Icon.tsx",
+      "snippet": "return <Lucide size={px} strokeWidth={ICON_STROKE} color=\"currentColor\" className={className} onClick={onClick} {...a11y} />;",
+      "count": 1
+    },
+    {
+      "rule": "COMPONENT_CSS_PAIR",
+      "file": "src/lib/templates/DetailPanel.tsx",
+      "snippet": "return (",
+      "count": 1
+    },
+    {
+      "rule": "COMPONENT_CSS_PAIR",
+      "file": "src/lib/templates/SidebarPanel.tsx",
+      "snippet": "return (",
+      "count": 1
+    },
+    {
+      "rule": "COMPONENT_CSS_PAIR",
+      "file": "src/lib/theme/VsuiThemeProvider.tsx",
+      "snippet": "return (",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/lib/components/cards/ItemCard.tsx",
+      "snippet": "import { ButtonBase, Collapse, Stack, Typography } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/lib/components/cards/OptionCard.tsx",
+      "snippet": "import { Box, ButtonBase, Stack, Typography } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/lib/components/feedback/BusyOverlay.tsx",
+      "snippet": "import { Box, CircularProgress, LinearProgress, Paper, Stack, Typography } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/lib/components/feedback/LoadingScreen.tsx",
+      "snippet": "import { Box, CircularProgress, Divider, Paper, Stack, Typography } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/lib/components/feedback/feedback.theme.ts",
+      "snippet": "import { COLOR, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SHADOW, SPACE_PX, Z_INDEX } from \"../../tokens\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/lib/components/inputs/CalendarGrid.tsx",
+      "snippet": "import { Box, ButtonBase, Stack, Typography } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/lib/components/inputs/DateField.tsx",
+      "snippet": "import { ButtonBase, Popover, Stack, Typography } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/lib/components/inputs/DateRangeField.tsx",
+      "snippet": "import { Box, ButtonBase, Stack, Typography } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/lib/components/inputs/DateRangePopover.tsx",
+      "snippet": "import { ButtonBase, Popover, Stack, Typography } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/lib/components/inputs/inputs.theme.ts",
+      "snippet": "import { CONTROL_HOVER, DISABLED_OPACITY, FOCUS, focusRing, focusRingInset } from \"../../theme/states\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/lib/components/structure/structure.theme.ts",
+      "snippet": "import { DISABLED_OPACITY, FOCUS, HOVER, SURFACE_HOVER, focusRingInset } from \"../../theme/states\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/lib/components/tree/GroupTree.tsx",
+      "snippet": "import { ButtonBase, Collapse, Stack, Typography } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/lib/data-grid/DataGrid.tsx",
+      "snippet": "import { GlobalStyles, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/lib/data-grid/useDataGridState.tsx",
+      "snippet": "import { Checkbox as MuiCheckbox } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/showcase/sections/ButtonsSection.tsx",
+      "snippet": "import { Box, Stack } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/showcase/sections/InputsSection.tsx",
+      "snippet": "import { Box, Stack } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/showcase/sections/LayoutSection.tsx",
+      "snippet": "import { Box, Stack, Typography } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/showcase/sections/LotAndDesignDemos.tsx",
+      "snippet": "import { Box, Stack, Typography } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/showcase/sections/StructureExtrasGroup.tsx",
+      "snippet": "import { Box, Stack } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/showcase/sections/TagsFeedbackSections.tsx",
+      "snippet": "import { Box, Stack } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "FILE_LENGTH_TARGET",
+      "file": "src/showcase/sections/TemplatesSection.tsx",
+      "snippet": "import { Box, Stack, Typography } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "HARDCODED_RADIUS",
+      "file": "src/lib/theme/createVsuiTheme.ts",
+      "snippet": "shape: { borderRadius: 4 },",
+      "count": 1
+    },
+    {
+      "rule": "INLINE_SX",
+      "file": "src/lib/icons/Icon.tsx",
+      "snippet": "return <Mui sx={{ fontSize: px }} htmlColor=\"currentColor\" className={className} onClick={onClick} {...a11y} />;",
+      "count": 1
+    },
+    {
+      "rule": "INLINE_SX_LAYOUT",
+      "file": "src/showcase/sections/LayoutSection.tsx",
+      "snippet": "<Box",
+      "count": 1
+    },
+    {
+      "rule": "INLINE_SX_LAYOUT",
+      "file": "src/showcase/sections/LayoutSection.tsx",
+      "snippet": "{`<Box sx={{ display: \"grid\", gridTemplateColumns: \"${GRID_TEMPLATES[gridMode].label}\", gap: SPACE.md }}>`}",
+      "count": 1
+    },
+    {
+      "rule": "MISSING_A11Y",
+      "file": "src/lib/components/inputs/SearchableSelect.tsx",
+      "snippet": "<MuiTextField",
+      "count": 1
+    },
+    {
+      "rule": "MISSING_A11Y",
+      "file": "src/lib/components/inputs/Select.tsx",
+      "snippet": "<TextField",
+      "count": 1
+    },
+    {
+      "rule": "MISSING_A11Y",
+      "file": "src/lib/components/inputs/TextField.tsx",
+      "snippet": "<MuiTextField",
+      "count": 1
+    },
+    {
+      "rule": "MISSING_A11Y",
+      "file": "src/lib/data-grid/ColumnFilter.tsx",
+      "snippet": "<TextField",
+      "count": 1
+    },
+    {
+      "rule": "RAW_HTML_TEXT",
+      "file": "src/lib/components/IconButton/IconButton.tsx",
+      "snippet": "{disabled ? <span className=\"vsui-tooltip-anchor\">{button}</span> : button}",
+      "count": 1
+    },
+    {
+      "rule": "RAW_HTML_TEXT",
+      "file": "src/lib/components/ToggleGroup/ToggleGroup.tsx",
+      "snippet": "{isDisabled ? <span className=\"vsui-tooltip-anchor\">{button}</span> : button}",
+      "count": 1
+    },
+    {
+      "rule": "RAW_HTML_TEXT",
+      "file": "src/lib/components/inputs/SearchField.tsx",
+      "snippet": "<span className=\"vsui-count-num\">{activeFilters}</span>",
+      "count": 2
+    },
+    {
+      "rule": "RAW_HTML_TEXT",
+      "file": "src/lib/components/inputs/Select.tsx",
+      "snippet": "v === \"\" ? <span className=\"vsui-placeholder\">{placeholder}</span> : (options.find(o => o.value === v)?.label ?? (typeof v === \"string\" ? v : \"\")),",
+      "count": 1
+    },
+    {
+      "rule": "RAW_HTML_TEXT",
+      "file": "src/lib/components/structure/ListRow.tsx",
+      "snippet": "{(leading ?? icon) && <span className=\"vsui-row-leading\">{leading ?? (icon && <Icon name={icon} size=\"md\" />)}</span>}",
+      "count": 1
+    },
+    {
+      "rule": "RAW_HTML_TEXT",
+      "file": "src/lib/components/structure/SectionHeader.tsx",
+      "snippet": "{count !== undefined && <span className=\"vsui-section-count\"> \u00b7 {count}</span>}",
+      "count": 1
+    },
+    {
+      "rule": "RAW_HTML_TEXT",
+      "file": "src/lib/components/structure/Stepper.tsx",
+      "snippet": "<span className=\"vsui-step-num\">",
+      "count": 1
+    },
+    {
+      "rule": "RAW_HTML_TEXT",
+      "file": "src/lib/components/tags/StatusBadge.tsx",
+      "snippet": "<span className={classes}>",
+      "count": 1
+    },
+    {
+      "rule": "THEME_HARDCODED_PALETTE",
+      "file": "src/lib/theme/createVsuiTheme.ts",
+      "snippet": "MuiTypography: {",
+      "count": 1
+    },
+    {
+      "rule": "TOKEN_PAIRING",
+      "file": "src/showcase/UiShowcase.css",
+      "snippet": ".vsui-bar { display: block; height: 12px; width: var(--size); background: var(--primaryAccent, #007ac2); }",
+      "count": 1
+    }
+  ]
+}
