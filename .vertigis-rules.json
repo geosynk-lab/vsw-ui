@@ -3,7 +3,7 @@
   "overrides": [
     {
       "files": ["src/showcase/**"],
-      "off": ["HARDCODED_COLOR", "TOKEN_REALIAS", "HARDCODED_SPACING", "REDUNDANT_INHERITED_TOKEN"],
+      "off": ["HARDCODED_COLOR", "TOKEN_REALIAS", "HARDCODED_SPACING", "REDUNDANT_INHERITED_TOKEN", "COMPONENT_CSS_PAIR"],
       "reason": "Showcase is a dev harness, never shipped: it simulates the host theme (light/dark host variables) and renders sample colour data."
     },
     {

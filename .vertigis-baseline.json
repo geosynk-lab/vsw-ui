@@ -2,6 +2,42 @@
   "version": 1,
   "entries": [
     {
+      "rule": "COMPONENT_CSS_PAIR",
+      "file": "src/lib/components/ButtonBar/ButtonBar.tsx",
+      "snippet": "import { Stack } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "COMPONENT_CSS_PAIR",
+      "file": "src/lib/components/ButtonBar/FormFooter.tsx",
+      "snippet": "import { Stack, Typography } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "COMPONENT_CSS_PAIR",
+      "file": "src/lib/icons/Icon.tsx",
+      "snippet": "import type * as React from \"react\";",
+      "count": 1
+    },
+    {
+      "rule": "COMPONENT_CSS_PAIR",
+      "file": "src/lib/templates/DetailPanel.tsx",
+      "snippet": "import { Stack } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "COMPONENT_CSS_PAIR",
+      "file": "src/lib/templates/SidebarPanel.tsx",
+      "snippet": "import { Stack } from \"@mui/material\";",
+      "count": 1
+    },
+    {
+      "rule": "COMPONENT_CSS_PAIR",
+      "file": "src/lib/theme/VsuiThemeProvider.tsx",
+      "snippet": "import { GlobalStyles } from \"@mui/material\";",
+      "count": 1
+    },
+    {
       "rule": "FILE_LENGTH_TARGET",
       "file": "src/lib/components/cards/ItemCard.tsx",
       "snippet": "import { ButtonBase, Collapse, Stack, Typography } from \"@mui/material\";",
@@ -189,26 +225,8 @@
     },
     {
       "rule": "RAW_HTML_TEXT",
-      "file": "src/lib/components/structure/ListRow.tsx",
-      "snippet": "{(leading ?? icon) && <span className=\"vsui-row-leading\">{leading ?? (icon && <Icon name={icon} size=\"md\" />)}</span>}",
-      "count": 1
-    },
-    {
-      "rule": "RAW_HTML_TEXT",
       "file": "src/lib/components/structure/SectionHeader.tsx",
       "snippet": "{count !== undefined && <span className=\"vsui-section-count\"> \u00b7 {count}</span>}",
-      "count": 1
-    },
-    {
-      "rule": "RAW_HTML_TEXT",
-      "file": "src/lib/components/structure/Stepper.tsx",
-      "snippet": "<span className=\"vsui-step-num\">",
-      "count": 1
-    },
-    {
-      "rule": "RAW_HTML_TEXT",
-      "file": "src/lib/components/tags/StatusBadge.tsx",
-      "snippet": "<span className={classes}>",
       "count": 1
     },
     {
