@@ -1,0 +1,78 @@
+# Checks every pull request and push. On main, publishes @geosynk/vsw-ui to npm when package.json carries a
+# version that npm does not have yet, then tags it and creates a GitHub release. To release: bump "version" in
+# package.json (npm version patch|minor|major) and merge to main.
+#
+# Publishing uses npm trusted publishing (OIDC): no npm token is stored in this repo. It needs a one-time setup on
+# npmjs.com: package @geosynk/vsw-ui > Settings > Trusted publisher > GitHub Actions, organisation geosynk-lab,
+# repository vsw-ui, workflow ci.yml.
+name: CI
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+    # The screenshot test needs the showcase dev server and the VertiGIS viewer, so it does not run here.
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: pnpm/action-setup@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: pnpm
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm run typecheck
+            - run: pnpm run lint
+            - run: pnpm run verify:styles
+            - run: pnpm run check:contract
+            - run: pnpm run build:lib
+
+    release:
+        needs: check
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write # tag and GitHub release
+            id-token: write # npm trusted publishing and provenance
+        steps:
+            - uses: actions/checkout@v4
+            - uses: pnpm/action-setup@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24 # npm 11.5+ for trusted publishing
+                  cache: pnpm
+                  registry-url: https://registry.npmjs.org
+            - name: Is this version new?
+              id: version
+              run: |
+                  name=$(node -p "require('./package.json').name")
+                  version=$(node -p "require('./package.json').version")
+                  echo "version=$version" >> "$GITHUB_OUTPUT"
+                  if npm view "$name@$version" version >/dev/null 2>&1; then
+                      echo "publish=false" >> "$GITHUB_OUTPUT"
+                      echo "$name@$version is already on npm; nothing to publish."
+                  else
+                      echo "publish=true" >> "$GITHUB_OUTPUT"
+                  fi
+            - if: steps.version.outputs.publish == 'true'
+              run: pnpm install --frozen-lockfile
+            - if: steps.version.outputs.publish == 'true'
+              run: npm publish # prepack runs build:lib; access and provenance come from publishConfig
+            - if: steps.version.outputs.publish == 'true'
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  tag="v${{ steps.version.outputs.version }}"
+                  git tag "$tag"
+                  git push origin "$tag"
+                  gh release create "$tag" --title "$tag" --generate-notes

@@ -296,8 +296,8 @@ async function main() {
     if (webMap) {
         console.log(`  - Web Map:    ${webMap}`);
     }
-    // Origins to register in the portal. Projects without PORTAL_PREVIEW_ORIGINS keep the earlier default.
-    const previewOrigins = (projectConfig.PORTAL_PREVIEW_ORIGINS ?? "https://preview.kw11.org")
+    // Origins to register in the portal: localtest.me plus any PORTAL_PREVIEW_ORIGINS from project.config.
+    const previewOrigins = (projectConfig.PORTAL_PREVIEW_ORIGINS ?? "")
         .split(",")
         .map(origin => origin.trim().replace(/\/+$/, ""))
         .filter(Boolean);

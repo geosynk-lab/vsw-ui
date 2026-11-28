@@ -1,9 +1,16 @@
 {
     "name": "@geosynk/vsw-ui",
-    "private": true,
     "version": "0.1.0",
     "description": "Shared VertiGIS Studio Web UI: tokens, MUI theme, icons, components and a showcase app",
-    "license": "UNLICENSED",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/geosynk-lab/vsw-ui.git"
+    },
+    "homepage": "https://github.com/geosynk-lab/vsw-ui#readme",
+    "bugs": {
+        "url": "https://github.com/geosynk-lab/vsw-ui/issues"
+    },
+    "license": "MIT",
     "author": "",
     "type": "module",
     "sideEffects": false,
@@ -41,7 +48,8 @@
         "contract",
         "eslint",
         "COMPONENTS.md",
-        "README.md"
+        "README.md",
+        "LICENSE"
     ],
     "scripts": {
         "build": "vertigis-web-sdk build",
@@ -140,5 +148,10 @@
         "react-colorful": {
             "optional": true
         }
-    }
+    },
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "packageManager": "pnpm@12.18.0"
 }
