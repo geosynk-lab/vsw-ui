@@ -2,3 +2,6 @@ build/
 node_modules/
 dist/
 *.tgz
+
+# Screenshot test output (scripts/screenshots.mjs)
+tests/screenshots/__actual__/

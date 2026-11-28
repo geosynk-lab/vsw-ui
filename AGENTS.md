@@ -5,6 +5,8 @@
 > (`DEV_HTTP=1 PORT=3011 npm start`). A new component or variant goes in `src/lib/`, gets its look in a
 > `*.theme.ts` next to it, and is added to the showcase with all its states. Evidence for the catalogue:
 > [docs/inventory.md](docs/inventory.md).
+>
+> **Keep the contract and the look in step.** After changing a public component run `npm run check:contract` (contract/components.json matches the exports; the ESLint gate blocks what it should). With the showcase running, `npm run test:screenshots` compares every section in light and dark; after an intended visual change, review the new images and refresh them with `node scripts/screenshots.mjs --update`.
 
 <!-- vertigis-web-sdk:start -->
 # VertiGIS Studio Web SDK Development Directives

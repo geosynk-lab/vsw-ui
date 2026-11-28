@@ -57,7 +57,8 @@
         "typecheck": "tsc --noEmit",
         "build:lib": "tsup && tsc -p tsconfig.lib.json",
         "prepack": "pnpm run build:lib",
-        "check:contract": "node scripts/check-contract.mjs && node scripts/test-eslint-gate.mjs"
+        "check:contract": "node scripts/check-contract.mjs && node scripts/test-eslint-gate.mjs",
+        "test:screenshots": "node scripts/screenshots.mjs"
     },
     "devDependencies": {
         "@emotion/react": "^11.11.0",
@@ -75,6 +76,7 @@
         "@vertigis/web": "^5.42.0",
         "@vertigis/web-sdk": "latest",
         "lucide-react": "^1.76.0",
+        "playwright-chromium": "1.65.1",
         "prettier": "~3.5.3",
         "react-colorful": "5.8.1",
         "tsup": "9.0.0",
