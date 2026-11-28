@@ -47,7 +47,16 @@ export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()):
             MuiDialog: { defaultProps: { container: hostContainer } },
             MuiPaper: {
                 styleOverrides: {
-                    root: { backgroundImage: "none", backgroundColor: COLOR.surface.primary, color: COLOR.text.primary },
+                    root: {
+                        backgroundImage: "none",
+                        backgroundColor: COLOR.surface.primary,
+                        color: COLOR.text.primary,
+                        ".vsui-banner &.vsui-panel-icon": {
+                            backgroundColor: "transparent",
+                            borderRadius: 0,
+                            color: COLOR.brand.bannerText,
+                        },
+                    },
                     rounded: { borderRadius: RADIUS_ROLE.surface },
                     outlined: { borderColor: COLOR.border.primary },
                 },
