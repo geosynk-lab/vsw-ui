@@ -1,17 +1,18 @@
-# Checks every pull request and push. On main, publishes @geosynk/vsw-ui to npm when package.json carries a
-# version that npm does not have yet, then tags it and creates a GitHub release. To release: bump "version" in
-# package.json (npm version patch|minor|major) and merge to main.
+# Checks every pull request and push to main. Publishing a GitHub release (Releases > Draft a new release, tag such
+# as v0.1.1, then "Publish release") publishes that version of @geosynk/vsw-ui to npm.
 #
-# Publishing uses npm trusted publishing (OIDC): no npm token is stored in this repo. It needs a one-time setup on
-# npmjs.com: package @geosynk/vsw-ui > Settings > Trusted publisher > GitHub Actions, organisation geosynk-lab,
-# repository vsw-ui, workflow ci.yml.
+# Publishing uses npm trusted publishing (OIDC): no npm token is stored in this repo. One-time setup on npmjs.com:
+# package @geosynk/vsw-ui > Settings > Trusted publisher > GitHub Actions: organisation geosynk-lab, repository vsw-ui,
+# workflow ci.yml.
 name: CI
 
 on:
     pull_request:
     push:
         branches: [main]
-    workflow_dispatch: # run by hand from the Actions tab
+    release:
+        types: [published]
+    workflow_dispatch: # run the checks by hand from the Actions tab
 
 concurrency:
     group: ci-${{ github.ref }}
@@ -40,10 +41,10 @@ jobs:
 
     release:
         needs: check
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'release'
         runs-on: ubuntu-latest
         permissions:
-            contents: write # tag and GitHub release
+            contents: read
             id-token: write # npm trusted publishing and provenance
         steps:
             - uses: actions/checkout@v4
@@ -53,27 +54,18 @@ jobs:
                   node-version: 24 # npm 11.5+ for trusted publishing
                   cache: pnpm
                   registry-url: https://registry.npmjs.org
-            - name: Is this version new?
+            - name: Version from the release tag
               id: version
               run: |
-                  name=$(node -p "require('./package.json').name")
-                  version=$(node -p "require('./package.json').version")
-                  echo "version=$version" >> "$GITHUB_OUTPUT"
-                  if npm view "$name@$version" version >/dev/null 2>&1; then
-                      echo "publish=false" >> "$GITHUB_OUTPUT"
-                      echo "$name@$version is already on npm; nothing to publish."
-                  else
-                      echo "publish=true" >> "$GITHUB_OUTPUT"
+                  tag="${{ github.event.release.tag_name }}"
+                  version="${tag#v}"
+                  if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+                      echo "::error::Release tag '$tag' is not a version like v1.2.3"; exit 1
                   fi
-            - if: steps.version.outputs.publish == 'true'
-              run: pnpm install --frozen-lockfile
-            - if: steps.version.outputs.publish == 'true'
-              run: npm publish # prepack runs build:lib; access and provenance come from publishConfig
-            - if: steps.version.outputs.publish == 'true'
-              env:
-                  GH_TOKEN: ${{ github.token }}
+                  echo "version=$version" >> "$GITHUB_OUTPUT"
+            - run: pnpm install --frozen-lockfile
+            - run: npm version "${{ steps.version.outputs.version }}" --no-git-tag-version --allow-same-version
+            - name: Publish to npm
               run: |
-                  tag="v${{ steps.version.outputs.version }}"
-                  git tag "$tag"
-                  git push origin "$tag"
-                  gh release create "$tag" --title "$tag" --generate-notes
+                  # A pre-release tag (v1.2.0-beta.1) goes to the "next" channel, so it is not installed by default.
+                  if [[ "${{ steps.version.outputs.version }}" == *-* ]]; then npm publish --tag next; else npm publish; fi
