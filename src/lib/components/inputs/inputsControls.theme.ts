@@ -41,6 +41,10 @@ export const searchClassRules = {
         },
         "& .vsui-count-x": { display: "none" },
         "& .vsui-clearable:hover, & .vsui-clearable.Mui-focusVisible, & .vsui-clearable:focus-visible": {
+            // Clearing removes filters, so the hover reads as a destructive action (same as IconButton's clearable badge).
+            backgroundColor: COLOR.status.error.solid,
+            color: COLOR.status.error.onSolid,
+            outlineColor: COLOR.status.error.onSolid,
             "& .vsui-count-num": { display: "none" },
             "& .vsui-count-x": { display: "inline-flex" },
         },

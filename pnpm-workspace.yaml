@@ -8,6 +8,7 @@ blockExoticSubdeps: false
 allowBuilds:
   "@mui/x-telemetry": false
   "@vaadin/vaadin-usage-statistics": false
+  esbuild: true
   playwright-chromium: true
   unrs-resolver: true
 

@@ -21,13 +21,31 @@ export interface IconButtonProps extends Omit<MuiIconButtonProps, "children" | "
     badge?: number;
     /** Max value before showing "+" (default 99). */
     badgeMax?: number;
+    /** Makes the badge a clear button: on hover or focus it turns into a red close icon. */
+    onBadgeClear?: () => void;
+    /** Name of the clear action (default "Clear {label}"). */
+    badgeClearLabel?: string;
     /** Set false only where a visible label sits right next to the button. */
     tooltip?: boolean;
 }
 
 /** A button with only an icon. Always has a label and a tooltip on top. */
 export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
-    { icon, label, variant = "ghost", size = "md", selected, badge, badgeMax = 99, tooltip = true, className, disabled, ...rest },
+    {
+        icon,
+        label,
+        variant = "ghost",
+        size = "md",
+        selected,
+        badge,
+        badgeMax = 99,
+        onBadgeClear,
+        badgeClearLabel,
+        tooltip = true,
+        className,
+        disabled,
+        ...rest
+    },
     ref
 ) => {
     const classes = ["vsui-icon-btn", `vsui-variant-${variant}`, `vsui-size-${size}`, selected && "vsui-selected", className]
@@ -35,7 +53,6 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
         .join(" ");
     const hasBadge = badge !== undefined && badge > 0;
     const accessibleLabel = hasBadge ? `${label} (${badge})` : label;
-    const glyph = <Icon name={icon} size={size === "sm" ? "sm" : "md"} />;
     const button = (
         <MuiIconButton
             ref={ref}
@@ -45,21 +62,34 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
             aria-pressed={selected}
             className={classes}
         >
-            {hasBadge ? (
-                <Badge badgeContent={badge} max={badgeMax}>
-                    {glyph}
-                </Badge>
-            ) : (
-                glyph
-            )}
+            <Icon name={icon} size={size === "sm" ? "sm" : "md"} />
         </MuiIconButton>
     );
-    if (!tooltip) return button;
-    return (
+    const withTooltip = !tooltip ? button : (
         <Tooltip title={accessibleLabel} placement="top">
             {/* A disabled button fires no events, so the tooltip listens on a wrapper. */}
             {disabled ? <span className="vsui-tooltip-anchor">{button}</span> : button}
         </Tooltip>
+    );
+    if (!hasBadge) return withTooltip;
+    const count = badge > badgeMax ? `${badgeMax}+` : String(badge);
+    // The count is already in the button's name, so the plain badge is hidden from screen readers.
+    const content = onBadgeClear && !disabled ? (
+        <button type="button" className="vsui-badge-clear" aria-label={badgeClearLabel ?? `Clear ${label}`} onClick={onBadgeClear}>
+            {/* vertigis-rule-disable RAW_HTML_TEXT -- badge glyph sized by the MuiBadge theme; Typography would override it */}
+            <span className="vsui-badge-count" aria-hidden>{count}</span>
+            <span className="vsui-badge-x" aria-hidden><Icon name="close" size="sm" /></span>
+        </button>
+    ) : (
+        <>
+            {/* vertigis-rule-disable RAW_HTML_TEXT -- badge glyph sized by the MuiBadge theme; Typography would override it */}
+            <span aria-hidden>{count}</span>
+        </>
+    );
+    return (
+        <Badge badgeContent={content} className={onBadgeClear && !disabled ? "vsui-badge-clearable" : undefined}>
+            {withTooltip}
+        </Badge>
     );
 });
 

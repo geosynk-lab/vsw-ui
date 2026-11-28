@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vsw-ui-showcase",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "DEV_HTTP=1 PORT=3011 npm start"],
+      "port": 3011,
+      "autoPort": false
+    }
+  ]
+}

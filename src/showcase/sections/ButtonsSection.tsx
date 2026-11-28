@@ -15,6 +15,7 @@ const ICON_STATES: readonly ShowState[] = [...STATES, "selected"];
 export function ButtonsSection(): React.ReactElement {
     const [view, setView] = React.useState<"list" | "map" | "table">("list");
     const [unit, setUnit] = React.useState<"m" | "km">("m");
+    const [filters, setFilters] = React.useState(3);
     const [period, setPeriod] = React.useState<"day" | "week" | "month">("week");
     const [saving, setSaving] = React.useState(false);
 
@@ -91,12 +92,13 @@ export function ButtonsSection(): React.ReactElement {
                     <IconButton icon="refresh" label="Refresh (sm 28)" size="sm" />
                     <IconButton icon="more" label="More actions" variant="outlined" />
                     <IconButton icon="more" label="More actions" variant="outlined" size="sm" />
-                    <IconButton icon="filter" label="Active filters" variant="outlined" badge={3} />
+                    <IconButton icon="filter" label="Active filters" variant="outlined" badge={filters} onBadgeClear={() => setFilters(0)} onClick={() => setFilters(n => n + 1)} />
                     <IconButton icon="layers" label="Queued changes" variant="outlined" badge={120} />
                 </Stack>
                 <Note>
                   Every IconButton has a label: it becomes the tooltip (top) and the accessible name. ghost in toolbars and rows;
-                  outlined when it stands alone. selected is for on/off toggles (ghost or outlined only).
+                  outlined when it stands alone. selected is for on/off toggles (ghost or outlined only). The count badge sits on the
+                  button corner; with onBadgeClear it turns into a red close on hover or focus and clears the count (try the filter one).
                 </Note>
             </ShowcaseGroup>
 
