@@ -109,6 +109,36 @@ export const structureClassRules = {
         color: COLOR.text.primary,
         outline: "none",
     },
+    ".vsui-drawer-backdrop": {
+        position: "absolute",
+        inset: 0,
+        zIndex: Z_INDEX.drawer,
+        display: "flex",
+        outline: "none",
+        "&.vsui-drawer-align-right": { justifyContent: "flex-end" },
+    },
+    ".vsui-drawer-scrim": {
+        position: "absolute",
+        inset: 0,
+        backgroundColor: COLOR.surface.overlay,
+    },
+    ".vsui-drawer-panel.vsui-drawer-side": {
+        position: "relative",
+        inset: "auto",
+        width: 260,
+        maxWidth: "85%",
+        boxShadow: SHADOW.overlay,
+        "&.vsui-drawer-left": {
+            borderRight: `1px solid ${COLOR.border.primary}`,
+            animation: `vsui-drawer-in-left ${MOTION.normal} ${MOTION.ease}`,
+        },
+        "&.vsui-drawer-right": {
+            borderLeft: `1px solid ${COLOR.border.primary}`,
+            animation: `vsui-drawer-in-right ${MOTION.normal} ${MOTION.ease}`,
+        },
+    },
+    "@keyframes vsui-drawer-in-left": { from: { transform: "translateX(-100%)" }, to: { transform: "translateX(0)" } },
+    "@keyframes vsui-drawer-in-right": { from: { transform: "translateX(100%)" }, to: { transform: "translateX(0)" } },
     ".vsui-breadcrumbs": {
         "& .MuiBreadcrumbs-ol": { flexWrap: "nowrap", overflow: "hidden" },
         "& .MuiBreadcrumbs-li": { minWidth: 0, display: "inline-flex", alignItems: "center" },

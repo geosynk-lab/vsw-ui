@@ -59,7 +59,7 @@ export function FormFooter({
                 </Button>
             )}
             {onExit && (
-                <Button variant="ghost" icon="exit" onClick={onExit} disabled={saving}>
+                <Button icon="exit" onClick={onExit} disabled={saving}>
                     {exitLabel}
                 </Button>
             )}

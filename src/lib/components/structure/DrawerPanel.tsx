@@ -1,14 +1,20 @@
-import { Stack } from "@mui/material";
+import { Box, Stack } from "@mui/material";
 import * as React from "react";
 
 import { PanelHeader } from "./PanelHeader";
 import { SPACE } from "../../tokens";
+import { IconButton } from "../IconButton";
 
 export interface DrawerPanelProps {
     open: boolean;
     onClose: () => void;
     title: string;
     subtitle?: string;
+    /**
+     * - `"full"` (default) — full-width in-panel sheet (filters, sort, grouping).
+     * - `"left"` / `"right"` — slide-out drawer menu with dimmed backdrop that closes on outside click.
+     */
+    side?: "full" | "left" | "right";
     actions?: React.ReactNode;
     footer?: React.ReactNode;
     children: React.ReactNode;
@@ -16,7 +22,7 @@ export interface DrawerPanelProps {
 }
 
 /**
- * In-panel slide-over sheet for filters, sorting, and grouping inside a 360px side panel.
+ * In-panel slide-over sheet or slide-out navigation drawer menu inside a side panel.
  * Place inside a `position="relative"` container (such as SidebarPanel's wrapper).
  */
 export function DrawerPanel({
@@ -24,6 +30,7 @@ export function DrawerPanel({
     onClose,
     title,
     subtitle,
+    side = "full",
     actions,
     footer,
     children,
@@ -64,19 +71,36 @@ export function DrawerPanel({
     }, [open, onClose]);
 
     if (!open) return null;
-    return (
+
+    const isSide = side !== "full";
+    const header = isSide ? (
+        <PanelHeader
+            title={title}
+            subtitle={subtitle}
+            actions={
+                <>
+                    {actions}
+                    <IconButton icon="close" label="Close menu" onClick={onClose} />
+                </>
+            }
+        />
+    ) : (
+        <PanelHeader title={title} subtitle={subtitle} onBack={onClose} actions={actions} />
+    );
+
+    const sheet = (
         <Stack
-            ref={drawerRef}
-            tabIndex={-1}
+            ref={isSide ? undefined : drawerRef}
+            tabIndex={isSide ? undefined : -1}
             role="dialog"
             aria-modal="true"
             aria-label={title}
             height="100%"
             minHeight={0}
-            className={["vsui-drawer-panel", className].filter(Boolean).join(" ")}
+            className={["vsui-drawer-panel", isSide && `vsui-drawer-side vsui-drawer-${side}`, className].filter(Boolean).join(" ")}
         >
-            <PanelHeader title={title} subtitle={subtitle} onBack={onClose} actions={actions} />
-            <Stack flex={1} minHeight={0} overflow="auto" padding={SPACE.lg} spacing={SPACE.md} className="vsui-panel-body">
+            {header}
+            <Stack flex={1} minHeight={0} overflow="auto" padding={isSide ? SPACE.sm : SPACE.lg} spacing={isSide ? SPACE.xs : SPACE.md} className="vsui-panel-body">
                 {children}
             </Stack>
             {footer && (
@@ -85,5 +109,14 @@ export function DrawerPanel({
                 </Stack>
             )}
         </Stack>
+    );
+
+    if (!isSide) return sheet;
+
+    return (
+        <Box ref={drawerRef} tabIndex={-1} className={`vsui-drawer-backdrop vsui-drawer-align-${side}`}>
+            <Box className="vsui-drawer-scrim" aria-hidden onClick={onClose} />
+            {sheet}
+        </Box>
     );
 }

@@ -6,6 +6,7 @@ import { LOT_ROWS, STATUS_TONE } from "./sampleData";
 import type { SampleLot } from "./sampleData";
 import {
     DataTable,
+    DrawerPanel,
     IconButton,
     ListRow,
     MenuButton,
@@ -32,6 +33,8 @@ export function StructureSection(): React.ReactElement {
     const [q, setQ] = React.useState("");
     const [tab, setTab] = React.useState<"details" | "tests" | "files">("details");
     const [selected, setSelected] = React.useState("LOT-104");
+    const [menuOpen, setMenuOpen] = React.useState(false);
+    const [navItem, setNavItem] = React.useState("Lots");
 
     return (
         <ShowcaseSection id="structure" title="Structure" description="The pieces a panel is made of. Templates put them together.">
@@ -59,6 +62,44 @@ export function StructureSection(): React.ReactElement {
                     <PanelHeader title="LOT-104" subtitle="Wearing course — ramp A" onBack={() => undefined} actions={<IconButton icon="openExternal" label="Open in TeamBinder" />} />
                 </Stack>
                 <Note>Header actions are ghost IconButtons, at most three; anything more goes in the MenuButton (danger items last).</Note>
+            </ShowcaseGroup>
+
+            <ShowcaseGroup title="Drawer Menu (click menu icon)">
+                <Box position="relative" overflow="hidden" className="vsui-panel-frame vsui-panel-frame-short">
+                    <Stack height="100%">
+                        <PanelHeader
+                            title={navItem}
+                            subtitle="Slide-out drawer menu"
+                            actions={<IconButton icon="menu" label="Open menu" onClick={() => setMenuOpen(true)} />}
+                        />
+                        <Stack padding={SPACE.md} spacing={SPACE.sm}>
+                            <Typography variant="body2" color="text.secondary">
+                                Active view: {navItem}. Click the menu icon to open the slide-out DrawerPanel (`side=&quot;left&quot;`).
+                            </Typography>
+                        </Stack>
+                    </Stack>
+                    <DrawerPanel open={menuOpen} onClose={() => setMenuOpen(false)} side="left" title="Navigation" subtitle="Pavement workspace">
+                        {[
+                            { id: "Lots", icon: "layers" as const, count: "42" },
+                            { id: "Inspections", icon: "check" as const, count: "12" },
+                            { id: "Map layers", icon: "map" as const },
+                            { id: "Settings", icon: "settings" as const },
+                        ].map(item => (
+                            <ListRow
+                                key={item.id}
+                                title={item.id}
+                                icon={item.icon}
+                                density="sm"
+                                selected={navItem === item.id}
+                                badges={item.count ? <StatusBadge label={item.count} /> : undefined}
+                                onClick={() => {
+                                    setNavItem(item.id);
+                                    setMenuOpen(false);
+                                }}
+                            />
+                        ))}
+                    </DrawerPanel>
+                </Box>
             </ShowcaseGroup>
 
             <ShowcaseGroup title="ListRow · states">

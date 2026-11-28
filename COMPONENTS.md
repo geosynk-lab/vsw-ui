@@ -63,7 +63,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Tabular data in a panel | `DataTable` (sortable, numbers right) | MUI `Table` by hand |
 | A modal | `Dialog` (title, close, ButtonBar footer; sm / md / lg) | MUI `Dialog` by hand |
 | A delete / confirmation prompt | `ConfirmDialog` (`danger`, `confirmLabel`) | a full `Dialog` by hand |
-| Slide-over filter / sort / grouping sheet inside a panel | `DrawerPanel` (`open`, `onClose`, `footer`) | hand-positioned overlays |
+| Slide-over filter / sort sheet or slide-out drawer menu | `DrawerPanel` (`open`, `onClose`, `side="full" \| "left" \| "right"`, `footer`) | hand-positioned overlays |
 | Compact anchored filter / options popover | `PopoverPanel` (`anchorEl`, `onClose`, `title`, `footer`) | raw MUI `Popover` |
 | Hierarchical drill-down path (3+ levels) | `Breadcrumbs` (`items`, `maxItems`) | hand-joined `/` strings |
 | Contextual bulk actions for selected rows/cards | `SelectionBar` (`count`, `onClear`, actions) | custom selection banner |
