@@ -19,9 +19,9 @@ export const headerClassRules = {
             color: COLOR.brand.bannerText,
             "&:hover, &.vsui-force-hover": { backgroundColor: onBrandHover },
         },
-        "& .vsui-panel-icon": { backgroundColor: "transparent", color: COLOR.brand.bannerText, "& img": { width: "100%", height: "100%" } },
+        "& .vsui-panel-icon.MuiPaper-root": { backgroundColor: "transparent", color: COLOR.brand.bannerText, "& img": { width: "100%", height: "100%" } },
     },
-    ".vsui-panel-icon": {
+    ".vsui-panel-icon.MuiPaper-root": {
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
