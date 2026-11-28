@@ -1,51 +1,75 @@
-This project was bootstrapped with the [VertiGIS Studio Web SDK](https://github.com/vertigis/vertigis-web-sdk).
+# @geosynk/vsw-ui
 
-## Available Scripts
+Shared UI for VertiGIS Studio Web apps: components, design tokens, the MUI theme, icons and page templates, plus a
+showcase that shows every component in every state. Apps take their whole look from here, so every panel looks and
+behaves the same.
 
-In the project directory, you can run:
+- **What to use for what:** [COMPONENTS.md](COMPONENTS.md) ("for X use Y" and the hard rules). It ships in the package,
+  so an app reads the rules for exactly the version it installed.
+- **The same catalogue as data:** [contract/components.json](contract/components.json): all 65 public components, their
+  entry point, what each is for and which imports it replaces.
+- **Rules for people and agents working in this repo:** [AGENTS.md](AGENTS.md).
 
-### `npm start`
+## Using it in an app
 
-Runs the project in development mode. Open [http://localhost:3001](http://localhost:3001) to view it in the browser.
-
-The page will automatically reload if you make changes to the code. You will see build errors and warnings in the console.
-
-#### Command Line Arguments
-
-The `start` script supports the following optional arguments that are passed along to [webpack-dev-server](https://github.com/webpack/webpack-dev-server/tree/main?tab=readme-ov-file).
-
--   `--allowed-hosts` - Default is `all`. [[docs](https://github.com/webpack/webpack-dev-server/blob/main/DOCUMENTATION-v4.md#devserverallowedhosts)]
--   `--host` - Default is `localhost`. [[docs](https://github.com/webpack/webpack-dev-server/blob/main/DOCUMENTATION-v4.md#devserverhost)]
--   `--port` - Default is `3001`. [[docs](https://github.com/webpack/webpack-dev-server/blob/main/DOCUMENTATION-v4.md#devserverport)]
--   `--type` - Server type. Default is `http` for localhost and `https` for all other endpoints. [[docs](https://github.com/webpack/webpack-dev-server/blob/main/DOCUMENTATION-v4.md#devserverserver)]
--   `--key` - Provide a private key in PEM format. [[docs](https://developers.vertigisstudio.com/docs/workflow/sdk-web-overview/#configuring-a-https-certificate)]
--   `--cert` - Provide a certificate chain in PEM format. [[docs](https://developers.vertigisstudio.com/docs/workflow/sdk-web-overview/#configuring-a-https-certificate)]
--   `--ca` - Override the trusted CA certificates. [[docs](https://developers.vertigisstudio.com/docs/workflow/sdk-web-overview/#configuring-a-https-certificate)]
-
-NOTE: It is important to add `--` before the list of parameters.
-
-Example:
-
-```sh
-npm start -- --host 0.0.0.0 --allowed-hosts auto
+```tsx
+import { VsuiThemeProvider, Button, IconButton, SidebarPanel } from "@geosynk/vsw-ui";
+import { DataGrid } from "@geosynk/vsw-ui/data-grid";   // charts: @geosynk/vsw-ui/charts, colour: @geosynk/vsw-ui/color
 ```
 
-### `npm run build`
+Wrap the app once in `VsuiThemeProvider`. Import controls from vsw-ui; from `@mui/material` import only layout and text
+(`Box`, `Stack`, `Grid`, `Typography`, `Tooltip`, `Divider`, `Paper`, `Card`). No colours, borders, radii or fonts in app
+code: if a look is missing, add a component or variant here.
 
-Builds the library for production to the `build` folder. It optimizes the build for the best performance.
+### Import gate (ESLint)
 
-Your custom library is now ready to be deployed!
+Add the preset last in the app's `eslint.config.js`:
 
-See the [section about deployment](https://developers.vertigis.com/docs/web/sdk-deployment/) in the [Developer Center](https://developers.vertigis.com/docs/web/overview/) for more information.
+```js
+import vswUi from "@geosynk/vsw-ui/eslint";
+export default [...sdkConfig, ...vswUi];
+```
+
+It blocks the imports vsw-ui replaces (MUI controls, MUI X DataGrid and date pickers, icon libraries, hand-built TanStack
+tables), and each error names the vsw-ui component to use instead. It is built from `contract/components.json`.
+
+### VertiGIS skill
+
+Projects set up with the [VertiGIS Web SDK skill](https://github.com/geosynk-lab/vertigis-sdk-skills) detect vsw-ui:
+AGENTS.md gets a short UI section that points at the installed `COMPONENTS.md`, and the rule validator runs with
+`"profile": "vsw-ui"` in `.vertigis-rules.json`, where `UI_IMPORT` reads the same contract.
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `DEV_HTTP=1 PORT=3011 npm start` | Showcase at http://localhost:3011 (runs inside the VertiGIS viewer, so it needs network access) |
+| `npm run build:lib` | Library build to `dist/` (tsup and `tsc -p tsconfig.lib.json`); runs on `prepack` |
+| `npm run build` | Showcase production build to `build/` |
+| `npm run typecheck` / `npm run lint` | Types; ESLint (the showcase is held to the same import gate as apps) |
+| `npm run verify:styles` | Zero-cosmetic-`sx` check |
+| `npm run check:contract` | Fails when `contract/components.json` and the real exports disagree, and tests the ESLint gate |
+| `npm run test:screenshots` | With the showcase running: compares every section in light and dark with `tests/screenshots/` |
+
+After an intended visual change, review the new images in `tests/screenshots/__actual__/` and refresh the baselines with
+`node scripts/screenshots.mjs --update`. Identical runs differ by 0-2 pixels; a section fails above 10.
+
+The rule validator: `python3 ~/.agents/skills/vertigis-web-sdk-skill/scripts/validate_web_sdk.py --path .`, with this
+repo's overrides in `.vertigis-rules.json` and known debt in `.vertigis-baseline.json`.
+
+### Dev server options
+
+`npm start` passes options after `--` to webpack-dev-server, for example `npm start -- --host 0.0.0.0 --allowed-hosts auto`
+(also `--port`, `--type`, `--key`, `--cert`, `--ca`; see the
+[VertiGIS Web SDK docs](https://developers.vertigis.com/docs/web/sdk-overview/)).
 
 ## Upgrading
 
-To update a previously created project to the latest version of the Web SDK, navigate to the root directory of that project and run
+- VertiGIS Web SDK: `npx @vertigis/web-sdk@latest upgrade`
+- Geosynk skill files (AGENTS.md block, scripts, validator profile):
+  `npx -y github:geosynk-lab/vertigis-sdk-skills vertigis-web upgrade --dry-run`, then without `--dry-run`.
 
-```sh
-npx @vertigis/web-sdk@latest upgrade
-```
+## Learn more
 
-## Learn More
-
-Find [further documentation on the SDK](https://developers.vertigis.com/docs/web/sdk-overview/) on the [VertiGIS Studio Developer Center](https://developers.vertigis.com/docs/web/overview/)
+[VertiGIS Studio Web SDK documentation](https://developers.vertigis.com/docs/web/sdk-overview/) on the
+[VertiGIS Studio Developer Center](https://developers.vertigis.com/docs/web/overview/).
