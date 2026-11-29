@@ -28,12 +28,30 @@ export const inputThemeOverrides = {
                 padding: `0 ${SPACE_PX.md}`,
                 height: CONTROL_HEIGHT.md,
                 boxSizing: "border-box",
-                ".vsui-size-sm &": { height: CONTROL_HEIGHT.sm },
+                ".vsui-size-sm &:not(.MuiInputBase-inputMultiline)": { height: CONTROL_HEIGHT.sm, padding: `0 ${SPACE_PX.sm}` },
+                "&.MuiSelect-select": {
+                    display: "flex",
+                    alignItems: "center",
+                    minHeight: 0,
+                    paddingInlineEnd: "32px",
+                    ".vsui-size-sm &": { paddingInlineEnd: "28px" },
+                },
                 "&::placeholder": { color: COLOR.input.placeholder, opacity: 1 },
                 ".MuiInputBase-adornedStart &": { paddingInlineStart: SPACE_PX.xs },
             },
             multiline: { padding: `${SPACE_PX.sm} ${SPACE_PX.md}` },
             inputMultiline: { height: "auto", padding: 0 },
+        },
+    },
+    MuiSelect: {
+        styleOverrides: {
+            icon: {
+                color: COLOR.text.secondary,
+                right: SPACE_PX.sm,
+                top: "50%",
+                transform: "translateY(-50%)",
+                "&.MuiSelect-iconOpen": { transform: "translateY(-50%) rotate(180deg)" },
+            },
         },
     },
     MuiInputAdornment: {
@@ -78,8 +96,10 @@ export const inputThemeOverrides = {
             option: { minHeight: CONTROL_HEIGHT.md, fontSize: FONT_SIZE.body2 },
             noOptions: { fontSize: FONT_SIZE.body2, color: COLOR.text.secondary },
             root: {
-                "&& .MuiOutlinedInput-root.MuiInputBase-sizeSmall": { paddingTop: 0, paddingBottom: 0, paddingInlineStart: SPACE_PX.xs },
+                "&& .MuiOutlinedInput-root.MuiInputBase-sizeSmall": { paddingTop: 0, paddingBottom: 0, paddingInlineStart: SPACE_PX.xs, alignItems: "center" },
                 "&& .MuiOutlinedInput-root.MuiInputBase-sizeSmall .MuiAutocomplete-input": { padding: `0 ${SPACE_PX.sm}` },
+                "&&.vsui-size-sm .MuiChip-root": { height: 20 },
+                "&& .MuiAutocomplete-endAdornment": { top: "50%", transform: "translateY(-50%)" },
                 "&&.vsui-compact-multi .MuiOutlinedInput-root": {
                     flexWrap: "nowrap",
                     overflow: "hidden",
@@ -169,6 +189,7 @@ export const inputThemeOverrides = {
 
 export const inputFieldClassRules = {
     ".vsui-placeholder": { color: COLOR.input.placeholder },
+    ".vsui-select-value": { display: "block", flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
     ".vsui-field-label": { fontWeight: FONT_WEIGHT.semibold },
     ".vsui-choice-help": { paddingInlineStart: "28px" },
 } as const;

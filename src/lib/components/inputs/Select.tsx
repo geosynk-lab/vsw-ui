@@ -37,7 +37,13 @@ export function Select<T extends string>({ options, value, onChange, placeholder
                 select: {
                     displayEmpty: true,
                     renderValue: (v: unknown) =>
-                        v === "" ? <span className="vsui-placeholder">{placeholder}</span> : (options.find(o => o.value === v)?.label ?? (typeof v === "string" ? v : "")),
+                        v === "" ? (
+                            <span className="vsui-select-value vsui-placeholder">{placeholder}</span>
+                        ) : (
+                            <span className="vsui-select-value">
+                                {options.find(o => o.value === v)?.label ?? (typeof v === "string" ? v : "")}
+                            </span>
+                        ),
                 },
             }}
         >
