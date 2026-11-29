@@ -23,10 +23,10 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | The main action of a view (one) | `Button variant="primary"` | a second primary |
 | Delete / remove / irreversible | `Button variant="danger"` (in a ButtonBar `start`) | red `sx` |
 | A low-emphasis action (Reset, Cancel inline, link-like) | `Button variant="ghost"` | text links styled by hand |
-| An action with only an icon | `IconButton icon label` (label required, optional `badge`) | an icon in a `Button`, `<svg onClick>` |
+| An action with only an icon | `IconButton icon label` (`ghost`, `ghost-danger` for dense row delete, `outlined`, `primary`, `danger`, optional `badge`) | an icon in a `Button`, `<svg onClick>` |
 | An on/off icon (show layer, pin) | `IconButton selected` | colour change by hand |
-| Footer actions (dialog, form, panel) | `ButtonBar` (secondary … primary, danger in `start`) | a hand-made flex row |
-| Standard form / editor footer (Cancel, Exit, Print, Delete, Save) | `FormFooter` (`saving`, `canSave`, `status`) | custom `EditorFooter` / `ValidateFooter` |
+| Footer actions (dialog, form, panel) | `ButtonBar` (`inset` for standalone footer padding + top border; danger in `start`) | a hand-made flex row |
+| Standard form / editor footer (Cancel, Exit, Print, Delete, Save) | `FormFooter` (`saving`, `canSave`, `status`, `size="sm"` for narrow panels, `inset`) | custom `EditorFooter` / `ValidateFooter` |
 | More actions than fit | `MenuButton` (danger items last) | a row of 5 icon buttons |
 | Pick one of 2–4 short options (view, unit) | `ToggleGroup` | Tabs, radio buttons |
 | Pick one of 2–5 options, all visible, with words | `RadioGroup` | |
@@ -48,7 +48,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A transient confirmation ("Saved", "Copied") | `Toast` (`tone`, optional `action`) | MUI `Snackbar` by hand |
 | Determinate progress / QA coverage | `ProgressBar` (`value`, `label`, `detail`, `tone`) | bare `LinearProgress` |
 | A panel or list is loading | `LoadingState` (skeleton for lists, spinner for panels, linear for refresh) | a bare `CircularProgress` |
-| Multi-source startup loading page (animated strip + checklist) | `LoadingScreen` (`steps`, `onRetry`) | custom `PavementLoading` / `DataLoadingCard` |
+| Multi-source startup loading page (animated strip + checklist) | `LoadingScreen` (`steps`, `onRetry`, `onExit`) | custom `PavementLoading` / `DataLoadingCard` |
 | Blocking wait overlay for Save / PDF / Export (animated icon + optional progress/facts/cancel) | `BusyOverlay` (`icon="save" \| "print"`, `progress`, `facts`, `onCancel`) or `BusyLine` | custom `SavingOverlay` / `PrintProgressOverlay` |
 | Catching runtime errors in a panel | `ErrorBoundary` (renders `ErrorState` + Retry) | per-repo error boundaries |
 | Nothing to show / no results | `EmptyState` (`icon="search"` for no results) | "No data" text |
@@ -81,8 +81,8 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Pass / fail colours in a chart | `CHART_STATUS` | series colours for status |
 | A colour input (with alpha) | `ColorField` (`alpha` default true) from `@geosynk/vsw-ui/color` | `react-colorful` or `<input type="color">` by hand |
 | An inline GIS annotation swatch bar | `ColorSwatchBar` (`variant="circle" \| "square"`, `+` alpha picker) from `@geosynk/vsw-ui/color` | hand-built swatch strips |
-| A list panel | `SidebarPanel` template | |
-| One item's details | `DetailPanel` template | |
+| A list panel | `SidebarPanel` template (`headerVariant="header" \| "banner"`, `padding="normal" \| "dense" \| "none"`) | |
+| One item's details | `DetailPanel` template (`headerVariant="header" \| "banner"`) | |
 
 ## Entry points
 

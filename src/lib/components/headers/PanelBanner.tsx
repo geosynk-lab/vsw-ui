@@ -29,8 +29,9 @@ export function PanelBanner({ title, subtitle, icon, onBack, backLabel = "Back",
         <Stack
             direction="row"
             alignItems="center"
-            spacing={SPACE.md}
-            paddingX={SPACE.lg}
+            spacing={iconEnd ? SPACE.sm : SPACE.md}
+            paddingLeft={iconEnd ? SPACE.sm : SPACE.lg}
+            paddingRight={SPACE.lg}
             className={["vsui-banner", subtitle && "vsui-banner-tall", className].filter(Boolean).join(" ")}
         >
             {onBack && <IconButton icon="previous" label={backLabel} onClick={onBack} variant="ghost" className="vsui-on-brand" />}

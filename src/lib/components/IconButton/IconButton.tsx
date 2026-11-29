@@ -5,13 +5,13 @@ import { Icon } from "../../icons";
 import type { IconProp } from "../../icons";
 import type { ControlSize } from "../../tokens";
 
-export type IconButtonVariant = "ghost" | "outlined" | "primary" | "danger";
+export type IconButtonVariant = "ghost" | "outlined" | "primary" | "danger" | "ghost-danger";
 
 export interface IconButtonProps extends Omit<MuiIconButtonProps, "children" | "color" | "size" | "aria-label"> {
     icon: IconProp;
     /** Required. Shown as the tooltip and read by screen readers. */
     label: string;
-    /** ghost (default, in toolbars and rows) · outlined (stands alone) · primary · danger. */
+    /** ghost (default, in toolbars and rows) · ghost-danger (quiet row delete) · outlined (stands alone) · primary · danger. */
     variant?: IconButtonVariant;
     /** md 32px (default, 20px icon) · sm 28px (16px icon) for dense rows. */
     size?: ControlSize;

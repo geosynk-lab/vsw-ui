@@ -71,6 +71,8 @@ export function SearchField({
             <IconButton icon="filter" label="Filters" size="sm" onClick={onFilterClick} disabled={disabled} className="vsui-in-field" />
         ));
 
+    const hasEnd = Boolean(loading || value || filters);
+
     return (
         <TextField
             type="search"
@@ -89,7 +91,7 @@ export function SearchField({
                             <Icon name="search" size="sm" />
                         </InputAdornment>
                     ),
-                    endAdornment: (
+                    endAdornment: hasEnd ? (
                         <InputAdornment position="end">
                             {loading && <CircularProgress size={14} color="inherit" aria-label="Searching" />}
                             {value && !loading && (
@@ -97,7 +99,7 @@ export function SearchField({
                             )}
                             {filters}
                         </InputAdornment>
-                    ),
+                    ) : undefined,
                 },
             }}
         />

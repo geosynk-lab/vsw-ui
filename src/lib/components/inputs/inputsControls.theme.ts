@@ -10,6 +10,7 @@ export const searchClassRules = {
     ".vsui-search .MuiInputAdornment-positionEnd": { gap: 2, marginInlineStart: SPACE_PX.xs },
     ".vsui-search .vsui-icon-btn.vsui-in-field": { width: IN_FIELD, height: IN_FIELD },
     ".vsui-search.vsui-size-sm .vsui-icon-btn.vsui-in-field": { width: 20, height: 20 },
+    ".vsui-search.vsui-size-sm .vsui-filter-pill": { height: 20, "& .vsui-filter-pill-main": { width: 20 } },
     ".vsui-filter-pill": {
         display: "inline-flex",
         alignItems: "stretch",

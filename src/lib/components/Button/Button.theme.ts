@@ -45,6 +45,17 @@ export const buttonVariantRules = {
         [HOVER]: { backgroundColor: CONTROL_HOVER },
         [DISABLED]: { color: COLOR.text.disabled, opacity: DISABLED_OPACITY },
     },
+    "&.vsui-variant-ghost-danger": {
+        backgroundColor: "transparent",
+        color: err.text,
+        borderColor: "transparent",
+        [HOVER]: {
+            backgroundColor: err.subtle,
+            color: err.text,
+            borderColor: `color-mix(in srgb, ${err.text} 35%, transparent)`,
+        },
+        [DISABLED]: { color: COLOR.text.disabled, opacity: DISABLED_OPACITY },
+    },
     "&.vsui-variant-outlined": paint({ ...COLOR.button, bgHover: CONTROL_HOVER, fgHover: COLOR.button.fg }),
     "&.vsui-selected": {
         backgroundColor: COLOR.emphasizedButton.bg,
@@ -68,7 +79,12 @@ export const buttonThemeOverrides = {
                 whiteSpace: "nowrap",
                 textTransform: "none",
                 "&.vsui-size-md": { height: CONTROL_HEIGHT.md, padding: `0 ${SPACE_PX.md}` },
-                "&.vsui-size-sm": { height: CONTROL_HEIGHT.sm, padding: `0 ${SPACE_PX.sm}` },
+                "&.vsui-size-sm": {
+                    height: CONTROL_HEIGHT.sm,
+                    padding: `0 ${SPACE_PX.sm}`,
+                    "& .MuiButton-startIcon": { marginInlineEnd: SPACE_PX.xs },
+                    "& .MuiButton-endIcon": { marginInlineStart: SPACE_PX.xs },
+                },
                 "& .MuiButton-startIcon": { margin: 0, marginInlineEnd: SPACE_PX.sm },
                 "& .MuiButton-endIcon": { margin: 0, marginInlineStart: SPACE_PX.sm },
                 "& .MuiButton-loadingIndicator": { color: "inherit" },

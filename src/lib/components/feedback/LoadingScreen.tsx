@@ -25,6 +25,9 @@ export interface LoadingScreenProps {
     /** Shows a Retry button when any step has status "error" and none are loading. */
     onRetry?: () => void;
     retryLabel?: string;
+    /** Shows an Exit button next to Retry when loading fails. */
+    onExit?: () => void;
+    exitLabel?: string;
     className?: string;
 }
 
@@ -75,6 +78,8 @@ export function LoadingScreen({
     stripCaption,
     onRetry,
     retryLabel = "Retry",
+    onExit,
+    exitLabel = "Exit",
     className,
 }: LoadingScreenProps): React.ReactElement {
     const received = steps.filter(s => s.status === "received").length;
@@ -109,12 +114,19 @@ export function LoadingScreen({
                                 {sub}
                             </Typography>
                         </Box>
-                        {failed && onRetry && (
-                            <Box paddingTop={SPACE.xs}>
-                                <Button icon="refresh" size="sm" onClick={onRetry}>
-                                    {retryLabel}
-                                </Button>
-                            </Box>
+                        {failed && (onRetry || onExit) && (
+                            <Stack direction="row" spacing={SPACE.sm} paddingTop={SPACE.xs}>
+                                {onRetry && (
+                                    <Button icon="refresh" size="sm" onClick={onRetry}>
+                                        {retryLabel}
+                                    </Button>
+                                )}
+                                {onExit && (
+                                    <Button icon="exit" size="sm" onClick={onExit}>
+                                        {exitLabel}
+                                    </Button>
+                                )}
+                            </Stack>
                         )}
                     </Stack>
                     <Stack direction="row" alignItems="baseline" spacing={SPACE.xs} className={["vsui-ls-figure", failed && "vsui-ls-figure-err"].filter(Boolean).join(" ")}>

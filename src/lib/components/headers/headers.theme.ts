@@ -9,7 +9,7 @@ export const headerClassRules = {
         flexShrink: 0,
         boxSizing: "border-box",
         userSelect: "none",
-        borderRadius: RADIUS_ROLE.control,
+        borderRadius: RADIUS_ROLE.surface,
         backgroundColor: COLOR.brand.banner,
         color: COLOR.brand.bannerText,
         "&.vsui-banner-tall": { height: 64, minHeight: 64 },

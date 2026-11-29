@@ -3,6 +3,7 @@ import type * as React from "react";
 
 import { EmptyState, ErrorState, LoadingState } from "../components/feedback";
 import type { EmptyStateProps, ErrorStateProps } from "../components/feedback";
+import { PanelBanner } from "../components/headers";
 import { PanelHeader } from "../components/structure";
 import type { PanelHeaderProps } from "../components/structure";
 import { SPACE } from "../tokens";
@@ -10,6 +11,10 @@ import { SPACE } from "../tokens";
 export type PanelState = "ready" | "loading" | "empty" | "error";
 
 export interface SidebarPanelProps extends PanelHeaderProps {
+    /** Use `"banner"` to render a branded yellow PanelBanner instead of PanelHeader. Default `"header"`. */
+    headerVariant?: "header" | "banner";
+    /** Accessible label for the back button when `headerVariant="banner"` and `onBack` is set. */
+    backLabel?: string;
     /** A Toolbar (search + filters) under the header. */
     toolbar?: React.ReactNode;
     /** Which view the body shows. `ready` shows children. */
@@ -25,10 +30,12 @@ export interface SidebarPanelProps extends PanelHeaderProps {
 }
 
 /**
- * The standard side panel: PanelHeader → Toolbar → scrolling body → ButtonBar footer.
+ * The standard side panel: PanelHeader (or PanelBanner) → Toolbar → scrolling body → ButtonBar footer.
  * Loading, empty and error views are built in, so every panel shows them the same way.
  */
 export function SidebarPanel({
+    headerVariant = "header",
+    backLabel,
     toolbar,
     state = "ready",
     loadingLabel,
@@ -52,7 +59,20 @@ export function SidebarPanel({
         );
     return (
         <Stack height="100%" minHeight={0} className={["vsui-sidebar-panel", className].filter(Boolean).join(" ")}>
-            <PanelHeader {...header} />
+            {headerVariant === "banner" ? (
+                <Stack paddingX={SPACE.lg} paddingTop={SPACE.lg} paddingBottom={SPACE.sm}>
+                    <PanelBanner
+                        title={header.title}
+                        subtitle={header.subtitle}
+                        icon={header.icon}
+                        onBack={header.onBack}
+                        backLabel={backLabel}
+                        actions={header.actions}
+                    />
+                </Stack>
+            ) : (
+                <PanelHeader {...header} />
+            )}
             {toolbar}
             <Stack
                 flex={1}

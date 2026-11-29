@@ -9,7 +9,7 @@ import type { ShowState } from "../parts/StateMatrix";
 
 const BUTTON_VARIANTS: readonly ButtonVariant[] = ["primary", "secondary", "ghost", "danger"];
 const BUTTON_STATES: readonly ShowState[] = [...STATES, "loading"];
-const ICON_VARIANTS: readonly IconButtonVariant[] = ["ghost", "outlined", "primary", "danger"];
+const ICON_VARIANTS: readonly IconButtonVariant[] = ["ghost", "ghost-danger", "outlined", "primary", "danger"];
 const ICON_STATES: readonly ShowState[] = [...STATES, "selected"];
 
 export function ButtonsSection(): React.ReactElement {
@@ -74,12 +74,12 @@ export function ButtonsSection(): React.ReactElement {
                     rows={ICON_VARIANTS}
                     columns={ICON_STATES}
                     render={(variant, state) =>
-                        state === "selected" && (variant === "primary" || variant === "danger") ? (
+                        state === "selected" && (variant === "primary" || variant === "danger" || variant === "ghost-danger") ? (
                             <Note>n/a</Note>
                         ) : (
                         <IconButton
-                            icon={variant === "danger" ? "delete" : "filter"}
-                            label={variant === "danger" ? "Delete" : "Filter"}
+                            icon={variant === "danger" || variant === "ghost-danger" ? "delete" : "filter"}
+                            label={variant === "danger" || variant === "ghost-danger" ? "Delete" : "Filter"}
                             variant={variant}
                             selected={state === "selected"}
                             {...stateProps(state)}
@@ -132,6 +132,7 @@ export function ButtonsSection(): React.ReactElement {
                     <FormFooter status="Unsaved changes" onCancel={() => undefined} onSave={() => setSaving(s => !s)} saving={saving} />
                     <FormFooter onExit={() => undefined} onPrint={() => undefined} onSave={() => undefined} saveLabel="Apply" />
                     <FormFooter onDelete={() => undefined} onCancel={() => undefined} onSave={() => undefined} canSave={false} />
+                    <FormFooter inset size="sm" status="Saved · v8 (standalone inset footer)" onExit={() => undefined} onSave={() => undefined} />
                 </Stack>
                 <Note>Standardizes Cancel, Exit, Print, Delete, and Save (with loading &amp; dirty state) across every editor and form panel.</Note>
             </ShowcaseGroup>

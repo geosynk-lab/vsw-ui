@@ -60,7 +60,7 @@ export function ListRow({ title, meta, icon, leading, badges, actions, onClick, 
                 body
             )}
             {actions && (
-                <Stack direction="row" spacing={SPACE.xs} paddingRight={SPACE.xs}>
+                <Stack direction="row" spacing={SPACE.xs} paddingRight={SPACE.sm}>
                     {actions}
                 </Stack>
             )}

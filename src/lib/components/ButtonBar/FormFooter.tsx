@@ -2,6 +2,7 @@ import { Stack, Typography } from "@mui/material";
 import type * as React from "react";
 
 import { SPACE } from "../../tokens";
+import type { ControlSize } from "../../tokens";
 import { Button } from "../Button";
 import { ButtonBar } from "./ButtonBar";
 
@@ -25,6 +26,10 @@ export interface FormFooterProps {
     status?: string;
     /** Extra custom actions before the primary button. */
     extra?: React.ReactNode;
+    /** Button size: `"md"` (default) or `"sm"` for narrow 320–360px sidebars. */
+    size?: ControlSize;
+    /** Adds panel-footer padding and top hairline border when rendered outside SidebarPanel/DetailPanel. */
+    inset?: boolean;
     className?: string;
 }
 
@@ -48,18 +53,20 @@ export function FormFooter({
     canSave = true,
     status,
     extra,
+    size = "md",
+    inset = false,
     className,
 }: FormFooterProps): React.ReactElement {
     const busyText = savingLabel ?? (saveLabel === "Save" ? "Saving…" : saveLabel);
     const start = (onDelete || onExit || status) && (
-        <Stack direction="row" alignItems="center" spacing={SPACE.sm} useFlexGap>
+        <Stack direction="row" alignItems="center" spacing={SPACE.sm} minWidth={0} flex={status ? "1 1 auto" : undefined} useFlexGap>
             {onDelete && (
-                <Button variant="danger" icon="delete" onClick={onDelete} disabled={saving}>
+                <Button variant="danger" size={size} icon="delete" onClick={onDelete} disabled={saving}>
                     {deleteLabel}
                 </Button>
             )}
             {onExit && (
-                <Button icon="exit" onClick={onExit} disabled={saving}>
+                <Button size={size} icon="exit" onClick={onExit} disabled={saving}>
                     {exitLabel}
                 </Button>
             )}
@@ -72,20 +79,20 @@ export function FormFooter({
     );
 
     return (
-        <ButtonBar start={start} className={["vsui-form-footer", className].filter(Boolean).join(" ")}>
+        <ButtonBar start={start} inset={inset} className={["vsui-form-footer", className].filter(Boolean).join(" ")}>
             {onPrint && (
-                <Button icon="print" onClick={onPrint} disabled={saving}>
+                <Button size={size} icon="print" onClick={onPrint} disabled={saving}>
                     {printLabel}
                 </Button>
             )}
             {extra}
             {onCancel && (
-                <Button onClick={onCancel} disabled={saving}>
+                <Button size={size} onClick={onCancel} disabled={saving}>
                     {cancelLabel}
                 </Button>
             )}
             {onSave && (
-                <Button variant="primary" icon="save" onClick={onSave} loading={saving} disabled={!canSave}>
+                <Button variant="primary" size={size} icon="save" onClick={onSave} loading={saving} disabled={!canSave}>
                     {saving ? busyText : saveLabel}
                 </Button>
             )}

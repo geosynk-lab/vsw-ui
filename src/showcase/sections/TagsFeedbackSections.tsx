@@ -143,6 +143,7 @@ export function FeedbackSection(): React.ReactElement {
                         stripStartLabel="CH 0"
                         stripEndLabel="CH 4000"
                         onRetry={() => setScreenMode("loading")}
+                        onExit={() => setScreenMode("loading")}
                     />
                 </Stack>
                 <Note>Standardized animated startup screen (replaces PavementLoading / DataLoadingCard across Pavement, ITP, Design, and Annotator).</Note>
