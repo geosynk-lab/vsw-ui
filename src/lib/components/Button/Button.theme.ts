@@ -51,11 +51,6 @@ export const buttonVariantRules = {
         color: COLOR.emphasizedButton.fg,
         borderColor: COLOR.emphasizedButton.border,
     },
-    "&.vsui-variant-ghost.vsui-selected": {
-        backgroundColor: COLOR.accent.light,
-        color: COLOR.text.primary,
-        borderColor: `color-mix(in srgb, ${COLOR.accent.primary} 38%, transparent)`,
-    },
     [FOCUS]: focusRing,
 } as const;
 
