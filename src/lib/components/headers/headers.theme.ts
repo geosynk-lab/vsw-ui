@@ -4,15 +4,15 @@ const onBrandHover = `color-mix(in srgb, ${COLOR.brand.bannerText} 12%, transpar
 
 export const headerClassRules = {
     ".vsui-banner": {
-        height: 60,
-        minHeight: 60,
+        height: 48,
+        minHeight: 48,
         flexShrink: 0,
         boxSizing: "border-box",
         userSelect: "none",
         borderRadius: RADIUS_ROLE.surface,
         backgroundColor: COLOR.brand.banner,
         color: COLOR.brand.bannerText,
-        "&.vsui-banner-tall": { height: 64, minHeight: 64 },
+        "&.vsui-banner-tall": { height: 56, minHeight: 56 },
         "& .vsui-banner-title": { fontWeight: FONT_WEIGHT.semibold, lineHeight: 1.2 },
         "& .vsui-banner-subtitle": { opacity: 0.8 },
         "& .vsui-icon-btn.vsui-on-brand, & .vsui-on-brand-group .vsui-icon-btn": {

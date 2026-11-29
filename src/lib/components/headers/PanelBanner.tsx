@@ -29,15 +29,15 @@ export function PanelBanner({ title, subtitle, icon, onBack, backLabel = "Back",
         <Stack
             direction="row"
             alignItems="center"
-            spacing={iconEnd ? SPACE.sm : SPACE.md}
-            paddingLeft={iconEnd ? SPACE.sm : SPACE.lg}
-            paddingRight={SPACE.lg}
+            spacing={SPACE.sm}
+            paddingLeft={iconEnd ? SPACE.sm : SPACE.md}
+            paddingRight={SPACE.md}
             className={["vsui-banner", subtitle && "vsui-banner-tall", className].filter(Boolean).join(" ")}
         >
             {onBack && <IconButton icon="previous" label={backLabel} onClick={onBack} variant="ghost" className="vsui-on-brand" />}
-            {icon && !iconEnd && <PanelIcon icon={icon} />}
+            {icon && !iconEnd && <PanelIcon icon={icon} size="sm" />}
             <Stack flex={1} minWidth={0}>
-                <Typography variant="h6" component="h2" noWrap title={title} className="vsui-banner-title">
+                <Typography variant="subtitle1" component="h2" noWrap title={title} className="vsui-banner-title">
                     {title}
                 </Typography>
                 {subtitle && (
@@ -51,7 +51,7 @@ export function PanelBanner({ title, subtitle, icon, onBack, backLabel = "Back",
                     {actions}
                 </Stack>
             )}
-            {icon && iconEnd && <PanelIcon icon={icon} />}
+            {icon && iconEnd && <PanelIcon icon={icon} size="sm" />}
         </Stack>
     );
 }
