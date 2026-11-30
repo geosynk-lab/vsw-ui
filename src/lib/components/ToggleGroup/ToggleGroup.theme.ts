@@ -1,4 +1,4 @@
-import { CONTROL_HOVER, DISABLED, DISABLED_OPACITY, FOCUS, HOVER, focusRing } from "../../theme/states";
+import { CONTROL_ACTIVE, CONTROL_HOVER, DISABLED, DISABLED_OPACITY, FOCUS, HOVER, focusRing } from "../../theme/states";
 import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX, Z_INDEX } from "../../tokens";
 
 export const toggleGroupThemeOverrides = {
@@ -24,11 +24,15 @@ export const toggleGroupThemeOverrides = {
                 "&.vsui-icon-only.vsui-size-md": { width: CONTROL_HEIGHT.md, padding: 0 },
                 "&.vsui-icon-only.vsui-size-sm": { width: CONTROL_HEIGHT.sm, padding: 0 },
                 [HOVER]: { backgroundColor: CONTROL_HOVER },
+                "&:active, &.vsui-force-active": { backgroundColor: CONTROL_ACTIVE },
                 "&.Mui-selected, &.Mui-selected:hover, &.Mui-selected.vsui-force-hover": {
-                    backgroundColor: COLOR.emphasizedButton.bg,
-                    color: COLOR.emphasizedButton.fg,
-                    borderColor: COLOR.emphasizedButton.border,
+                    backgroundColor: COLOR.selected.bg,
+                    color: COLOR.selected.fg,
+                    borderColor: COLOR.selected.border,
+                    // Border + 1px inset ring = a 2px accent edge, so the state reads even when the tint is faint.
+                    boxShadow: `inset 0 0 0 1px ${COLOR.selected.border}`,
                 },
+                "&.Mui-selected:hover, &.Mui-selected.vsui-force-hover": { backgroundColor: COLOR.selected.bgHover },
                 [DISABLED]: { color: COLOR.button.fgDisabled, borderColor: COLOR.button.borderDisabled, opacity: DISABLED_OPACITY },
                 [FOCUS]: { ...focusRing, zIndex: Z_INDEX.focus },
             },

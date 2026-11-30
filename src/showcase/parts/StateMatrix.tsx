@@ -3,14 +3,17 @@ import type * as React from "react";
 
 import { cssVars } from "./cssVars";
 
-export const STATES = ["default", "hover", "focus", "disabled"] as const;
-export type ShowState = (typeof STATES)[number] | "loading" | "selected";
+export const STATES = ["default", "hover", "pressed", "focus", "disabled"] as const;
+export type ShowState = (typeof STATES)[number] | "loading" | "selected" | "selected hover";
 
 /** Props that put a vsw-ui control into a state without the pointer (see lib/theme/states.ts). */
 export function stateProps(state: ShowState): { className?: string; disabled?: boolean; loading?: boolean } {
     switch (state) {
         case "hover":
+        case "selected hover":
             return { className: "vsui-force-hover" };
+        case "pressed":
+            return { className: "vsui-force-active" };
         case "focus":
             return { className: "vsui-force-focus" };
         case "disabled":

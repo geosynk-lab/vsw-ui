@@ -25,7 +25,7 @@ export function Icon({ name, size = "sm", title, className, onClick }: IconProps
 
     if (React.isValidElement(name)) {
         return (
-            <span className={["vsui-custom-icon", className].filter(Boolean).join(" ")} {...a11y}>
+            <span className={["vsui-custom-icon", className].filter(Boolean).join(" ")} style={{ width: px, height: px }} {...a11y}>
                 {name}
             </span>
         );

@@ -110,6 +110,8 @@ export function ColorSection(): React.ReactElement {
     const [c, setC] = React.useState("#ffc709");
     const [barCircle, setBarCircle] = React.useState("#eb6834cc");
     const [barSquare, setBarSquare] = React.useState("#1baf7aff");
+    const [fill, setFill] = React.useState("transparent");
+    const [custom, setCustom] = React.useState("#3a7d8c99");
     return (
         <ShowcaseSection
             id="color"
@@ -129,6 +131,19 @@ export function ColorSection(): React.ReactElement {
                 <Stack direction="row" spacing={SPACE.xl} useFlexGap flexWrap="wrap" alignItems="flex-start">
                     <ColorSwatchBar label="Stroke colour (circles + custom alpha)" value={barCircle} onChange={setBarCircle} variant="circle" />
                     <ColorSwatchBar label="Fill colour (squares + custom alpha)" value={barSquare} onChange={setBarSquare} variant="square" />
+                    <ColorSwatchBar
+                        label="Fill (None + named colours)"
+                        value={fill}
+                        onChange={setFill}
+                        allowNone
+                        colors={[
+                            { name: "Safety orange", value: "#eb6834" },
+                            { name: "Survey blue", value: "#2a78d6" },
+                            { name: "Grass green", value: "#1baf7a" },
+                        ]}
+                        size="sm"
+                    />
+                    <ColorSwatchBar label="Custom shown as a swatch" value={custom} onChange={setCustom} trigger="swatch" size="sm" />
                 </Stack>
             </ShowcaseGroup>
         </ShowcaseSection>

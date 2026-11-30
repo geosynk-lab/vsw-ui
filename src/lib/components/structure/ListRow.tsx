@@ -15,9 +15,13 @@ export interface ListRowProps {
     leading?: React.ReactNode;
     /** Badges on the right (StatusBadge). */
     badges?: React.ReactNode;
+    /** Non-interactive element at the end of the row, after the badges (initials, count, timestamp). */
+    trailing?: React.ReactNode;
     /** IconButtons on the right. They do not trigger onClick. */
     actions?: React.ReactNode;
-    onClick?: () => void;
+    /** Receives the event, so callers can read modifier keys (Ctrl/Shift for multi-select). */
+    onClick?: (event: React.MouseEvent<HTMLElement>) => void;
+    onDoubleClick?: (event: React.MouseEvent<HTMLElement>) => void;
     selected?: boolean;
     disabled?: boolean;
     /** sm (36px, dense) · md (48px, default). */
@@ -26,8 +30,23 @@ export interface ListRowProps {
 }
 
 /** One item in a list. Clickable when onClick is given. Replaces hand-built ButtonBase rows. */
-export function ListRow({ title, meta, icon, leading, badges, actions, onClick, selected, disabled, density = "md", className }: ListRowProps): React.ReactElement {
-    const classes = ["vsui-list-row", onClick && "vsui-clickable", selected && "vsui-selected", disabled && "vsui-disabled", className]
+export function ListRow({
+    title,
+    meta,
+    icon,
+    leading,
+    badges,
+    trailing,
+    actions,
+    onClick,
+    onDoubleClick,
+    selected,
+    disabled,
+    density = "md",
+    className,
+}: ListRowProps): React.ReactElement {
+    const clickable = Boolean(onClick ?? onDoubleClick);
+    const classes = ["vsui-list-row", clickable && "vsui-clickable", selected && "vsui-selected", disabled && "vsui-disabled", className]
         .filter(Boolean)
         .join(" ");
     const body = (
@@ -48,12 +67,24 @@ export function ListRow({ title, meta, icon, leading, badges, actions, onClick, 
                     {badges}
                 </Stack>
             )}
+            {trailing && (
+                <Stack direction="row" alignItems="center" flex="none">
+                    {trailing}
+                </Stack>
+            )}
         </Stack>
     );
     return (
-        <Stack direction="row" alignItems="center" className={classes} aria-selected={onClick ? selected : undefined}>
-            {onClick ? (
-                <ButtonBase onClick={onClick} disabled={disabled} disableRipple className="vsui-row-hit">
+        <Stack direction="row" alignItems="center" className={classes}>
+            {clickable ? (
+                <ButtonBase
+                    onClick={onClick}
+                    onDoubleClick={onDoubleClick}
+                    disabled={disabled}
+                    disableRipple
+                    className="vsui-row-hit"
+                    aria-current={selected ? "true" : undefined}
+                >
                     {body}
                 </ButtonBase>
             ) : (

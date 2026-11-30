@@ -1,4 +1,4 @@
-/** Transition timing tokens. Respect prefers-reduced-motion via reducedMotionRule. */
+/** Transition timing tokens. Respect prefers-reduced-motion via reducedMotionRules. */
 export const MOTION = {
     fast: "120ms",
     normal: "180ms",
@@ -9,6 +9,9 @@ export const reducedMotionRules = {
     "@media (prefers-reduced-motion: reduce)": {
         ".vsui-item-card, .vsui-option-card, .vsui-card-chevron, .vsui-section-chevron, .vsui-tree-chevron, .vsui-ls-seg, .vsui-cal-day, .MuiCollapse-root": {
             transition: "none",
+        },
+        ".vsui-drawer-side, .vsui-ls-seg-done, .vsui-ls-seg-error, .vsui-ls-seg-next, .vsui-ls-centre-move::before": {
+            animation: "none",
         },
         ".vsui-busy-icon-fill, .vsui-ls-sweep, .MuiCircularProgress-svg, .MuiCircularProgress-circle, .MuiLinearProgress-bar1, .MuiLinearProgress-bar2": {
             animation: "none",

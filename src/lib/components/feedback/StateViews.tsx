@@ -60,7 +60,7 @@ function MessageView({ icon, title, description, action, tone, className }: Mess
             alignItems="center"
             spacing={SPACE.sm}
             padding={SPACE_ROLE.emptyStatePadding}
-            role={tone === "error" ? "alert" : undefined}
+            role={tone === "error" ? "alert" : "status"}
             className={["vsui-state-view", tone && `vsui-tone-${tone}`, className].filter(Boolean).join(" ")}
         >
             <span className="vsui-state-icon">

@@ -10,7 +10,10 @@ export interface SliderProps<V extends Value> {
     label: string;
     /** A number, or [from, to] for a range. */
     value: V;
+    /** Every step while dragging: update the preview. */
     onChange: (value: NoInfer<V>) => void;
+    /** Once, when the pointer is released or a key changes the value: commit (save, push an undo step). */
+    onChangeCommitted?: (value: NoInfer<V>) => void;
     min: number;
     max: number;
     step?: number;
@@ -28,6 +31,7 @@ export function Slider<V extends Value>({
     label,
     value,
     onChange,
+    onChangeCommitted,
     min,
     max,
     step = 1,
@@ -55,6 +59,7 @@ export function Slider<V extends Value>({
                 aria-describedby={helperText ? messageId : undefined}
                 value={value}
                 onChange={(_e, v) => onChange(v as V)}
+                onChangeCommitted={onChangeCommitted && ((_e, v) => onChangeCommitted(v as V))}
                 min={min}
                 max={max}
                 step={step}

@@ -8,15 +8,26 @@ import { Field } from "../components/inputs";
 import { Icon } from "../icons";
 import { SPACE } from "../tokens";
 
+/** A swatch: a hex value, or a hex value with a name for the accessible label ("Safety orange"). */
+export type ColorOption = string | { name: string; value: string };
+
 export interface ColorSwatchBarProps {
     label?: string;
     value: string;
     onChange: (value: string) => void;
-    colors?: readonly string[];
+    colors?: readonly ColorOption[];
+    /** Colours in the custom picker's palette. Defaults to `colors` when given, else the standard presets. */
+    palette?: readonly ColorOption[];
+    /** Shows a "None" swatch first; picking it calls onChange(noneValue). */
+    allowNone?: boolean;
+    /** Value that means "no colour". Default "transparent". An empty value also counts as none. */
+    noneValue?: string;
     /** Enables alpha slider & #rrggbbaa values in the custom picker. Default true. */
     alpha?: boolean;
     /** Shows a "+" button at the end of the bar to pick any custom colour + opacity. Default true. */
     allowCustom?: boolean;
+    /** Custom-colour button: "plus" (default) always shows +; "swatch" shows only the custom colour once one is set. */
+    trigger?: "plus" | "swatch";
     variant?: "circle" | "square";
     /** sm (20px) for dense single-row toolbars · md (24px, default). */
     size?: "sm" | "md";
@@ -24,6 +35,9 @@ export interface ColorSwatchBarProps {
     disabled?: boolean;
     className?: string;
 }
+
+const optValue = (c: ColorOption): string => (typeof c === "string" ? c : c.value);
+const optName = (c: ColorOption): string => (typeof c === "string" ? c : c.name);
 
 function baseRgb(hex: string): string {
     return hex.length === 9 ? hex.slice(0, 7).toLowerCase() : hex.toLowerCase();
@@ -43,9 +57,13 @@ export function ColorSwatchBar({
     label,
     value,
     onChange,
-    colors = DEFAULT_COLOR_PRESETS.slice(0, 8),
+    colors,
+    palette,
+    allowNone = false,
+    noneValue = "transparent",
     alpha = true,
     allowCustom = true,
+    trigger = "plus",
     variant = "circle",
     size = "md",
     helperText,
@@ -55,9 +73,31 @@ export function ColorSwatchBar({
     const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
     const labelId = React.useId();
     const messageId = React.useId();
-    const currentRgb = baseRgb(value);
-    const currentAlpha = alphaHex(value);
-    const matchesPreset = colors.some(c => baseRgb(c) === currentRgb);
+    const barColors: readonly ColorOption[] = colors ?? DEFAULT_COLOR_PRESETS.slice(0, 8);
+    const popColors: readonly ColorOption[] = palette ?? colors ?? DEFAULT_COLOR_PRESETS;
+    const isNone = allowNone && (value === "" || value === noneValue);
+    const currentRgb = isNone ? "" : baseRgb(value);
+    const currentAlpha = isNone ? "ff" : alphaHex(value);
+    const matchesPreset = isNone || barColors.some(c => baseRgb(optValue(c)) === currentRgb);
+    const showCustomOnly = trigger === "swatch" && !matchesPreset;
+    const chip = (c: ColorOption, key: string, labelPrefix: string): React.ReactElement => {
+        const v = optValue(c);
+        const selected = baseRgb(v) === currentRgb;
+        const nextVal = alpha ? `${baseRgb(v)}${currentAlpha}` : baseRgb(v);
+        return (
+            <ButtonBase
+                key={key}
+                disabled={disabled}
+                onClick={() => onChange(nextVal)}
+                aria-label={`${labelPrefix} ${optName(c)}`}
+                aria-pressed={selected}
+                title={optName(c)}
+                className={["vsui-color-chip", shapeClass, selected && "vsui-selected"].filter(Boolean).join(" ")}
+            >
+                <span style={{ "--vsui-color": v } as React.CSSProperties} />
+            </ButtonBase>
+        );
+    };
     const Picker = alpha ? HexAlphaColorPicker : HexColorPicker;
     const shapeClass = variant === "circle" ? "vsui-color-bar-circle" : "";
     const sizeClass = size === "sm" ? "vsui-color-bar-sm" : "";
@@ -76,23 +116,17 @@ export function ColorSwatchBar({
                 flexWrap="wrap"
                 className={["vsui-color-bar", sizeClass, disabled && "vsui-disabled", !label && !helperText && className].filter(Boolean).join(" ")}
             >
-                {colors.map(c => {
-                    const selected = baseRgb(c) === currentRgb;
-                    const nextVal = alpha ? `${baseRgb(c)}${currentAlpha}` : baseRgb(c);
-                    return (
-                        <ButtonBase
-                            key={c}
-                            disabled={disabled}
-                            onClick={() => onChange(nextVal)}
-                            aria-label={`Colour ${c}`}
-                            aria-pressed={selected}
-                            title={c}
-                            className={["vsui-color-chip", shapeClass, selected && "vsui-selected"].filter(Boolean).join(" ")}
-                        >
-                            <span style={{ "--vsui-color": c } as React.CSSProperties} />
-                        </ButtonBase>
-                    );
-                })}
+                {allowNone && (
+                    <ButtonBase
+                        disabled={disabled}
+                        onClick={() => onChange(noneValue)}
+                        aria-label="No colour"
+                        aria-pressed={isNone}
+                        title="None"
+                        className={["vsui-color-chip", "vsui-color-none", shapeClass, isNone && "vsui-selected"].filter(Boolean).join(" ")}
+                    />
+                )}
+                {barColors.map(c => chip(c, optValue(c), "Colour"))}
                 {allowCustom && (
                     <ButtonBase
                         disabled={disabled}
@@ -103,15 +137,15 @@ export function ColorSwatchBar({
                         className={["vsui-color-chip", "vsui-color-plus", shapeClass, !matchesPreset && "vsui-selected"].filter(Boolean).join(" ")}
                     >
                         {!matchesPreset && <span style={{ "--vsui-color": value } as React.CSSProperties} />}
-                        <Icon name="add" size="sm" className="vsui-color-plus-icon" />
+                        {!showCustomOnly && <Icon name="add" size="sm" className="vsui-color-plus-icon" />}
                     </ButtonBase>
                 )}
             </Stack>
             <Popover open={Boolean(anchor)} anchorEl={anchor} onClose={() => setAnchor(null)} anchorOrigin={{ vertical: "bottom", horizontal: "left" }}>
                 <Stack spacing={SPACE.sm} padding={SPACE.md} width={232} className="vsui-color-popover">
-                    <Picker color={value} onChange={onChange} />
+                    <Picker color={isNone ? optValue(popColors[0] ?? barColors[0] ?? "") : value} onChange={onChange} />
                     <Stack direction="row" spacing={SPACE.sm} alignItems="center">
-                        <HexColorInput prefixed alpha={alpha} color={value} onChange={onChange} className="vsui-color-input" />
+                        <HexColorInput prefixed alpha={alpha} color={isNone ? "" : value} onChange={onChange} className="vsui-color-input" />
                         {alpha && (
                             <Typography variant="caption" color="text.secondary" className="vsui-color-pct">
                                 {alphaPct(value)}%
@@ -123,21 +157,7 @@ export function ColorSwatchBar({
                             Palette
                         </Typography>
                         <div className="vsui-color-grid">
-                            {DEFAULT_COLOR_PRESETS.map(c => {
-                                const selected = baseRgb(c) === currentRgb;
-                                const nextVal = alpha ? `${baseRgb(c)}${currentAlpha}` : baseRgb(c);
-                                return (
-                                    <ButtonBase
-                                        key={`pop-${c}`}
-                                        onClick={() => onChange(nextVal)}
-                                        aria-label={`Palette ${c}`}
-                                        title={c}
-                                        className={["vsui-color-chip", shapeClass, selected && "vsui-selected"].filter(Boolean).join(" ")}
-                                    >
-                                        <span style={{ "--vsui-color": c } as React.CSSProperties} />
-                                    </ButtonBase>
-                                );
-                            })}
+                            {popColors.map(c => chip(c, `pop-${optValue(c)}`, "Palette"))}
                         </div>
                     </Stack>
                 </Stack>

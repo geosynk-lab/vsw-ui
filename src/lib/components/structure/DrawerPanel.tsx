@@ -21,6 +21,8 @@ export interface DrawerPanelProps {
     className?: string;
 }
 
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 /**
  * In-panel slide-over sheet or slide-out navigation drawer menu inside a side panel.
  * Place inside a `position="relative"` container (such as SidebarPanel's wrapper).
@@ -54,10 +56,30 @@ export function DrawerPanel({
 
         drawer?.focus();
 
+        // aria-modal promises that nothing outside the drawer is reachable, so Tab wraps inside it.
         const handleKeyDown = (e: KeyboardEvent): void => {
             if (e.key === "Escape") {
                 e.stopPropagation();
                 onClose();
+                return;
+            }
+            if (e.key !== "Tab" || !drawer) return;
+            const focusables = Array.from(drawer.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(el => !el.closest("[inert]"));
+            if (focusables.length === 0) {
+                e.preventDefault();
+                drawer.focus();
+                return;
+            }
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            const active = document.activeElement;
+            const outside = !(active instanceof Node) || !drawer.contains(active);
+            if (e.shiftKey && (active === first || active === drawer || outside)) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && (active === last || outside)) {
+                e.preventDefault();
+                first.focus();
             }
         };
         window.addEventListener("keydown", handleKeyDown);

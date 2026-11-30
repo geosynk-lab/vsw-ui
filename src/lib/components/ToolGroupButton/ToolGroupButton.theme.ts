@@ -1,4 +1,4 @@
-import { CONTROL_HOVER, DISABLED, DISABLED_OPACITY, FOCUS, HOVER, focusRing } from "../../theme/states";
+import { CONTROL_ACTIVE, CONTROL_HOVER, DISABLED, FOCUS, HOVER, focusRing } from "../../theme/states";
 import { COLOR, CONTROL_HEIGHT, RADIUS_ROLE } from "../../tokens";
 
 /** Split tool button: the main IconButton keeps its own look; the narrow caret beside it opens the group menu. */
@@ -13,7 +13,8 @@ export const toolGroupButtonClassRules = {
         border: "1px solid transparent",
         color: COLOR.text.secondary,
         [HOVER]: { backgroundColor: CONTROL_HOVER, color: COLOR.text.primary },
-        [DISABLED]: { color: COLOR.text.disabled, opacity: DISABLED_OPACITY },
+        [DISABLED]: { color: COLOR.text.disabled },
+        "&:active, &.vsui-force-active": { backgroundColor: CONTROL_ACTIVE },
         [FOCUS]: focusRing,
         "&.vsui-open": { backgroundColor: CONTROL_HOVER, color: COLOR.text.primary },
         "& svg": { width: 14, height: 14 },

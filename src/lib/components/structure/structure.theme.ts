@@ -83,7 +83,12 @@ export const structureClassRules = {
         "&.vsui-clickable": { cursor: "pointer" },
         "&.vsui-clickable:hover, &.vsui-force-hover": { backgroundColor: SURFACE_HOVER },
         "&.Mui-focusVisible, &:focus-visible, &.vsui-force-focus": focusRingInset,
-        "&.vsui-selected": { backgroundColor: COLOR.interactive.itemSelected },
+        // Selected keeps its tint on hover; the accent bar carries the state (the tint alone is ~1.18:1).
+        "&.vsui-selected, &.vsui-selected.vsui-clickable:hover, &.vsui-selected.vsui-force-hover": {
+            backgroundColor: COLOR.selected.bg,
+            boxShadow: `inset 3px 0 0 ${COLOR.selected.border}`,
+        },
+        "&.vsui-selected.vsui-clickable:hover, &.vsui-selected.vsui-force-hover": { backgroundColor: COLOR.selected.bgHover },
         "&.Mui-disabled, &.vsui-disabled": { opacity: DISABLED_OPACITY, cursor: "default" },
     },
     ".vsui-list-row .vsui-row-hit": {

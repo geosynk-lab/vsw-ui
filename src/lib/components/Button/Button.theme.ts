@@ -1,4 +1,4 @@
-import { CONTROL_HOVER, DISABLED, DISABLED_OPACITY, FOCUS, HOVER, focusRing } from "../../theme/states";
+import { ACTIVE, CONTROL_ACTIVE, CONTROL_HOVER, DISABLED, DISABLED_OPACITY, FOCUS, HOVER, focusRing, pressedFill } from "../../theme/states";
 import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX } from "../../tokens";
 
 interface Palette {
@@ -18,6 +18,7 @@ const paint = (p: Palette) => ({
     color: p.fg,
     borderColor: p.border,
     [HOVER]: { backgroundColor: p.bgHover, color: p.fgHover, borderColor: p.borderHover },
+    [ACTIVE]: { backgroundColor: pressedFill(p.bgHover, p.fgHover), color: p.fgHover, borderColor: p.borderHover },
     [DISABLED]: { backgroundColor: p.bgDisabled, color: p.fgDisabled, borderColor: p.borderDisabled, opacity: DISABLED_OPACITY },
 });
 
@@ -43,7 +44,9 @@ export const buttonVariantRules = {
         color: COLOR.text.primary,
         borderColor: "transparent",
         [HOVER]: { backgroundColor: CONTROL_HOVER },
-        [DISABLED]: { color: COLOR.text.disabled, opacity: DISABLED_OPACITY },
+        [ACTIVE]: { backgroundColor: CONTROL_ACTIVE },
+        // text.disabled already reads as disabled; fading it as well would drop it to about 1.8:1.
+        [DISABLED]: { color: COLOR.text.disabled },
     },
     "&.vsui-variant-ghost-danger": {
         backgroundColor: "transparent",
@@ -54,14 +57,21 @@ export const buttonVariantRules = {
             color: err.text,
             borderColor: `color-mix(in srgb, ${err.text} 35%, transparent)`,
         },
-        [DISABLED]: { color: COLOR.text.disabled, opacity: DISABLED_OPACITY },
+        [ACTIVE]: { backgroundColor: `color-mix(in srgb, ${err.subtle} 80%, ${err.text})` },
+        [DISABLED]: { color: COLOR.text.disabled },
     },
     "&.vsui-variant-outlined": paint({ ...COLOR.button, bgHover: CONTROL_HOVER, fgHover: COLOR.button.fg }),
-    "&.vsui-selected": {
-        backgroundColor: COLOR.emphasizedButton.bg,
-        color: COLOR.emphasizedButton.fg,
-        borderColor: COLOR.emphasizedButton.border,
+    // Selected (on): its own tint with an accent edge, never the hover or primary fill. Listed after the
+    // variants with the same specificity as their :hover, so a selected button keeps its fill on hover.
+    "&.vsui-selected, &.vsui-selected:hover, &.vsui-selected.vsui-force-hover": {
+        backgroundColor: COLOR.selected.bg,
+        color: COLOR.selected.fg,
+        borderColor: COLOR.selected.border,
+        // Border + 1px inset ring = a 2px accent edge, so the state reads even when the tint is faint.
+        boxShadow: `inset 0 0 0 1px ${COLOR.selected.border}`,
     },
+    "&.vsui-selected:hover, &.vsui-selected.vsui-force-hover": { backgroundColor: COLOR.selected.bgHover },
+    "&.vsui-selected:active, &.vsui-selected.vsui-force-active": { backgroundColor: pressedFill(COLOR.selected.bgHover, COLOR.selected.fg) },
     [FOCUS]: focusRing,
 } as const;
 

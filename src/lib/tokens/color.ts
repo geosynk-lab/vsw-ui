@@ -59,6 +59,16 @@ export const COLOR = {
         itemHover: "var(--itemHoverBackground, color-mix(in srgb, var(--primaryForeground, #212121) 6%, transparent))",
         itemSelected: "var(--itemSelectedBackground, rgba(0, 122, 194, 0.12))",
     },
+    /**
+     * Selected (on) toggles, tool buttons and rows. A pale tint with the normal text and an accent edge,
+     * so "selected" never shares a fill with hover or the primary button.
+     */
+    selected: {
+        bg: "var(--itemSelectedBackground, rgba(0, 122, 194, 0.12))",
+        bgHover: "color-mix(in srgb, var(--itemSelectedBackground, rgba(0, 122, 194, 0.12)), var(--primaryForeground, #212121) 8%)",
+        fg: "var(--primaryForeground, #212121)",
+        border: "var(--primaryAccent, #007ac2)",
+    },
     /** Secondary button (outlined) — the default button. */
     button: {
         bg: "var(--buttonBackground, #ffffff)",

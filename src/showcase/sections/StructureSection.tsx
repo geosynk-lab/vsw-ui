@@ -48,8 +48,9 @@ export function StructureSection(): React.ReactElement {
                                 <IconButton icon="refresh" label="Refresh" />
                                 <MenuButton
                                     items={[
-                                        { label: "Export CSV", icon: "download", onClick: () => undefined },
-                                        { label: "Settings", icon: "settings", onClick: () => undefined },
+                                        { label: "Export CSV", icon: "download", shortcut: "Ctrl+E", onClick: () => undefined },
+                                        { label: "Show chainage", checked: true, onClick: () => undefined },
+                                        { label: "Settings", icon: "settings", divider: true, onClick: () => undefined },
                                         { label: "Delete package", icon: "delete", danger: true, onClick: () => undefined },
                                     ]}
                                 />
@@ -119,6 +120,7 @@ export function StructureSection(): React.ReactElement {
                     <ListRow title="Hover" meta="forced" icon="layers" onClick={() => undefined} className="vsui-force-hover" />
                     <ListRow title="Disabled" meta="no access" icon="layers" onClick={() => undefined} disabled />
                     <ListRow title="Dense (36px)" icon="layers" density="sm" onClick={() => undefined} />
+                    <ListRow title="Trailing slot" meta="double-click to open" icon="layers" trailing={<StatusBadge tone="info" label="DK" />} onDoubleClick={() => undefined} />
                 </Stack>
             </ShowcaseGroup>
 

@@ -30,6 +30,9 @@ export const globalClassRules = {
     ...inputFieldClassRules,
     ...searchClassRules,
     ...dateClassRules,
+    // Custom (ReactElement) icons fill the size box Icon gives them, whatever width/height the SVG carries.
+    ".vsui-custom-icon": { display: "inline-flex", flex: "none", alignItems: "center", justifyContent: "center" },
+    ".vsui-custom-icon > svg": { width: "100%", height: "100%" },
     ...reducedMotionRules,
 };
 

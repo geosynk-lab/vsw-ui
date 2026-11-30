@@ -31,6 +31,10 @@ export const colorClassRules = {
         color: COLOR.text.primary,
         "& .vsui-color-plus-icon": { position: "relative", zIndex: 1 },
     },
+    // "None": the panel colour with a diagonal strike, the usual no-fill symbol.
+    ".vsui-color-chip.vsui-color-none": {
+        background: `linear-gradient(to top right, transparent calc(50% - 1px), ${COLOR.status.error.text} calc(50% - 1px), ${COLOR.status.error.text} calc(50% + 1px), transparent calc(50% + 1px)), ${COLOR.surface.primary}`,
+    },
     ".vsui-color-pct": { fontVariantNumeric: "tabular-nums", flex: "none" },
     ".vsui-color-bar.vsui-disabled": { opacity: DISABLED_OPACITY },
     ".vsui-color-bar.vsui-color-bar-sm .vsui-color-chip": { width: 20, height: 20 },

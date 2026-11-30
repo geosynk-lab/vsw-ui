@@ -11,7 +11,7 @@ import type { ShowState } from "../parts/StateMatrix";
 const BUTTON_VARIANTS: readonly ButtonVariant[] = ["primary", "secondary", "ghost", "danger"];
 const BUTTON_STATES: readonly ShowState[] = [...STATES, "loading"];
 const ICON_VARIANTS: readonly IconButtonVariant[] = ["ghost", "ghost-danger", "outlined", "primary", "danger"];
-const ICON_STATES: readonly ShowState[] = [...STATES, "selected"];
+const ICON_STATES: readonly ShowState[] = [...STATES, "selected", "selected hover"];
 
 export function ButtonsSection(): React.ReactElement {
     const [view, setView] = React.useState<"list" | "map" | "table">("list");
@@ -75,14 +75,14 @@ export function ButtonsSection(): React.ReactElement {
                     rows={ICON_VARIANTS}
                     columns={ICON_STATES}
                     render={(variant, state) =>
-                        state === "selected" && (variant === "primary" || variant === "danger" || variant === "ghost-danger") ? (
+                        state.startsWith("selected") && (variant === "primary" || variant === "danger" || variant === "ghost-danger") ? (
                             <Note>n/a</Note>
                         ) : (
                         <IconButton
                             icon={variant === "danger" || variant === "ghost-danger" ? "delete" : "filter"}
                             label={variant === "danger" || variant === "ghost-danger" ? "Delete" : "Filter"}
                             variant={variant}
-                            selected={state === "selected"}
+                            selected={state.startsWith("selected")}
                             {...stateProps(state)}
                         />
                         )
