@@ -8,9 +8,10 @@ import { Icon } from "../../../icons";
 export type { ListBoxOption } from "./useListBoxNav";
 
 export interface ListBoxProps<T extends string> {
-    options: ListBoxOption<NoInfer<T>>[];
+    /** The value type comes from the options, so `value` and `onChange` are checked against them. */
+    options: ListBoxOption<T>[];
     /** The chosen value; "" or null for none. */
-    value: T | "" | null;
+    value: NoInfer<T> | "" | null;
     onChange: (value: NoInfer<T>) => void;
     /** Accessible name, e.g. "Symbols". */
     label: string;

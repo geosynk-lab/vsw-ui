@@ -37,6 +37,7 @@ jobs:
             - run: pnpm run lint
             - run: pnpm run verify:styles
             - run: pnpm run check:contract
+            - run: pnpm run test
             - run: pnpm run build:lib
 
     release:

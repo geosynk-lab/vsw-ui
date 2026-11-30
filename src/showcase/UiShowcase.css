@@ -248,3 +248,5 @@ body[data-vsui-theme="dark"] {
     border-top: 1px solid var(--primaryBorder, #e0e0e0);
 }
 .vsui-demo-swatch { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--swatch); }
+/* A stand-in for the map under FloatingPanel and MapLabel demos. */
+.vsui-map-mock { position: relative; height: 220px; max-width: 560px; border-radius: var(--borderRadiusLarge, 8px); overflow: hidden; background: linear-gradient(135deg, #dfe9e2 0%, #cfdccf 45%, #d8e3ee 100%); }

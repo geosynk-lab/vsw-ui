@@ -1,5 +1,5 @@
 import { CONTROL_HOVER, DISABLED_OPACITY, FOCUS, focusRing, focusRingInset } from "../../theme/states";
-import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX, rowHeight } from "../../tokens";
+import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX, rowHeight, CONTAINER } from "../../tokens";
 
 const FOCUSED = "&.Mui-focused .MuiOutlinedInput-notchedOutline, .vsui-force-focus & .MuiOutlinedInput-notchedOutline";
 const HOVERED = "&:hover .MuiOutlinedInput-notchedOutline, .vsui-force-hover & .MuiOutlinedInput-notchedOutline";
@@ -80,10 +80,13 @@ export const inputThemeOverrides = {
     },
     MuiFormControlLabel: {
         styleOverrides: {
-            root: { marginLeft: 0, marginRight: 0, gap: SPACE_PX.xs, minHeight: rowHeight(0) },
+            // No extra gap: the control's own 4px padding already sits between the circle / box and the label.
+            root: { marginLeft: 0, marginRight: 0, gap: 0, minHeight: rowHeight(0) },
             label: { fontSize: FONT_SIZE.body2, "&.Mui-disabled": { color: COLOR.text.disabled } },
         },
     },
+    // Side-by-side options (RadioGroup row) need clear space between one label and the next circle.
+    MuiFormGroup: { styleOverrides: { row: { columnGap: SPACE_PX.lg } } },
     MuiMenu: {
         styleOverrides: { paper: { borderRadius: RADIUS_ROLE.surface, marginTop: SPACE_PX.xs } },
     },
@@ -198,5 +201,12 @@ export const inputFieldClassRules = {
         "& .MuiFormLabel-root": { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
     },
     ".vsui-field-inline:has(.vsui-size-sm) .vsui-field-inline-label": { minHeight: CONTROL_HEIGHT.sm },
+    // Under the label: the small control is 28px wide (20px glyph + 4px padding each side) and the label follows directly.
     ".vsui-choice-help": { paddingInlineStart: "28px" },
+    // A narrow panel has no room for a label beside its control: put it above, as in the stacked layout.
+    [CONTAINER.narrow]: {
+        ".vsui-field.vsui-field-inline": { flexDirection: "column", alignItems: "stretch", gap: SPACE_PX.xs },
+        ".vsui-field.vsui-field-inline > *": { marginLeft: 0 },
+        ".vsui-field.vsui-field-inline .vsui-field-inline-label": { width: "auto", minHeight: 0 },
+    },
 } as const;

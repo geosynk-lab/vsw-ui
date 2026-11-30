@@ -7,3 +7,4 @@ export * from "./size";
 export * from "./spacing";
 export * from "./typography";
 export * from "./zIndex";
+export * from "./container";

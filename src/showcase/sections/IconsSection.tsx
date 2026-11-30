@@ -19,6 +19,10 @@ const ICON_GROUPS: { title: string; names: IconName[] }[] = [
         title: "Annotation & markup",
         names: ["cursor", "line", "drawLine", "polyline", "arrow", "freehand", "polygon", "rectangle", "circle", "pin", "stamp", "text", "callout", "calloutLeader", "cloud", "cloudCallout", "revisionCloud", "photo", "snap", "continuous"],
     },
+    {
+        title: "Editing & arrangement",
+        names: ["none", "reshape", "split", "buffer", "union", "subtract", "intersect", "bringToFront", "sendToBack", "align", "rotate", "eyedropper", "dragHandle", "user"],
+    },
 ];
 
 export function IconsSection(): React.ReactElement {

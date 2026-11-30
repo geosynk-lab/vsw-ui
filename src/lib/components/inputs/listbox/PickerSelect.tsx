@@ -16,9 +16,10 @@ export interface PickerSelectProps<T extends string> {
     label?: string;
     layout?: FieldLayout;
     labelWidth?: number | string;
-    options: ListBoxOption<NoInfer<T>>[];
+    /** The value type comes from the options, so `value` and `onChange` are checked against them. */
+    options: ListBoxOption<T>[];
     /** "" shows the placeholder. */
-    value: T | "";
+    value: NoInfer<T> | "";
     onChange: (value: NoInfer<T>) => void;
     placeholder?: string;
     /** What the closed field shows. Default: the option's leading element and label. */

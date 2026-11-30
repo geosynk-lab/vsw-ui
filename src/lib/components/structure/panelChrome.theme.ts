@@ -1,4 +1,4 @@
-import { COLOR, MOTION } from "../../tokens";
+import { COLOR, MOTION, panelContainer } from "../../tokens";
 
 const EDGE_SHADOW_COLOR = `color-mix(in srgb, ${COLOR.text.primary} 12%, transparent)`;
 const EDGE_SHADOW_TOP = `0 3px 6px -2px ${EDGE_SHADOW_COLOR}`;
@@ -9,6 +9,8 @@ const EDGE_SHADOW_BOTTOM = `0 -3px 6px -2px ${EDGE_SHADOW_COLOR}`;
  * DrawerPanel and standalone `<ButtonBar inset>`.
  */
 export const panelChromeClassRules = {
+    // Opt-in (`responsive`): a size container cannot take its width from its content.
+    ".vsui-sidebar-panel[data-responsive='true'], .vsui-detail-panel[data-responsive='true']": panelContainer,
     ".vsui-sidebar-panel, .vsui-detail-panel": {
         display: "flex",
         flexDirection: "column",

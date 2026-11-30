@@ -5,5 +5,5 @@
             "esri/*": ["./node_modules/@arcgis/core/*"]
         },
     },
-    "include": ["eslint.config.js", "src"]
+    "include": ["eslint.config.js", "src", "tests/unit", "vitest.config.ts"]
 }

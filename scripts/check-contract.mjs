@@ -59,6 +59,19 @@ for (const c of contract.components) {
 for (const [name, reason] of Object.entries(contract.internal ?? {})) {
     if (!reason) problems.push(`internal ${name} needs a reason`);
 }
+// One allow-list: COMPONENTS.md shows the same @mui/material names the ESLint preset enforces.
+for (const [module, names] of Object.entries(contract.allowed ?? {})) {
+    if (module.startsWith("$")) continue;
+    const doc = readFileSync("COMPONENTS.md", "utf8");
+    const m = doc.match(new RegExp(`<!-- allowed:${module.replace(/[/.]/g, "\\$&")} -->([\\s\\S]*?)<!-- /allowed -->`));
+    if (!m) {
+        problems.push(`COMPONENTS.md has no <!-- allowed:${module} --> list`);
+        continue;
+    }
+    const inDoc = [...m[1].matchAll(/`([^`]+)`/g)].map(x => x[1]).sort();
+    const want = [...names].sort();
+    if (inDoc.join() !== want.join()) problems.push(`COMPONENTS.md allowed ${module} (${inDoc.join(", ")}) differs from the contract (${want.join(", ")})`);
+}
 
 if (problems.length) {
     console.error(problems.map(p => `  ${p}`).join("\n"));

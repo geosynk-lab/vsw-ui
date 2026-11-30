@@ -11,3 +11,5 @@ export * from "./structure";
 export * from "./headers";
 export * from "./cards";
 export * from "./tree";
+export * from "./blocks";
+export * from "./stroke";

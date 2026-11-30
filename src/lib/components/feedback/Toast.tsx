@@ -14,6 +14,8 @@ export interface ToastProps {
     action?: React.ReactNode;
     /** Auto-dismiss delay in ms. Pass `null` to stay open until dismissed. */
     autoHideDuration?: number | null;
+    /** Called when the close animation has finished (ToastProvider shows the next toast then). */
+    onExited?: () => void;
 }
 
 /** Transient confirmation or notice (e.g. "Saved", "Copied"). For persistent panel messages, use InlineMessage. */
@@ -25,6 +27,7 @@ export function Toast({
     tone = "info",
     action,
     autoHideDuration,
+    onExited,
 }: ToastProps): React.ReactElement {
     const duration = autoHideDuration === undefined ? (action || tone === "error" ? null : 4000) : autoHideDuration;
     return (
@@ -36,6 +39,7 @@ export function Toast({
             autoHideDuration={duration}
             anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
             className="vsui-toast"
+            slotProps={{ transition: { onExited } }}
         >
             <div>
                 <InlineMessage tone={tone} title={title} action={action} onClose={onClose} className="vsui-toast-message">

@@ -7,6 +7,7 @@ import { SPACE, ToggleGroup, VsuiThemeProvider } from "../lib";
 import type { Density } from "../lib";
 import type { UiShowcaseModel } from "./UiShowcaseModel";
 import { ShowcaseErrorBoundary } from "./parts/ShowcaseErrorBoundary";
+import { BlocksSection } from "./sections/BlocksSection";
 import { ButtonsSection } from "./sections/ButtonsSection";
 import { CardsTreeSection } from "./sections/CardsTreeSection";
 import { ChartsSection, ColorSection } from "./sections/ChartsColorSections";
@@ -33,6 +34,7 @@ const NAV_SECTIONS = [
     { id: "structure", label: "Structure" },
     { id: "layout", label: "Layout" },
     { id: "cards", label: "Cards & trees" },
+    { id: "blocks", label: "Blocks" },
     { id: "data-grid", label: "DataGrid" },
     { id: "charts", label: "Charts" },
     { id: "color", label: "Colour" },
@@ -135,6 +137,7 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
                             <StructureSection />
                             <LayoutSection />
                             <CardsTreeSection />
+                            <BlocksSection />
                             <DataSection />
                             <ChartsSection />
                             <ColorSection />

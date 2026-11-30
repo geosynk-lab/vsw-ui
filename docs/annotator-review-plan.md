@@ -1,6 +1,6 @@
 # vsw-ui — plan from the GIS Annotator UX review
 
-Status: **Approved 1 Dec 2026. Batch 1 shipped in 0.2.0 (issue #4); Batch 2 in 0.3.0 (issue #5); Batch 3 in 0.4.0 (issue #6).** Source: the annotator review handoff (1 Dec 2026). Working tree 0.1.10.
+Status: **Approved 1 Dec 2026. Batch 1 shipped in 0.2.0 (issue #4); Batch 2 in 0.3.0 (issue #5); Batch 3 in 0.4.0 (issue #6); Batches 4 and 5 in 0.5.0 (issues #8, #7).** Source: the annotator review handoff (1 Dec 2026). Working tree 0.1.10.
 
 ## Spot-checked against source (1 Dec 2026)
 
@@ -36,10 +36,10 @@ Each batch: one minor version, one issue, the six-tier gate, showcase states, `c
 ### Batch 3 — 0.4.0: new interaction components (done)
 `ToolRail` (orientation, separators, roving tabindex, overflow wrap/menu); `IconButton` `open`, `endIcon`, `shortcut`; `ToggleGroup` `multiple`, `wrap`, `option.preview`, required name; `PickerSelect`/`ListBox` (leading, description, group, search, `renderValue`, list/grid, keyboard); `ListRow` editing/`onRename`; nullable `NumberField` with `precision`.
 
-### Batch 4 — 0.5.0: building blocks
+### Batch 4 — 0.5.0: building blocks (done)
 `FloatingPanel`, `ScrollArea`, `Thumbnail`, `TruncatedText`, `Avatar`, `DragHandle`, `MapLabel scale`, `ToastProvider`/`useToast`, `Popconfirm`, `StrokePicker`, `registerIcons()` and the missing icons, Paper elevation → `SHADOW.overlay`, panel container queries.
 
-### Batch 5 — tooling (can run beside any batch)
+### Batch 5 — tooling (done in 0.5.0, except a state matrix per showcase section)
 vitest + Testing Library + axe, `test` script, tests and screenshots in CI; ESLint switched to an allow-list from `contract.allowed`, plus rules for icon-only Button, native `title=`, raw `<svg>`, `.vsui-*` in app CSS; one allow-list source (contract) with COMPONENTS.md generated or checked; `StateMatrix` per showcase section.
 
 ### Later (needs design)

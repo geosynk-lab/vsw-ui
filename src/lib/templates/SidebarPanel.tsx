@@ -29,6 +29,12 @@ export interface SidebarPanelProps extends Omit<PanelHeaderProps, "title"> {
     footer?: React.ReactNode;
     /** Body padding; `dense` (8px) for ListRow, `normal` (16px, default), `none` (0) when outer shell pads. */
     padding?: "none" | "dense" | "normal";
+    /**
+     * Make the panel a size container, so vsw-ui layouts follow the panel's width (inline labels go above their
+     * control in a narrow panel). Only when the panel gets its width from its parent (a host panel, a fixed column),
+     * never from its content: a container cannot be sized by what is inside it.
+     */
+    responsive?: boolean;
     children?: React.ReactNode;
 }
 
@@ -46,6 +52,7 @@ export function SidebarPanel({
     error = {},
     footer,
     padding = "normal",
+    responsive,
     children,
     className,
     ...header
@@ -71,6 +78,7 @@ export function SidebarPanel({
             minHeight={0}
             overflow="hidden"
             data-scrolled-top={edges.top ? "true" : undefined}
+            data-responsive={responsive || undefined}
             data-scrolled-bottom={edges.bottom ? "true" : undefined}
             className={["vsui-sidebar-panel", className].filter(Boolean).join(" ")}
         >

@@ -1,0 +1,56 @@
+import { Paper, Tooltip, Typography } from "@mui/material";
+import type * as React from "react";
+
+import { CHART_COLORS } from "../../charts/palette";
+
+export interface AvatarProps {
+    /** The person's name: gives the initials, the ring colour and the tooltip / accessible name. */
+    name: string;
+    /** Photo; initials show when it is missing. */
+    src?: string;
+    /** sm 24 · md 32 (default). */
+    size?: "sm" | "md";
+    className?: string;
+}
+
+/** "Davood Kazemi" → "DK"; "k.lee@site" → "KL"; one word → its first two letters. */
+export function initialsOf(name: string): string {
+    const words = name.replace(/@.*/, "").split(/[\s._-]+/).filter(Boolean);
+    const letters = words.length > 1 ? `${words[0]?.[0] ?? ""}${words[words.length - 1]?.[0] ?? ""}` : (words[0] ?? "?").slice(0, 2);
+    return letters.toUpperCase();
+}
+
+/** Same name, same colour, in every session. */
+function ringOf(name: string): string {
+    let h = 0;
+    for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    return CHART_COLORS.light[h % CHART_COLORS.light.length] ?? CHART_COLORS.light[0];
+}
+
+/**
+ * A person: initials (or photo) in a neutral circle with a colour ring that tells people apart (author, presence,
+ * assignee). Text stays the normal text colour, so it is readable in every host theme.
+ */
+export function Avatar({ name, src, size = "md", className }: AvatarProps): React.ReactElement {
+    return (
+        <Tooltip title={name} placement="top">
+            <Paper
+                variant="outlined"
+                role="img"
+                aria-label={name}
+                tabIndex={0}
+                data-size={size}
+                className={["vsui-avatar", className].filter(Boolean).join(" ")}
+                style={{ "--vsui-avatar-ring": ringOf(name) } as React.CSSProperties}
+            >
+                {src ? (
+                    <img src={src} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                ) : (
+                    <Typography variant="caption" component="span" aria-hidden>
+                        {initialsOf(name)}
+                    </Typography>
+                )}
+            </Paper>
+        </Tooltip>
+    );
+}

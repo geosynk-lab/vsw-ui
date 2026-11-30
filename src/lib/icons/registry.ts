@@ -80,6 +80,7 @@ import {
 } from "lucide-react";
 import * as React from "react";
 
+import { EDIT_ICONS } from "./editIcons";
 import { ICON_STROKE } from "../tokens";
 
 type StrokeIcon = (props: { size: number; className?: string; onClick?: React.MouseEventHandler<SVGSVGElement> } & React.SVGAttributes<SVGSVGElement>) => React.ReactElement;
@@ -206,6 +207,8 @@ export const ICONS = {
         "M10 13.5 6.5 17",
         "M2 16h5v5H2Z"
     )),
+    // Geometry editing, arrangement, people.
+    ...EDIT_ICONS,
 } as const satisfies Record<string, IconSource>;
 
 export type IconName = keyof typeof ICONS;

@@ -1,14 +1,15 @@
 # vsw-ui components — what to use
 
 Rules for people and AI agents building VertiGIS Web panels. Everything here is imported from
-`@geosynk/vsw-ui`. The showcase (`DEV_HTTP=1 PORT=3011 npm start`) shows every component in every state.
+`@geosynk/vsw-ui`. The showcase (`DEV_HTTP=1 PORT=3011 npm start`) shows every component; Button and IconButton have a full variant × state matrix, the rest show their main states.
 
 ## Hard rules
 
-1. **Import UI from `@geosynk/vsw-ui` only.** Do not import `Button`, `IconButton`, `TextField`, `Chip`, `Alert`,
-   `ToggleButton`, `Tabs`, `Dialog` or `ButtonBase` from `@mui/material` in an app. Layout primitives
-   (`Box`, `Stack`, `Typography`) from MUI are fine.
-2. **Use `<Icon name="…" />` for standard actions.** For domain-specific icons not in `src/lib/icons/registry.ts` (e.g. discipline or specialty CAD icons), pass a `lucide-react` element or custom SVG directly to any component's `icon` prop (`IconProp`). Do not import `@mui/icons-material`, `react-icons`, or FontAwesome directly.
+1. **Import UI from `@geosynk/vsw-ui` only.** From `@mui/material` an app may import only these layout and text
+   primitives (type imports are always fine); everything else is a vsw-ui component. The ESLint preset enforces
+   this list and `npm run check:contract` keeps it equal to `contract/components.json` → `allowed`:
+   <!-- allowed:@mui/material -->`Box`, `Stack`, `Grid`, `Container`, `Typography`, `Divider`, `Paper`, `Card`, `CardContent`, `CardMedia`, `Tooltip`, `Collapse`, `Fade`, `Grow`, `Link`, `List`, `Menu`, `MenuItem`, `ClickAwayListener`, `Portal`, `useMediaQuery`<!-- /allowed -->
+2. **Use `<Icon name="…" />` for standard actions.** For domain-specific icons not in `src/lib/icons/registry.ts` (e.g. discipline or specialty CAD icons), register them once with `registerIcons({ tower: <svg …/> })` (declare the name in `VsuiCustomIcons`) and use them by name, or pass a `lucide-react` element directly to any component's `icon` prop (`IconProp`). Do not import `@mui/icons-material`, `react-icons`, or FontAwesome directly.
 3. **No colours, radii, font sizes or shadows in app code.** Not in `sx`, not in `style`, not in CSS. If a look is
    missing, add a variant to vsw-ui. Spacing uses `SPACE` / `SPACE_ROLE` (8px grid).
 4. **Every new panel starts from a template** (`SidebarPanel` or `DetailPanel`). Never hand-build loading, empty or
@@ -51,7 +52,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A filter pill, a picked value, an active filter | `Chip` (`selected`, `onRemove`) | `StatusBadge` |
 | A read-only status or count | `StatusBadge tone` | `Chip`, coloured text |
 | A message inside a form or panel | `InlineMessage tone` | MUI `Alert`, a red `Typography` |
-| A transient confirmation ("Saved", "Copied") | `Toast` (`tone`, optional `action`) | MUI `Snackbar` by hand |
+| A transient confirmation ("Saved", "Copied") | `useToast().show({ message, tone, action })` under one `ToastProvider` (queued, one at a time); `Toast` for a single controlled one | MUI `Snackbar` by hand; toast state and timers in app code |
 | Determinate progress / QA coverage | `ProgressBar` (`value`, `label`, `detail`, `tone`) | bare `LinearProgress` |
 | A panel or list is loading | `LoadingState` (skeleton for lists, spinner for panels, linear for refresh) | a bare `CircularProgress` |
 | Multi-source startup loading page (animated strip + checklist) | `LoadingScreen` (`steps`, `onRetry`, `onExit`) | custom `PavementLoading` / `DataLoadingCard` |
@@ -67,9 +68,15 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Views of the same item (Details / Tests / Files) | `Tabs` | ToggleGroup |
 | Tabular data in a panel | `DataTable` (sortable, numbers right) | MUI `Table` by hand |
 | A modal | `Dialog` (title, close, ButtonBar footer; sm / md / lg) | MUI `Dialog` by hand |
-| A delete / confirmation prompt | `ConfirmDialog` (`danger`, `confirmLabel`) | a full `Dialog` by hand |
+| A delete / confirmation prompt | `ConfirmDialog` (`danger`, `confirmLabel`); `Popconfirm` for a quick yes / no next to the button | a full `Dialog` by hand; a confirm inside a toast |
 | Slide-over filter / sort sheet or slide-out drawer menu | `DrawerPanel` (`open`, `onClose`, `side="full" \| "left" \| "right"`, `footer`) | hand-positioned overlays |
 | Compact anchored filter / options popover | `PopoverPanel` (`anchorEl`, `onClose`, `title`, `footer`) | raw MUI `Popover` |
+| A panel floating over the map (selection toolbar, style sheet) | `FloatingPanel` (`placement`, `label`, `inset`) | an absolutely positioned `Paper` placed by hand in app CSS |
+| Text on the map (measurement, feature name) | `MapLabel` (`scale`, `tone`) | `transform: scale()` on a label |
+| A person (author, presence, assignee) | `Avatar` (`name`, `src`, `size`) | a `StatusBadge` + `Tooltip` faking initials |
+| Text that may not fit on one line | `TruncatedText` (tooltip only when cut, keyboard-reachable) | native `title=` (mouse only) |
+| A small picture, a drag grip, a scrolling box | `Thumbnail`, `DragHandle` (spread the drag library's props), `ScrollArea` | `<img>` / `<svg>` / `overflow: auto` by hand |
+| Line width, dash and arrowheads | `StrokePicker` (`arrows`); `StrokePreview` for a line sample | option SVGs and a width popover by hand |
 | Hierarchical drill-down path (3+ levels) | `Breadcrumbs` (`items`, `maxItems`) | hand-joined `/` strings |
 | Contextual bulk actions for selected rows/cards | `SelectionBar` (`count`, `onClear`, actions) | custom selection banner |
 | Compact multi-step wizard bar (360px panels) | `Stepper` (`steps`, `activeStep`, `onStepClick`) | bulky MUI `Stepper` |
@@ -137,6 +144,6 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 
 ## Elevation, stacking & motion
 
-- **Border OR shadow, never both**: flat surfaces inside a panel use a `1px` border (`COLOR.border.primary`) with no drop shadow; only floating surfaces (`Dialog`, `ConfirmDialog`, `Menu`, `Popover`, `Toast`) use `SHADOW.overlay`.
+- **Border OR shadow, never both**: flat surfaces inside a panel use a `1px` border (`COLOR.border.primary`) with no drop shadow; only floating surfaces (`Dialog`, `ConfirmDialog`, `Menu`, `Popover`, `Toast`, `FloatingPanel`) use `SHADOW.overlay`. `Paper elevation` 1–2 gives `SHADOW.raised`, 3+ `SHADOW.overlay`.
 - **Stacking (`Z_INDEX`)**: use `Z_INDEX` (`focus: 1`, `sticky: 5`, `overlay: 10`, `drawer: 12`, `topbar: 20`) — never invent `zIndex: 9999` that covers MUI portals or VertiGIS host chrome.
 - **Motion (`MOTION`)**: use `MOTION.fast` (`120ms`) / `MOTION.normal` (`180ms`) with `MOTION.ease`; always respect `prefers-reduced-motion: reduce`.

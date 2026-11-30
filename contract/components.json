@@ -101,6 +101,18 @@
       "replaces": []
     },
     {
+      "name": "StrokePicker",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Line width, dash pattern and arrowheads, each shown as a line sample",
+      "replaces": []
+    },
+    {
+      "name": "StrokePreview",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A line sample (width, dash, arrows) for options, legends and style buttons",
+      "replaces": []
+    },
+    {
       "name": "ToggleGroup",
       "entry": "@geosynk/vsw-ui",
       "useFor": "Pick one of 2-4 short options (view, unit)",
@@ -336,6 +348,12 @@
       ]
     },
     {
+      "name": "ToastProvider",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Toasts from anywhere with useToast(): one at a time, the rest queued; no toast state or timers in app code",
+      "replaces": []
+    },
+    {
       "name": "ProgressBar",
       "entry": "@geosynk/vsw-ui",
       "useFor": "Determinate progress with label and detail",
@@ -476,6 +494,44 @@
       ]
     },
     {
+      "name": "TruncatedText",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "One line cut with … that shows the full text in a tooltip only when cut (instead of title=)",
+      "replaces": []
+    },
+    {
+      "name": "Avatar",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A person: initials or photo with a colour ring (author, presence, assignee)",
+      "replaces": [
+        {
+          "module": "@mui/material",
+          "imports": [
+            "Avatar",
+            "AvatarGroup"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thumbnail",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A small image in a bordered frame (photo, plan page)",
+      "replaces": []
+    },
+    {
+      "name": "DragHandle",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "The grip to drag a row or card by; spread the drag library's props on it",
+      "replaces": []
+    },
+    {
+      "name": "MapLabel",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Text on the map with a halo and a scale (measurements, feature names)",
+      "replaces": []
+    },
+    {
       "name": "KeyValueList",
       "entry": "@geosynk/vsw-ui",
       "useFor": "Read-only attribute pairs in a detail view",
@@ -519,6 +575,12 @@
       "replaces": []
     },
     {
+      "name": "Popconfirm",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A quick yes / no next to the button that asked (delete all, discard)",
+      "replaces": []
+    },
+    {
       "name": "DrawerPanel",
       "entry": "@geosynk/vsw-ui",
       "useFor": "Slide-over filter, sort or grouping sheet inside a panel",
@@ -544,6 +606,18 @@
           ]
         }
       ]
+    },
+    {
+      "name": "FloatingPanel",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A raised panel floating over the map at a corner or edge (selection toolbar, style sheet)",
+      "replaces": []
+    },
+    {
+      "name": "ScrollArea",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A scrolling box with keyboard focus and soft edges where content is hidden",
+      "replaces": []
     },
     {
       "name": "Breadcrumbs",

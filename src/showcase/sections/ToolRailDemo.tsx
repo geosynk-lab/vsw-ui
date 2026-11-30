@@ -1,7 +1,7 @@
 import { Box, Paper, Stack } from "@mui/material";
 import * as React from "react";
 
-import { IconButton, SPACE, ToggleGroup, ToolGroupButton, ToolRail, ToolRailSeparator } from "../../lib";
+import { IconButton, SPACE, StrokePreview, ToggleGroup, ToolGroupButton, ToolRail, ToolRailSeparator } from "../../lib";
 import type { ToolGroupItem } from "../../lib";
 import { ShowcaseGroup, ShowcaseNote as Note } from "../parts/ShowcaseSection";
 
@@ -14,12 +14,7 @@ const AREAS: ToolGroupItem[] = [
     { id: "rect", label: "Rectangle", icon: "rectangle", shortcut: "R" },
 ];
 
-/** A line-style sample for ToggleGroup `preview` (showcase data; apps draw their own). */
-const dash = (pattern: string): React.ReactElement => (
-    <svg width="28" height="8" viewBox="0 0 28 8" aria-hidden>
-        <line x1="1" y1="4" x2="27" y2="4" stroke="currentColor" strokeWidth="2" strokeDasharray={pattern} />
-    </svg>
-);
+
 
 export function ToolRailDemo(): React.ReactElement {
     const [tool, setTool] = React.useState<string | null>("line");
@@ -89,9 +84,9 @@ export function ToolRailDemo(): React.ReactElement {
                         value={lineStyle}
                         onChange={setLineStyle}
                         options={[
-                            { value: "solid", tooltip: "Solid", preview: dash("none") },
-                            { value: "dash", tooltip: "Dashed", preview: dash("6 3") },
-                            { value: "dot", tooltip: "Dotted", preview: dash("1 3") },
+                            { value: "solid", tooltip: "Solid", preview: <StrokePreview dash="solid" length={28} /> },
+                            { value: "dash", tooltip: "Dashed", preview: <StrokePreview dash="dash" length={28} /> },
+                            { value: "dot", tooltip: "Dotted", preview: <StrokePreview dash="dot" length={28} /> },
                         ]}
                     />
                 </Stack>

@@ -1,7 +1,7 @@
 import { createTheme, type Theme } from "@mui/material/styles";
 
 import { componentThemeOverrides } from "../components/themeOverrides";
-import { COLOR, FONT_SIZE, FONT_WEIGHT, LINE_HEIGHT, RADIUS_ROLE } from "../tokens";
+import { COLOR, FONT_SIZE, FONT_WEIGHT, LINE_HEIGHT, RADIUS_ROLE, SHADOW } from "../tokens";
 
 /**
  * The one MUI theme for every app. Cosmetics live here; components keep `sx` to layout and spacing.
@@ -62,6 +62,9 @@ export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()):
                     },
                     rounded: { borderRadius: RADIUS_ROLE.surface },
                     outlined: { borderColor: COLOR.border.primary },
+                    // Two host shadows instead of MUI's 24 steps: 1–2 sit on the panel (raised), 3+ float over the map (overlay).
+                    elevation0: { boxShadow: "none" },
+                    ...Object.fromEntries(Array.from({ length: 24 }, (_, i) => [`elevation${i + 1}`, { boxShadow: i < 2 ? SHADOW.raised : SHADOW.overlay }])),
                 },
             },
             MuiCard: {

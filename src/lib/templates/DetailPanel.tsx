@@ -34,6 +34,12 @@ export interface DetailPanelProps<T extends string> {
     footer?: React.ReactNode;
     /** Usually a stack of Section. */
     children: React.ReactNode;
+    /**
+     * Make the panel a size container, so vsw-ui layouts follow the panel's width (inline labels go above their
+     * control in a narrow panel). Only when the panel gets its width from its parent (a host panel, a fixed column),
+     * never from its content: a container cannot be sized by what is inside it.
+     */
+    responsive?: boolean;
     className?: string;
 }
 
@@ -56,6 +62,7 @@ export function DetailPanel<T extends string>({
     error = {},
     footer,
     children,
+    responsive,
     className,
 }: DetailPanelProps<T>): React.ReactElement {
     const bodyRef = React.useRef<HTMLDivElement | null>(null);
@@ -78,6 +85,7 @@ export function DetailPanel<T extends string>({
             minHeight={0}
             overflow="hidden"
             data-scrolled-top={edges.top ? "true" : undefined}
+            data-responsive={responsive || undefined}
             data-scrolled-bottom={edges.bottom ? "true" : undefined}
             className={["vsui-detail-panel", className].filter(Boolean).join(" ")}
         >
