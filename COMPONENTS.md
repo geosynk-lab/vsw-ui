@@ -28,11 +28,12 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Footer actions (dialog, form, panel) | `ButtonBar` (`inset` for standalone footer padding + top border; danger in `start`) | a hand-made flex row |
 | Standard form / editor footer (Cancel, Exit, Print, Delete, Save) | `FormFooter` (`saving`, `canSave`, `status`, `size="sm"` for narrow panels, `inset`) | custom `EditorFooter` / `ValidateFooter` |
 | More actions than fit | `MenuButton` (danger items last) | a row of 5 icon buttons |
+| A family of tools in one toolbar slot (draw lines / areas, select modes) | `ToolGroupButton` (`items`, `value`, `onSelect`; click runs the last tool, caret picks another) | one IconButton per tool, or a MenuButton that hides the active tool |
 | Pick one of 2–4 short options (view, unit) | `ToggleGroup` | Tabs, radio buttons |
 | Pick one of 2–5 options, all visible, with words | `RadioGroup` | |
 | Pick one of a short fixed list | `Select` | |
 | Pick from a long list / type to filter / multi-select | `SearchableSelect` (`limitTags={1}` for compact `+N` counter) | `Autocomplete` from MUI |
-| Text input | `TextField` (label above, hint / error below) | floating MUI labels |
+| Text input | `TextField` (label above, or beside via `layout="inline"` + `labelWidth`, hint / error below) | floating MUI labels |
 | A form field whose control is a button (draw boundary, pick location) | `Field` (label, hint, error) wrapping a secondary `Button` | a `Paper` / `Card` around one field |
 | Number picker with − / + steppers & unit | `NumberField` (`min`, `max`, `step`, `unit`) | raw `<input type="number">` |
 | Date or date-time picker (MUI-X-style calendar) | `DateField` (`withTime` or `DateTimeField`) | raw `<input type="date">`, external pickers |

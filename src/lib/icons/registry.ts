@@ -27,6 +27,7 @@ import InboxOutlined from "@mui/icons-material/InboxOutlined";
 import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import LayersOutlined from "@mui/icons-material/LayersOutlined";
 import LightModeOutlined from "@mui/icons-material/LightModeOutlined";
+import Lock from "@mui/icons-material/Lock";
 import LockOpenOutlined from "@mui/icons-material/LockOpenOutlined";
 import LockOutlined from "@mui/icons-material/LockOutlined";
 import LogoutOutlined from "@mui/icons-material/LogoutOutlined";
@@ -62,18 +63,24 @@ import {
     Cloud,
     CloudCog,
     Crosshair,
+    DraftingCompass,
     Image,
     Infinity as InfinityIcon,
+    LandPlot,
     Lasso,
     Magnet,
     MousePointer2,
-    PenTool,
+    Pencil,
     Ruler,
+    Slash,
     Spline,
+    SquareDashed,
     Stamp,
     type LucideIcon,
 } from "lucide-react";
 import * as React from "react";
+
+import { ICON_STROKE } from "../tokens";
 
 type StrokeIcon = (props: { size: number; className?: string; onClick?: React.MouseEventHandler<SVGSVGElement> } & React.SVGAttributes<SVGSVGElement>) => React.ReactElement;
 
@@ -82,6 +89,14 @@ const strokeBar = (height: number): StrokeIcon => ({ size, ...rest }) =>
         "svg",
         { width: size, height: size, viewBox: "0 0 16 16", fill: "currentColor", ...rest },
         React.createElement("rect", { x: 2, y: (16 - height) / 2, width: 12, height, rx: height / 2 })
+    );
+
+/** Outline icon drawn like the lucide icons (24 grid, same round stroke) for markup tools neither MUI nor lucide has. */
+const outline = (...paths: string[]): StrokeIcon => ({ size, ...rest }) =>
+    React.createElement(
+        "svg",
+        { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: ICON_STROKE, strokeLinecap: "round", strokeLinejoin: "round", ...rest },
+        ...paths.map(d => React.createElement("path", { key: d, d }))
     );
 
 /** One icon per action, in every app. MUI Outlined first; lucide or custom SVG where MUI has no fitting icon. */
@@ -139,6 +154,7 @@ export const ICONS = {
     show: mui(VisibilityOutlined),
     hide: mui(VisibilityOffOutlined),
     lock: mui(LockOutlined),
+    lockFilled: mui(Lock),
     unlock: mui(LockOpenOutlined),
     photo: mui(PhotoCameraOutlined),
     lightMode: mui(LightModeOutlined),
@@ -154,10 +170,15 @@ export const ICONS = {
     gps: mui(MyLocationOutlined),
     compass: mui(ExploreOutlined),
     measure: lucide(Ruler),
+    measureArea: lucide(LandPlot),
+    measureAngle: lucide(DraftingCompass),
     selectArea: lucide(Lasso),
+    selectBox: lucide(SquareDashed),
     // Annotation & Markup
     cursor: lucide(MousePointer2),
-    freehand: lucide(PenTool),
+    // Freehand drawing is a pencil (Acrobat, Bluebeam Pen); the pen nib means a Bezier pen tool in Adobe apps.
+    freehand: lucide(Pencil),
+    line: lucide(Slash),
     pin: mui(PlaceOutlined),
     polyline: mui(PolylineOutlined),
     polygon: mui(PentagonOutlined),
@@ -177,6 +198,14 @@ export const ICONS = {
     arrow: mui(NorthEastOutlined),
     text: mui(TextFieldsOutlined),
     callout: mui(ChatBubbleOutlineOutlined),
+    // Text box with a leader line (Bluebeam Callout); `callout` above reads as a comment bubble.
+    calloutLeader: svg(outline("M9 4h11v9H9z", "M9 13l-5 6", "M12 7.5h5", "M12 10h3")),
+    // Revision cloud with a leader and a text box (Bluebeam Cloud+).
+    cloudCallout: svg(outline(
+        "M10 5a1.75 1.75 0 0 1 3.5 0a1.75 1.75 0 0 1 3.5 0a1.75 1.75 0 0 1 3.5 0a1.75 1.75 0 0 1 0 3.5a1.75 1.75 0 0 1 0 3.5a1.75 1.75 0 0 1-3.5 0a1.75 1.75 0 0 1-3.5 0a1.75 1.75 0 0 1-3.5 0a1.75 1.75 0 0 1 0-3.5a1.75 1.75 0 0 1 0-3.5Z",
+        "M10 13.5 6.5 17",
+        "M2 16h5v5H2Z"
+    )),
 } as const satisfies Record<string, IconSource>;
 
 export type IconName = keyof typeof ICONS;

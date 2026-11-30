@@ -83,6 +83,12 @@
       "replaces": []
     },
     {
+      "name": "ToolGroupButton",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A family of tools in one toolbar slot: click runs the last tool, the caret picks another (draw / select tools)",
+      "replaces": []
+    },
+    {
       "name": "ToggleGroup",
       "entry": "@geosynk/vsw-ui",
       "useFor": "Pick one of 2-4 short options (view, unit)",

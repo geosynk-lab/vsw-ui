@@ -3,6 +3,7 @@ import * as React from "react";
 import { HexAlphaColorPicker, HexColorInput, HexColorPicker } from "react-colorful";
 
 import { Field } from "../components/inputs";
+import type { FieldLayout } from "../components/inputs";
 import { SPACE } from "../tokens";
 import { colorClassRules } from "./color.theme";
 
@@ -39,6 +40,8 @@ function alphaPercent(hex: string): number {
 
 export interface ColorFieldProps {
     label?: string;
+    layout?: FieldLayout;
+    labelWidth?: number | string;
     /** #rrggbb, or #rrggbbaa when `alpha` is on (default true). */
     value: string;
     onChange: (value: string) => void;
@@ -54,7 +57,7 @@ export interface ColorFieldProps {
 }
 
 /** The one colour input: swatch + hex field; the swatch opens presets, a picker with alpha, and recent colours. */
-export function ColorField({ label, value, onChange, alpha = true, presets = DEFAULT_COLOR_PRESETS, recent = true, helperText, error, disabled, className }: ColorFieldProps): React.ReactElement {
+export function ColorField({ label, layout, labelWidth, value, onChange, alpha = true, presets = DEFAULT_COLOR_PRESETS, recent = true, helperText, error, disabled, className }: ColorFieldProps): React.ReactElement {
     const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
     const [recents, setRecents] = React.useState<string[]>(() => (recent ? loadRecent() : []));
     const id = React.useId();
@@ -79,7 +82,7 @@ export function ColorField({ label, value, onChange, alpha = true, presets = DEF
     );
 
     return (
-        <Field label={label} htmlFor={id} messageId={messageId} helperText={helperText} error={error} disabled={disabled} className={className}>
+        <Field label={label} layout={layout} labelWidth={labelWidth} htmlFor={id} messageId={messageId} helperText={helperText} error={error} disabled={disabled} className={className}>
             <GlobalStyles styles={colorClassRules} />
             <Stack direction="row" spacing={SPACE.sm} alignItems="center" className={`vsui-color-field${disabled ? " vsui-disabled" : ""}`}>
                 <ButtonBase className="vsui-color-swatch" disabled={disabled} onClick={e => setAnchor(e.currentTarget)} aria-label={`Pick colour, current ${value}`} aria-haspopup="dialog">

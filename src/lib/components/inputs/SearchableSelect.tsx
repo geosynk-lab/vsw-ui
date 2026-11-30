@@ -2,11 +2,14 @@ import { Autocomplete, Chip, TextField as MuiTextField } from "@mui/material";
 import * as React from "react";
 
 import { Field } from "./Field";
+import type { FieldLayout } from "./Field";
 import type { SelectOption } from "./Select";
 import type { ControlSize } from "../../tokens";
 
 interface BaseProps {
     label?: string;
+    layout?: FieldLayout;
+    labelWidth?: number | string;
     options: SelectOption[];
     placeholder?: string;
     helperText?: string;
@@ -37,7 +40,7 @@ export type SearchableSelectProps = SingleSearchableSelectProps | MultiSearchabl
 
 /** A select you can type into. Use for long lists (lots, packages, users) and multi-select with chips. */
 export function SearchableSelect(props: SearchableSelectProps): React.ReactElement {
-    const { label, options, placeholder = "Search…", helperText, error, size = "md", disabled, loading, noOptionsText = "No matches", className } = props;
+    const { label, layout, labelWidth, options, placeholder = "Search…", helperText, error, size = "md", disabled, loading, noOptionsText = "No matches", className } = props;
     const id = React.useId();
     const messageId = React.useId();
     const hasMessage = Boolean(error ?? helperText);
@@ -79,7 +82,7 @@ export function SearchableSelect(props: SearchableSelectProps): React.ReactEleme
     );
 
     return (
-        <Field label={label} htmlFor={id} messageId={messageId} helperText={helperText} error={error} disabled={disabled}>
+        <Field label={label} layout={layout} labelWidth={labelWidth} htmlFor={id} messageId={messageId} helperText={helperText} error={error} disabled={disabled}>
             {control}
         </Field>
     );

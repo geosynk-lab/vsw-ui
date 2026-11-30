@@ -1,6 +1,7 @@
 import { MenuItem } from "@mui/material";
 import type * as React from "react";
 
+import type { FieldLayout } from "./Field";
 import { TextField } from "./TextField";
 import type { ControlSize } from "../../tokens";
 
@@ -12,6 +13,8 @@ export interface SelectOption<T extends string = string> {
 
 export interface SelectProps<T extends string> {
     label?: string;
+    layout?: FieldLayout;
+    labelWidth?: number | string;
     options: SelectOption<NoInfer<T>>[];
     /** "" shows the placeholder. */
     value: T | "";

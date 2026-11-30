@@ -2,11 +2,14 @@ import { Stack, Typography } from "@mui/material";
 import * as React from "react";
 
 import { Field } from "./Field";
+import type { FieldLayout } from "./Field";
 import type { ControlSize } from "../../tokens";
 import { IconButton } from "../IconButton";
 
 export interface NumberFieldProps {
     label?: string;
+    layout?: FieldLayout;
+    labelWidth?: number | string;
     value: number;
     onChange: (value: number) => void;
     min?: number;
@@ -32,6 +35,8 @@ function clamp(n: number, min?: number, max?: number): number {
 /** Numeric picker with − / + steppers, clamping, keyboard ArrowUp/Down, and optional unit suffix. */
 export function NumberField({
     label,
+    layout,
+    labelWidth,
     value,
     onChange,
     min,
@@ -74,7 +79,7 @@ export function NumberField({
     const atMax = max !== undefined && value >= max;
 
     return (
-        <Field label={label} htmlFor={id} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled}>
+        <Field label={label} layout={layout} labelWidth={labelWidth} htmlFor={id} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled}>
             <Stack
                 direction="row"
                 alignItems="center"

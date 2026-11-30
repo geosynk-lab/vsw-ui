@@ -1,6 +1,7 @@
 import { Box, Stack } from "@mui/material";
 import * as React from "react";
 
+import { ToolGroupDemo } from "./ToolGroupDemo";
 import { Button, ButtonBar, FormFooter, IconButton, SPACE, ToggleGroup } from "../../lib";
 import type { ButtonVariant, IconButtonVariant } from "../../lib";
 import { ShowcaseGroup, ShowcaseNote as Note, ShowcaseSection } from "../parts/ShowcaseSection";
@@ -185,6 +186,8 @@ export function ButtonsSection(): React.ReactElement {
                 </Stack>
                 <Note>Pick exactly one of 2–4 options. More options or a long list → Select.</Note>
             </ShowcaseGroup>
+
+            <ToolGroupDemo />
         </ShowcaseSection>
     );
 }

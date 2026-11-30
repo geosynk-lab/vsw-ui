@@ -4,6 +4,7 @@ import * as React from "react";
 import { DateField } from "./DateField";
 import { DateRangePopover } from "./DateRangePopover";
 import { Field } from "./Field";
+import type { FieldLayout } from "./Field";
 import { daysAgoRange, formatDisplayDate, thisMonthRange } from "./calendarUtils";
 import { Icon } from "../../icons";
 import { SPACE } from "../../tokens";
@@ -18,6 +19,8 @@ export interface DateRangeValue {
 
 export interface DateRangeFieldProps {
     label?: string;
+    layout?: FieldLayout;
+    labelWidth?: number | string;
     value: DateRangeValue;
     onChange: (value: DateRangeValue) => void;
     /** "dropdown" (default): single 32px trigger opening a range calendar; "inline": two side-by-side DateFields. */
@@ -45,6 +48,8 @@ function formatSummary(v: DateRangeValue, withTime: boolean, placeholder: string
 /** MUI-X-Pro-style interactive Start → End date (or date-time) range picker with 2-click calendar band and presets. */
 export function DateRangeField({
     label,
+    layout,
+    labelWidth,
     value,
     onChange,
     variant = "dropdown",
@@ -74,7 +79,7 @@ export function DateRangeField({
 
     if (variant === "inline") {
         return (
-            <Field label={label} labelId={labelId} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled} className={className}>
+            <Field label={label} layout={layout} labelWidth={labelWidth} labelId={labelId} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled} className={className}>
                 <Stack spacing={SPACE.xs}>
                     <Box className="vsui-date-range-grid">
                         <DateField
@@ -105,7 +110,7 @@ export function DateRangeField({
     }
 
     return (
-        <Field label={label} labelId={labelId} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled} className={className}>
+        <Field label={label} layout={layout} labelWidth={labelWidth} labelId={labelId} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled} className={className}>
             <Stack
                 direction="row"
                 alignItems="center"

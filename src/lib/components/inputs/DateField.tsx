@@ -3,6 +3,7 @@ import * as React from "react";
 
 import { CalendarGrid } from "./CalendarGrid";
 import { Field } from "./Field";
+import type { FieldLayout } from "./Field";
 import { TimeSelect } from "./TimeSelect";
 import {
     formatDisplayDate,
@@ -18,6 +19,8 @@ import { IconButton } from "../IconButton";
 
 export interface DateFieldProps {
     label?: string;
+    layout?: FieldLayout;
+    labelWidth?: number | string;
     /** ISO date string (YYYY-MM-DD), or YYYY-MM-DDTHH:mm when `withTime` is true. */
     value: string;
     onChange: (value: string) => void;
@@ -37,6 +40,8 @@ export interface DateFieldProps {
 /** MUI-X-style date (or date-time) picker with calendar popover, today/clear actions, and 8px-grid styling. */
 export function DateField({
     label,
+    layout,
+    labelWidth,
     value,
     onChange,
     withTime = false,
@@ -87,7 +92,7 @@ export function DateField({
     const display = value ? formatDisplayDate(value, withTime) : (placeholder ?? (withTime ? "Select date & time…" : "Select date…"));
 
     return (
-        <Field label={label} labelId={labelId} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled} className={className}>
+        <Field label={label} layout={layout} labelWidth={labelWidth} labelId={labelId} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled} className={className}>
             <Stack
                 direction="row"
                 alignItems="center"

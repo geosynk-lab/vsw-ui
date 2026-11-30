@@ -14,8 +14,11 @@ const ICON_GROUPS: { title: string; names: IconName[] }[] = [
     { title: "Navigation", names: ["menu", "more", "expand", "collapse", "next", "previous"] },
     { title: "Status", names: ["check", "success", "info", "warning", "error"] },
     { title: "Objects", names: ["settings", "calendar", "empty", "show", "hide", "lock", "unlock", "photo", "lightMode", "darkMode"] },
-    { title: "Map & GIS", names: ["map", "layers", "basemap", "legend", "splitView", "zoomTo", "pan", "gps", "compass", "measure", "selectArea"] },
-    { title: "Annotation & markup", names: ["pin", "polyline", "polygon", "rectangle", "circle", "drawLine", "arrow", "text", "callout"] },
+    { title: "Map & GIS", names: ["map", "layers", "basemap", "legend", "splitView", "zoomTo", "pan", "gps", "compass", "measure", "measureArea", "measureAngle", "selectArea", "selectBox"] },
+    {
+        title: "Annotation & markup",
+        names: ["cursor", "line", "drawLine", "polyline", "arrow", "freehand", "polygon", "rectangle", "circle", "pin", "stamp", "text", "callout", "calloutLeader", "cloud", "cloudCallout", "revisionCloud", "photo", "snap", "continuous"],
+    },
 ];
 
 export function IconsSection(): React.ReactElement {

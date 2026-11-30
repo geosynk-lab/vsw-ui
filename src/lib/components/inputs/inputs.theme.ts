@@ -191,5 +191,12 @@ export const inputFieldClassRules = {
     ".vsui-placeholder": { color: COLOR.input.placeholder },
     ".vsui-select-value": { display: "block", flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
     ".vsui-field-label": { fontWeight: FONT_WEIGHT.semibold },
+    ".vsui-field-inline-label": {
+        display: "flex",
+        alignItems: "center",
+        minHeight: CONTROL_HEIGHT.md,
+        "& .MuiFormLabel-root": { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+    },
+    ".vsui-field-inline:has(.vsui-size-sm) .vsui-field-inline-label": { minHeight: CONTROL_HEIGHT.sm },
     ".vsui-choice-help": { paddingInlineStart: "28px" },
 } as const;

@@ -85,6 +85,16 @@ export function InputsSection(): React.ReactElement {
                 <Note>Select for a short fixed list; SearchableSelect for long lists and multi-select (add limitTags=&#123;1&#125; to keep narrow side panels single-line).</Note>
             </ShowcaseGroup>
 
+            <ShowcaseGroup title='Inline labels (layout="inline")'>
+                <Stack spacing={SPACE.sm} maxWidth={340}>
+                    <Select layout="inline" labelWidth={88} size="sm" label="Status" options={STATUS} value={status} onChange={setStatus} />
+                    <TextField layout="inline" labelWidth={88} size="sm" label="Lot code" value="LOT-104" />
+                    <NumberField layout="inline" labelWidth={88} size="sm" label="Buffer" value={buffer} onChange={setBuffer} min={0} max={500} step={5} unit="m" />
+                    <Select<Status> layout="inline" labelWidth={88} size="sm" label="Required" options={STATUS} value="" onChange={setStatus} required error="Pick a status" />
+                </Stack>
+                <Note>Use layout=&quot;inline&quot; + labelWidth in compact sidebars where vertical space is tight. Validation messages stay aligned under the control.</Note>
+            </ShowcaseGroup>
+
             <ShowcaseGroup title="Checkbox · Switch · RadioGroup">
                 <Stack direction="row" spacing={SPACE.xl} useFlexGap flexWrap="wrap" alignItems="flex-start">
                     <Stack>

@@ -1,7 +1,7 @@
 import * as React from "react";
 
 import { ICON_SIZE, ICON_STROKE, type IconSize } from "../tokens";
-import { ICONS, type IconName } from "./registry";
+import { ICONS, type IconName, type IconSource } from "./registry";
 
 /** A registry icon name (preferred for standard actions) or a custom ReactElement (e.g. a domain lucide-react icon). */
 export type IconProp = IconName | React.ReactElement;
@@ -31,7 +31,11 @@ export function Icon({ name, size = "sm", title, className, onClick }: IconProps
         );
     }
 
-    const source = ICONS[name];
+    const source: IconSource | undefined = (ICONS as Record<string, IconSource | undefined>)[name];
+    if (!source) {
+        // An app built against a newer vsw-ui than the one loaded: draw nothing rather than crash the whole view.
+        return <span className={["vsui-custom-icon", className].filter(Boolean).join(" ")} aria-hidden data-missing-icon={String(name)} />;
+    }
     if (source.kind === "svg") {
         const Svg = source.component;
         return <Svg size={px} className={className} onClick={onClick} {...a11y} />;

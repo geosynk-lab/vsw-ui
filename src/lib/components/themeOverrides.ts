@@ -3,6 +3,7 @@ import { reducedMotionRules } from "../tokens";
 import { buttonThemeOverrides } from "./Button/Button.theme";
 import { iconButtonClassRules, iconButtonThemeOverrides } from "./IconButton/IconButton.theme";
 import { toggleGroupThemeOverrides } from "./ToggleGroup/ToggleGroup.theme";
+import { toolGroupButtonClassRules } from "./ToolGroupButton/ToolGroupButton.theme";
 import { cardClassRules } from "./cards/cards.theme";
 import { feedbackThemeOverrides, stateViewRules } from "./feedback/feedback.theme";
 import { headerClassRules } from "./headers/headers.theme";
@@ -18,6 +19,7 @@ import { treeClassRules } from "./tree/tree.theme";
 export const globalClassRules = {
     ...scrollbarClassRules,
     ...iconButtonClassRules,
+    ...toolGroupButtonClassRules,
     ...statusBadgeRules,
     ...stateViewRules,
     ...structureClassRules,

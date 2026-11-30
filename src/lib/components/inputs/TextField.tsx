@@ -2,11 +2,14 @@ import { TextField as MuiTextField, type TextFieldProps as MuiTextFieldProps } f
 import * as React from "react";
 
 import { Field } from "./Field";
+import type { FieldLayout } from "./Field";
 import type { ControlSize } from "../../tokens";
 
 export interface TextFieldProps
     extends Omit<MuiTextFieldProps, "label" | "size" | "variant" | "helperText" | "error" | "onChange" | "value"> {
     label?: string;
+    layout?: FieldLayout;
+    labelWidth?: number | string;
     helperText?: string;
     /** Error message (shown in place of the hint). */
     error?: string;
@@ -15,9 +18,9 @@ export interface TextFieldProps
     onChange?: (value: string, event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
 }
 
-/** A text input with its label above. Full width by default. */
+/** A text input with its label above (or inline via `layout="inline"`). Full width by default. */
 export const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>((
-    { label, helperText, error, size = "md", required, disabled, id, onChange, fullWidth = true, slotProps, className, ...rest },
+    { label, layout, labelWidth, helperText, error, size = "md", required, disabled, id, onChange, fullWidth = true, slotProps, className, ...rest },
     ref
 ) => {
     const autoId = React.useId();
@@ -28,7 +31,7 @@ export const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>((
         ? { "aria-describedby": messageId, ...slotProps?.htmlInput }
         : slotProps?.htmlInput;
     return (
-        <Field label={label} htmlFor={inputId} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled}>
+        <Field label={label} layout={layout} labelWidth={labelWidth} htmlFor={inputId} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled}>
             <MuiTextField
                 ref={ref}
                 {...rest}

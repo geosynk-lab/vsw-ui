@@ -2,12 +2,15 @@ import { Box, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
 import { Field } from "./Field";
+import type { FieldLayout } from "./Field";
 import { Icon } from "../../icons";
 import { SPACE } from "../../tokens";
 import { IconButton } from "../IconButton";
 
 export interface FileFieldProps {
     label?: string;
+    layout?: FieldLayout;
+    labelWidth?: number | string;
     files: readonly File[];
     onChange: (files: File[]) => void;
     /** Accepted file types (e.g. ".csv,.geojson,.xml" or "image/*"). */
@@ -30,6 +33,8 @@ function formatBytes(bytes: number): string {
 /** Drag-and-drop file picker wrapped in Field chrome with selected file list and remove actions. */
 export function FileField({
     label,
+    layout,
+    labelWidth,
     files,
     onChange,
     accept,
@@ -59,7 +64,7 @@ export function FileField({
     };
 
     return (
-        <Field label={label} labelId={labelId} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled} className={className}>
+        <Field label={label} layout={layout} labelWidth={labelWidth} labelId={labelId} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled} className={className}>
             <Stack spacing={SPACE.xs}>
                 <Box
                     component="button"
