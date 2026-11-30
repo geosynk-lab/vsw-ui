@@ -12,6 +12,7 @@ import {
     FormFooter,
     IconButton,
     InlineMessage,
+    ItemCard,
     ListRow,
     SearchField,
     Section,
@@ -206,6 +207,40 @@ export function TemplatesSection(): React.ReactElement {
                                 </Section>
                             )}
                         </DetailPanel>
+                    </Box>
+                </ShowcaseGroup>
+
+                <ShowcaseGroup title="SidebarPanel (headerless + scrollable cards)">
+                    <Box className="vsui-panel-frame">
+                        <SidebarPanel
+                            state={state}
+                            toolbar={
+                                <Toolbar>
+                                    <SearchField value={q} onChange={setQ} placeholder="Search cards" size="sm" />
+                                </Toolbar>
+                            }
+                            footer={
+                                <ButtonBar>
+                                    <Button size="sm">Cancel</Button>
+                                    <Button variant="primary" size="sm" icon="add">
+                                        Add item
+                                    </Button>
+                                </ButtonBar>
+                            }
+                        >
+                            <Stack spacing={SPACE.sm}>
+                                {[...LOT_ROWS, ...LOT_ROWS].map((r, i) => (
+                                    <ItemCard
+                                        key={`${r.id}-${i}`}
+                                        code={r.id}
+                                        title={r.title}
+                                        subtitle={r.chainage}
+                                        status={{ label: r.status, tone: STATUS_TONE[r.status] }}
+                                        density="compact"
+                                    />
+                                ))}
+                            </Stack>
+                        </SidebarPanel>
                     </Box>
                 </ShowcaseGroup>
             </Stack>

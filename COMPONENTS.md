@@ -81,7 +81,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Pass / fail colours in a chart | `CHART_STATUS` | series colours for status |
 | A colour input (with alpha) | `ColorField` (`alpha` default true) from `@geosynk/vsw-ui/color` | `react-colorful` or `<input type="color">` by hand |
 | An inline GIS annotation swatch bar | `ColorSwatchBar` (`variant="circle" \| "square"`, `+` alpha picker) from `@geosynk/vsw-ui/color` | hand-built swatch strips |
-| A list panel | `SidebarPanel` template (`headerVariant="header" \| "banner"`, `padding="normal" \| "dense" \| "none"`) | |
+| A list panel | `SidebarPanel` template (`title` optional for headerless panels, `headerVariant="header" \| "banner"`, `padding="normal" \| "dense" \| "none"`) | |
 | One item's details | `DetailPanel` template (`headerVariant="header" \| "banner"`) | |
 
 ## Entry points

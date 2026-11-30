@@ -1,5 +1,5 @@
 import { Stack } from "@mui/material";
-import type * as React from "react";
+import * as React from "react";
 
 import { EmptyState, ErrorState, LoadingState } from "../components/feedback";
 import type { EmptyStateProps, ErrorStateProps } from "../components/feedback";
@@ -9,6 +9,7 @@ import { PanelHeader, Tabs } from "../components/structure";
 import type { TabItem } from "../components/structure";
 import { SPACE } from "../tokens";
 import type { PanelState } from "./SidebarPanel";
+import { useScrollEdges } from "./useScrollEdges";
 
 export interface DetailPanelProps<T extends string> {
     title: string;
@@ -57,6 +58,9 @@ export function DetailPanel<T extends string>({
     children,
     className,
 }: DetailPanelProps<T>): React.ReactElement {
+    const bodyRef = React.useRef<HTMLDivElement | null>(null);
+    const { edges, onScroll } = useScrollEdges(bodyRef);
+
     const body =
         state === "loading" ? (
             <LoadingState variant="spinner" label={loadingLabel} />
@@ -69,25 +73,32 @@ export function DetailPanel<T extends string>({
         );
 
     return (
-        <Stack height="100%" minHeight={0} className={["vsui-detail-panel", className].filter(Boolean).join(" ")}>
+        <Stack
+            height="100%"
+            minHeight={0}
+            overflow="hidden"
+            data-scrolled-top={edges.top ? "true" : undefined}
+            data-scrolled-bottom={edges.bottom ? "true" : undefined}
+            className={["vsui-detail-panel", className].filter(Boolean).join(" ")}
+        >
             {headerVariant === "banner" ? (
-                <Stack paddingX={SPACE.lg} paddingTop={SPACE.lg} paddingBottom={SPACE.sm}>
+                <Stack flexShrink={0} paddingX={SPACE.lg} paddingTop={SPACE.lg} paddingBottom={SPACE.sm}>
                     <PanelBanner title={title} subtitle={subtitle} icon={icon} onBack={onBack} backLabel={backLabel} actions={actions} />
                 </Stack>
             ) : (
                 <PanelHeader title={title} subtitle={subtitle} icon={icon} onBack={onBack} actions={actions} />
             )}
             {badges && (
-                <Stack direction="row" spacing={SPACE.xs} paddingX={SPACE.lg} paddingTop={SPACE.sm} useFlexGap flexWrap="wrap">
+                <Stack flexShrink={0} direction="row" spacing={SPACE.xs} paddingX={SPACE.lg} paddingTop={SPACE.sm} useFlexGap flexWrap="wrap">
                     {badges}
                 </Stack>
             )}
             {tabs && tab !== undefined && onTabChange && (
-                <Stack paddingX={SPACE.sm} paddingTop={SPACE.xs}>
+                <Stack flexShrink={0} paddingX={SPACE.sm} paddingTop={SPACE.xs}>
                     <Tabs label={`${title} sections`} tabs={tabs} value={tab} onChange={onTabChange} />
                 </Stack>
             )}
-            <Stack flex={1} minHeight={0} overflow="auto" padding={SPACE.lg} spacing={SPACE.lg} className="vsui-panel-body">
+            <Stack ref={bodyRef} onScroll={onScroll} flex={1} minHeight={0} padding={SPACE.lg} spacing={SPACE.lg} className="vsui-panel-body">
                 {body}
             </Stack>
             {footer && (

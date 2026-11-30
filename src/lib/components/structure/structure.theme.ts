@@ -99,8 +99,6 @@ export const structureClassRules = {
     ".vsui-section-header .vsui-section-chevron": { display: "inline-flex", color: COLOR.text.secondary, transition: `transform ${MOTION.fast} ${MOTION.ease}` },
     ".vsui-section-header[aria-expanded='false'] .vsui-section-chevron": { transform: "rotate(-90deg)" },
     ".MuiMenuItem-root.vsui-menu-danger": { color: COLOR.status.error.text },
-    ".vsui-panel-footer": { borderTop: `1px solid ${COLOR.border.primary}` },
-    ".vsui-sidebar-panel, .vsui-detail-panel": { backgroundColor: COLOR.surface.primary, color: COLOR.text.primary },
     ".vsui-card": { border: `1px solid ${COLOR.border.primary}`, borderRadius: RADIUS_ROLE.surface, backgroundColor: COLOR.surface.primary },
     ".vsui-table-banded .MuiTableBody-root .MuiTableRow-root:nth-of-type(even):not(.Mui-selected)": { backgroundColor: COLOR.surface.secondary },
     ".vsui-kv-list": { margin: 0, display: "flex", flexDirection: "column" },

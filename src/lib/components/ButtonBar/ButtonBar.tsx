@@ -8,7 +8,7 @@ export interface ButtonBarProps {
     children: React.ReactNode;
     /** Optional action on the left, set apart (e.g. a danger "Delete" in a dialog footer). */
     start?: React.ReactNode;
-    /** Adds panel-footer padding (`16px` × `12px`) and top hairline border for standalone footers. */
+    /** Adds opaque panel surface, `flex-shrink: 0`, footer padding (`16px` × `12px`), and top hairline border for standalone footers. */
     inset?: boolean;
     className?: string;
 }

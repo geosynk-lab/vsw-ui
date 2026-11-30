@@ -1,5 +1,5 @@
-import { Stack } from "@mui/material";
-import type * as React from "react";
+import { Box, Stack } from "@mui/material";
+import * as React from "react";
 
 import { EmptyState, ErrorState, LoadingState } from "../components/feedback";
 import type { EmptyStateProps, ErrorStateProps } from "../components/feedback";
@@ -7,10 +7,13 @@ import { PanelBanner } from "../components/headers";
 import { PanelHeader } from "../components/structure";
 import type { PanelHeaderProps } from "../components/structure";
 import { SPACE } from "../tokens";
+import { useScrollEdges } from "./useScrollEdges";
 
 export type PanelState = "ready" | "loading" | "empty" | "error";
 
-export interface SidebarPanelProps extends PanelHeaderProps {
+export interface SidebarPanelProps extends Omit<PanelHeaderProps, "title"> {
+    /** Optional panel title. Omit `title`, `subtitle`, `actions`, and `onBack` to render without a header. */
+    title?: string;
     /** Use `"banner"` to render a branded yellow PanelBanner instead of PanelHeader. Default `"header"`. */
     headerVariant?: "header" | "banner";
     /** Accessible label for the back button when `headerVariant="banner"` and `onBack` is set. */
@@ -30,7 +33,7 @@ export interface SidebarPanelProps extends PanelHeaderProps {
 }
 
 /**
- * The standard side panel: PanelHeader (or PanelBanner) → Toolbar → scrolling body → ButtonBar footer.
+ * The standard side panel: optional PanelHeader (or PanelBanner) → Toolbar → scrolling body → ButtonBar footer.
  * Loading, empty and error views are built in, so every panel shows them the same way.
  */
 export function SidebarPanel({
@@ -47,6 +50,10 @@ export function SidebarPanel({
     className,
     ...header
 }: SidebarPanelProps): React.ReactElement {
+    const bodyRef = React.useRef<HTMLDivElement | null>(null);
+    const { edges, onScroll } = useScrollEdges(bodyRef);
+    const hasHeader = Boolean(header.title || header.subtitle || header.actions || header.onBack);
+
     const body =
         state === "loading" ? (
             <LoadingState variant="skeleton" label={loadingLabel} />
@@ -57,27 +64,37 @@ export function SidebarPanel({
         ) : (
             children
         );
+
     return (
-        <Stack height="100%" minHeight={0} className={["vsui-sidebar-panel", className].filter(Boolean).join(" ")}>
-            {headerVariant === "banner" ? (
-                <Stack paddingX={SPACE.lg} paddingTop={SPACE.lg} paddingBottom={SPACE.sm}>
-                    <PanelBanner
-                        title={header.title}
-                        subtitle={header.subtitle}
-                        icon={header.icon}
-                        onBack={header.onBack}
-                        backLabel={backLabel}
-                        actions={header.actions}
-                    />
-                </Stack>
-            ) : (
-                <PanelHeader {...header} />
-            )}
-            {toolbar}
+        <Stack
+            height="100%"
+            minHeight={0}
+            overflow="hidden"
+            data-scrolled-top={edges.top ? "true" : undefined}
+            data-scrolled-bottom={edges.bottom ? "true" : undefined}
+            className={["vsui-sidebar-panel", className].filter(Boolean).join(" ")}
+        >
+            {hasHeader &&
+                (headerVariant === "banner" ? (
+                    <Stack flexShrink={0} paddingX={SPACE.lg} paddingTop={SPACE.lg} paddingBottom={SPACE.sm}>
+                        <PanelBanner
+                            title={header.title ?? ""}
+                            subtitle={header.subtitle}
+                            icon={header.icon}
+                            onBack={header.onBack}
+                            backLabel={backLabel}
+                            actions={header.actions}
+                        />
+                    </Stack>
+                ) : (
+                    <PanelHeader {...header} title={header.title ?? ""} />
+                ))}
+            {toolbar && <Box className="vsui-panel-toolbar">{toolbar}</Box>}
             <Stack
+                ref={bodyRef}
+                onScroll={onScroll}
                 flex={1}
                 minHeight={0}
-                overflow="auto"
                 padding={padding === "none" ? 0 : padding === "dense" ? SPACE.sm : SPACE.lg}
                 spacing={SPACE.lg}
                 className="vsui-panel-body"
