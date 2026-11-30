@@ -4,7 +4,19 @@ import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX, Z
 export const toggleGroupThemeOverrides = {
     MuiToggleButtonGroup: {
         styleOverrides: {
-            root: { gap: 0, borderRadius: RADIUS_ROLE.control },
+            root: {
+                gap: 0,
+                borderRadius: RADIUS_ROLE.control,
+                // wrap: separate rounded buttons with a gap, so rows can break (MUI joins grouped buttons).
+                "&.vsui-toggle-wrap": { flexWrap: "wrap", gap: SPACE_PX.xs },
+                "&.vsui-toggle-wrap .MuiToggleButton-root": {
+                    marginLeft: 0,
+                    borderRadius: RADIUS_ROLE.control,
+                    borderLeftColor: COLOR.button.border,
+                    "&.Mui-selected": { borderLeftColor: COLOR.selected.border },
+                    "&.Mui-disabled": { borderLeftColor: COLOR.button.borderDisabled },
+                },
+            },
         },
     },
     MuiToggleButton: {
@@ -23,6 +35,8 @@ export const toggleGroupThemeOverrides = {
                 "&.vsui-size-sm": { height: CONTROL_HEIGHT.sm, padding: `0 ${SPACE_PX.sm}` },
                 "&.vsui-icon-only.vsui-size-md": { width: CONTROL_HEIGHT.md, padding: 0 },
                 "&.vsui-icon-only.vsui-size-sm": { width: CONTROL_HEIGHT.sm, padding: 0 },
+                // A preview (line style, dash, arrowhead) is wider than an icon: keep the height, let the width follow.
+                "&.vsui-has-preview.vsui-icon-only": { width: "auto", minWidth: CONTROL_HEIGHT.md, padding: `0 ${SPACE_PX.sm}` },
                 [HOVER]: { backgroundColor: CONTROL_HOVER },
                 "&:active, &.vsui-force-active": { backgroundColor: CONTROL_ACTIVE },
                 "&.Mui-selected, &.Mui-selected:hover, &.Mui-selected.vsui-force-hover": {

@@ -4,12 +4,14 @@ import { buttonThemeOverrides } from "./Button/Button.theme";
 import { iconButtonClassRules, iconButtonThemeOverrides } from "./IconButton/IconButton.theme";
 import { toggleGroupThemeOverrides } from "./ToggleGroup/ToggleGroup.theme";
 import { toolGroupButtonClassRules } from "./ToolGroupButton/ToolGroupButton.theme";
+import { toolRailClassRules } from "./ToolRail/ToolRail.theme";
 import { cardClassRules } from "./cards/cards.theme";
 import { feedbackThemeOverrides, stateViewRules } from "./feedback/feedback.theme";
 import { headerClassRules } from "./headers/headers.theme";
 import { dateClassRules } from "./inputs/date.theme";
 import { inputFieldClassRules, inputThemeOverrides } from "./inputs/inputs.theme";
 import { searchClassRules } from "./inputs/inputsControls.theme";
+import { listBoxClassRules } from "./inputs/listbox/listbox.theme";
 import { panelChromeClassRules } from "./structure/panelChrome.theme";
 import { structureClassRules, structureThemeOverrides } from "./structure/structure.theme";
 import { statusBadgeRules, tagThemeOverrides } from "./tags/tags.theme";
@@ -20,6 +22,7 @@ export const globalClassRules = {
     ...scrollbarClassRules,
     ...iconButtonClassRules,
     ...toolGroupButtonClassRules,
+    ...toolRailClassRules,
     ...statusBadgeRules,
     ...stateViewRules,
     ...structureClassRules,
@@ -29,6 +32,7 @@ export const globalClassRules = {
     ...treeClassRules,
     ...inputFieldClassRules,
     ...searchClassRules,
+    ...listBoxClassRules,
     ...dateClassRules,
     // Custom (ReactElement) icons fill the size box Icon gives them, whatever width/height the SVG carries.
     ".vsui-custom-icon": { display: "inline-flex", flex: "none", alignItems: "center", justifyContent: "center" },

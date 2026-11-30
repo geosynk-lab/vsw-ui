@@ -247,3 +247,4 @@ body[data-vsui-theme="dark"] {
     border-bottom: 0;
     border-top: 1px solid var(--primaryBorder, #e0e0e0);
 }
+.vsui-demo-swatch { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--swatch); }

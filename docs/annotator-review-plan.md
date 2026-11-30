@@ -1,6 +1,6 @@
 # vsw-ui — plan from the GIS Annotator UX review
 
-Status: **Approved 1 Dec 2026. Batch 1 shipped in 0.2.0 (issue #4); Batch 2 in 0.3.0 (issue #5).** Source: the annotator review handoff (1 Dec 2026). Working tree 0.1.10.
+Status: **Approved 1 Dec 2026. Batch 1 shipped in 0.2.0 (issue #4); Batch 2 in 0.3.0 (issue #5); Batch 3 in 0.4.0 (issue #6).** Source: the annotator review handoff (1 Dec 2026). Working tree 0.1.10.
 
 ## Spot-checked against source (1 Dec 2026)
 
@@ -33,7 +33,7 @@ Each batch: one minor version, one issue, the six-tier gate, showcase states, `c
 ### Batch 2 — 0.3.0: touch density (done)
 `CONTROL_HEIGHT.lg = 44px`; `VsuiThemeProvider density="auto" | "compact" | "touch"` sets CSS variables, so every control follows it. Touch: controls 44px; rows, tabs and labels at least 44px; carets, swatches, steppers and chips at least 32px. Changed from the draft: no `::after` hit areas (they overlap in dense toolbars) and no per-component size props (density covers them). One size vocabulary is breaking, so it waits for 1.0.
 
-### Batch 3 — 0.4.0: new interaction components
+### Batch 3 — 0.4.0: new interaction components (done)
 `ToolRail` (orientation, separators, roving tabindex, overflow wrap/menu); `IconButton` `open`, `endIcon`, `shortcut`; `ToggleGroup` `multiple`, `wrap`, `option.preview`, required name; `PickerSelect`/`ListBox` (leading, description, group, search, `renderValue`, list/grid, keyboard); `ListRow` editing/`onRename`; nullable `NumberField` with `precision`.
 
 ### Batch 4 — 0.5.0: building blocks

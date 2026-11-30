@@ -29,13 +29,17 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Standard form / editor footer (Cancel, Exit, Print, Delete, Save) | `FormFooter` (`saving`, `canSave`, `status`, `size="sm"` for narrow panels, `inset`) | custom `EditorFooter` / `ValidateFooter` |
 | More actions than fit | `MenuButton` (danger items last) | a row of 5 icon buttons |
 | A family of tools in one toolbar slot (draw lines / areas, select modes) | `ToolGroupButton` (`items`, `value`, `onSelect`; click runs the last tool, caret picks another) | one IconButton per tool, or a MenuButton that hides the active tool |
+| A drawing / selection toolbar (a row or column of tools) | `ToolRail` (`label`, `orientation`, `overflow="wrap" \| "menu"`) with `ToolRailSeparator` between groups; one Tab stop, arrow keys move | `Stack role="toolbar"` + `Divider`; every tool its own Tab stop |
+| An icon button that opens a menu or popover | `IconButton` with `open` (and `endIcon="expand"` for a list of choices; `shortcut` for the tooltip) | an icon-only `Button` that flips to primary while open |
+| Several on / off options side by side (show length, area, angles) | `ToggleGroup multiple` (`wrap` for many; `preview` for line-style samples) | loose IconButtons; Buttons with manual `aria-pressed` |
 | Pick one of 2–4 short options (view, unit) | `ToggleGroup` | Tabs, radio buttons |
 | Pick one of 2–5 options, all visible, with words | `RadioGroup` | |
 | Pick one of a short fixed list | `Select` | |
 | Pick from a long list / type to filter / multi-select | `SearchableSelect` (`limitTags={1}` for compact `+N` counter) | `Autocomplete` from MUI |
+| Pick from rich options: picture, second line, groups, tiles, search (symbol, style, template) | `PickerSelect` (`renderValue`, `listLayout="grid"`, `searchable`); `ListBox` when the list is always visible | Button + PopoverPanel + TextField with `role="option"` on buttons |
 | Text input | `TextField` (label above, or beside via `layout="inline"` + `labelWidth`, hint / error below) | floating MUI labels |
 | A form field whose control is a button (draw boundary, pick location) | `Field` (label, hint, error) wrapping a secondary `Button` | a `Paper` / `Card` around one field |
-| Number picker with − / + steppers & unit | `NumberField` (`min`, `max`, `step`, `unit`) | raw `<input type="number">` |
+| Number picker with − / + steppers & unit | `NumberField` (`min`, `max`, `step`, `unit`, `precision`; `nullable` for an optional value) | raw `<input type="number">` |
 | Date or date-time picker (MUI-X-style calendar) | `DateField` (`withTime` or `DateTimeField`) | raw `<input type="date">`, external pickers |
 | Date range picker (range calendar + presets) | `DateRangeField` (`variant="dropdown" \| "inline"`, `presets`, `withTime`) | two loose date inputs |
 | File upload / attachment dropzone | `FileField` (`accept`, `multiple`, size + remove) | raw `<input type="file">` |
@@ -58,7 +62,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | The top of a panel | `PanelHeader` (≤ 3 ghost IconButtons, `onBack` for drill-down) | a custom header |
 | Search + view controls under the header | `Toolbar` | |
 | A titled / collapsible group | `Section` (`defaultOpen` makes it collapsible) | `ButtonBase` + `Collapse` |
-| An item in a list | `ListRow` (title, meta, icon, badges, actions, selected) | `ButtonBase` rows, `ListItemButton` |
+| An item in a list | `ListRow` (title, meta, icon, badges, trailing, actions, selected; `onClick(event)` for Ctrl / Shift; `editing` + `onRename` for inline rename) | `ButtonBase` rows, `ListItemButton`, a wrapper div to read modifier keys |
 | Read-only attribute pairs in a detail view | `KeyValueList` (`items`, `copyValue`, `dense`) | hand-built `Stack` pairs |
 | Views of the same item (Details / Tests / Files) | `Tabs` | ToggleGroup |
 | Tabular data in a panel | `DataTable` (sortable, numbers right) | MUI `Table` by hand |

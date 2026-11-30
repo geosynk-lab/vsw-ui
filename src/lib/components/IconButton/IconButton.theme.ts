@@ -1,4 +1,4 @@
-import { focusRing } from "../../theme/states";
+import { CONTROL_ACTIVE, focusRing } from "../../theme/states";
 import { COLOR, CONTROL_HEIGHT, RADIUS_ROLE } from "../../tokens";
 import { buttonVariantRules } from "../Button/Button.theme";
 
@@ -45,6 +45,11 @@ export const iconButtonThemeOverrides = {
                 "&.vsui-size-md": { width: CONTROL_HEIGHT.md, height: CONTROL_HEIGHT.md },
                 "&.vsui-size-sm": { width: CONTROL_HEIGHT.sm, height: CONTROL_HEIGHT.sm },
                 ...buttonVariantRules,
+                // Open (its menu or popover is showing): a pressed tint, so it never reads as selected.
+                "&.vsui-open:not(.vsui-selected)": { backgroundColor: CONTROL_ACTIVE },
+                // Icon + caret: as tall as the size, a little wider than square.
+                "&.vsui-has-end-icon": { width: "auto", paddingInline: 4, gap: 2 },
+                "& .vsui-icon-btn-end": { width: 14, height: 14 },
             },
         },
     },

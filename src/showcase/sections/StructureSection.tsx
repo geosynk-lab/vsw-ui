@@ -35,6 +35,8 @@ export function StructureSection(): React.ReactElement {
     const [selected, setSelected] = React.useState("LOT-104");
     const [menuOpen, setMenuOpen] = React.useState(false);
     const [navItem, setNavItem] = React.useState("Lots");
+    const [rowName, setRowName] = React.useState("Trailing slot");
+    const [renaming, setRenaming] = React.useState(false);
 
     return (
         <ShowcaseSection id="structure" title="Structure" description="The pieces a panel is made of. Templates put them together.">
@@ -120,7 +122,16 @@ export function StructureSection(): React.ReactElement {
                     <ListRow title="Hover" meta="forced" icon="layers" onClick={() => undefined} className="vsui-force-hover" />
                     <ListRow title="Disabled" meta="no access" icon="layers" onClick={() => undefined} disabled />
                     <ListRow title="Dense (36px)" icon="layers" density="sm" onClick={() => undefined} />
-                    <ListRow title="Trailing slot" meta="double-click to open" icon="layers" trailing={<StatusBadge tone="info" label="DK" />} onDoubleClick={() => undefined} />
+                    <ListRow
+                        title={rowName}
+                        meta="double-click to rename"
+                        icon="layers"
+                        trailing={<StatusBadge tone="info" label="DK" />}
+                        editing={renaming}
+                        onDoubleClick={() => setRenaming(true)}
+                        onRename={setRowName}
+                        onEditEnd={() => setRenaming(false)}
+                    />
                 </Stack>
             </ShowcaseGroup>
 

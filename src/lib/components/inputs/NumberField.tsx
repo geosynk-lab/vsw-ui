@@ -6,17 +6,17 @@ import type { FieldLayout } from "./Field";
 import type { ControlSize } from "../../tokens";
 import { IconButton } from "../IconButton";
 
-export interface NumberFieldProps {
+interface NumberFieldCommon {
     label?: string;
     layout?: FieldLayout;
     labelWidth?: number | string;
-    value: number;
-    onChange: (value: number) => void;
     min?: number;
     max?: number;
     step?: number;
     /** Optional unit suffix inside the control (e.g. "m", "%", "px", "dpi"). */
     unit?: string;
+    /** Decimal places: values are rounded to it and shown with it (e.g. 2 → "1.50"). Default: as typed. */
+    precision?: number;
     helperText?: string;
     error?: string;
     size?: ControlSize;
@@ -25,58 +25,78 @@ export interface NumberFieldProps {
     className?: string;
 }
 
-function clamp(n: number, min?: number, max?: number): number {
+/** A number that is always set. */
+export interface NumberFieldValueProps extends NumberFieldCommon {
+    nullable?: false;
+    value: number;
+    onChange: (value: number) => void;
+}
+
+/** A number that may be empty ("no limit", "inherit"): clearing the box gives null. */
+export interface NumberFieldNullableProps extends NumberFieldCommon {
+    nullable: true;
+    value: number | null;
+    onChange: (value: number | null) => void;
+    /** Placeholder shown while empty, e.g. "Auto". */
+    placeholder?: string;
+}
+
+export type NumberFieldProps = NumberFieldValueProps | NumberFieldNullableProps;
+
+function clamp(n: number, min?: number, max?: number, precision?: number): number {
     let v = n;
     if (min !== undefined && v < min) v = min;
     if (max !== undefined && v > max) v = max;
-    return Math.round(v * 1e6) / 1e6;
+    const f = 10 ** (precision ?? 6);
+    return Math.round(v * f) / f;
 }
 
+const show = (v: number | null, precision?: number): string => (v === null ? "" : precision === undefined ? String(v) : v.toFixed(precision));
+
 /** Numeric picker with − / + steppers, clamping, keyboard ArrowUp/Down, and optional unit suffix. */
-export function NumberField({
-    label,
-    layout,
-    labelWidth,
-    value,
-    onChange,
-    min,
-    max,
-    step = 1,
-    unit,
-    helperText,
-    error,
-    size = "md",
-    required,
-    disabled,
-    className,
-}: NumberFieldProps): React.ReactElement {
+export function NumberField(props: NumberFieldNullableProps): React.ReactElement;
+export function NumberField(props: NumberFieldValueProps): React.ReactElement;
+export function NumberField(props: NumberFieldProps): React.ReactElement {
+    const { label, layout, labelWidth, value, min, max, step = 1, unit, precision, helperText, error, size = "md", required, disabled, className } = props;
+    const nullable = props.nullable === true;
+    const emit = (v: number | null): void => {
+        if (props.nullable === true) props.onChange(v);
+        else if (v !== null) props.onChange(v);
+    };
     const id = React.useId();
     const messageId = React.useId();
     const hasMessage = Boolean(error ?? helperText);
-    const [draft, setDraft] = React.useState(String(value));
+    const [draft, setDraft] = React.useState(show(value, precision));
 
     React.useEffect(() => {
-        setDraft(String(value));
-    }, [value]);
+        setDraft(show(value, precision));
+    }, [value, precision]);
 
     const commit = (raw: string): void => {
-        const parsed = Number(raw);
-        if (raw.trim() === "" || Number.isNaN(parsed)) {
-            setDraft(String(value));
+        if (raw.trim() === "" && nullable) {
+            emit(null);
+            setDraft("");
             return;
         }
-        const next = clamp(parsed, min, max);
-        onChange(next);
-        setDraft(String(next));
+        // Accept a decimal comma as well as a point.
+        const parsed = Number(raw.trim().replace(",", "."));
+        if (raw.trim() === "" || Number.isNaN(parsed)) {
+            setDraft(show(value, precision));
+            return;
+        }
+        const next = clamp(parsed, min, max, precision);
+        emit(next);
+        setDraft(show(next, precision));
     };
 
     const bump = (delta: number): void => {
-        const next = clamp(value + delta, min, max);
-        onChange(next);
+        // From empty, the first step lands on the lower limit (or 0).
+        const base = value ?? (delta > 0 ? (min ?? 0) - delta : (max ?? min ?? 0) - delta);
+        emit(clamp(base + delta, min, max, precision));
     };
 
-    const atMin = min !== undefined && value <= min;
-    const atMax = max !== undefined && value >= max;
+    const atMin = value !== null && min !== undefined && value <= min;
+    const atMax = value !== null && max !== undefined && value >= max;
 
     return (
         <Field label={label} layout={layout} labelWidth={labelWidth} htmlFor={id} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled}>
@@ -106,7 +126,8 @@ export function NumberField({
                     aria-describedby={hasMessage ? messageId : undefined}
                     aria-valuemin={min}
                     aria-valuemax={max}
-                    aria-valuenow={value}
+                    aria-valuenow={value ?? undefined}
+                    placeholder={props.nullable === true ? props.placeholder : undefined}
                     onChange={e => setDraft(e.target.value)}
                     onBlur={() => commit(draft)}
                     onKeyDown={e => {

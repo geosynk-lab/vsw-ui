@@ -22,6 +22,11 @@ export interface SearchFieldProps {
     /** Clears all filters. With it, hovering the count turns it into ×. */
     onClearFilters?: () => void;
     onSubmit?: (value: string) => void;
+    /** Extra key handling (runs before Enter submits). */
+    onKeyDown?: (event: React.KeyboardEvent<HTMLDivElement>) => void;
+    /** The box filters a listbox and keeps the focus (combobox pattern): sets role, aria-controls, aria-activedescendant. */
+    combobox?: { listboxId: string; activeId?: string; expanded?: boolean };
+    autoFocus?: boolean;
     className?: string;
 }
 
@@ -41,6 +46,9 @@ export function SearchField({
     activeFilters = 0,
     onClearFilters,
     onSubmit,
+    onKeyDown,
+    combobox,
+    autoFocus,
     className,
 }: SearchFieldProps): React.ReactElement {
     const filters =
@@ -82,9 +90,22 @@ export function SearchField({
             size={size}
             disabled={disabled}
             className={["vsui-search", className].filter(Boolean).join(" ")}
-            onKeyDown={e => e.key === "Enter" && onSubmit?.(value)}
+            autoFocus={autoFocus}
+            onKeyDown={e => {
+                onKeyDown?.(e);
+                if (!e.defaultPrevented && e.key === "Enter") onSubmit?.(value);
+            }}
             slotProps={{
-                htmlInput: { "aria-label": label ?? placeholder },
+                htmlInput: {
+                    "aria-label": label ?? placeholder,
+                    ...(combobox && {
+                        role: "combobox",
+                        "aria-controls": combobox.listboxId,
+                        "aria-activedescendant": combobox.activeId,
+                        "aria-expanded": combobox.expanded ?? true,
+                        "aria-autocomplete": "list" as const,
+                    }),
+                },
                 input: {
                     startAdornment: (
                         <InputAdornment position="start">

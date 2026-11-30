@@ -1,6 +1,7 @@
 import { Box, Stack } from "@mui/material";
 import * as React from "react";
 
+import { PickerDemo } from "./PickerDemo";
 import { Checkbox, DateField, DateRangeField, DateTimeField, FileField, NumberField, RadioGroup, SearchField, SearchableSelect, Select, Slider, SPACE, Switch, TextField } from "../../lib";
 import type { DateRangeValue, SelectOption } from "../../lib";
 import { ShowcaseGroup, ShowcaseNote as Note, ShowcaseSection } from "../parts/ShowcaseSection";
@@ -156,6 +157,8 @@ export function InputsSection(): React.ReactElement {
                 </Box>
                 <Note>Step with − / + buttons or ArrowUp / ArrowDown; clamps to min/max on blur.</Note>
             </ShowcaseGroup>
+
+            <PickerDemo />
 
             <ShowcaseGroup title="FileField (dropzone &amp; attachments)">
                 <Box className="vsui-grid vsui-grid-field">

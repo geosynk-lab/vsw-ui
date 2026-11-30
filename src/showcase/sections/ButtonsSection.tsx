@@ -2,6 +2,7 @@ import { Box, Stack } from "@mui/material";
 import * as React from "react";
 
 import { ToolGroupDemo } from "./ToolGroupDemo";
+import { ToolRailDemo } from "./ToolRailDemo";
 import { Button, ButtonBar, FormFooter, IconButton, SPACE, ToggleGroup } from "../../lib";
 import type { ButtonVariant, IconButtonVariant } from "../../lib";
 import { ShowcaseGroup, ShowcaseNote as Note, ShowcaseSection } from "../parts/ShowcaseSection";
@@ -188,6 +189,7 @@ export function ButtonsSection(): React.ReactElement {
             </ShowcaseGroup>
 
             <ToolGroupDemo />
+            <ToolRailDemo />
         </ShowcaseSection>
     );
 }

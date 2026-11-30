@@ -1,6 +1,7 @@
 import { ButtonBase, Stack, Typography } from "@mui/material";
 import type * as React from "react";
 
+import { RowRenameInput } from "./RowRenameInput";
 import { Icon } from "../../icons";
 import type { IconProp } from "../../icons";
 import { SPACE, rowHeight } from "../../tokens";
@@ -26,6 +27,12 @@ export interface ListRowProps {
     disabled?: boolean;
     /** sm (36px, dense) · md (48px, default). */
     density?: "sm" | "md";
+    /** Shows a text box in place of the title (inline rename). The row is not clickable while editing. */
+    editing?: boolean;
+    /** Called with the new, trimmed, non-empty title when it changed. */
+    onRename?: (title: string) => void;
+    /** Called whenever editing ends (saved, cancelled with Escape, or focus left); set `editing` false here. */
+    onEditEnd?: () => void;
     className?: string;
 }
 
@@ -43,9 +50,12 @@ export function ListRow({
     selected,
     disabled,
     density = "md",
+    editing,
+    onRename,
+    onEditEnd,
     className,
 }: ListRowProps): React.ReactElement {
-    const clickable = Boolean(onClick ?? onDoubleClick);
+    const clickable = Boolean(onClick ?? onDoubleClick) && !editing;
     const classes = ["vsui-list-row", clickable && "vsui-clickable", selected && "vsui-selected", disabled && "vsui-disabled", className]
         .filter(Boolean)
         .join(" ");
@@ -53,9 +63,13 @@ export function ListRow({
         <Stack direction="row" alignItems="center" spacing={SPACE.md} flex={1} minWidth={0} paddingX={SPACE.sm} minHeight={rowHeight(density === "md" ? 48 : 36)}>
             {(leading ?? icon) && <span className="vsui-row-leading">{leading ?? (icon && <Icon name={icon} size="md" />)}</span>}
             <Stack flex={1} minWidth={0}>
-                <Typography variant="body2" noWrap title={title}>
-                    {title}
-                </Typography>
+                {editing ? (
+                    <RowRenameInput title={title} onRename={onRename} onEditEnd={onEditEnd} label={`Rename ${title}`} />
+                ) : (
+                    <Typography variant="body2" noWrap title={title}>
+                        {title}
+                    </Typography>
+                )}
                 {meta && (
                     <Typography variant="caption" className="vsui-row-meta" noWrap title={meta}>
                         {meta}

@@ -17,6 +17,15 @@ export interface IconButtonProps extends Omit<MuiIconButtonProps, "children" | "
     size?: ControlSize;
     /** On / off state for a toggle icon button (sets aria-pressed). */
     selected?: boolean;
+    /**
+     * The button's menu or popover is open (sets aria-expanded and an "open" tint, separate from selected).
+     * Pass it whenever the button opens something; aria-haspopup defaults to "true".
+     */
+    open?: boolean;
+    /** Small icon after the main one, usually "expand" for a button that opens a list of choices. */
+    endIcon?: IconProp;
+    /** Keyboard shortcut shown in the tooltip, e.g. "L" or "Ctrl+Z". Display only: the app owns the binding. */
+    shortcut?: string;
     /** Optional count badge shown on the top-right corner when > 0. */
     badge?: number;
     /** Max value before showing "+" (default 99). */
@@ -37,6 +46,9 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
         variant = "ghost",
         size = "md",
         selected,
+        open,
+        endIcon,
+        shortcut,
         badge,
         badgeMax = 99,
         onBadgeClear,
@@ -48,11 +60,20 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
     },
     ref
 ) => {
-    const classes = ["vsui-icon-btn", `vsui-variant-${variant}`, `vsui-size-${size}`, selected && "vsui-selected", className]
+    const classes = [
+        "vsui-icon-btn",
+        `vsui-variant-${variant}`,
+        `vsui-size-${size}`,
+        selected && "vsui-selected",
+        open && "vsui-open",
+        endIcon && "vsui-has-end-icon",
+        className,
+    ]
         .filter(Boolean)
         .join(" ");
     const hasBadge = badge !== undefined && badge > 0;
     const accessibleLabel = hasBadge ? `${label} (${badge})` : label;
+    const tooltipText = shortcut ? `${accessibleLabel} (${shortcut})` : accessibleLabel;
     const button = (
         <MuiIconButton
             ref={ref}
@@ -60,13 +81,16 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
             disabled={disabled}
             aria-label={accessibleLabel}
             aria-pressed={selected}
+            aria-expanded={open}
+            aria-haspopup={rest["aria-haspopup"] ?? (open === undefined ? undefined : true)}
             className={classes}
         >
             <Icon name={icon} size={size === "sm" ? "sm" : "md"} />
+            {endIcon && <Icon name={endIcon} size="sm" className="vsui-icon-btn-end" />}
         </MuiIconButton>
     );
     const withTooltip = !tooltip ? button : (
-        <Tooltip title={accessibleLabel} placement="top">
+        <Tooltip title={tooltipText} placement="top">
             {/* A disabled button fires no events, so the tooltip listens on a wrapper. */}
             {disabled ? <span className="vsui-tooltip-anchor">{button}</span> : button}
         </Tooltip>

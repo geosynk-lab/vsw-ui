@@ -3,6 +3,7 @@ export * from "./ButtonBar";
 export * from "./IconButton";
 export * from "./ToggleGroup";
 export * from "./ToolGroupButton";
+export * from "./ToolRail";
 export * from "./inputs";
 export * from "./tags";
 export * from "./feedback";

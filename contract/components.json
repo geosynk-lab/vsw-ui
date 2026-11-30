@@ -89,6 +89,18 @@
       "replaces": []
     },
     {
+      "name": "ToolRail",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A drawing or selection toolbar of IconButtons / ToolGroupButtons: one Tab stop, arrow keys between tools, wrap or overflow menu",
+      "replaces": []
+    },
+    {
+      "name": "ToolRailSeparator",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Thin line between groups of tools inside a ToolRail",
+      "replaces": []
+    },
+    {
       "name": "ToggleGroup",
       "entry": "@geosynk/vsw-ui",
       "useFor": "Pick one of 2-4 short options (view, unit)",
@@ -142,6 +154,18 @@
           ]
         }
       ]
+    },
+    {
+      "name": "PickerSelect",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A field that opens rich options: picture, second line, groups, grid of tiles, search (symbols, styles, templates)",
+      "replaces": []
+    },
+    {
+      "name": "ListBox",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Pick one option from a visible list or grid of tiles with keyboard support (symbol palette)",
+      "replaces": []
     },
     {
       "name": "TextField",
