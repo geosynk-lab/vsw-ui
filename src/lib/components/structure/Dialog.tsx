@@ -26,7 +26,7 @@ export function Dialog({ open, onClose, title, children, actions, startAction, w
     return (
         <MuiDialog open={open} onClose={onClose} maxWidth={WIDTH[width]} fullWidth aria-labelledby={titleId}>
             <Stack direction="row" alignItems="center" paddingRight={SPACE.sm}>
-                <DialogTitle id={titleId} flex={1}>
+                <DialogTitle id={titleId} sx={{ flex: 1, minWidth: 0 }}>
                     {title}
                 </DialogTitle>
                 <IconButton icon="close" label="Close" onClick={onClose} />
