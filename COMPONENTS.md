@@ -107,6 +107,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 ## Sizes
 
 - Controls are **32px** (`md`, default). Use `size="sm"` (28px) only inside dense rows and compact toolbars.
+- Touch is handled by `VsuiThemeProvider density`, not by picking sizes. The default, `"auto"`, makes `sm` and `md` 44px on a coarse pointer (tablet), with rows, tabs and choice labels at least 44px and small inline targets (carets, swatches, steppers, chips) at least 32px. `"compact"` never enlarges; `"touch"` always does. Density is app-wide: one value per app. Never hard-code a control height: read `CONTROL_HEIGHT`, `rowHeight()` or `inlineTarget()` so it follows density.
 - Icons: 16 in controls, 20 in icon buttons, 24 in empty / error states — set by the components, never by hand.
 - Text: use `Typography` variants (`body2` is the host's body text, `caption` its small text). Never set `fontSize`.
 

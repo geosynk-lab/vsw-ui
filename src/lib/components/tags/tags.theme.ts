@@ -1,5 +1,5 @@
 import { CONTROL_HOVER, DISABLED_OPACITY, FOCUS, HOVER, focusRing } from "../../theme/states";
-import { COLOR, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX } from "../../tokens";
+import { COLOR, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX, inlineTarget } from "../../tokens";
 
 const tint = (c: string, pct: number): string => `color-mix(in srgb, ${c} ${pct}%, ${COLOR.surface.primary})`;
 
@@ -12,6 +12,8 @@ export const tagThemeOverrides = {
         styleOverrides: {
             root: {
                 height: 24,
+                // Clickable and removable chips are targets: at least 32px tall on touch.
+                "&.MuiChip-clickable, &.MuiChip-deletable": { height: inlineTarget(24) },
                 borderRadius: RADIUS_ROLE.chip,
                 fontSize: FONT_SIZE.caption,
                 fontWeight: FONT_WEIGHT.medium,

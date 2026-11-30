@@ -1,5 +1,5 @@
 import { DISABLED_OPACITY, focusRing } from "../theme/states";
-import { COLOR, CONTROL_HEIGHT, FONT_SIZE, RADIUS_ROLE, SPACE_PX } from "../tokens";
+import { COLOR, CONTROL_HEIGHT, FONT_SIZE, RADIUS_ROLE, SPACE_PX, inlineTarget } from "../tokens";
 
 /** A checkerboard under the colour, so transparency is visible. */
 const checker = `repeating-conic-gradient(${COLOR.border.primary} 0% 25%, ${COLOR.surface.primary} 0% 50%) 50% / 8px 8px`;
@@ -21,8 +21,8 @@ export const colorClassRules = {
     },
     ".vsui-color-swatch": { width: CONTROL_HEIGHT.md, height: CONTROL_HEIGHT.md, flex: "none" },
     ".vsui-color-chip": {
-        width: 24,
-        height: 24,
+        width: inlineTarget(24),
+        height: inlineTarget(24),
         "&.vsui-selected": { outline: `2px solid ${COLOR.text.primary}`, outlineOffset: 1 },
         "&.vsui-color-bar-circle": { borderRadius: "50%" },
     },
@@ -37,7 +37,7 @@ export const colorClassRules = {
     },
     ".vsui-color-pct": { fontVariantNumeric: "tabular-nums", flex: "none" },
     ".vsui-color-bar.vsui-disabled": { opacity: DISABLED_OPACITY },
-    ".vsui-color-bar.vsui-color-bar-sm .vsui-color-chip": { width: 20, height: 20 },
+    ".vsui-color-bar.vsui-color-bar-sm .vsui-color-chip": { width: inlineTarget(20), height: inlineTarget(20) },
     ".vsui-color-grid": {
         display: "grid",
         gridTemplateColumns: "repeat(6, 1fr)",

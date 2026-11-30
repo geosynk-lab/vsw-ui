@@ -4,6 +4,7 @@ import * as React from "react";
  
 
 import { createVsuiTheme } from "./createVsuiTheme";
+import { densityRules, type Density } from "./density";
 import { useIsDarkTheme } from "./useIsDarkTheme";
 import { globalClassRules } from "../components/themeOverrides";
 
@@ -11,6 +12,11 @@ export interface VsuiThemeProviderProps {
     children: React.ReactNode;
     /** Optional explicit theme mode override; omit to follow the VertiGIS host shell. */
     mode?: "light" | "dark";
+    /**
+     * Control size. `"auto"` (default) uses touch sizes (44px targets) on a coarse pointer such as a tablet,
+     * desktop sizes otherwise. `"compact"` never enlarges; `"touch"` always does. App-wide: use one value per app.
+     */
+    density?: Density;
 }
 
 /** Dark-mode fallback tokens when the VertiGIS host omits secondary or alert text variables. */
@@ -26,14 +32,16 @@ const DARK_FALLBACK_VARS = {
 } as const;
 
 /** Wrap each widget's view in this. Follows the shell's light / dark mode. */
-export function VsuiThemeProvider({ children, mode }: VsuiThemeProviderProps): React.ReactElement {
+export function VsuiThemeProvider({ children, mode, density = "auto" }: VsuiThemeProviderProps): React.ReactElement {
     const detectedDark = useIsDarkTheme();
     const isDark = mode ? mode === "dark" : detectedDark;
     const theme = React.useMemo(() => createVsuiTheme(isDark), [isDark]);
+    const densityStyles = React.useMemo(() => densityRules(density), [density]);
     return (
         <ThemeProvider theme={theme}>
             <GlobalStyles styles={globalClassRules} />
             {isDark && <GlobalStyles styles={DARK_FALLBACK_VARS} />}
+            {density !== "compact" && <GlobalStyles styles={densityStyles} />}
             {children}
         </ThemeProvider>
     );

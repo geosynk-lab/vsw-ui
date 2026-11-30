@@ -4,6 +4,7 @@ import { LayoutElement } from "@vertigis/web/components";
 import * as React from "react";
 
 import { SPACE, ToggleGroup, VsuiThemeProvider } from "../lib";
+import type { Density } from "../lib";
 import type { UiShowcaseModel } from "./UiShowcaseModel";
 import { ShowcaseErrorBoundary } from "./parts/ShowcaseErrorBoundary";
 import { ButtonsSection } from "./sections/ButtonsSection";
@@ -42,6 +43,7 @@ const NAV_SECTIONS = [
 /** Renders every vsw-ui token and component. Imports only from src/lib, so it shows what apps get. */
 export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
     const [mode, setMode] = React.useState<"light" | "dark">("light");
+    const [density, setDensity] = React.useState<Density>("auto");
     const [activeSection, setActiveSection] = React.useState<string>(NAV_SECTIONS[0].id);
 
     React.useEffect(() => {
@@ -60,11 +62,18 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
 
     return (
         <LayoutElement {...props}>
-            <VsuiThemeProvider mode={mode}>
+            <VsuiThemeProvider mode={mode} density={density}>
                 <ShowcaseErrorBoundary>
                     <Box className="vsui-showcase" data-vsui-theme={mode}>
                         <Stack component="header" spacing={SPACE.xs} className="vsui-showcase-topbar">
-                            <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={SPACE.sm} useFlexGap flexWrap="wrap">
+                            <Stack
+                                direction="row"
+                                alignItems="center"
+                                justifyContent="space-between"
+                                spacing={SPACE.sm}
+                                useFlexGap
+                                flexWrap="wrap"
+                            >
                                 <Stack direction="row" alignItems="baseline" spacing={SPACE.sm} minWidth={0}>
                                     <Typography variant="h6" component="h1">
                                         vsw-ui
@@ -73,16 +82,29 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
                                         Component showcase
                                     </Typography>
                                 </Stack>
-                                <ToggleGroup
-                                    label="Theme mode"
-                                    size="sm"
-                                    value={mode}
-                                    onChange={setMode}
-                                    options={[
-                                        { value: "light", label: "Light" },
-                                        { value: "dark", label: "Dark" },
-                                    ]}
-                                />
+                                <Stack direction="row" spacing={SPACE.sm} useFlexGap flexWrap="wrap">
+                                    <ToggleGroup
+                                        label="Density"
+                                        size="sm"
+                                        value={density}
+                                        onChange={setDensity}
+                                        options={[
+                                            { value: "auto", label: "Auto" },
+                                            { value: "compact", label: "Compact" },
+                                            { value: "touch", label: "Touch" },
+                                        ]}
+                                    />
+                                    <ToggleGroup
+                                        label="Theme mode"
+                                        size="sm"
+                                        value={mode}
+                                        onChange={setMode}
+                                        options={[
+                                            { value: "light", label: "Light" },
+                                            { value: "dark", label: "Dark" },
+                                        ]}
+                                    />
+                                </Stack>
                             </Stack>
                             <Box component="nav" aria-label="Showcase sections" className="vsui-showcase-nav">
                                 {NAV_SECTIONS.map(section => (

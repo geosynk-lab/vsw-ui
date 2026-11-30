@@ -3,7 +3,7 @@ import type * as React from "react";
 
 import { Icon } from "../../icons";
 import type { IconProp } from "../../icons";
-import { SPACE } from "../../tokens";
+import { SPACE, rowHeight } from "../../tokens";
 
 export interface ListRowProps {
     title: string;
@@ -50,7 +50,7 @@ export function ListRow({
         .filter(Boolean)
         .join(" ");
     const body = (
-        <Stack direction="row" alignItems="center" spacing={SPACE.md} flex={1} minWidth={0} paddingX={SPACE.sm} minHeight={density === "md" ? 48 : 36}>
+        <Stack direction="row" alignItems="center" spacing={SPACE.md} flex={1} minWidth={0} paddingX={SPACE.sm} minHeight={rowHeight(density === "md" ? 48 : 36)}>
             {(leading ?? icon) && <span className="vsui-row-leading">{leading ?? (icon && <Icon name={icon} size="md" />)}</span>}
             <Stack flex={1} minWidth={0}>
                 <Typography variant="body2" noWrap title={title}>

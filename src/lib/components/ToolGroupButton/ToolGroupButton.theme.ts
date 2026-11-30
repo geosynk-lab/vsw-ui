@@ -1,12 +1,12 @@
 import { CONTROL_ACTIVE, CONTROL_HOVER, DISABLED, FOCUS, HOVER, focusRing } from "../../theme/states";
-import { COLOR, CONTROL_HEIGHT, RADIUS_ROLE } from "../../tokens";
+import { COLOR, CONTROL_HEIGHT, RADIUS_ROLE, inlineTarget } from "../../tokens";
 
 /** Split tool button: the main IconButton keeps its own look; the narrow caret beside it opens the group menu. */
 export const toolGroupButtonClassRules = {
     ".vsui-tool-group": { display: "inline-flex", alignItems: "center", flex: "none" },
     ".vsui-tool-group .vsui-tool-group-caret": {
-        width: 14,
-        minWidth: 14,
+        width: inlineTarget(14),
+        minWidth: inlineTarget(14),
         padding: 0,
         flex: "none",
         borderRadius: RADIUS_ROLE.control,

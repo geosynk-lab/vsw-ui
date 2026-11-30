@@ -1,7 +1,8 @@
 import { DISABLED_OPACITY, focusRingInset } from "../../theme/states";
-import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX } from "../../tokens";
+import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX, inlineTarget } from "../../tokens";
 
-const IN_FIELD = 24;
+/** Buttons inside a field (clear, filter, steppers): 24px, at least 32px on touch. */
+const IN_FIELD = inlineTarget(24);
 const pillHover = `color-mix(in srgb, ${COLOR.emphasizedButton.fg} 12%, ${COLOR.emphasizedButton.bg})`;
 
 /** SearchField, NumberField, and FileField class rules. */
@@ -77,7 +78,7 @@ export const searchClassRules = {
             padding: `0 ${SPACE_PX.xs}`,
         },
         "& .vsui-number-step": { width: IN_FIELD, height: IN_FIELD },
-        "&.vsui-size-sm .vsui-number-step": { width: 20, height: 20 },
+        "&.vsui-size-sm .vsui-number-step": { width: inlineTarget(20), height: inlineTarget(20) },
         "& .vsui-number-unit": { paddingInlineEnd: SPACE_PX.xs, flex: "none", userSelect: "none" },
     },
     ".vsui-file-drop": {

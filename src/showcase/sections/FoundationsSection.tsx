@@ -68,7 +68,7 @@ export function FoundationsSection(): React.ReactElement {
                         <Stack key={size} spacing={SPACE.xs} alignItems="center">
                             <span className="vsui-control" style={cssVars({ height: h })} />
                             <Typography variant="caption">
-                                {size} · {h}
+                                {size} · {/(\d+px)\)?$/.exec(h)?.[1] ?? h}
                             </Typography>
                         </Stack>
                     ))}

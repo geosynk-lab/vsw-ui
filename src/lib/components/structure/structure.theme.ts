@@ -1,5 +1,5 @@
 import { DISABLED_OPACITY, FOCUS, HOVER, SURFACE_HOVER, focusRingInset } from "../../theme/states";
-import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, MOTION, RADIUS_ROLE, SHADOW, SPACE_PX, Z_INDEX } from "../../tokens";
+import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, MOTION, RADIUS_ROLE, SHADOW, SPACE_PX, Z_INDEX, rowHeight } from "../../tokens";
 
 export const structureThemeOverrides = {
     MuiTabs: {
@@ -12,7 +12,7 @@ export const structureThemeOverrides = {
         defaultProps: { disableRipple: true },
         styleOverrides: {
             root: {
-                minHeight: 36,
+                minHeight: rowHeight(36),
                 minWidth: 0,
                 padding: `0 ${SPACE_PX.md}`,
                 gap: SPACE_PX.xs,

@@ -1,5 +1,5 @@
 import { CONTROL_HOVER, DISABLED_OPACITY, FOCUS, focusRing, focusRingInset } from "../../theme/states";
-import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX } from "../../tokens";
+import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX, rowHeight } from "../../tokens";
 
 const FOCUSED = "&.Mui-focused .MuiOutlinedInput-notchedOutline, .vsui-force-focus & .MuiOutlinedInput-notchedOutline";
 const HOVERED = "&:hover .MuiOutlinedInput-notchedOutline, .vsui-force-hover & .MuiOutlinedInput-notchedOutline";
@@ -80,7 +80,7 @@ export const inputThemeOverrides = {
     },
     MuiFormControlLabel: {
         styleOverrides: {
-            root: { marginLeft: 0, marginRight: 0, gap: SPACE_PX.xs },
+            root: { marginLeft: 0, marginRight: 0, gap: SPACE_PX.xs, minHeight: rowHeight(0) },
             label: { fontSize: FONT_SIZE.body2, "&.Mui-disabled": { color: COLOR.text.disabled } },
         },
     },
