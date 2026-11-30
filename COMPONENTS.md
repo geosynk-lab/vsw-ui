@@ -33,6 +33,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Pick one of a short fixed list | `Select` | |
 | Pick from a long list / type to filter / multi-select | `SearchableSelect` (`limitTags={1}` for compact `+N` counter) | `Autocomplete` from MUI |
 | Text input | `TextField` (label above, hint / error below) | floating MUI labels |
+| A form field whose control is a button (draw boundary, pick location) | `Field` (label, hint, error) wrapping a secondary `Button` | a `Paper` / `Card` around one field |
 | Number picker with − / + steppers & unit | `NumberField` (`min`, `max`, `step`, `unit`) | raw `<input type="number">` |
 | Date or date-time picker (MUI-X-style calendar) | `DateField` (`withTime` or `DateTimeField`) | raw `<input type="date">`, external pickers |
 | Date range picker (range calendar + presets) | `DateRangeField` (`variant="dropdown" \| "inline"`, `presets`, `withTime`) | two loose date inputs |
@@ -125,6 +126,8 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 - Validate on blur or submit — not aggressively on the first keystroke — and clear a field error as soon as the user fixes it.
 - Show field-level errors on the input (`error="..."`) and server/network failures in an `InlineMessage` at the top of the form.
 - Prevent double-submits with `FormFooter` `saving` (plus `BusyOverlay` for slow saves/prints).
+- Controls in a form are `md` (32px): buttons, inputs, search, toggles. `sm` is for dense rows and compact toolbars only.
+- Do not box a single field in a `Paper` or `Card`: surfaces have larger corners and a lighter border than inputs, so the field stops matching its neighbours. Group related fields with `Section`.
 
 ## Elevation, stacking & motion
 

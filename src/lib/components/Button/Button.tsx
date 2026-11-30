@@ -25,7 +25,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>((
     { variant = "secondary", size = "md", icon, endIcon, loading = false, className, ...rest },
     ref
 ) => {
-    const classes = ["vsui-btn", `vsui-variant-${variant}`, `vsui-size-${size}`, className].filter(Boolean).join(" ");
+    const classes = ["vsui-btn", `vsui-variant-${variant}`, `vsui-size-${size}`, icon && "vsui-has-icon", className].filter(Boolean).join(" ");
     return (
         <MuiButton
             ref={ref}

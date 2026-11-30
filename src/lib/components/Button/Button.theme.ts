@@ -79,6 +79,7 @@ export const buttonThemeOverrides = {
                 whiteSpace: "nowrap",
                 textTransform: "none",
                 "&.vsui-size-md": { height: CONTROL_HEIGHT.md, padding: `0 ${SPACE_PX.md}` },
+                "&.vsui-size-md.vsui-has-icon": { paddingInlineStart: SPACE_PX.sm },
                 "&.vsui-size-sm": {
                     height: CONTROL_HEIGHT.sm,
                     padding: `0 ${SPACE_PX.sm}`,

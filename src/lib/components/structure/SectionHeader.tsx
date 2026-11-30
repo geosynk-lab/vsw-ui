@@ -1,4 +1,4 @@
-import { ButtonBase, Collapse, Stack, Typography } from "@mui/material";
+import { Box, ButtonBase, Collapse, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
 import { Icon } from "../../icons";
@@ -37,11 +37,17 @@ export function Section({ title, count, action, defaultOpen, open, onToggle, chi
                     <Icon name="expand" size="sm" />
                 </span>
             )}
-            <Typography variant="overline" component="span" flex={1}>
+            <Typography variant="subtitle1" component="span" flex={1}>
                 {title}
                 {count !== undefined && <span className="vsui-section-count"> · {count}</span>}
             </Typography>
         </>
+    );
+
+    const body = (
+        <Box paddingTop={SPACE.xs} className="vsui-section-body">
+            {children}
+        </Box>
     );
 
     return (
@@ -68,10 +74,10 @@ export function Section({ title, count, action, defaultOpen, open, onToggle, chi
             </Stack>
             {collapsible ? (
                 <Collapse in={isOpen} id={id}>
-                    {children}
+                    {body}
                 </Collapse>
             ) : (
-                children
+                body
             )}
         </Stack>
     );
