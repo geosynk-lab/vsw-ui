@@ -3,7 +3,7 @@ import * as React from "react";
 
 import { Icon } from "../../icons";
 import type { IconProp } from "../../icons";
-import { SPACE } from "../../tokens";
+import { SPACE, themeColorVar, type ThemeColor } from "../../tokens";
 import { PanelIcon } from "../headers/PanelIcon";
 import type { PanelIconSource } from "../headers/PanelIcon";
 import type { BadgeTone } from "../tags";
@@ -23,8 +23,8 @@ export interface ItemCardProps {
     /** Small muted line above the title (record ID, reference number). */
     overline?: string;
     /** Status line above the title: a coloured dot and text. */
-    status?: { label: string; tone: BadgeTone };
-    /** Coloured left stripe matching `status.tone` (or an explicit tone). */
+    status?: { label: string; tone?: BadgeTone; /** A host theme colour (from `THEME_COLORS`) in place of `tone`. */ color?: ThemeColor };
+    /** Coloured left stripe matching `status.tone` (or an explicit tone); `status.color` when set. */
     statusStripe?: boolean | BadgeTone;
     /** Icon tile on the left. */
     icon?: PanelIconSource;
@@ -78,7 +78,9 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
     };
     const handleClick = onClick ?? (expandable ? toggle : undefined);
     const bodyId = React.useId();
-    const stripeTone: BadgeTone | undefined = statusStripe === true ? status?.tone : (statusStripe || undefined);
+    const statusColor = status?.color;
+    const stripeTone: BadgeTone | undefined = statusStripe === true ? (statusColor ? undefined : (status?.tone ?? "neutral")) : (statusStripe || undefined);
+    const colorStripe = statusStripe === true && statusColor ? themeColorVar(statusColor) : undefined;
     const fullTitle = [code, `${title}${codeSuffix ?? ""}`].filter(Boolean).join(" ");
 
     const classes = [
@@ -88,6 +90,7 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
         selected && "vsui-selected",
         open && expandable && "vsui-expanded",
         stripeTone && `vsui-status-stripe vsui-stripe-${stripeTone}`,
+        colorStripe && "vsui-status-stripe vsui-stripe-theme",
         tintColor && "vsui-tinted",
         disabled && "vsui-disabled",
         className,
@@ -112,7 +115,10 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
             {icon && <PanelIcon icon={icon} size="sm" />}
             <Stack flex={1} minWidth={0} spacing={0}>
                 {status && (
-                    <span className={`vsui-card-status vsui-tone-${status.tone}`}>
+                    <span
+                        className={`vsui-card-status ${statusColor ? "vsui-theme-color" : `vsui-tone-${status.tone ?? "neutral"}`}`}
+                        style={statusColor ? ({ "--vsui-card-status-color": themeColorVar(statusColor) } as React.CSSProperties) : undefined}
+                    >
                         <span className="vsui-status-dot" aria-hidden />
                         {status.label}
                     </span>
@@ -175,7 +181,7 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
     );
 
     return (
-        <div className={classes} style={tintColor ? ({ "--vsui-card-tint": tintColor } as React.CSSProperties) : undefined}>
+        <div className={classes} style={tintColor || colorStripe ? ({ "--vsui-card-tint": tintColor, "--vsui-card-stripe": colorStripe } as React.CSSProperties) : undefined}>
             <Stack direction="row" alignItems="flex-start">
                 {handleClick ? (
                     <ButtonBase

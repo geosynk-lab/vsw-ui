@@ -46,8 +46,13 @@ export function TagsSection(): React.ReactElement {
                         <StatusBadge label="12" />
                         <StatusBadge tone="error" solid label="Overdue" />
                     </Stack>
+                    <Stack direction="row" spacing={SPACE.sm}>
+                        <StatusBadge color="primaryAccent" dot label="In review" />
+                        <StatusBadge color="alertGreenBackground" dot label="Approved" />
+                        <StatusBadge color="emphasizedButtonBackground" dot label="On hold" />
+                    </Stack>
                 </Stack>
-                <Note>Tint by default. Solid only for the one thing that must stand out. Use the status meaning, never a colour for decoration.</Note>
+                <Note>Tint by default. Solid only for the one thing that must stand out. Use the status meaning, never a colour for decoration. A status colour set in config uses `color` with a host theme token from `THEME_COLORS` (last row), never a hex value.</Note>
             </ShowcaseGroup>
         </ShowcaseSection>
     );

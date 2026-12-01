@@ -3,7 +3,7 @@ export interface FillColumn {
     id: string;
     /** The column's current width in px (its `width`, or the width the user dragged it to). */
     width: number;
-    /** True for columns that must keep their width: the checkbox column and columns the user resized. */
+    /** True for columns that must keep their width: the checkbox column, `grow: false` columns and columns the user resized. */
     fixed: boolean;
 }
 

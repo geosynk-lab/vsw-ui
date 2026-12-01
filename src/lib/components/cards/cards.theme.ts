@@ -7,6 +7,8 @@ const toneText = {
     "&.vsui-tone-warning": { color: COLOR.status.warning.text },
     "&.vsui-tone-error": { color: COLOR.status.error.text },
     "&.vsui-tone-neutral": { color: COLOR.text.secondary },
+    // status.color: the dot carries the theme colour, the text stays primary.
+    "&.vsui-theme-color": { color: COLOR.text.primary },
 };
 
 export const cardClassRules = {
@@ -34,6 +36,7 @@ export const cardClassRules = {
         "&.vsui-stripe-warning": { borderInlineStartColor: COLOR.status.warning.solid },
         "&.vsui-stripe-error": { borderInlineStartColor: COLOR.status.error.solid },
         "&.vsui-stripe-neutral": { borderInlineStartColor: COLOR.border.primary },
+        "&.vsui-stripe-theme": { borderInlineStartColor: "var(--vsui-card-stripe)" },
         "&.vsui-disabled": { opacity: DISABLED_OPACITY },
         "& .vsui-card-hit": { flex: 1, minWidth: 0, display: "flex", justifyContent: "flex-start", textAlign: "left", color: "inherit" },
         "& .vsui-card-hit.Mui-focusVisible, &.vsui-force-focus .vsui-card-hit": { ...focusRingInset, borderRadius: RADIUS_ROLE.surface },
@@ -61,6 +64,7 @@ export const cardClassRules = {
         "& .vsui-card-chevron.vsui-open": { transform: "rotate(180deg)" },
         "& .vsui-card-status": { display: "inline-flex", alignItems: "center", gap: SPACE_PX.xs, fontSize: FONT_SIZE.caption, fontWeight: FONT_WEIGHT.semibold, ...toneText },
         "& .vsui-card-status .vsui-status-dot": { width: 6, height: 6, borderRadius: "50%", backgroundColor: "currentColor", flex: "none" },
+        "& .vsui-card-status.vsui-theme-color .vsui-status-dot": { backgroundColor: "var(--vsui-card-status-color)" },
         "& .vsui-card-body": { borderTop: `1px solid ${COLOR.border.secondary}`, padding: SPACE_PX.md },
     },
     ".vsui-swatch-dot": {

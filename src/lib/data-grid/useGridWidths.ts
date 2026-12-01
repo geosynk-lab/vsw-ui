@@ -3,6 +3,9 @@ import * as React from "react";
 
 import { fillColumnWidths } from "./fillColumnWidths";
 
+/** A column declared `grow: false` keeps its width when the grid fills its container. */
+const growsOf = (meta: unknown): boolean => (meta as { grow?: boolean } | undefined)?.grow !== false;
+
 /**
  * The scroll element and the widths DataGrid draws with. With `fill`, a ResizeObserver measures the scroll area's
  * inner width (no border, no scrollbar) and `fillColumnWidths` stretches the columns the user has not resized.
@@ -28,7 +31,7 @@ export function useGridWidths<R>(table: Table<R>, columnSizing: ColumnSizingStat
     const width = fill && scrollEl ? containerWidth : 0;
     const filled = width
         ? fillColumnWidths(
-              table.getVisibleLeafColumns().map(c => ({ id: c.id, width: c.getSize(), fixed: c.id === "__select" || c.id in columnSizing })),
+              table.getVisibleLeafColumns().map(c => ({ id: c.id, width: c.getSize(), fixed: c.id === "__select" || c.id in columnSizing || !growsOf(c.columnDef.meta) })),
               width
           )
         : null;

@@ -51,6 +51,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A number / range within limits (opacity, chainage) | `Slider` | |
 | A filter pill, a picked value, an active filter | `Chip` (`selected`, `onRemove`) | `StatusBadge` |
 | A read-only status or count | `StatusBadge tone` | `Chip`, coloured text |
+| A status colour set in config (project or review status) | `StatusBadge color` / `ItemCard status.color` with a name from `THEME_COLORS` (check with `isThemeColor`) | a hex or rgb value from config, `sx` colour |
 | A message inside a form or panel | `InlineMessage tone` | MUI `Alert`, a red `Typography` |
 | A transient confirmation ("Saved", "Copied") | `useToast().show({ message, tone, action })` under one `ToastProvider` (queued, one at a time); `Toast` for a single controlled one | MUI `Snackbar` by hand; toast state and timers in app code |
 | Determinate progress / QA coverage | `ProgressBar` (`value`, `label`, `detail`, `tone`) | bare `LinearProgress` |
@@ -89,7 +90,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Groups inside groups (packages → layers → lots, disciplines → folders → files) | `GroupTree` (`variant="default" \| "category"`, `renderItem` returns ListRow or ItemCard) | a recursive list by hand |
 | A record ID above a name (project ref, reference number) | `overline` on `ItemCard` or `PanelBanner` | a caption `Typography` above the title by hand |
 | Search text marked in results | `highlight` on ItemCard, or `HighlightText` | `<b>` by hand |
-| A data table with filters / columns / drag-reorder / settings / many rows | `DataGrid` from `@geosynk/vsw-ui/data-grid` (TanStack; `fill` to stretch columns, `toolbarStart` / `toolbarEnd` slots, `settingsExtra` for app settings in the gear popover) | `useReactTable` by hand, MUI X DataGrid |
+| A data table with filters / columns / drag-reorder / settings / many rows | `DataGrid` from `@geosynk/vsw-ui/data-grid` (TanStack; `fill` to stretch columns, column `grow: false` to keep a width, `toolbarStart` / `toolbarEnd` slots, `settingsExtra` for app settings in the gear popover) | `useReactTable` by hand, MUI X DataGrid |
 | Cells the user edits in place (rename, change type, fix a length) | `DataGrid` column `edit` (`"text" \| "number" \| "select" \| "date"`, `editOptions`, `editable(row)`) + `onCellEdit` (see "DataGrid editing") | an input in a `cell` renderer |
 | A small static table | `DataTable` | |
 | A chart | Nivo `Responsive*` with `theme={useNivoTheme()}` and `chartColors()` inside `ChartCard` (`@geosynk/vsw-ui/charts`) | a Nivo theme per repo, random colours |

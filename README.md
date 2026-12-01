@@ -130,6 +130,11 @@ to the `next` channel.
 
 ### Release notes
 
+- **0.8.0**: `DataGrid` column `grow: false` keeps its `width` when the grid fills (row numbers, icons). Theme
+  colours for config-driven status colours: `THEME_COLORS`, `ThemeColor`, `isThemeColor()`, `themeColorVar()`, a
+  closed list of VertiGIS host token names (`primaryAccent`, `alertGreenBackground`, ...), never hex. `StatusBadge
+  color` and `ItemCard status.color` take one (the dot and stripe get the colour, the text stays readable); `tone` is
+  now optional on `ItemCard status`.
 - **0.7.3**: `DataGrid` checkbox cells really have no padding now (MUI's own checkbox-cell padding won before), so
   the checkbox is centred in its 40px column and rows no longer show a stray "…" beside it. No API changes.
 - **0.7.2**: `DataGrid` column widths. The checkbox column stays 40px (it was widened to the 64px minimum and could be

@@ -131,6 +131,7 @@ export function useDataGridState<R>({ columns, rows, rowKey, onSelectionChange, 
                     size: c.width,
                     // A declared width below the default minimum (e.g. a narrow "#" column) is honoured.
                     minSize: c.width ? Math.min(c.width, DEFAULT_MIN_WIDTH) : undefined,
+                    meta: { grow: c.grow ?? true },
                     enableSorting: c.sortable ?? true,
                     enableHiding: c.hideable ?? true,
                     enableColumnFilter: c.filter !== "none",

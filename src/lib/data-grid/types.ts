@@ -25,6 +25,8 @@ export interface DataGridColumn<R> {
     align?: "left" | "right";
     /** Width in px. */
     width?: number;
+    /** With `fill`, the column takes a share of the spare width. Default true; false keeps `width` (row numbers, icons). */
+    grow?: boolean;
     /** Can be hidden from the Columns menu. Default true. */
     hideable?: boolean;
     /** Starts hidden (the user can add it from the Columns menu). */

@@ -52,7 +52,7 @@ export function MarkupsGridDemo(): React.ReactElement {
 
     const columns = React.useMemo<DataGridColumn<Markup>[]>(
         () => [
-            { id: "id", header: "ID", value: r => r.id, width: 90, hideable: false },
+            { id: "id", header: "ID", value: r => r.id, width: 90, hideable: false, grow: false },
             { id: "name", header: "Name", value: r => r.name, width: 200, edit: "text", editable: r => !r.locked },
             { id: "type", header: "Type", value: r => r.type, width: 110, filter: "select", edit: "select", editOptions: TYPES, editable: r => !r.locked, cell: r => TYPES.find(t => t.value === r.type)?.label },
             { id: "length", header: `Length (${lengthUnit})`, value: r => round(r.lengthM, lk), width: 120, align: "right", filter: "none", edit: "number", editable: r => !r.locked && r.type !== "point" },

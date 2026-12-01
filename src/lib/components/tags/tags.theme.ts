@@ -86,5 +86,13 @@ export const statusBadgeRules = {
         "&.vsui-solid.vsui-tone-error": { backgroundColor: COLOR.status.error.solid, color: COLOR.status.error.onSolid },
         "&.vsui-solid.vsui-tone-neutral": { backgroundColor: COLOR.text.secondary, color: COLOR.surface.primary },
         "& .vsui-status-dot": { width: 6, height: 6, borderRadius: "50%", backgroundColor: "currentColor" },
+        // A theme colour from config: tinted fill and border, the dot in the colour, text stays readable in any theme.
+        "&.vsui-theme-color": {
+            backgroundColor: tint("var(--vsui-badge-color)", 14),
+            borderColor: tint("var(--vsui-badge-color)", 45),
+            color: COLOR.text.primary,
+            "& .vsui-status-dot": { backgroundColor: "var(--vsui-badge-color)" },
+            "&.vsui-solid": { backgroundColor: "var(--vsui-badge-color)", borderColor: "var(--vsui-badge-color)", color: COLOR.surface.primary },
+        },
     },
 } as const;

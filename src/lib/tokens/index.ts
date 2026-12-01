@@ -8,3 +8,4 @@ export * from "./spacing";
 export * from "./typography";
 export * from "./zIndex";
 export * from "./container";
+export * from "./themeColor";
