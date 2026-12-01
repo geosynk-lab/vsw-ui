@@ -20,6 +20,8 @@ export const blockClassRules = {
         "&[data-placement$='left']": { left: "var(--vsui-fp-inset)" },
         "&[data-placement$='right']": { right: "var(--vsui-fp-inset)" },
         "&[data-placement='top'], &[data-placement='bottom']": { left: "50%", transform: "translateX(-50%)" },
+        "&[data-layer='drawer']": { zIndex: Z_INDEX.drawer },
+        "&[data-layer='topbar']": { zIndex: Z_INDEX.topbar },
     },
     ".vsui-scroll-area": {
         outline: "none",

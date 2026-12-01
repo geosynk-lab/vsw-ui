@@ -4,8 +4,12 @@ import type * as React from "react";
 import { CHART_COLORS } from "../../charts/palette";
 
 export interface AvatarProps {
-    /** The person's name: gives the initials, the ring colour and the tooltip / accessible name. */
+    /** The person's name: gives the initials and the ring colour, and by default the tooltip and accessible name. */
     name: string;
+    /** Tooltip and accessible name when they should say more than the name ("Assigned to Kim Lee"). */
+    label?: string;
+    /** false: not a Tab stop (inside a clickable row, which already names the person); the tooltip still shows on hover. Default true. */
+    interactive?: boolean;
     /** Photo; initials show when it is missing. */
     src?: string;
     /** sm 24 · md 32 (default). */
@@ -31,14 +35,14 @@ function ringOf(name: string): string {
  * A person: initials (or photo) in a neutral circle with a colour ring that tells people apart (author, presence,
  * assignee). Text stays the normal text colour, so it is readable in every host theme.
  */
-export function Avatar({ name, src, size = "md", className }: AvatarProps): React.ReactElement {
+export function Avatar({ name, label = name, src, size = "md", interactive = true, className }: AvatarProps): React.ReactElement {
     return (
-        <Tooltip title={name} placement="top">
+        <Tooltip title={label} placement="top">
             <Paper
                 variant="outlined"
                 role="img"
-                aria-label={name}
-                tabIndex={0}
+                aria-label={label}
+                tabIndex={interactive ? 0 : undefined}
                 data-size={size}
                 className={["vsui-avatar", className].filter(Boolean).join(" ")}
                 style={{ "--vsui-avatar-ring": ringOf(name) } as React.CSSProperties}

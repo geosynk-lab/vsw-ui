@@ -102,8 +102,6 @@ export const structureClassRules = {
     },
     ".vsui-list-row .vsui-row-rename": { width: "100%", fontSize: "inherit", "& input": { padding: `0 ${SPACE_PX.xs}`, borderRadius: RADIUS_ROLE.control, boxShadow: `inset 0 0 0 1px ${COLOR.border.focus}` } },
     ".vsui-list-row .vsui-row-leading": { color: COLOR.text.secondary, display: "inline-flex" },
-    ".vsui-section-header .vsui-section-chevron": { display: "inline-flex", color: COLOR.text.secondary, transition: `transform ${MOTION.fast} ${MOTION.ease}` },
-    ".vsui-section-header[aria-expanded='false'] .vsui-section-chevron": { transform: "rotate(-90deg)" },
     ".MuiMenuItem-root.vsui-menu-danger": { color: COLOR.status.error.text },
     ".vsui-card": { border: `1px solid ${COLOR.border.primary}`, borderRadius: RADIUS_ROLE.surface, backgroundColor: COLOR.surface.primary },
     ".vsui-table-banded .MuiTableBody-root .MuiTableRow-root:nth-of-type(even):not(.Mui-selected)": { backgroundColor: COLOR.surface.secondary },

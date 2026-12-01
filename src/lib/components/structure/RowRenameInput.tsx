@@ -3,7 +3,7 @@ import * as React from "react";
 
 export interface RowRenameInputProps {
     title: string;
-    /** Called with the trimmed new name when it is not empty and differs from `title`. */
+    /** Called with the trimmed new name when it differs from `title`; "" when the name was cleared. */
     onRename?: (title: string) => void;
     /** Always called when editing ends: Enter, Escape or leaving the field. */
     onEditEnd?: () => void;
@@ -24,7 +24,7 @@ export function RowRenameInput({ title, onRename, onEditEnd, label }: RowRenameI
         if (done.current) return;
         done.current = true;
         const next = value?.trim();
-        if (next && next !== title) onRename?.(next);
+        if (next !== undefined && next !== title) onRename?.(next);
         onEditEnd?.();
     };
     return (

@@ -29,7 +29,7 @@ export interface ListRowProps {
     density?: "sm" | "md";
     /** Shows a text box in place of the title (inline rename). The row is not clickable while editing. */
     editing?: boolean;
-    /** Called with the new, trimmed, non-empty title when it changed. */
+    /** Called with the new, trimmed title when it changed; "" when the user cleared it (reset to an automatic name, or ignore it). */
     onRename?: (title: string) => void;
     /** Called whenever editing ends (saved, cancelled with Escape, or focus left); set `editing` false here. */
     onEditEnd?: () => void;

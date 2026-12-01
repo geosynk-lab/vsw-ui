@@ -33,14 +33,15 @@ export function orderOptions<T extends string>(options: readonly ListBoxOption<T
 }
 
 /**
- * Keyboard model shared by ListBox and PickerSelect's search box. `columns` > 1 makes Up / Down jump a row.
+ * Keyboard model shared by ListBox and PickerSelect's search box. `columns` > 1 makes Up / Down jump a row;
+ * "auto" reads the rendered grid's column count at each key press (an auto-fill grid).
  * `typeAhead` is off when a search input already takes the typed characters.
  */
 export function useListBoxNav<T extends string>(
     options: readonly ListBoxOption<T>[],
     value: T | "" | null,
     onPick: (value: T) => void,
-    { columns = 1, typeAhead = true }: { columns?: number; typeAhead?: boolean } = {}
+    { columns: columnsOpt = 1, typeAhead = true }: { columns?: number | "auto"; typeAhead?: boolean } = {}
 ): ListBoxNav {
     const listId = React.useId();
     const ordered = React.useMemo(() => orderOptions(options), [options]);
@@ -65,6 +66,7 @@ export function useListBoxNav<T extends string>(
     };
 
     const handleKey = (e: React.KeyboardEvent): boolean => {
+        const columns = columnsOpt === "auto" ? renderedColumns(listId) : columnsOpt;
         const start = active < 0 ? -1 : active;
         let to: number | null = null;
         if (e.key === "ArrowDown") to = start < 0 ? firstEnabled(ordered, -1) : move(start, columns);
@@ -102,4 +104,11 @@ export function useListBoxNav<T extends string>(
 function firstEnabled(ordered: readonly ListBoxOption[], preferred: number): number {
     if (preferred >= 0 && !ordered[preferred]?.disabled) return preferred;
     return ordered.findIndex(o => !o.disabled);
+}
+
+/** Columns of an auto-fill grid as laid out now (1 when it is not rendered, e.g. in tests). */
+function renderedColumns(listId: string): number {
+    const items = document.getElementById(listId)?.querySelector(".vsui-lb-items");
+    const template = items ? getComputedStyle(items).gridTemplateColumns : "";
+    return Math.max(1, template.split(" ").filter(t => t && t !== "none").length);
 }

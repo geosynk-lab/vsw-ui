@@ -5,6 +5,7 @@ import { Icon } from "../../icons";
 import type { IconProp } from "../../icons";
 import { Button } from "../Button";
 import { IconButton } from "../IconButton";
+import { Popconfirm } from "../blocks/Popconfirm";
 
 export interface MenuAction {
     label: string;
@@ -19,6 +20,8 @@ export interface MenuAction {
     shortcut?: string;
     /** Draw a divider after this item. */
     divider?: boolean;
+    /** Ask first: a Popconfirm opens at the menu's trigger, and `onClick` runs on Confirm. Uses `danger` for its style. */
+    confirm?: { title: string; description?: string; confirmLabel?: string };
 }
 
 export interface MenuButtonProps {
@@ -37,7 +40,13 @@ export interface MenuButtonProps {
  */
 export function MenuButton({ items, label, tooltip = "More actions", size = "md" }: MenuButtonProps): React.ReactElement {
     const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
-    const open = (e: React.MouseEvent<HTMLElement>): void => setAnchor(e.currentTarget);
+    // The trigger outlives the menu, so a confirm can anchor to it after the menu item is gone.
+    const trigger = React.useRef<HTMLElement | null>(null);
+    const [asking, setAsking] = React.useState<MenuAction | null>(null);
+    const open = (e: React.MouseEvent<HTMLElement>): void => {
+        trigger.current = e.currentTarget;
+        setAnchor(e.currentTarget);
+    };
     const close = (): void => setAnchor(null);
     const pending = React.useRef<(() => void) | null>(null);
     const runPending = (): void => {
@@ -74,7 +83,7 @@ export function MenuButton({ items, label, tooltip = "More actions", size = "md"
                         role={i.checked !== undefined ? "menuitemcheckbox" : undefined}
                         aria-checked={i.checked}
                         onClick={() => {
-                            pending.current = i.onClick;
+                            pending.current = i.confirm ? () => setAsking(i) : i.onClick;
                             close();
                         }}
                     >
@@ -92,6 +101,18 @@ export function MenuButton({ items, label, tooltip = "More actions", size = "md"
                     </MenuItem>
                 ))}
             </Menu>
+            {asking?.confirm && (
+                <Popconfirm
+                    open
+                    anchorEl={trigger.current}
+                    onClose={() => setAsking(null)}
+                    onConfirm={asking.onClick}
+                    title={asking.confirm.title}
+                    description={asking.confirm.description}
+                    confirmLabel={asking.confirm.confirmLabel ?? asking.label}
+                    danger={asking.danger}
+                />
+            )}
         </>
     );
 }

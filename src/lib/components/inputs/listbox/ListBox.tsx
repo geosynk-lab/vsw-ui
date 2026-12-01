@@ -4,6 +4,7 @@ import * as React from "react";
 import { useListBoxNav } from "./useListBoxNav";
 import type { ListBoxNav, ListBoxOption } from "./useListBoxNav";
 import { Icon } from "../../../icons";
+import { LoadingState } from "../../feedback/StateViews";
 
 export type { ListBoxOption } from "./useListBoxNav";
 
@@ -17,12 +18,18 @@ export interface ListBoxProps<T extends string> {
     label: string;
     /** `"list"` (default): rows with an optional second line. `"grid"`: tiles (symbols, styles, colours). */
     layout?: "list" | "grid";
-    /** Tiles per row in a grid (default 4). */
-    columns?: number;
+    /** Tiles per row in a grid (default 4), or "auto" to fit as many tiles of `minTileWidth` as the width allows. */
+    columns?: number | "auto";
+    /** Smallest tile width with `columns="auto"` (default 72px). */
+    minTileWidth?: number;
     /** Custom content of an option (keep `label` for the accessible name and type-ahead). */
     renderOption?: (option: ListBoxOption<NoInfer<T>>, state: { selected: boolean }) => React.ReactNode;
     /** Shown when there are no options (default "No matches"). */
     emptyText?: string;
+    /** Replaces the empty text, e.g. an `<EmptyState>` with an action. */
+    empty?: React.ReactNode;
+    /** Options are still loading: shows a spinner in place of the list. */
+    loading?: boolean;
     /** Scrolls past this height (default 320px). */
     maxHeight?: number | string;
     autoFocus?: boolean;
@@ -42,8 +49,11 @@ export function ListBox<T extends string>({
     label,
     layout = "list",
     columns = 4,
+    minTileWidth = 72,
     renderOption,
     emptyText = "No matches",
+    empty,
+    loading,
     maxHeight = 320,
     autoFocus,
     nav: external,
@@ -68,7 +78,9 @@ export function ListBox<T extends string>({
         else if (top + el.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top + el.offsetHeight - list.clientHeight;
     }, [active, optionId]);
 
+    if (loading) return <LoadingState label={`Loading ${label.toLowerCase()}…`} className="vsui-lb-empty" />;
     if (nav.ordered.length === 0) {
+        if (empty !== undefined) return <>{empty}</>;
         return (
             <Typography variant="body2" color="text.secondary" role="status" className="vsui-lb-empty">
                 {emptyText}
@@ -134,8 +146,8 @@ export function ListBox<T extends string>({
             tabIndex={external ? -1 : 0}
             aria-activedescendant={!external && nav.active >= 0 ? nav.optionId(nav.active) : undefined}
             onKeyDown={e => !external && nav.handleKey(e)}
-            className={["vsui-listbox", grid ? "vsui-lb-grid" : "vsui-lb-list", className].filter(Boolean).join(" ")}
-            style={{ maxHeight, "--vsui-lb-cols": String(columns) } as React.CSSProperties}
+            className={["vsui-listbox", grid ? "vsui-lb-grid" : "vsui-lb-list", grid && columns === "auto" && "vsui-lb-autofill", className].filter(Boolean).join(" ")}
+            style={{ maxHeight, ...(columns === "auto" ? { "--vsui-lb-min": `${minTileWidth}px` } : { "--vsui-lb-cols": String(columns) }) }}
         >
             {runs.map(run =>
                 run.group === undefined ? (

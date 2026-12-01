@@ -3,10 +3,16 @@ import { COLOR, CONTROL_HEIGHT, FONT_SIZE, RADIUS_ROLE, SPACE_PX, inlineTarget }
 
 /** A checkerboard under the colour, so transparency is visible. */
 const checker = `repeating-conic-gradient(${COLOR.border.primary} 0% 25%, ${COLOR.surface.primary} 0% 50%) 50% / 8px 8px`;
+/**
+ * The colour, with a see-through hairline on top: it shows as a faint edge on white in light mode and on black in
+ * dark mode, and disappears into every other colour. (MUI ButtonBase sets border: 0, so the edge cannot be a border.)
+ */
 const fill = {
     position: "absolute",
     inset: 0,
+    borderRadius: "inherit",
     backgroundColor: "var(--vsui-color)",
+    boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${COLOR.text.primary} 24%, transparent)`,
 } as const;
 
 export const colorClassRules = {
@@ -14,7 +20,6 @@ export const colorClassRules = {
         position: "relative",
         overflow: "hidden",
         background: checker,
-        border: `1px solid ${COLOR.input.border}`,
         borderRadius: RADIUS_ROLE.control,
         "& > span": fill,
         "&.Mui-focusVisible": focusRing,
@@ -26,6 +31,7 @@ export const colorClassRules = {
         "&.vsui-selected": { outline: `2px solid ${COLOR.text.primary}`, outlineOffset: 1 },
         "&.vsui-color-bar-circle": { borderRadius: "50%" },
     },
+    ".vsui-color-chip.vsui-color-none, .vsui-color-chip.vsui-color-plus": { boxShadow: fill.boxShadow },
     ".vsui-color-plus": {
         background: COLOR.surface.secondary,
         color: COLOR.text.primary,

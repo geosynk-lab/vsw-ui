@@ -15,12 +15,14 @@ export interface SectionProps {
     /** Controlled open state. */
     open?: boolean;
     onToggle?: (open: boolean) => void;
+    /** Collapsible only: keep the body at the header's left edge instead of indenting it under the title (lists, full-width tables). */
+    flush?: boolean;
     children: React.ReactNode;
     className?: string;
 }
 
 /** A titled, optionally collapsible group inside a panel. Replaces hand-built ButtonBase group headers. */
-export function Section({ title, count, action, defaultOpen, open, onToggle, children, className }: SectionProps): React.ReactElement {
+export function Section({ title, count, action, defaultOpen, open, onToggle, flush, children, className }: SectionProps): React.ReactElement {
     const collapsible = defaultOpen !== undefined || open !== undefined;
     const [inner, setInner] = React.useState(defaultOpen ?? true);
     const isOpen = open ?? inner;
@@ -51,7 +53,7 @@ export function Section({ title, count, action, defaultOpen, open, onToggle, chi
     );
 
     return (
-        <Stack className={["vsui-section", className].filter(Boolean).join(" ")}>
+        <Stack className={["vsui-section", collapsible && "vsui-section-collapsible", collapsible && flush && "vsui-section-flush", className].filter(Boolean).join(" ")}>
             <Stack direction="row" alignItems="center" spacing={SPACE.xs} minHeight={CONTROL_HEIGHT.md}>
                 {collapsible ? (
                     <ButtonBase

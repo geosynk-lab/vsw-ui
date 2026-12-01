@@ -37,7 +37,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Pick one of 2–5 options, all visible, with words | `RadioGroup` | |
 | Pick one of a short fixed list | `Select` | |
 | Pick from a long list / type to filter / multi-select | `SearchableSelect` (`limitTags={1}` for compact `+N` counter) | `Autocomplete` from MUI |
-| Pick from rich options: picture, second line, groups, tiles, search (symbol, style, template) | `PickerSelect` (`renderValue`, `listLayout="grid"`, `searchable`); `ListBox` when the list is always visible | Button + PopoverPanel + TextField with `role="option"` on buttons |
+| Pick from rich options: picture, second line, groups, tiles, search (symbol, style, template) | `PickerSelect` (`renderValue`, `listLayout="grid"`, `columns="auto"`, `searchable`, `loading`, `empty`; `aria-label` when there is no visible label); `ListBox` when the list is always visible | Button + PopoverPanel + TextField with `role="option"` on buttons |
 | Text input | `TextField` (label above, or beside via `layout="inline"` + `labelWidth`, hint / error below) | floating MUI labels |
 | A form field whose control is a button (draw boundary, pick location) | `Field` (label, hint, error) wrapping a secondary `Button` | a `Paper` / `Card` around one field |
 | Number picker with − / + steppers & unit | `NumberField` (`min`, `max`, `step`, `unit`, `precision`; `nullable` for an optional value) | raw `<input type="number">` |
@@ -62,18 +62,18 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A panel could not load | `ErrorState onRetry` | an InlineMessage in place of content |
 | The top of a panel | `PanelHeader` (≤ 3 ghost IconButtons, `onBack` for drill-down) | a custom header |
 | Search + view controls under the header | `Toolbar` | |
-| A titled / collapsible group | `Section` (`defaultOpen` makes it collapsible) | `ButtonBase` + `Collapse` |
-| An item in a list | `ListRow` (title, meta, icon, badges, trailing, actions, selected; `onClick(event)` for Ctrl / Shift; `editing` + `onRename` for inline rename) | `ButtonBase` rows, `ListItemButton`, a wrapper div to read modifier keys |
+| A titled / collapsible group | `Section` (`defaultOpen` makes it collapsible: a line above, the body indented under the title; `flush` keeps a list full width) | `ButtonBase` + `Collapse` |
+| An item in a list | `ListRow` (title, meta, icon, badges, trailing, actions, selected; `onClick(event)` for Ctrl / Shift; `editing` + `onRename` for inline rename; `""` means the name was cleared) | `ButtonBase` rows, `ListItemButton`, a wrapper div to read modifier keys |
 | Read-only attribute pairs in a detail view | `KeyValueList` (`items`, `copyValue`, `dense`) | hand-built `Stack` pairs |
 | Views of the same item (Details / Tests / Files) | `Tabs` | ToggleGroup |
 | Tabular data in a panel | `DataTable` (sortable, numbers right) | MUI `Table` by hand |
 | A modal | `Dialog` (title, close, ButtonBar footer; sm / md / lg) | MUI `Dialog` by hand |
-| A delete / confirmation prompt | `ConfirmDialog` (`danger`, `confirmLabel`); `Popconfirm` for a quick yes / no next to the button | a full `Dialog` by hand; a confirm inside a toast |
+| A delete / confirmation prompt | `ConfirmDialog` (`danger`, `confirmLabel`); `Popconfirm` for a quick yes / no next to the button; `MenuAction.confirm` for a menu item | a full `Dialog` by hand; a confirm inside a toast |
 | Slide-over filter / sort sheet or slide-out drawer menu | `DrawerPanel` (`open`, `onClose`, `side="full" \| "left" \| "right"`, `footer`) | hand-positioned overlays |
 | Compact anchored filter / options popover | `PopoverPanel` (`anchorEl`, `onClose`, `title`, `footer`) | raw MUI `Popover` |
-| A panel floating over the map (selection toolbar, style sheet) | `FloatingPanel` (`placement`, `label`, `inset`) | an absolutely positioned `Paper` placed by hand in app CSS |
+| A panel floating over the map (selection toolbar, style sheet) | `FloatingPanel` (`placement` or a free `position`, `label`, `role="toolbar" \| "dialog"`, `layer`, `inset`; ref and handlers pass through) | an absolutely positioned `Paper` placed by hand in app CSS |
 | Text on the map (measurement, feature name) | `MapLabel` (`scale`, `tone`) | `transform: scale()` on a label |
-| A person (author, presence, assignee) | `Avatar` (`name`, `src`, `size`) | a `StatusBadge` + `Tooltip` faking initials |
+| A person (author, presence, assignee) | `Avatar` (`name`, `src`, `size`; `label` for "Assigned to …", `interactive={false}` inside a clickable row) | a `StatusBadge` + `Tooltip` faking initials |
 | Text that may not fit on one line | `TruncatedText` (tooltip only when cut, keyboard-reachable) | native `title=` (mouse only) |
 | A small picture, a drag grip, a scrolling box | `Thumbnail`, `DragHandle` (spread the drag library's props), `ScrollArea` | `<img>` / `<svg>` / `overflow: auto` by hand |
 | Line width, dash and arrowheads | `StrokePicker` (`arrows`); `StrokePreview` for a line sample | option SVGs and a width popover by hand |

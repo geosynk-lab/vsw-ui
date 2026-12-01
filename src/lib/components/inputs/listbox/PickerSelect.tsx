@@ -14,6 +14,12 @@ import { SearchField } from "../SearchField";
 
 export interface PickerSelectProps<T extends string> {
     label?: string;
+    /** Accessible name when there is no visible `label` (e.g. "Font"). */
+    "aria-label"?: string;
+    /** Name of the search box (default "Search <label>"). */
+    searchLabel?: string;
+    /** Name of the option list (default the label). */
+    listLabel?: string;
     layout?: FieldLayout;
     labelWidth?: number | string;
     /** The value type comes from the options, so `value` and `onChange` are checked against them. */
@@ -31,7 +37,13 @@ export interface PickerSelectProps<T extends string> {
     searchPlaceholder?: string;
     /** `"list"` (default) or `"grid"` of tiles. */
     listLayout?: "list" | "grid";
-    columns?: number;
+    columns?: number | "auto";
+    /** Smallest tile width with `columns="auto"`. */
+    minTileWidth?: number;
+    /** Options are still loading. */
+    loading?: boolean;
+    /** Shown in the popover when nothing matches (default "No matches"). */
+    empty?: React.ReactNode;
     /** Popover width in px (default: the field's width, at least 240). */
     panelWidth?: number;
     helperText?: string;
@@ -51,6 +63,9 @@ const matches = (o: ListBoxOption, q: string): boolean =>
  */
 export function PickerSelect<T extends string>({
     label,
+    "aria-label": ariaLabel,
+    searchLabel,
+    listLabel,
     layout,
     labelWidth,
     options,
@@ -63,6 +78,9 @@ export function PickerSelect<T extends string>({
     searchPlaceholder = "Search",
     listLayout = "list",
     columns = 4,
+    minTileWidth,
+    loading,
+    empty,
     panelWidth,
     helperText,
     error,
@@ -98,6 +116,7 @@ export function PickerSelect<T extends string>({
                 id={id}
                 disabled={disabled}
                 disableRipple
+                aria-label={label ? undefined : ariaLabel}
                 aria-haspopup="listbox"
                 aria-expanded={open}
                 aria-describedby={helperText ?? error ? messageId : undefined}
@@ -136,7 +155,7 @@ export function PickerSelect<T extends string>({
                             value={query}
                             onChange={setQuery}
                             placeholder={searchPlaceholder}
-                            label={`Search ${label ?? "options"}`}
+                            label={searchLabel ?? `Search ${(label ?? ariaLabel ?? "options").toLowerCase()}`}
                             size="sm"
                             autoFocus
                             combobox={{ listboxId: nav.listId, activeId: nav.active >= 0 ? nav.optionId(nav.active) : undefined }}
@@ -147,9 +166,12 @@ export function PickerSelect<T extends string>({
                         options={shown}
                         value={value}
                         onChange={pick}
-                        label={label ?? "Options"}
+                        label={listLabel ?? label ?? ariaLabel ?? "Options"}
                         layout={listLayout}
                         columns={columns}
+                        minTileWidth={minTileWidth}
+                        loading={loading}
+                        empty={empty}
                         renderOption={renderOption}
                         autoFocus={!withSearch}
                         nav={withSearch ? nav : undefined}

@@ -9,6 +9,7 @@ import {
     IconButton,
     ListRow,
     MapLabel,
+    MenuButton,
     Popconfirm,
     SPACE,
     ScrollArea,
@@ -82,7 +83,7 @@ export function BlocksSection(): React.ReactElement {
                 </Box>
             </ShowcaseGroup>
 
-            <ShowcaseGroup title="ToastProvider · useToast · Popconfirm">
+            <ShowcaseGroup title="ToastProvider · useToast · Popconfirm (also from a menu item)">
                 <ToastProvider>
                     <Stack direction="row" spacing={SPACE.sm} useFlexGap flexWrap="wrap">
                         <ToastButtons />
@@ -98,6 +99,13 @@ export function BlocksSection(): React.ReactElement {
                             description="This cannot be undone."
                             confirmLabel="Delete"
                             danger
+                        />
+                        <MenuButton
+                            tooltip="Mark-up actions"
+                            items={[
+                                { label: "Rename", icon: "edit", onClick: () => undefined },
+                                { label: "Delete", icon: "delete", danger: true, confirm: { title: "Delete this mark-up?", description: "This cannot be undone." }, onClick: () => undefined },
+                            ]}
                         />
                     </Stack>
                 </ToastProvider>
@@ -118,7 +126,7 @@ export function BlocksSection(): React.ReactElement {
                 <Box maxWidth={360}>
                     <ScrollArea label="Mark-ups" maxHeight={120}>
                         {["Revision cloud", "Arrow to kerb", "Area A", "Note at pit 3", "Dimension"].map(t => (
-                            <ListRow key={t} title={t} density="sm" leading={<DragHandle label={`Reorder ${t}`} />} trailing={<Avatar name="Kim Lee" size="sm" />} onClick={() => undefined} />
+                            <ListRow key={t} title={t} density="sm" leading={<DragHandle label={`Reorder ${t}`} />} trailing={<Avatar name="Kim Lee" label="Assigned to Kim Lee" size="sm" interactive={false} />} onClick={() => undefined} />
                         ))}
                     </ScrollArea>
                 </Box>

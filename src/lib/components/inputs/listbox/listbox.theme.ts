@@ -11,6 +11,7 @@ export const listBoxClassRules = {
             gridTemplateColumns: "repeat(var(--vsui-lb-cols, 4), minmax(0, 1fr))",
             gap: SPACE_PX.xs,
         },
+        "&.vsui-lb-autofill .vsui-lb-items": { gridTemplateColumns: "repeat(auto-fill, minmax(var(--vsui-lb-min, 72px), 1fr))" },
         "&.vsui-lb-list .vsui-lb-items": { display: "flex", flexDirection: "column" },
         // Keyboard focus is on the listbox; the highlighted option shows the ring.
         "&:focus-visible .vsui-lb-option.vsui-active": focusRingInset,

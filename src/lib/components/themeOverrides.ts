@@ -15,6 +15,7 @@ import { searchClassRules } from "./inputs/inputsControls.theme";
 import { listBoxClassRules } from "./inputs/listbox/listbox.theme";
 import { strokeClassRules } from "./stroke/stroke.theme";
 import { panelChromeClassRules } from "./structure/panelChrome.theme";
+import { sectionClassRules } from "./structure/section.theme";
 import { structureClassRules, structureThemeOverrides } from "./structure/structure.theme";
 import { statusBadgeRules, tagThemeOverrides } from "./tags/tags.theme";
 import { treeClassRules } from "./tree/tree.theme";
@@ -28,6 +29,7 @@ export const globalClassRules = {
     ...statusBadgeRules,
     ...stateViewRules,
     ...structureClassRules,
+    ...sectionClassRules,
     ...panelChromeClassRules,
     ...headerClassRules,
     ...cardClassRules,

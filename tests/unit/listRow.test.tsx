@@ -22,7 +22,7 @@ describe("ListRow", () => {
         await expectNoAxeViolations();
     });
 
-    it("renames inline: Enter saves the trimmed name, Escape and empty do not", async () => {
+    it("renames inline: Enter saves the trimmed name, Escape cancels, clearing reports \"\"", async () => {
         const user = userEvent.setup();
         const onRename = vi.fn();
         function Row(): React.ReactElement {
@@ -40,6 +40,7 @@ describe("ListRow", () => {
         await user.keyboard("{Escape}");
         await user.click(screen.getByRole("button", { name: /Old name/ }));
         await user.keyboard("{Control>}a{/Control}{Backspace}{Enter}");
-        expect(onRename).toHaveBeenCalledTimes(1);
+        expect(onRename).toHaveBeenCalledTimes(2);
+        expect(onRename).toHaveBeenLastCalledWith("");
     });
 });
