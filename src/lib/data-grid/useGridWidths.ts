@@ -1,0 +1,43 @@
+import type { ColumnSizingState, Table } from "@tanstack/react-table";
+import * as React from "react";
+
+import { fillColumnWidths } from "./fillColumnWidths";
+
+/**
+ * The scroll element and the widths DataGrid draws with. With `fill`, a ResizeObserver measures the scroll area's
+ * inner width (no border, no scrollbar) and `fillColumnWidths` stretches the columns the user has not resized.
+ * The element is kept in state (not only a ref) so the observer attaches when the table first mounts.
+ */
+export function useGridWidths<R>(table: Table<R>, columnSizing: ColumnSizingState, fill: boolean) {
+    const scrollRef = React.useRef<HTMLDivElement | null>(null);
+    const [scrollEl, setScrollEl] = React.useState<HTMLDivElement | null>(null);
+    const [containerWidth, setContainerWidth] = React.useState(0);
+    const setScroll = React.useCallback((el: HTMLDivElement | null) => {
+        scrollRef.current = el;
+        setScrollEl(el);
+    }, []);
+
+    React.useLayoutEffect(() => {
+        if (!fill || !scrollEl) return undefined;
+        setContainerWidth(scrollEl.clientWidth);
+        const observer = new ResizeObserver(() => setContainerWidth(scrollEl.clientWidth));
+        observer.observe(scrollEl);
+        return () => observer.disconnect();
+    }, [scrollEl, fill]);
+
+    const width = fill && scrollEl ? containerWidth : 0;
+    const filled = width
+        ? fillColumnWidths(
+              table.getVisibleLeafColumns().map(c => ({ id: c.id, width: c.getSize(), fixed: c.id === "__select" || c.id in columnSizing })),
+              width
+          )
+        : null;
+
+    return {
+        scrollRef,
+        setScroll,
+        /** Displayed width of a column: its filled width, or `base` without fill. */
+        sizeOf: (id: string, base: number): number => filled?.[id] ?? base,
+        tableWidth: Math.max(table.getTotalSize(), width),
+    };
+}

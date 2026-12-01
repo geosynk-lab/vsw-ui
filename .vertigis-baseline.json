@@ -112,7 +112,7 @@
     {
       "rule": "FILE_LENGTH_TARGET",
       "file": "src/lib/data-grid/DataGrid.tsx",
-      "snippet": "import { GlobalStyles, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from \"@mui/material\";",
+      "snippet": "import { Box, GlobalStyles, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from \"@mui/material\";",
       "count": 1
     },
     {

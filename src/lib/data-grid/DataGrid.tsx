@@ -1,15 +1,16 @@
-import { GlobalStyles, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from "@mui/material";
-import { flexRender } from "@tanstack/react-table";
+import { Box, GlobalStyles, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "@mui/material";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import * as React from "react";
 
-import { ColumnsMenu } from "./ColumnsMenu";
+import { GridBodyRow } from "./GridBodyRow";
 import { GridHeaderCell } from "./GridHeaderCell";
-import { GridSettingsMenu } from "./GridSettingsMenu";
+import { GridToolbar } from "./GridToolbar";
 import { DATA_GRID_RULES } from "./dataGrid.theme";
-import type { DataGridColumn } from "./types";
+import type { CellEditValue, DataGridColumn } from "./types";
+import { useCellEditing } from "./useCellEditing";
 import { useDataGridState } from "./useDataGridState";
-import { Chip, EmptyState, SearchField, SPACE } from "../index";
+import { useGridWidths } from "./useGridWidths";
+import { EmptyState, SPACE } from "../index";
 
 export interface DataGridProps<R> {
     /** Accessible name of the table. */
@@ -32,6 +33,17 @@ export interface DataGridProps<R> {
     search?: boolean;
     /** Extra controls on the toolbar's right (export button…). */
     toolbarEnd?: React.ReactNode;
+    /** Content right after the row count (status chips such as "Isolated: 3"). */
+    toolbarStart?: React.ReactNode;
+    /** App settings in the "Table settings" popover, under Banded rows (e.g. a Units select). */
+    settingsExtra?: React.ReactNode;
+    /** Columns stretch to the grid's width, in proportion to their `width`; widths the user dragged are kept. */
+    fill?: boolean;
+    /**
+     * Saves an edited cell (columns with `edit`). Reject to show the error in the cell and put the old value back.
+     * The grid does not change `rows`: update them here.
+     */
+    onCellEdit?: (row: R, columnId: string, value: CellEditValue) => void | Promise<void>;
     emptyTitle?: string;
     className?: string;
 }
@@ -50,6 +62,10 @@ export function DataGrid<R>({
     height = 420,
     search = true,
     toolbarEnd,
+    toolbarStart,
+    settingsExtra,
+    fill = false,
+    onCellEdit,
     emptyTitle = "No rows",
     className,
 }: DataGridProps<R>): React.ReactElement {
@@ -75,7 +91,9 @@ export function DataGrid<R>({
     } = useDataGridState({ columns, rows, rowKey, onSelectionChange, dense });
 
     const visibleRows = table.getRowModel().rows;
-    const scrollRef = React.useRef<HTMLDivElement>(null);
+    const rootRef = React.useRef<HTMLDivElement>(null);
+    const { scrollRef, setScroll, sizeOf, tableWidth } = useGridWidths(table, columnSizing, fill);
+    const hintId = React.useId();
     const rowHeight = isDense ? 28 : 36;
     const virtual = useVirtualizer({
         count: visibleRows.length,
@@ -86,63 +104,66 @@ export function DataGrid<R>({
     const items = virtual.getVirtualItems();
     const padTop = items[0]?.start ?? 0;
     const padBottom = virtual.getTotalSize() - (items.at(-1)?.end ?? 0);
-    const colCount = table.getVisibleLeafColumns().length;
-    const headerOf = (id: string): string => columns.find(c => c.id === id)?.header ?? id;
-    const hasCustomOrder = columnOrder.join(",") !== defaultOrder.join(",");
-    const hasCustomSizing = Object.keys(columnSizing).length > 0;
+    const leafCols = table.getVisibleLeafColumns();
+    const colCount = leafCols.length;
+    const edit = useCellEditing({
+        columns,
+        rows: visibleRows,
+        colIds: leafCols.map(c => c.id),
+        onCellEdit,
+        scrollToIndex: i => virtual.scrollToIndex(i),
+        rootRef,
+    });
 
     return (
-        <Stack spacing={SPACE.sm} className={["vsui-data-grid", isBanded && "vsui-banded", className].filter(Boolean).join(" ")}>
+        <Stack ref={rootRef} spacing={SPACE.sm} className={["vsui-data-grid", isBanded && "vsui-banded", className].filter(Boolean).join(" ")}>
             <GlobalStyles styles={DATA_GRID_RULES} />
-            <Stack direction="row" spacing={SPACE.sm} alignItems="center" useFlexGap flexWrap="wrap">
-                {search && (
-                    <Stack flex={1} minWidth={160} maxWidth={320}>
-                        <SearchField value={globalFilter} onChange={setGlobalFilter} placeholder={`Search ${label.toLowerCase()}`} />
-                    </Stack>
-                )}
-                <Typography variant="caption" className="vsui-muted" flex={search ? undefined : 1}>
-                    {visibleRows.length === rows.length ? `${rows.length} rows` : `${visibleRows.length} of ${rows.length} rows`}
-                </Typography>
-                <Stack direction="row" spacing={SPACE.sm} marginInlineStart="auto" alignItems="center" useFlexGap flexWrap="wrap">
-                    {toolbarEnd}
-                    <ColumnsMenu table={table} columns={columns} onMoveColumn={moveColumnStep} onResetAll={() => setColumnOrder(defaultOrder)} />
-                    <GridSettingsMenu
-                        table={table}
-                        dense={isDense}
-                        onDenseChange={setIsDense}
-                        banded={isBanded}
-                        onBandedChange={setIsBanded}
-                        hasCustomOrder={hasCustomOrder}
-                        onResetOrder={() => setColumnOrder(defaultOrder)}
-                        hasCustomSizing={hasCustomSizing}
-                        onResetSizing={() => setColumnSizing({})}
-                    />
-                </Stack>
-            </Stack>
-
-            {columnFilters.length > 0 && (
-                <Stack direction="row" spacing={SPACE.xs} useFlexGap flexWrap="wrap" alignItems="center">
-                    {columnFilters.map(f => (
-                        <Chip
-                            key={f.id}
-                            label={`${headerOf(f.id)}: ${Array.isArray(f.value) ? (f.value as string[]).join(", ") : String(f.value as string)}`}
-                            onRemove={() => table.getColumn(f.id)?.setFilterValue(undefined)}
-                        />
-                    ))}
-                    <Chip label="Clear all" icon="clear" onClick={() => table.resetColumnFilters()} />
-                </Stack>
+            {onCellEdit && (
+                <>
+                    <Box component="span" id={hintId} hidden>
+                        Press Enter to edit
+                    </Box>
+                    <Box component="span" role="status" className="vsui-grid-live">
+                        {edit.announcement}
+                    </Box>
+                </>
             )}
+            <GridToolbar
+                table={table}
+                columns={columns}
+                label={label}
+                search={search}
+                globalFilter={globalFilter}
+                onGlobalFilterChange={setGlobalFilter}
+                columnFilters={columnFilters}
+                rowCount={rows.length}
+                visibleCount={visibleRows.length}
+                toolbarStart={toolbarStart}
+                toolbarEnd={toolbarEnd}
+                onMoveColumn={moveColumnStep}
+                settings={{
+                    dense: isDense,
+                    onDenseChange: setIsDense,
+                    banded: isBanded,
+                    onBandedChange: setIsBanded,
+                    hasCustomOrder: columnOrder.join(",") !== defaultOrder.join(","),
+                    onResetOrder: () => setColumnOrder(defaultOrder),
+                    hasCustomSizing: Object.keys(columnSizing).length > 0,
+                    onResetSizing: () => setColumnSizing({}),
+                    extra: settingsExtra,
+                }}
+            />
 
             {rows.length === 0 ? (
                 <EmptyState title={emptyTitle} />
             ) : (
-                <TableContainer ref={scrollRef} className="vsui-grid-scroll" style={{ height }}>
+                <TableContainer ref={setScroll} className="vsui-grid-scroll" style={{ height }}>
                     <Table
                         stickyHeader
                         size={isDense ? "small" : "medium"}
                         aria-label={label}
                         aria-rowcount={visibleRows.length}
-                        style={{ width: table.getTotalSize() }}
+                        style={{ width: tableWidth }}
                     >
                         <TableHead>
                             {table.getHeaderGroups().map(hg => (
@@ -152,6 +173,7 @@ export function DataGrid<R>({
                                             key={h.id}
                                             header={h}
                                             def={columns.find(c => c.id === h.column.id)}
+                                            size={sizeOf(h.column.id, h.getSize())}
                                             dragColId={dragColId}
                                             dropColId={dropColId}
                                             onDragStart={setDragColId}
@@ -188,41 +210,17 @@ export function DataGrid<R>({
                             {items.map(vi => {
                                 const row = visibleRows[vi.index];
                                 return (
-                                    <TableRow
+                                    <GridBodyRow
                                         key={row.id}
-                                        hover={Boolean(onRowClick)}
-                                        selected={row.getIsSelected() || row.id === activeKey}
-                                        tabIndex={onRowClick ? 0 : undefined}
-                                        onClick={onRowClick ? () => onRowClick(row.original) : undefined}
-                                        onKeyDown={
-                                            onRowClick
-                                                ? e => {
-                                                      if (e.key === "Enter" || e.key === " ") {
-                                                          e.preventDefault();
-                                                          onRowClick(row.original);
-                                                      }
-                                                  }
-                                                : undefined
-                                        }
-                                        className={[onRowClick && "vsui-clickable", vi.index % 2 === 1 && "vsui-row-odd"].filter(Boolean).join(" ") || undefined}
-                                    >
-                                        {row.getVisibleCells().map(cell => {
-                                            const colDef = columns.find(c => c.id === cell.column.id);
-                                            const raw = colDef && !colDef.cell ? colDef.value(row.original) : null;
-                                            const cellTitle = typeof raw === "string" || typeof raw === "number" ? String(raw) : undefined;
-                                            return (
-                                                <TableCell
-                                                    key={cell.id}
-                                                    align={colDef?.align}
-                                                    title={cellTitle}
-                                                    padding={cell.column.id === "__select" ? "checkbox" : "normal"}
-                                                    style={{ width: cell.column.getSize(), maxWidth: cell.column.getSize() }}
-                                                >
-                                                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                                                </TableCell>
-                                            );
-                                        })}
-                                    </TableRow>
+                                        row={row}
+                                        index={vi.index}
+                                        columns={columns}
+                                        active={row.id === activeKey}
+                                        onRowClick={onRowClick}
+                                        edit={edit}
+                                        sizeOf={sizeOf}
+                                        hintId={hintId}
+                                    />
                                 );
                             })}
                             {padBottom > 0 && (

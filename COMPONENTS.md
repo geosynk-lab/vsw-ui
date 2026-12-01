@@ -89,7 +89,8 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Groups inside groups (packages → layers → lots, disciplines → folders → files) | `GroupTree` (`variant="default" \| "category"`, `renderItem` returns ListRow or ItemCard) | a recursive list by hand |
 | A record ID above a name (project ref, reference number) | `overline` on `ItemCard` or `PanelBanner` | a caption `Typography` above the title by hand |
 | Search text marked in results | `highlight` on ItemCard, or `HighlightText` | `<b>` by hand |
-| A data table with filters / columns / drag-reorder / settings / many rows | `DataGrid` from `@geosynk/vsw-ui/data-grid` (TanStack) | `useReactTable` by hand, MUI X DataGrid |
+| A data table with filters / columns / drag-reorder / settings / many rows | `DataGrid` from `@geosynk/vsw-ui/data-grid` (TanStack; `fill` to stretch columns, `toolbarStart` / `toolbarEnd` slots, `settingsExtra` for app settings in the gear popover) | `useReactTable` by hand, MUI X DataGrid |
+| Cells the user edits in place (rename, change type, fix a length) | `DataGrid` column `edit` (`"text" \| "number" \| "select" \| "date"`, `editOptions`, `editable(row)`) + `onCellEdit` (see "DataGrid editing") | an input in a `cell` renderer |
 | A small static table | `DataTable` | |
 | A chart | Nivo `Responsive*` with `theme={useNivoTheme()}` and `chartColors()` inside `ChartCard` (`@geosynk/vsw-ui/charts`) | a Nivo theme per repo, random colours |
 | Pass / fail colours in a chart | `CHART_STATUS` | series colours for status |
@@ -134,6 +135,15 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 - **Numbers & units**: right-align numeric columns in tables, use tabular numerals (`font-variant-numeric: tabular-nums`), put a space before units (`25 m`, `1,420 m²`, except `%` → `95%`), and use an en-dash for ranges (`CH 1450–1600`).
 - **Missing / null values**: render `—` (em-dash), never `"null"`, `"N/A"`, `"undefined"`, or blank space.
 - **Truncation vs wrapping**: truncate single-line titles, codes, and headers with `noWrap` + `minWidth={0}` on the flex parent; let form labels, helper text, descriptions, and error messages wrap naturally.
+
+## DataGrid editing
+
+- Cells are read-only unless the column has `edit` **and** the grid has `onCellEdit(row, columnId, value)`. `editable(row)` locks single rows.
+- Double-click, or Enter / F2 on the focused cell, opens a `sm` TextField (text, number, date) or select. Enter or blur saves, Esc cancels, Tab / Shift+Tab saves and opens the next / previous editable cell.
+- `value` is a string (text, date `YYYY-MM-DD`, select option `value`) or, for `number`, a number (`null` when cleared). An unchanged value is not sent.
+- The grid never changes `rows`: update them in `onCellEdit`. Return a promise to show the cell as saving; reject it (with an `Error` whose message the user can read) to show the error in the cell and put the old value back.
+- Editing never fires `onRowClick` or changes the checkbox selection (the first click of a double-click is still an ordinary row click).
+- Put units in the column `header` and convert in `value` / `onCellEdit`; the Units choice belongs in `settingsExtra`.
 
 ## Forms & validation
 

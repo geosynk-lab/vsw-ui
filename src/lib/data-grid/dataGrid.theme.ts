@@ -38,5 +38,24 @@ export const DATA_GRID_RULES = {
         "&:hover::after, &:focus-visible::after, &.vsui-resizing::after": { backgroundColor: COLOR.accent.primary },
         "&:focus-visible": focusRingInset,
     },
+    // Editable cells: a Tab stop with the inset ring; the editor fills the cell; a failed save outlines the cell.
+    ".vsui-data-grid .MuiTableCell-body.vsui-cell-editable": { cursor: "text" },
+    ".vsui-data-grid .MuiTableCell-body.vsui-cell-editable:focus-visible": focusRingInset,
+    ".vsui-data-grid .MuiTableCell-body.vsui-cell-editing": { paddingTop: 0, paddingBottom: 0, paddingLeft: 4, paddingRight: 4 },
+    ".vsui-data-grid .vsui-cell-editor": { width: "100%", minWidth: 0 },
+    ".vsui-data-grid .MuiTableCell-body[aria-busy='true']": { opacity: 0.7 },
+    ".vsui-data-grid .MuiTableCell-body[data-status='error']": {
+        outline: `2px solid ${COLOR.status.error.border}`,
+        outlineOffset: "-2px",
+    },
+    ".vsui-data-grid .vsui-cell-error-icon": { display: "inline-flex", flexShrink: 0, color: COLOR.status.error.text },
+    ".vsui-data-grid .vsui-grid-live": {
+        position: "absolute",
+        width: 1,
+        height: 1,
+        overflow: "hidden",
+        clipPath: "inset(50%)",
+        whiteSpace: "nowrap",
+    },
     ".vsui-grid-scroll": { border: `1px solid ${COLOR.border.primary}`, borderRadius: RADIUS_ROLE.surface },
 } as const;

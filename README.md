@@ -130,6 +130,9 @@ to the `next` channel.
 
 ### Release notes
 
+- **0.7.0**: `DataGrid` gets `fill` (columns stretch to the width, widths the user dragged are kept), editable cells
+  (column `edit` / `editOptions` / `editable` + `onCellEdit`), `settingsExtra` in the Table settings popover and a
+  `toolbarStart` slot. All optional; without them the grid works as in 0.6.
 - **0.6.0**: `overline` on `ItemCard` and `PanelBanner`, a small muted line above the title for a record ID or
   reference number. `ItemCard` highlights search matches in it. Optional; nothing else changes.
 - **0.5.2**: README refresh. No code changes.

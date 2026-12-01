@@ -14,9 +14,11 @@ export interface GridSettingsMenuProps<R> {
     onResetOrder: () => void;
     hasCustomSizing: boolean;
     onResetSizing: () => void;
+    /** App settings shown under "Banded rows", above the reset actions (e.g. a Units select). */
+    extra?: React.ReactNode;
 }
 
-/** Compact settings popover for DataGrid: row density, banded rows, reset column order/widths, and clear filters. */
+/** Compact settings popover for DataGrid: row density, banded rows, app settings, reset column order/widths, and clear filters. */
 export function GridSettingsMenu<R>({
     table,
     dense,
@@ -27,6 +29,7 @@ export function GridSettingsMenu<R>({
     onResetOrder,
     hasCustomSizing,
     onResetSizing,
+    extra,
 }: GridSettingsMenuProps<R>): React.ReactElement {
     const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
     const hasFilters = table.getState().columnFilters.length > 0 || Boolean(table.getState().globalFilter);
@@ -60,6 +63,12 @@ export function GridSettingsMenu<R>({
                         />
                     </Stack>
                     <Switch label="Banded rows" checked={banded} onChange={onBandedChange} />
+                    {extra && (
+                        <>
+                            <Divider />
+                            <Stack spacing={SPACE.sm}>{extra}</Stack>
+                        </>
+                    )}
                     <Divider />
                     <Stack spacing={SPACE.xs}>
                         <Typography variant="caption" color="text.secondary">

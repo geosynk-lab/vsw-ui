@@ -9,6 +9,8 @@ import { SPACE } from "../index";
 export interface GridHeaderCellProps<R> {
     header: Header<R, unknown>;
     def?: DataGridColumn<R>;
+    /** Displayed width. With `fill` it can be wider than the column's own size. Default: the column's size. */
+    size?: number;
     dragColId: string | null;
     dropColId: string | null;
     onDragStart: (colId: string) => void;
@@ -23,6 +25,7 @@ export interface GridHeaderCellProps<R> {
 export function GridHeaderCell<R>({
     header: h,
     def,
+    size,
     dragColId,
     dropColId,
     onDragStart,
@@ -34,7 +37,7 @@ export function GridHeaderCell<R>({
 }: GridHeaderCellProps<R>): React.ReactElement {
     const sorted = h.column.getIsSorted();
     const canDrag = h.column.id !== "__select";
-    const curSize = h.getSize();
+    const curSize = size ?? h.getSize();
     const minSize = h.column.columnDef.minSize ?? 64;
     const maxSize = h.column.columnDef.maxSize ?? 600;
 
@@ -45,6 +48,14 @@ export function GridHeaderCell<R>({
         const step = e.shiftKey ? 48 : 16;
         const delta = e.key === "ArrowRight" ? step : -step;
         onResizeBy(h.column.id, Math.max(minSize, Math.min(maxSize, curSize + delta)));
+    };
+
+    // TanStack starts a drag from the column's own size. With fill the column is shown wider, so first store the
+    // shown width as the user's width, then start the drag on the next tick, once that width is in table state.
+    const startResize = (e: React.MouseEvent | React.TouchEvent): void => {
+        if (Math.round(curSize) === Math.round(h.getSize())) return h.getResizeHandler()(e);
+        onResizeBy(h.column.id, Math.round(curSize));
+        setTimeout(() => h.getResizeHandler()(e), 0);
     };
 
     return (
@@ -107,11 +118,11 @@ export function GridHeaderCell<R>({
                     onMouseDown={e => {
                         e.preventDefault();
                         e.stopPropagation();
-                        h.getResizeHandler()(e);
+                        startResize(e);
                     }}
                     onTouchStart={e => {
                         e.stopPropagation();
-                        h.getResizeHandler()(e);
+                        startResize(e);
                     }}
                     onKeyDown={handleResizerKeyDown}
                     onClick={e => e.stopPropagation()}

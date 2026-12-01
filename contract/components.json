@@ -787,7 +787,7 @@
     {
       "name": "DataGrid",
       "entry": "@geosynk/vsw-ui/data-grid",
-      "useFor": "A data table with filters, columns, drag-reorder, settings or many rows",
+      "useFor": "A data table with filters, columns, drag-reorder, settings, editable cells or many rows",
       "replaces": [
         {
           "module": "@mui/x-data-grid"
