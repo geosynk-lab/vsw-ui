@@ -1,16 +1,49 @@
+<p align="center">
+  <a href="https://geosynk.com.au/" target="_blank" rel="noopener noreferrer">
+    <img src="https://geosynk.com.au/images/logo/LOGO_MAIN1.svg" alt="Geosynk" width="380" />
+  </a>
+</p>
+
 # @geosynk/vsw-ui
+
+[![npm](https://img.shields.io/npm/v/@geosynk/vsw-ui.svg)](https://www.npmjs.com/package/@geosynk/vsw-ui)
+[![CI](https://github.com/geosynk-lab/vsw-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/geosynk-lab/vsw-ui/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Maintained by Geosynk](https://img.shields.io/badge/maintained%20by-Geosynk-f47c22.svg)](https://geosynk.com.au/)
+[![VertiGIS Web SDK](https://img.shields.io/badge/vertigis-Web%20SDK-0078d4.svg)](https://developers.vertigisstudio.com/docs/web/overview/)
 
 Shared UI for VertiGIS Studio Web apps: components, design tokens, the MUI theme, icons and page templates, plus a
 showcase that shows every component in every state. Apps take their whole look from here, so every panel looks and
-behaves the same.
+behaves the same, in light and dark, on desktop and touch.
 
 - **What to use for what:** [COMPONENTS.md](COMPONENTS.md) ("for X use Y" and the hard rules). It ships in the package,
   so an app reads the rules for exactly the version it installed.
-- **The same catalogue as data:** [contract/components.json](contract/components.json): all 65 public components, their
+- **The same catalogue as data:** [contract/components.json](contract/components.json): all 81 public components, their
   entry point, what each is for and which imports it replaces.
 - **Rules for people and agents working in this repo:** [AGENTS.md](AGENTS.md).
 
-## Using it in an app
+---
+
+## 🚀 Install
+
+```bash
+npm install @geosynk/vsw-ui
+```
+
+Peer dependencies: React 18+, `@mui/material` and `@mui/icons-material` 7, Emotion, `@vertigis/web` 5.42+ and
+`lucide-react`. The sub-entry points need their own optional peers: TanStack Table and Virtual for `data-grid`, Nivo
+0.99 for `charts`, `react-colorful` for `color`.
+
+| Entry point | Contents |
+|---|---|
+| `@geosynk/vsw-ui` | Theme provider, tokens, icons, controls, layout blocks and page templates |
+| `@geosynk/vsw-ui/data-grid` | `DataGrid` (TanStack Table, virtualised) |
+| `@geosynk/vsw-ui/charts` | `ChartCard`, chart palette and a Nivo theme from the host tokens |
+| `@geosynk/vsw-ui/color` | `ColorField` and `ColorSwatchBar` |
+| `@geosynk/vsw-ui/eslint` | ESLint preset that blocks the imports vsw-ui replaces |
+| `@geosynk/vsw-ui/COMPONENTS.md`, `@geosynk/vsw-ui/contract/components.json` | The rules and catalogue for the installed version |
+
+## 💡 Using it in an app
 
 ```tsx
 import { VsuiThemeProvider, Button, IconButton, SidebarPanel } from "@geosynk/vsw-ui";
@@ -33,13 +66,38 @@ export default [...sdkConfig, ...vswUi];
 It blocks the imports vsw-ui replaces (MUI controls, MUI X DataGrid and date pickers, icon libraries, hand-built TanStack
 tables), and each error names the vsw-ui component to use instead. It is built from `contract/components.json`.
 
-### VertiGIS skill
+---
 
-Projects set up with the [VertiGIS Web SDK skill](https://github.com/geosynk-lab/vertigis-sdk-skills) detect vsw-ui:
-AGENTS.md gets a short UI section that points at the installed `COMPONENTS.md`, and the rule validator runs with
-`"profile": "vsw-ui"` in `.vertigis-rules.json`, where `UI_IMPORT` reads the same contract.
+## 🎨 With the VertiGIS SDK skills
 
-## Scripts
+[VertiGIS SDK AI Skills](https://github.com/geosynk-lab/vertigis-sdk-skills) teach coding agents (Claude Code, Cursor,
+Copilot, Antigravity, Gemini) the VertiGIS Web SDK. The pieces have one job each:
+
+| Piece | Owns |
+|---|---|
+| VertiGIS Web SDK | the platform: layout, models, commands, Designer |
+| vsw-ui | everything visual, plus the rules for using it (`COMPONENTS.md`, `contract/components.json`) |
+| Web SDK skill | SDK know-how, and pointing agents to vsw-ui |
+
+Install the skill in an app:
+
+```bash
+npx skills add geosynk-lab/vertigis-sdk-skills --skill vertigis-web-sdk-skill
+```
+
+When a project depends on `@geosynk/vsw-ui`:
+
+- `initiate` (and `upgrade`) write a short UI section in AGENTS.md that points at
+  `node_modules/@geosynk/vsw-ui/COMPONENTS.md`, so agents read the rules for the installed version, and create
+  `.vertigis-rules.json` with `"profile": "vsw-ui"`.
+- The validator's `vsw-ui` profile turns off the rules about building tokens, a theme or component styling (vsw-ui
+  checks those once in its own CI) and adds `UI_IMPORT` (reads the installed contract, so an import of
+  `@mui/x-data-grid` fails with "use DataGrid from @geosynk/vsw-ui/data-grid") and `APP_COSMETIC_CSS` (app CSS may only
+  lay things out). Every report lists the profile and what it hid.
+
+---
+
+## 🛠️ Developing vsw-ui
 
 | Script | What it does |
 |---|---|
@@ -49,6 +107,7 @@ AGENTS.md gets a short UI section that points at the installed `COMPONENTS.md`, 
 | `npm run typecheck` / `npm run lint` | Types; ESLint (the showcase is held to the same import gate as apps) |
 | `npm run verify:styles` | Zero-cosmetic-`sx` check |
 | `npm run check:contract` | Fails when `contract/components.json` and the real exports disagree, and tests the ESLint gate |
+| `npm test` | Unit tests (Vitest) |
 | `npm run test:screenshots` | With the showcase running: compares every section in light and dark with `tests/screenshots/` |
 
 After an intended visual change, review the new images in `tests/screenshots/__actual__/` and refresh the baselines with
@@ -63,6 +122,12 @@ repo's overrides in `.vertigis-rules.json` and known debt in `.vertigis-baseline
 (also `--port`, `--type`, `--key`, `--cert`, `--ca`; see the
 [VertiGIS Web SDK docs](https://developers.vertigis.com/docs/web/sdk-overview/)).
 
+### Releasing
+
+CI checks every pull request and push to `main`. Publishing a GitHub release with a tag such as `v0.5.2` publishes that
+version to npm with provenance (npm trusted publishing, no token in the repo). A pre-release tag (`v1.2.0-beta.1`) goes
+to the `next` channel.
+
 ## Upgrading
 
 - VertiGIS Web SDK: `npx @vertigis/web-sdk@latest upgrade`
@@ -73,3 +138,13 @@ repo's overrides in `.vertigis-rules.json` and known debt in `.vertigis-baseline
 
 [VertiGIS Studio Web SDK documentation](https://developers.vertigis.com/docs/web/sdk-overview/) on the
 [VertiGIS Studio Developer Center](https://developers.vertigis.com/docs/web/overview/).
+
+---
+
+## About Geosynk
+
+[Geosynk](https://geosynk.com.au/) is an Australian geospatial engineering and software consultancy delivering
+enterprise GIS architecture, custom VertiGIS solutions and modern web applications.
+
+- **Website:** [geosynk.com.au](https://geosynk.com.au/)
+- **Issues and feature requests:** [github.com/geosynk-lab/vsw-ui/issues](https://github.com/geosynk-lab/vsw-ui/issues)
