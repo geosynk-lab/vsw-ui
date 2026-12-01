@@ -130,6 +130,8 @@ to the `next` channel.
 
 ### Release notes
 
+- **0.7.1**: Accessibility fixes. `Select` (and `TextField select`) now names its dropdown from the visible
+  `label`, and `Icon title` is read out on MUI-sourced icons too. No API changes.
 - **0.7.0**: `DataGrid` gets `fill` (columns stretch to the width, widths the user dragged are kept), editable cells
   (column `edit` / `editOptions` / `editable` + `onCellEdit`), `settingsExtra` in the Table settings popover and a
   `toolbarStart` slot. All optional; without them the grid works as in 0.6.

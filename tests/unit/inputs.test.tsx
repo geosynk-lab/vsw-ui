@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { DrawerPanel, IconButton, NumberField } from "../../src/lib";
+import { DrawerPanel, Icon, IconButton, NumberField, Select } from "../../src/lib";
 import { ColorSwatchBar } from "../../src/lib/color";
 import { expectNoAxeViolations, renderUi } from "./render";
 
@@ -81,5 +81,36 @@ describe("DrawerPanel", () => {
         expect(dialog.contains(document.activeElement)).toBe(true);
         await user.tab({ shift: true });
         expect(dialog.contains(document.activeElement)).toBe(true);
+    });
+});
+
+describe("Select", () => {
+    it("names its combobox from the visible label", async () => {
+        renderUi(
+            <Select<"m" | "ft">
+                label="Length unit"
+                value="m"
+                onChange={() => undefined}
+                options={[
+                    { value: "m", label: "Metres" },
+                    { value: "ft", label: "Feet" },
+                ]}
+            />
+        );
+        expect(screen.getByRole("combobox", { name: /Length unit/ })).toBeTruthy();
+        await expectNoAxeViolations();
+    });
+});
+
+describe("Icon", () => {
+    it("exposes title on a MUI-sourced icon and hides it without one", () => {
+        const { container } = renderUi(
+            <>
+                <Icon name="error" title="Save failed" />
+                <Icon name="error" />
+            </>
+        );
+        expect(screen.getByRole("img", { name: "Save failed" })).toBeTruthy();
+        expect(container.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(1);
     });
 });

@@ -25,13 +25,17 @@ export const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>((
 ) => {
     const autoId = React.useId();
     const messageId = React.useId();
+    const labelId = React.useId();
     const inputId = id ?? autoId;
     const hasMessage = Boolean(error ?? helperText);
     const mergedHtmlInput = hasMessage
         ? { "aria-describedby": messageId, ...slotProps?.htmlInput }
         : slotProps?.htmlInput;
+    // A select's combobox is a div, not the input `htmlFor` points at; it is named through aria-labelledby instead.
+    const nameSelect = Boolean(rest.select && label) && typeof slotProps?.select !== "function";
+    const select = nameSelect ? { labelId, ...(slotProps?.select as object | undefined) } : slotProps?.select;
     return (
-        <Field label={label} layout={layout} labelWidth={labelWidth} htmlFor={inputId} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled}>
+        <Field label={label} layout={layout} labelWidth={labelWidth} htmlFor={inputId} labelId={nameSelect ? labelId : undefined} messageId={messageId} required={required} helperText={helperText} error={error} disabled={disabled}>
             <MuiTextField
                 ref={ref}
                 {...rest}
@@ -43,7 +47,7 @@ export const TextField = React.forwardRef<HTMLDivElement, TextFieldProps>((
                 disabled={disabled}
                 error={Boolean(error)}
                 fullWidth={fullWidth}
-                slotProps={slotProps || hasMessage ? { ...slotProps, htmlInput: mergedHtmlInput } : undefined}
+                slotProps={slotProps || hasMessage || nameSelect ? { ...slotProps, htmlInput: mergedHtmlInput, select } : undefined}
                 onChange={e => onChange?.(e.target.value, e)}
                 className={[`vsui-size-${size}`, className].filter(Boolean).join(" ")}
             />

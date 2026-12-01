@@ -39,6 +39,9 @@ Before, a key on any element inside the row (for example the checkbox) bubbled u
 | Browser | showcase on :3011 | Mark-ups table 963px in a 963px area, no horizontal scroll; Lots (1034px of columns) still scrolls in a 963px area; clearing a name → cell `data-status="error"`, old value back, live region "Name not saved: A mark-up needs a name"; settings popover order is correct |
 
 ## Known gaps (not in this change)
+
+Both were fixed in 0.7.1 ([geosynk-lab/vsw-ui#14](https://github.com/geosynk-lab/vsw-ui/issues/14)).
+
 - `Select` (the public component) does not give its combobox an accessible name from its `label`. axe reports
   `aria-input-field-name`. The Units select an app puts in `settingsExtra` will have this problem until `Select` is fixed. The
   grid's own select editor works around it with `SelectDisplayProps["aria-label"]`.

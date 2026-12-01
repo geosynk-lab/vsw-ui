@@ -58,8 +58,9 @@ export function Icon({ name, size = "sm", title, className, onClick }: IconProps
         return <Lucide size={px} strokeWidth={ICON_STROKE} color="currentColor" className={className} onClick={onClick} {...a11y} />;
     }
     const Mui = source.component;
+    // SvgIcon sets aria-hidden itself unless titleAccess is given, so the title must go through titleAccess.
     // vertigis-rule-disable NO_COSMETIC_SX -- the icon wrapper is the one place icon size is set
-    return <Mui sx={{ fontSize: px }} htmlColor="currentColor" className={className} onClick={onClick} {...a11y} />;
+    return <Mui sx={{ fontSize: px }} htmlColor="currentColor" className={className} onClick={onClick} titleAccess={title} {...a11y} />;
 }
 
 export default Icon;

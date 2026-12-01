@@ -4,7 +4,7 @@ import type * as React from "react";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { expectNoAxeViolations, renderUi } from "./render";
-import { Switch } from "../../src/lib";
+import { Select } from "../../src/lib";
 import { DataGrid, type DataGridColumn, type DataGridProps } from "../../src/lib/data-grid";
 import { fillColumnWidths } from "../../src/lib/data-grid/fillColumnWidths";
 
@@ -227,7 +227,7 @@ describe("DataGrid slots", () => {
         renderUi(
             <Grid
                 toolbarStart={<span>Isolated: 3</span>}
-                settingsExtra={<Switch label="Length units in feet" checked={false} onChange={() => undefined} />}
+                settingsExtra={<Select<"m" | "ft"> label="Length units" size="sm" value="m" onChange={() => undefined} options={[{ value: "m", label: "Metres" }, { value: "ft", label: "Feet" }]} />}
             />
         );
         const count = screen.getByText("3 rows");
@@ -239,6 +239,7 @@ describe("DataGrid slots", () => {
         const text = popover?.textContent ?? "";
         expect(text.indexOf("Banded rows")).toBeLessThan(text.indexOf("Length units"));
         expect(text.indexOf("Length units")).toBeLessThan(text.indexOf("Reset column order"));
+        expect(screen.getByRole("combobox", { name: /Length units/ })).toBeTruthy();
         await expectNoAxeViolations();
     });
 });
