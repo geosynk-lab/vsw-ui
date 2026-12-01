@@ -8,8 +8,10 @@ export const DATA_GRID_RULES = {
     ".vsui-data-grid .MuiTableCell-body": { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", boxSizing: "border-box" },
     ".vsui-data-grid .MuiTableCell-body.MuiTableCell-alignRight": { fontVariantNumeric: "tabular-nums" },
     ".vsui-data-grid .MuiTableCell-head": { whiteSpace: "nowrap", position: "relative", boxSizing: "border-box" },
-    // Checkbox column: no cell padding (MuiTableCell root padding would win over MUI's paddingCheckbox), checkbox centred.
-    ".vsui-data-grid .MuiTableCell-paddingCheckbox": { padding: 0, textAlign: "center" },
+    // Checkbox column: no cell padding, checkbox centred. Three classes, so it beats MUI's own
+    // ".css-…-MuiTableCell-root.MuiTableCell-paddingCheckbox" (0 12px 0 16px), which is inserted later with two;
+    // with that padding the 20px checkbox ran past the 40px cell and body cells drew an ellipsis beside it.
+    ".vsui-data-grid .MuiTableCell-root.MuiTableCell-paddingCheckbox": { padding: 0, textAlign: "center", textOverflow: "clip" },
     ".vsui-data-grid.vsui-banded .MuiTableBody-root .MuiTableRow-root.vsui-row-odd:not(.Mui-selected)": {
         backgroundColor: COLOR.surface.secondary,
     },

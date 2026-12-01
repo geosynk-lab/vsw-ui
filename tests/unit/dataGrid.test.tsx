@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { expectNoAxeViolations, renderUi } from "./render";
 import { Select } from "../../src/lib";
 import { DataGrid, type DataGridColumn, type DataGridProps } from "../../src/lib/data-grid";
+import { DATA_GRID_RULES } from "../../src/lib/data-grid/dataGrid.theme";
 import { fillColumnWidths } from "../../src/lib/data-grid/fillColumnWidths";
 
 interface Markup {
@@ -116,6 +117,13 @@ describe("DataGrid fill", () => {
         renderUi(<Grid columns={[narrow, ...COLUMNS]} onSelectionChange={vi.fn()} />);
         expect(screen.getByRole("table").style.width).toBe("692px");
         expect(screen.getByRole("columnheader", { name: /^#/ }).style.width).toBe("32px");
+    });
+    it("checkbox cell rule outranks MUI's two-class paddingCheckbox rule (0.7.3)", () => {
+        // MUI inserts ".css-…-MuiTableCell-root.MuiTableCell-paddingCheckbox" (two classes) after the grid's rules,
+        // so the grid's rule needs three classes to win. jsdom does not run that cascade, so check the rule itself.
+        const key = Object.keys(DATA_GRID_RULES).find(k => k.includes("MuiTableCell-paddingCheckbox"))!;
+        expect(key.match(/\./g)).toHaveLength(3);
+        expect(DATA_GRID_RULES[key as keyof typeof DATA_GRID_RULES]).toMatchObject({ padding: 0, textOverflow: "clip" });
     });
 });
 
