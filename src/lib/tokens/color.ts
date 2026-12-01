@@ -2,11 +2,17 @@
  * Colour tokens. Each one reads a VertiGIS host CSS variable and falls back to a light-theme value,
  * so it follows the app's branding and light / dark theme. Ported from pim (generic tokens only).
  */
-/** The host's alert colour set for one status (Red, Amber, Green, Gray). */
+/**
+ * The host's alert colour set for one status (Red, Amber, Green, Gray).
+ * `text` must read on the panel and on `subtle`. Host alert colours are tuned for fills, not text, so:
+ * in dark, VsuiThemeProvider's `--vsui-status-*` wins over the host; then the colour is mixed 15% toward
+ * the panel text colour, which darkens it in light and lightens it in dark (>= 4.5:1 on both).
+ */
 function status(host: string, base: string, darkKey: string) {
     const solid = `var(--alert${host}Background, ${base})`;
     const onSolid = `var(--alert${host}Foreground, #ffffff)`;
-    const text = `var(--alert${host}BorderHover, var(--vsui-status-${darkKey}, ${base}))`;
+    const hue = `var(--vsui-status-${darkKey}, var(--alert${host}BorderHover, ${base}))`;
+    const text = `color-mix(in srgb, ${hue} 85%, var(--primaryForeground, #212121))`;
     return {
         solid,
         onSolid,
