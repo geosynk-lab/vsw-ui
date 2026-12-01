@@ -212,15 +212,15 @@
           ],
           "colors": {
             "accentIconBackground": [
-              255,
-              255,
-              255,
+              44,
+              44,
+              44,
               255
             ],
             "accentIconBackgroundHover": [
-              255,
-              255,
-              255,
+              44,
+              44,
+              44,
               255
             ],
             "accentIconBorder": [
@@ -278,9 +278,9 @@
               255
             ],
             "alertAmberForegroundHover": [
-              255,
-              255,
-              255,
+              191,
+              83,
+              0,
               255
             ],
             "alertAmberIcon": [
@@ -488,9 +488,9 @@
               255
             ],
             "buttonBorderDisabled": [
-              64,
-              64,
-              64,
+              128,
+              128,
+              128,
               255
             ],
             "buttonBorderHover": [
@@ -506,9 +506,9 @@
               255
             ],
             "buttonForegroundDisabled": [
-              64,
-              64,
-              64,
+              128,
+              128,
+              128,
               255
             ],
             "buttonForegroundHover": [
@@ -518,21 +518,21 @@
               255
             ],
             "buttonIcon": [
-              255,
-              199,
-              9,
+              0,
+              0,
+              0,
               255
             ],
             "buttonIconDisabled": [
-              87,
-              87,
-              87,
+              128,
+              128,
+              128,
               255
             ],
             "buttonIconHover": [
-              255,
-              255,
-              255,
+              0,
+              0,
+              0,
               255
             ],
             "defaultMapBackground": [
@@ -542,9 +542,9 @@
               255
             ],
             "disabledIconFill": [
-              50,
-              50,
-              50,
+              128,
+              128,
+              128,
               255
             ],
             "emphasizedButtonBackground": [
@@ -602,21 +602,21 @@
               255
             ],
             "emphasizedButtonIcon": [
-              255,
-              255,
-              255,
+              0,
+              0,
+              0,
               255
             ],
             "emphasizedButtonIconDisabled": [
-              48,
-              0,
-              114,
+              64,
+              64,
+              64,
               255
             ],
             "emphasizedButtonIconHover": [
-              255,
-              199,
-              9,
+              0,
+              0,
+              0,
               255
             ],
             "errorHelperTextBackground": [
@@ -674,15 +674,15 @@
               255
             ],
             "itemSelectedBackground": [
-              231,
-              220,
-              245,
+              255,
+              244,
+              204,
               255
             ],
             "itemHoverBackground": [
-              152,
-              112,
-              208,
+              240,
+              240,
+              240,
               255
             ],
             "loadingBarBackground": [
@@ -716,9 +716,9 @@
               255
             ],
             "primaryAccentHover": [
-              44,
-              44,
-              44,
+              87,
+              87,
+              87,
               255
             ],
             "primaryAccentLarge": [
@@ -764,9 +764,9 @@
               255
             ],
             "secondaryBorder": [
-              161,
-              161,
-              161,
+              224,
+              224,
+              224,
               255
             ],
             "secondaryForeground": [
@@ -788,9 +788,9 @@
               255
             ],
             "tabSecondaryForeground": [
-              255,
-              199,
-              9,
+              138,
+              100,
+              0,
               255
             ]
           },
@@ -807,15 +807,15 @@
           ],
           "colors": {
             "accentIconBackground": [
-              255,
-              255,
-              255,
+              44,
+              44,
+              44,
               255
             ],
             "accentIconBackgroundHover": [
-              255,
-              255,
-              255,
+              44,
+              44,
+              44,
               255
             ],
             "accentIconBorder": [
@@ -873,9 +873,9 @@
               255
             ],
             "alertAmberForegroundHover": [
-              255,
-              255,
-              255,
+              191,
+              83,
+              0,
               255
             ],
             "alertAmberIcon": [
@@ -1059,15 +1059,15 @@
               255
             ],
             "buttonBackground": [
-              223,
-              198,
-              139,
+              32,
+              32,
+              32,
               255
             ],
             "buttonBackgroundDisabled": [
-              64,
-              64,
-              64,
+              32,
+              32,
+              32,
               255
             ],
             "buttonBackgroundHover": [
@@ -1077,15 +1077,15 @@
               255
             ],
             "buttonBorder": [
-              0,
-              0,
-              0,
+              161,
+              161,
+              161,
               255
             ],
             "buttonBorderDisabled": [
-              0,
-              0,
-              0,
+              87,
+              87,
+              87,
               255
             ],
             "buttonBorderHover": [
@@ -1095,15 +1095,15 @@
               255
             ],
             "buttonForeground": [
-              44,
-              44,
-              44,
+              225,
+              225,
+              225,
               255
             ],
             "buttonForegroundDisabled": [
-              128,
-              128,
-              128,
+              124,
+              124,
+              124,
               255
             ],
             "buttonForegroundHover": [
@@ -1113,15 +1113,15 @@
               255
             ],
             "buttonIcon": [
-              0,
-              0,
-              0,
+              225,
+              225,
+              225,
               255
             ],
             "buttonIconDisabled": [
-              64,
-              64,
-              64,
+              124,
+              124,
+              124,
               255
             ],
             "buttonIconHover": [
@@ -1137,9 +1137,9 @@
               255
             ],
             "disabledIconFill": [
-              50,
-              50,
-              50,
+              124,
+              124,
+              124,
               255
             ],
             "emphasizedButtonBackground": [
@@ -1156,8 +1156,8 @@
             ],
             "emphasizedButtonBackgroundHover": [
               255,
-              199,
-              9,
+              114,
+              27,
               255
             ],
             "emphasizedButtonBorder": [
@@ -1179,9 +1179,9 @@
               255
             ],
             "emphasizedButtonForeground": [
-              255,
-              255,
-              255,
+              0,
+              0,
+              0,
               255
             ],
             "emphasizedButtonForegroundDisabled": [
@@ -1197,9 +1197,9 @@
               255
             ],
             "emphasizedButtonIcon": [
-              255,
-              255,
-              255,
+              0,
+              0,
+              0,
               255
             ],
             "emphasizedButtonIconDisabled": [
@@ -1209,9 +1209,9 @@
               255
             ],
             "emphasizedButtonIconHover": [
-              255,
-              199,
-              9,
+              0,
+              0,
+              0,
               255
             ],
             "errorHelperTextBackground": [
@@ -1222,8 +1222,8 @@
             ],
             "errorHelperTextForeground": [
               255,
-              255,
-              255,
+              123,
+              123,
               255
             ],
             "errorIconBackground": [
@@ -1269,15 +1269,15 @@
               255
             ],
             "itemSelectedBackground": [
-              40,
-              0,
-              95,
+              68,
+              59,
+              28,
               255
             ],
             "itemHoverBackground": [
-              255,
-              199,
-              9,
+              45,
+              45,
+              45,
               255
             ],
             "loadingBarBackground": [
@@ -1329,15 +1329,15 @@
               255
             ],
             "primaryBackgroundDisabled": [
-              128,
-              128,
-              128,
+              44,
+              44,
+              44,
               255
             ],
             "primaryBorder": [
-              50,
-              50,
-              50,
+              64,
+              64,
+              64,
               255
             ],
             "primaryForeground": [
@@ -1359,15 +1359,15 @@
               255
             ],
             "secondaryBorder": [
-              37,
-              37,
-              37,
+              50,
+              50,
+              50,
               255
             ],
             "secondaryForeground": [
-              225,
-              225,
-              225,
+              189,
+              189,
+              189,
               255
             ],
             "splashScreenForeground": [
@@ -1383,9 +1383,9 @@
               255
             ],
             "tabSecondaryForeground": [
-              90,
-              31,
-              171,
+              255,
+              199,
+              9,
               255
             ]
           },
