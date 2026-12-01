@@ -82,11 +82,12 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Compact multi-step wizard bar (360px panels) | `Stepper` (`steps`, `activeStep`, `onStepClick`) | bulky MUI `Stepper` |
 | Map or chart legend (dot / swatch / line) | `Legend` (`items`, `direction`, click-to-toggle) | hand-built legend rows |
 | Radio-style selectable mode / format card | `OptionCardGroup` + `OptionCard` (`value`, `title`, `description`, `icon`) | hand-built selectable `Paper` |
-| The brand header of a widget or form | `PanelBanner` (icon left; with `onBack` the icon moves right; `subtitle`, `actions`) | a yellow `Paper` by hand |
-| A card in a list (lot, package, file, punch item) | `ItemCard` (`title`, `code` / `codeSuffix`, `subtitle`, `status` + `statusStripe`, `indicator` + `indicatorTone`, `tintColor`, `badges`, `actions`, `selected`, `highlight`, `density="compact"`) | `Card` + `CardActionArea` by hand |
+| The brand header of a widget or form | `PanelBanner` (icon left; with `onBack` the icon moves right; `overline`, `subtitle`, `actions`) | a yellow `Paper` by hand |
+| A card in a list (lot, package, file, punch item) | `ItemCard` (`title`, `overline`, `code` / `codeSuffix`, `subtitle`, `status` + `statusStripe`, `indicator` + `indicatorTone`, `tintColor`, `badges`, `actions`, `selected`, `highlight`, `density="compact"`) | `Card` + `CardActionArea` by hand |
 | A card that opens in place | `ItemCard` with `children` (click toggles, optional `hideChevron`) | `Collapse` by hand |
 | A KPI number | `StatCard` inside `StatGrid` | a big `Typography` |
 | Groups inside groups (packages → layers → lots, disciplines → folders → files) | `GroupTree` (`variant="default" \| "category"`, `renderItem` returns ListRow or ItemCard) | a recursive list by hand |
+| A record ID above a name (project ref, reference number) | `overline` on `ItemCard` or `PanelBanner` | a caption `Typography` above the title by hand |
 | Search text marked in results | `highlight` on ItemCard, or `HighlightText` | `<b>` by hand |
 | A data table with filters / columns / drag-reorder / settings / many rows | `DataGrid` from `@geosynk/vsw-ui/data-grid` (TanStack) | `useReactTable` by hand, MUI X DataGrid |
 | A small static table | `DataTable` | |

@@ -124,9 +124,15 @@ repo's overrides in `.vertigis-rules.json` and known debt in `.vertigis-baseline
 
 ### Releasing
 
-CI checks every pull request and push to `main`. Publishing a GitHub release with a tag such as `v0.5.2` publishes that
+CI checks every pull request and push to `main`. Publishing a GitHub release with a tag such as `v0.6.0` publishes that
 version to npm with provenance (npm trusted publishing, no token in the repo). A pre-release tag (`v1.2.0-beta.1`) goes
 to the `next` channel.
+
+### Release notes
+
+- **0.6.0**: `overline` on `ItemCard` and `PanelBanner`, a small muted line above the title for a record ID or
+  reference number. `ItemCard` highlights search matches in it. Optional; nothing else changes.
+- **0.5.2**: README refresh. No code changes.
 
 ## Upgrading
 

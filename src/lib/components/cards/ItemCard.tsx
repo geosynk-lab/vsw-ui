@@ -20,6 +20,8 @@ export interface ItemCardProps {
     subtitle?: string;
     /** Third line (caption, muted): chainage, dates, counts. */
     meta?: string;
+    /** Small muted line above the title (record ID, reference number). */
+    overline?: string;
     /** Status line above the title: a coloured dot and text. */
     status?: { label: string; tone: BadgeTone };
     /** Coloured left stripe matching `status.tone` (or an explicit tone). */
@@ -42,7 +44,7 @@ export interface ItemCardProps {
     indicatorLabel?: string;
     /** Hide the automatic expand chevron (e.g. when a trailing tile replaces it). */
     hideChevron?: boolean;
-    /** Search text to highlight in code, title and subtitle. */
+    /** Search text to highlight in overline, code, title and subtitle. */
     highlight?: string;
     onClick?: () => void;
     selected?: boolean;
@@ -59,11 +61,11 @@ export interface ItemCardProps {
 
 /**
  * A card in a list (lots, packages, files, punch items). Lines follow the props:
- * title → 1 line; + subtitle → 2; + status or meta → 3.
+ * title → 1 line; + subtitle → 2; + status or meta → 3. An `overline` sits between the status line and the title.
  */
 export function ItemCard(props: ItemCardProps): React.ReactElement {
     const {
-        title, code, codeSuffix, subtitle, meta, status, statusStripe, icon, swatch, tintColor,
+        title, code, codeSuffix, subtitle, meta, overline, status, statusStripe, icon, swatch, tintColor,
         badges, actions, indicator, indicatorTone, indicatorLabel, hideChevron, highlight,
         onClick, selected, disabled, children, density = "normal", className,
     } = props;
@@ -114,6 +116,11 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
                         <span className="vsui-status-dot" aria-hidden />
                         {status.label}
                     </span>
+                )}
+                {overline && (
+                    <Typography variant="caption" component="div" noWrap title={overline} className="vsui-card-overline">
+                        <HighlightText text={overline} query={highlight} />
+                    </Typography>
                 )}
                 <Typography variant="body2" component="div" noWrap title={fullTitle} className="vsui-card-title">
                     {code && (

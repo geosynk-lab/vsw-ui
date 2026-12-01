@@ -41,7 +41,7 @@ export const cardClassRules = {
         "& .vsui-card-prefix": { fontWeight: FONT_WEIGHT.regular, color: COLOR.text.secondary },
         "& .vsui-card-code": { fontWeight: FONT_WEIGHT.bold },
         "& .vsui-card-subtitle": { color: COLOR.text.primary },
-        "& .vsui-card-meta, & .vsui-card-indicator, & .vsui-card-chevron": { color: COLOR.text.secondary },
+        "& .vsui-card-meta, & .vsui-card-overline, & .vsui-card-indicator, & .vsui-card-chevron": { color: COLOR.text.secondary },
         "& .vsui-card-indicator": { display: "inline-flex", alignItems: "center", justifyContent: "center", height: 20 },
         "& .vsui-card-indicator-tile": {
             display: "inline-flex",

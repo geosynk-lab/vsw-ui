@@ -24,6 +24,12 @@ export function CardsTreeSection(): React.ReactElement {
                 <ShowcaseGroup title="3 lines (status)">
                     <ItemCard status={{ label: "In progress", tone: "warning" }} code="LOT-101" title="Base course" subtitle="North bound, CH 1200–1450" onClick={() => undefined} actions={zoom} indicator="map" />
                 </ShowcaseGroup>
+                <ShowcaseGroup title="Overline (record ID) · highlight">
+                    <Stack spacing={SPACE.sm}>
+                        <ItemCard overline="ETSA-WEMP-20261201-00001" title="Western Main Pipeline" subtitle="12 annotations · updated today" onClick={() => undefined} />
+                        <ItemCard status={{ label: "Draft", tone: "info" }} overline="ETSA-WEMP-20261201-00002" title="Eastern Lateral" highlight="00002" onClick={() => undefined} />
+                    </Stack>
+                </ShowcaseGroup>
                 <ShowcaseGroup title="3 lines (meta) · badges">
                     <ItemCard code="LOT-117" title="Subgrade" subtitle="South bound" meta="9 tests · updated 2 days ago" badges={<StatusBadge tone="error" label="Failed" />} onClick={() => undefined} />
                 </ShowcaseGroup>

@@ -8,6 +8,8 @@ import type { PanelIconSource } from "./PanelIcon";
 
 export interface PanelBannerProps {
     title: string;
+    /** Small muted line above the title (record ID, reference number). */
+    overline?: string;
     subtitle?: string;
     /** The panel's icon. Left of the title; moves to the right end when there is a back button. */
     icon?: PanelIconSource;
@@ -23,7 +25,7 @@ export interface PanelBannerProps {
  * The brand header at the top of a widget or form (the yellow banner).
  * One per widget. Inside a panel, below it, use PanelHeader.
  */
-export function PanelBanner({ title, subtitle, icon, onBack, backLabel = "Back", actions, className }: PanelBannerProps): React.ReactElement {
+export function PanelBanner({ title, overline, subtitle, icon, onBack, backLabel = "Back", actions, className }: PanelBannerProps): React.ReactElement {
     const iconEnd = Boolean(onBack);
     return (
         <Stack
@@ -32,11 +34,16 @@ export function PanelBanner({ title, subtitle, icon, onBack, backLabel = "Back",
             spacing={SPACE.sm}
             paddingLeft={iconEnd ? SPACE.sm : SPACE.md}
             paddingRight={SPACE.md}
-            className={["vsui-banner", subtitle && "vsui-banner-tall", className].filter(Boolean).join(" ")}
+            className={["vsui-banner", (subtitle || overline) && "vsui-banner-tall", overline && subtitle && "vsui-banner-xtall", className].filter(Boolean).join(" ")}
         >
             {onBack && <IconButton icon="previous" label={backLabel} onClick={onBack} variant="ghost" className="vsui-on-brand" />}
             {icon && !iconEnd && <PanelIcon icon={icon} size="sm" />}
             <Stack flex={1} minWidth={0}>
+                {overline && (
+                    <Typography variant="caption" component="div" noWrap title={overline} className="vsui-banner-overline">
+                        {overline}
+                    </Typography>
+                )}
                 <Typography variant="subtitle1" component="h2" noWrap title={title} className="vsui-banner-title">
                     {title}
                 </Typography>
