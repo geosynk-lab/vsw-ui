@@ -105,7 +105,8 @@ export function ListRow({
                 body
             )}
             {actions && (
-                <Stack direction="row" spacing={SPACE.xs} paddingRight={SPACE.sm}>
+                // xs, not sm: an IconButton already pads its glyph by 6px, so the last glyph sits 10px from the edge, near the leading icon's 8px.
+                <Stack direction="row" spacing={SPACE.xs} paddingRight={SPACE.xs}>
                     {actions}
                 </Stack>
             )}
