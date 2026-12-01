@@ -20,6 +20,11 @@ import * as React from "react";
 
 import type { CellValue, DataGridColumn } from "./types";
 
+/** The checkbox column: a 28px checkbox with 6px either side. */
+const SELECT_COL_WIDTH = 40;
+/** Smallest width a column can be dragged to, unless it declares a narrower `width`. */
+const DEFAULT_MIN_WIDTH = 64;
+
 const textFilter: FilterFn<unknown> = (row, id, q: string) =>
     String(row.getValue<CellValue>(id) ?? "").toLowerCase().includes(q.toLowerCase());
 const selectFilter: FilterFn<unknown> = (row, id, picked: string[]) =>
@@ -92,7 +97,11 @@ export function useDataGridState<R>({ columns, rows, rowKey, onSelectionChange, 
                 ? [
                       {
                           id: "__select",
-                          size: 40,
+                          // Fixed: just the checkbox. Its own min/max so defaultColumn.minSize (64) does not widen it.
+                          size: SELECT_COL_WIDTH,
+                          minSize: SELECT_COL_WIDTH,
+                          maxSize: SELECT_COL_WIDTH,
+                          enableResizing: false,
                           enableSorting: false,
                           enableHiding: false,
                           header: ({ table }) => (
@@ -120,6 +129,8 @@ export function useDataGridState<R>({ columns, rows, rowKey, onSelectionChange, 
                     accessorFn: c.value,
                     header: c.header,
                     size: c.width,
+                    // A declared width below the default minimum (e.g. a narrow "#" column) is honoured.
+                    minSize: c.width ? Math.min(c.width, DEFAULT_MIN_WIDTH) : undefined,
                     enableSorting: c.sortable ?? true,
                     enableHiding: c.hideable ?? true,
                     enableColumnFilter: c.filter !== "none",
@@ -138,7 +149,7 @@ export function useDataGridState<R>({ columns, rows, rowKey, onSelectionChange, 
         getRowId: rowKey,
         columnResizeMode: "onChange",
         enableColumnResizing: true,
-        defaultColumn: { minSize: 64, size: 140, maxSize: 600 },
+        defaultColumn: { minSize: DEFAULT_MIN_WIDTH, size: 140, maxSize: 600 },
         onSortingChange: setSorting,
         onColumnFiltersChange: setColumnFilters,
         onGlobalFilterChange: setGlobalFilter,

@@ -58,6 +58,15 @@ export function GridHeaderCell<R>({
         setTimeout(() => h.getResizeHandler()(e), 0);
     };
 
+    // The checkbox column is not sortable, draggable or resizable: render the checkbox directly, laid out like the body cells.
+    if (h.column.id === "__select") {
+        return (
+            <TableCell padding="checkbox" style={{ width: curSize, minWidth: curSize }}>
+                {flexRender(h.column.columnDef.header, h.getContext())}
+            </TableCell>
+        );
+    }
+
     return (
         <TableCell
             align={def?.align}

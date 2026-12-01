@@ -111,6 +111,12 @@ describe("DataGrid fill", () => {
         const name = screen.getByRole("columnheader", { name: /Name/ });
         expect(parseInt(name.style.width, 10)).toBeGreaterThan(200);
     });
+    it("keeps the checkbox column at 40px and a declared width under 64px (0.7.2)", () => {
+        const narrow: DataGridColumn<Markup> = { id: "n", header: "#", value: r => r.id, width: 32 };
+        renderUi(<Grid columns={[narrow, ...COLUMNS]} onSelectionChange={vi.fn()} />);
+        expect(screen.getByRole("table").style.width).toBe("692px");
+        expect(screen.getByRole("columnheader", { name: /^#/ }).style.width).toBe("32px");
+    });
 });
 
 describe("DataGrid editing", () => {

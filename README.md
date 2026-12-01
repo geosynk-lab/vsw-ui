@@ -130,6 +130,8 @@ to the `next` channel.
 
 ### Release notes
 
+- **0.7.2**: `DataGrid` column widths. The checkbox column stays 40px (it was widened to the 64px minimum and could be
+  resized), and a column that declares a `width` under 64px (for example a `#` column) keeps it. No API changes.
 - **0.7.1**: Accessibility fixes. `Select` (and `TextField select`) now names its dropdown from the visible
   `label`, and `Icon title` is read out on MUI-sourced icons too. No API changes.
 - **0.7.0**: `DataGrid` gets `fill` (columns stretch to the width, widths the user dragged are kept), editable cells
