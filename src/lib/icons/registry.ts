@@ -81,6 +81,7 @@ import {
 import * as React from "react";
 
 import { EDIT_ICONS } from "./editIcons";
+import { TEXT_ICONS } from "./textIcons";
 import { ICON_STROKE } from "../tokens";
 
 type StrokeIcon = (props: { size: number; className?: string; onClick?: React.MouseEventHandler<SVGSVGElement> } & React.SVGAttributes<SVGSVGElement>) => React.ReactElement;
@@ -209,6 +210,7 @@ export const ICONS = {
     )),
     // Geometry editing, arrangement, people.
     ...EDIT_ICONS,
+    ...TEXT_ICONS,
 } as const satisfies Record<string, IconSource>;
 
 export type IconName = keyof typeof ICONS;

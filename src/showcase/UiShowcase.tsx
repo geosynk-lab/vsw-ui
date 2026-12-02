@@ -17,6 +17,7 @@ import { HeadersSection } from "./sections/HeadersSection";
 import { IconsSection } from "./sections/IconsSection";
 import { InputsSection } from "./sections/InputsSection";
 import { LayoutSection } from "./sections/LayoutSection";
+import { RichTextSection } from "./sections/RichTextSection";
 import { StructureSection } from "./sections/StructureSection";
 import { FeedbackSection, TagsSection } from "./sections/TagsFeedbackSections";
 import { TemplatesSection } from "./sections/TemplatesSection";
@@ -38,6 +39,7 @@ const NAV_SECTIONS = [
     { id: "data-grid", label: "DataGrid" },
     { id: "charts", label: "Charts" },
     { id: "color", label: "Colour" },
+    { id: "rich-text", label: "Rich text" },
     { id: "foundations", label: "Foundations" },
     { id: "icons", label: "Icons" },
 ] as const;
@@ -141,6 +143,7 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
                             <DataSection />
                             <ChartsSection />
                             <ColorSection />
+                            <RichTextSection />
                             <FoundationsSection />
                             <IconsSection />
                         </Stack>

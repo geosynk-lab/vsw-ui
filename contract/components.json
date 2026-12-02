@@ -496,7 +496,7 @@
     {
       "name": "TruncatedText",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "One line cut with … that shows the full text in a tooltip only when cut (instead of title=)",
+      "useFor": "One line cut with \u2026 that shows the full text in a tooltip only when cut (instead of title=)",
       "replaces": []
     },
     {
@@ -827,6 +827,28 @@
       "name": "ColorSwatchBar",
       "entry": "@geosynk/vsw-ui/color",
       "useFor": "Inline GIS annotation swatch bar with alpha picker",
+      "replaces": []
+    },
+    {
+      "name": "RichTextField",
+      "entry": "@geosynk/vsw-ui/rich-text",
+      "useFor": "A note or comment with bold, italic, underline, bulleted and numbered lists; grows with its text, never scrolls; value is sanitised HTML",
+      "replaces": [
+        {
+          "module": "@tiptap/react"
+        },
+        {
+          "module": "react-quill"
+        },
+        {
+          "module": "react-quill-new"
+        }
+      ]
+    },
+    {
+      "name": "RichText",
+      "entry": "@geosynk/vsw-ui/rich-text",
+      "useFor": "Read-only view of a RichTextField value (or plain text as paragraphs), shown in full",
       "replaces": []
     }
   ],

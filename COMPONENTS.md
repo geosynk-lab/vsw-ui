@@ -95,6 +95,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A small static table | `DataTable` | |
 | A chart | Nivo `Responsive*` with `theme={useNivoTheme()}` and `chartColors()` inside `ChartCard` (`@geosynk/vsw-ui/charts`) | a Nivo theme per repo, random colours |
 | Pass / fail colours in a chart | `CHART_STATUS` | series colours for status |
+| A note with bold, italic, underline, bullets or numbering | `RichTextField` (`maxLength` caps the stored HTML, `minRows`; grows with its text, never scrolls) from `@geosynk/vsw-ui/rich-text`; `RichText` to show the value read-only; `richTextToPlain` for search and export | TipTap or Quill set up in the app, a `TextField` with Markdown, `dangerouslySetInnerHTML` by hand |
 | A colour input (with alpha) | `ColorField` (`alpha` default true) from `@geosynk/vsw-ui/color` | `react-colorful` or `<input type="color">` by hand |
 | An inline GIS annotation swatch bar | `ColorSwatchBar` (`variant="circle" \| "square"`, `+` alpha picker) from `@geosynk/vsw-ui/color` | hand-built swatch strips |
 | A list panel | `SidebarPanel` template (`title` optional for headerless panels, `headerVariant="header" \| "banner"`, `padding="normal" \| "dense" \| "none"`) | |
@@ -111,6 +112,8 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 - `@geosynk/vsw-ui/data-grid` — needs `@tanstack/react-table` and `@tanstack/react-virtual`.
 - `@geosynk/vsw-ui/charts` — needs `@nivo/core`, `@nivo/theming` and the chart packages you use.
 - `@geosynk/vsw-ui/color` — needs `react-colorful`.
+- `@geosynk/vsw-ui/rich-text` — needs `@tiptap/react`, `@tiptap/starter-kit`, `@tiptap/extensions`, `@tiptap/pm`,
+  `@tiptap/core` (3.34+) and `dompurify`. Values are sanitised HTML; plain text from older records shows as paragraphs.
 
 ## Charts
 
