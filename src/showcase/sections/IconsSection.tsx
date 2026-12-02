@@ -10,7 +10,7 @@ const ICON_GROUPS: { title: string; names: IconName[] }[] = [
         title: "Actions & editor",
         names: ["add", "remove", "edit", "delete", "save", "print", "copy", "download", "upload", "share", "refresh", "reset", "undo", "redo", "exit", "openExternal"],
     },
-    { title: "Search and filter", names: ["search", "filter", "adjust", "sort", "clear", "close"] },
+    { title: "Search and filter", names: ["search", "filter", "adjust", "sort", "groupBy", "clear", "close"] },
     { title: "Navigation", names: ["menu", "more", "expand", "collapse", "next", "previous"] },
     { title: "Status", names: ["check", "success", "info", "warning", "error"] },
     { title: "Objects", names: ["settings", "calendar", "empty", "show", "hide", "lock", "unlock", "photo", "lightMode", "darkMode"] },

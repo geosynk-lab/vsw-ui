@@ -68,6 +68,7 @@ import {
     Infinity as InfinityIcon,
     LandPlot,
     Lasso,
+    ListTree,
     Magnet,
     MousePointer2,
     Pencil,
@@ -134,6 +135,7 @@ export const ICONS = {
     filter: mui(FilterAltOutlined),
     adjust: mui(TuneOutlined),
     sort: mui(SortOutlined),
+    groupBy: lucide(ListTree),
     clear: mui(CloseOutlined),
     close: mui(CloseOutlined),
     // Navigation
