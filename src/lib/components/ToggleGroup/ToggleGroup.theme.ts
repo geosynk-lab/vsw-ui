@@ -32,7 +32,13 @@ export const toggleGroupThemeOverrides = {
                 backgroundColor: COLOR.button.bg,
                 borderColor: COLOR.button.border,
                 "&.vsui-size-md": { height: CONTROL_HEIGHT.md, padding: `0 ${SPACE_PX.md}` },
-                "&.vsui-size-sm": { height: CONTROL_HEIGHT.sm, padding: `0 ${SPACE_PX.sm}` },
+                // Small toggles sit in dense chrome (chart headers, legends): small regular text, the fill shows the choice.
+                "&.vsui-size-sm": {
+                    height: CONTROL_HEIGHT.sm,
+                    padding: `0 ${SPACE_PX.sm}`,
+                    fontSize: FONT_SIZE.caption,
+                    fontWeight: FONT_WEIGHT.regular,
+                },
                 "&.vsui-icon-only.vsui-size-md": { width: CONTROL_HEIGHT.md, padding: 0 },
                 "&.vsui-icon-only.vsui-size-sm": { width: CONTROL_HEIGHT.sm, padding: 0 },
                 // A preview (line style, dash, arrowhead) is wider than an icon: keep the height, let the width follow.

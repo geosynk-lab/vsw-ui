@@ -1,6 +1,6 @@
 {
     "name": "@geosynk/vsw-ui",
-    "version": "0.9.1",
+    "version": "0.9.2",
     "description": "Shared VertiGIS Studio Web UI: tokens, MUI theme, icons, components and a showcase app",
     "repository": {
         "type": "git",

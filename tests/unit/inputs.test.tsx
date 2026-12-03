@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { DrawerPanel, Icon, IconButton, NumberField, Select } from "../../src/lib";
+import { Button, DrawerPanel, Icon, IconButton, NumberField, Select, ToggleGroup } from "../../src/lib";
 import { ColorSwatchBar } from "../../src/lib/color";
 import { expectNoAxeViolations, renderUi } from "./render";
 
@@ -112,5 +112,42 @@ describe("Icon", () => {
         );
         expect(screen.getByRole("img", { name: "Save failed" })).toBeTruthy();
         expect(container.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(1);
+    });
+});
+
+describe("Button field variant", () => {
+    it("is an outlined button with regular body text and the caret at the end", () => {
+        renderUi(
+            <Button variant="field" endIcon="expand">
+                Type
+            </Button>
+        );
+        const button = screen.getByRole("button", { name: "Type" });
+        expect(button.className).toContain("vsui-variant-field");
+        expect(button.className).toContain("MuiButton-outlined");
+        const style = getComputedStyle(button);
+        expect(style.fontWeight).toBe("400");
+        expect(style.fontSize).toBe("13px");
+        expect(style.justifyContent).toBe("space-between");
+    });
+});
+
+describe("ToggleGroup size sm", () => {
+    it("uses small regular text", () => {
+        renderUi(
+            <ToggleGroup<"raw" | "delta">
+                size="sm"
+                label="Mode"
+                value="raw"
+                onChange={() => undefined}
+                options={[
+                    { value: "raw", label: "Raw" },
+                    { value: "delta", label: "Delta" },
+                ]}
+            />
+        );
+        const style = getComputedStyle(screen.getByRole("button", { name: "Raw" }));
+        expect(style.fontWeight).toBe("400");
+        expect(style.fontSize).toBe("12px");
     });
 });

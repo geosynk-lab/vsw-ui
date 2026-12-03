@@ -61,6 +61,14 @@ export const buttonVariantRules = {
         [DISABLED]: { color: COLOR.text.disabled },
     },
     "&.vsui-variant-outlined": paint({ ...COLOR.button, bgHover: CONTROL_HOVER, fgHover: COLOR.button.fg }),
+    // A dropdown trigger that reads like an input: regular body text, label at the start, caret at the end.
+    "&.vsui-variant-field": {
+        ...paint({ ...COLOR.button, bgHover: CONTROL_HOVER, fgHover: COLOR.button.fg }),
+        fontSize: FONT_SIZE.body2,
+        fontWeight: FONT_WEIGHT.regular,
+        justifyContent: "space-between",
+        "& .MuiButton-endIcon": { marginInlineStart: "auto", paddingInlineStart: SPACE_PX.xs },
+    },
     // Selected (on): its own tint with an accent edge, never the hover or primary fill. Listed after the
     // variants with the same specificity as their :hover, so a selected button keeps its fill on hover.
     "&.vsui-selected, &.vsui-selected:hover, &.vsui-selected.vsui-force-hover": {

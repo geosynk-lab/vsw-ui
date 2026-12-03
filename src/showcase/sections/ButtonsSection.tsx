@@ -9,7 +9,7 @@ import { ShowcaseGroup, ShowcaseNote as Note, ShowcaseSection } from "../parts/S
 import { STATES, StateMatrix, stateProps } from "../parts/StateMatrix";
 import type { ShowState } from "../parts/StateMatrix";
 
-const BUTTON_VARIANTS: readonly ButtonVariant[] = ["primary", "secondary", "ghost", "danger"];
+const BUTTON_VARIANTS: readonly ButtonVariant[] = ["primary", "secondary", "ghost", "danger", "field"];
 const BUTTON_STATES: readonly ShowState[] = [...STATES, "loading"];
 const ICON_VARIANTS: readonly IconButtonVariant[] = ["ghost", "ghost-danger", "outlined", "primary", "danger"];
 const ICON_STATES: readonly ShowState[] = [...STATES, "selected", "selected hover"];
