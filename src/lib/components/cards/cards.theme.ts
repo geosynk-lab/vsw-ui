@@ -92,7 +92,9 @@ export const cardClassRules = {
         "&.vsui-tone-warning .vsui-stat-value": { color: COLOR.status.warning.text },
         "&.vsui-tone-error .vsui-stat-value": { color: COLOR.status.error.text },
     },
-    ".vsui-option-card": {
+    // Root is a ButtonBase: its reset (border 0, radius 0, transparent) has the same specificity and is inserted
+    // after these global rules, so qualify with its class (as .vsui-picker-trigger does).
+    ".MuiButtonBase-root.vsui-option-card": {
         width: "100%",
         textAlign: "left",
         justifyContent: "flex-start",
