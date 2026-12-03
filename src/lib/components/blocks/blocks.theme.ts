@@ -48,7 +48,7 @@ export const blockClassRules = {
         boxShadow: "inset 0 0 0 2px var(--vsui-avatar-ring)",
         userSelect: "none",
         "& .MuiTypography-root": { fontWeight: FONT_WEIGHT.semibold, lineHeight: 1 },
-        "&[data-size='sm']": { width: 24, height: 24, "& .MuiTypography-root": { fontSize: "10px" } },
+        "&[data-size='sm']": { width: 24, height: 24, "& .MuiTypography-root": { fontSize: FONT_SIZE.micro } },
         "&:focus-visible": focusRing,
     },
     ".vsui-drag-handle": {

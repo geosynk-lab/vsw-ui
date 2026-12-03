@@ -2,8 +2,9 @@ import { ButtonBase, Collapse, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
 import { Icon } from "../../icons";
-import { SPACE } from "../../tokens";
+import { SPACE, SPACE_ROLE } from "../../tokens";
 import { Button } from "../Button";
+import { TruncatedText } from "../blocks/TruncatedText";
 import { PanelIcon } from "../headers/PanelIcon";
 import type { PanelIconSource } from "../headers/PanelIcon";
 import { StatusBadge } from "../tags";
@@ -43,6 +44,11 @@ export interface GroupTreeProps<T> {
     className?: string;
 }
 
+/** The largest count in the tree, at any depth. */
+function maxCount<T>(groups: TreeGroup<T>[]): number {
+    return groups.reduce((max, g) => Math.max(max, g.count ?? 0, maxCount(g.groups ?? [])), 0);
+}
+
 /** Groups inside groups (packages → lots, disciplines → folders → files). Items are ListRow or ItemCard. */
 export function GroupTree<T>({
     groups,
@@ -56,7 +62,14 @@ export function GroupTree<T>({
 }: GroupTreeProps<T>): React.ReactElement {
     const classes = ["vsui-tree", variant === "category" && "vsui-tree-category", className].filter(Boolean).join(" ");
     return (
-        <Stack component="ul" aria-label={label} spacing={variant === "category" ? SPACE.xs : 0} className={classes}>
+        <Stack
+            component="ul"
+            aria-label={label}
+            spacing={variant === "category" ? SPACE.xs : 0}
+            className={classes}
+            // Counts share one column as wide as the largest, so they line up without a per-app width.
+            style={{ "--vsui-tree-count-ch": Math.max(3, String(maxCount(groups)).length) } as React.CSSProperties}
+        >
             {groups.map(g => (
                 <GroupNode
                     key={g.id}
@@ -114,22 +127,22 @@ function GroupNode<T>({ group, depth, variant, renderItem, itemKey, defaultOpen,
                     aria-controls={empty ? undefined : id}
                     className="vsui-tree-hit"
                 >
-                    <Stack direction="row" alignItems="center" spacing={SPACE.sm} flex={1} minWidth={0} paddingX={SPACE.xs} paddingY={SPACE.xs}>
+                    <Stack direction="row" alignItems="center" spacing={SPACE.sm} flex={1} minWidth={0} paddingX={SPACE_ROLE.rowInset} paddingY={SPACE.xs}>
                         {!isCategory && chevron}
                         {group.icon && <PanelIcon icon={group.icon} size="sm" emphasis={isCategory && isTop ? "strong" : "subtle"} />}
                         <Stack flex={1} minWidth={0}>
                             {group.kind && (
-                                <Typography variant="caption" noWrap title={group.kind} className="vsui-tree-kind">
+                                <TruncatedText text={group.kind} variant="caption" className="vsui-tree-kind" focusable={false}>
                                     {group.kind}
-                                </Typography>
+                                </TruncatedText>
                             )}
-                            <Typography variant="body2" noWrap title={group.label} className="vsui-tree-label">
+                            <TruncatedText text={group.label} variant="body2" className="vsui-tree-label" focusable={false}>
                                 {group.label}
-                            </Typography>
+                            </TruncatedText>
                             {group.description && (
-                                <Typography variant="caption" noWrap title={group.description} className="vsui-tree-kind">
+                                <TruncatedText text={group.description} variant="caption" className="vsui-tree-kind" focusable={false}>
                                     {group.description}
-                                </Typography>
+                                </TruncatedText>
                             )}
                         </Stack>
                         {!isCategory && group.count !== undefined && <StatusBadge label={String(group.count)} />}

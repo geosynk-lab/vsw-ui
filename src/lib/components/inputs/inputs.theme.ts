@@ -1,5 +1,8 @@
 import { CONTROL_HOVER, DISABLED_OPACITY, FOCUS, focusRing, focusRingInset } from "../../theme/states";
-import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX, rowHeight, CONTAINER } from "../../tokens";
+import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, RADIUS, RADIUS_ROLE, SPACE_PX, rowHeight, CONTAINER } from "../../tokens";
+
+/** Switch geometry in px: the thumb sits inside the track with an even inset. */
+const SWITCH = { width: 36, height: 20, thumb: 14, inset: 3 } as const;
 
 const FOCUSED = "&.Mui-focused .MuiOutlinedInput-notchedOutline, .vsui-force-focus & .MuiOutlinedInput-notchedOutline";
 const HOVERED = "&:hover .MuiOutlinedInput-notchedOutline, .vsui-force-hover & .MuiOutlinedInput-notchedOutline";
@@ -157,26 +160,53 @@ export const inputThemeOverrides = {
             },
         },
     },
+    // A pill with the thumb inside it. Off: outlined track, dark thumb. On: filled track, thumb in the panel colour.
+    // So on and off differ by fill and by thumb side, not only by a colour shade.
     MuiSwitch: {
         defaultProps: { size: "small", disableRipple: true },
         styleOverrides: {
-            switchBase: {
-                [FOCUS]: focusRingInset,
-                "&.Mui-checked": { color: COLOR.surface.primary },
-                "&.Mui-checked + .MuiSwitch-track": { backgroundColor: COLOR.accent.primary, opacity: 1 },
-                "&.Mui-disabled + .MuiSwitch-track, &.Mui-checked.Mui-disabled + .MuiSwitch-track": {
-                    backgroundColor: COLOR.input.borderDisabled,
-                    opacity: 0.6,
-                },
+            root: {
+                "&.MuiSwitch-sizeSmall": { width: SWITCH.width, height: SWITCH.height, padding: 0, margin: `${SPACE_PX.xs} ${SPACE_PX.sm} ${SPACE_PX.xs} ${SPACE_PX.xs}`, overflow: "visible" },
+                "&.MuiSwitch-sizeSmall .MuiSwitch-switchBase": { padding: SWITCH.inset },
+                "&.MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked": { transform: `translateX(${SWITCH.width - SWITCH.height}px)` },
+                "&.MuiSwitch-sizeSmall .MuiSwitch-thumb": { width: SWITCH.thumb, height: SWITCH.thumb },
             },
-            track: { backgroundColor: COLOR.input.border, opacity: 1 },
+            switchBase: {
+                color: COLOR.input.border,
+                "&:hover, &.Mui-checked:hover": { backgroundColor: "transparent" },
+                "&:hover + .MuiSwitch-track, .vsui-force-hover & + .MuiSwitch-track": { borderColor: COLOR.text.primary },
+                "&.Mui-focusVisible + .MuiSwitch-track, .vsui-force-focus & + .MuiSwitch-track": focusRing,
+                "&.Mui-checked": { color: COLOR.surface.primary },
+                "&.Mui-checked + .MuiSwitch-track": { backgroundColor: COLOR.accent.primary, borderColor: COLOR.accent.primary, opacity: 1 },
+                "&.Mui-checked:hover + .MuiSwitch-track, .vsui-force-hover &.Mui-checked + .MuiSwitch-track": {
+                    backgroundColor: COLOR.accent.hover,
+                    borderColor: COLOR.accent.hover,
+                },
+                "&.Mui-disabled": { color: COLOR.input.borderDisabled },
+                "&.Mui-disabled + .MuiSwitch-track": { borderColor: COLOR.input.borderDisabled, opacity: 1 },
+                "&.Mui-checked.Mui-disabled": { color: COLOR.surface.primary },
+                "&.Mui-checked.Mui-disabled + .MuiSwitch-track": { backgroundColor: COLOR.input.borderDisabled, opacity: 1 },
+            },
+            track: {
+                boxSizing: "border-box",
+                border: `1px solid ${COLOR.input.border}`,
+                borderRadius: RADIUS.pill,
+                backgroundColor: "transparent",
+                opacity: 1,
+            },
             thumb: { boxShadow: "none" },
         },
     },
     MuiSlider: {
         defaultProps: { size: "small" },
         styleOverrides: {
-            root: { color: COLOR.accent.primary, height: 4, "&.Mui-disabled": { color: COLOR.input.borderDisabled } },
+            root: {
+                color: COLOR.accent.primary,
+                height: 4,
+                "&.Mui-disabled": { color: COLOR.input.borderDisabled },
+                // Mark labels hang under the track: keep the next element clear of them.
+                "&.MuiSlider-marked": { marginBottom: SPACE_PX.xl },
+            },
             rail: { backgroundColor: COLOR.border.primary, opacity: 1 },
             thumb: {
                 width: 14,

@@ -5,6 +5,7 @@ import * as React from "react";
 
 import { createVsuiTheme } from "./createVsuiTheme";
 import { densityRules, type Density } from "./density";
+import { textScaleRules, type TextScale } from "./textScale";
 import { useIsDarkTheme } from "./useIsDarkTheme";
 import { globalClassRules } from "../components/themeOverrides";
 
@@ -17,6 +18,11 @@ export interface VsuiThemeProviderProps {
      * desktop sizes otherwise. `"compact"` never enlarges; `"touch"` always does. App-wide: use one value per app.
      */
     density?: Density;
+    /**
+     * Text size. `"default"`, or `"compact"` for one step smaller in dense panels. App-wide: use one value per
+     * app, and never step Typography variants down by hand.
+     */
+    textScale?: TextScale;
 }
 
 /** Dark-mode fallback tokens when the VertiGIS host omits secondary or alert text variables. */
@@ -32,16 +38,18 @@ const DARK_FALLBACK_VARS = {
 } as const;
 
 /** Wrap each widget's view in this. Follows the shell's light / dark mode. */
-export function VsuiThemeProvider({ children, mode, density = "auto" }: VsuiThemeProviderProps): React.ReactElement {
+export function VsuiThemeProvider({ children, mode, density = "auto", textScale = "default" }: VsuiThemeProviderProps): React.ReactElement {
     const detectedDark = useIsDarkTheme();
     const isDark = mode ? mode === "dark" : detectedDark;
     const theme = React.useMemo(() => createVsuiTheme(isDark), [isDark]);
     const densityStyles = React.useMemo(() => densityRules(density), [density]);
+    const textStyles = React.useMemo(() => textScaleRules(textScale), [textScale]);
     return (
         <ThemeProvider theme={theme}>
             <GlobalStyles styles={globalClassRules} />
             {isDark && <GlobalStyles styles={DARK_FALLBACK_VARS} />}
             {density !== "compact" && <GlobalStyles styles={densityStyles} />}
+            {textScale !== "default" && <GlobalStyles styles={textStyles} />}
             {children}
         </ThemeProvider>
     );

@@ -10,10 +10,11 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
    this list and `npm run check:contract` keeps it equal to `contract/components.json` → `allowed`:
    <!-- allowed:@mui/material -->`Box`, `Stack`, `Grid`, `Container`, `Typography`, `Divider`, `Paper`, `Card`, `CardContent`, `CardMedia`, `Tooltip`, `Collapse`, `Fade`, `Grow`, `Link`, `List`, `Menu`, `MenuItem`, `ClickAwayListener`, `Portal`, `useMediaQuery`<!-- /allowed -->
 2. **Use `<Icon name="…" />` for standard actions.** For domain-specific icons not in `src/lib/icons/registry.ts` (e.g. discipline or specialty CAD icons), register them once with `registerIcons({ tower: <svg …/> })` (declare the name in `VsuiCustomIcons`) and use them by name, or pass a `lucide-react` element directly to any component's `icon` prop (`IconProp`). Do not import `@mui/icons-material`, `react-icons`, or FontAwesome directly.
-3. **No colours, radii, font sizes or shadows in app code.** Not in `sx`, not in `style`, not in CSS. If a look is
-   missing, add a variant to vsw-ui. Spacing uses `SPACE` / `SPACE_ROLE` (8px grid).
-4. **Every new panel starts from a template** (`SidebarPanel` or `DetailPanel`). Never hand-build loading, empty or
-   error views.
+3. **No colours, radii, font sizes or shadows in app code.** Not in `sx`, not in `style`, not in CSS, and no
+   `styled()` / emotion. If a look is missing, add a variant to vsw-ui. Spacing uses `SPACE` / `SPACE_ROLE` (8px grid).
+   No raw `<button>`, `<input>`, `<select>`, `<textarea>` or `<table>`: use the vsw-ui control.
+4. **Every new panel starts from a template** (`SidebarPanel`, `DetailPanel`, `FormPanel` or `TablePanel`). Never
+   hand-build loading, empty or error views, and never pick body padding by hand: say what the body holds with `content`.
 5. **One primary button per view.** Default button is secondary.
 
 ## For X, use Y
@@ -84,7 +85,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Map or chart legend (dot / swatch / line) | `Legend` (`items`, `direction`, click-to-toggle) | hand-built legend rows |
 | Radio-style selectable mode / format card | `OptionCardGroup` + `OptionCard` (`value`, `title`, `description`, `icon`) | hand-built selectable `Paper` |
 | The brand header of a widget or form | `PanelBanner` (icon left; with `onBack` the icon moves right; `overline`, `subtitle`, `actions`) | a yellow `Paper` by hand |
-| A card in a list (lot, package, file, punch item) | `ItemCard` (`title`, `overline`, `code` / `codeSuffix`, `subtitle`, `status` + `statusStripe`, `indicator` + `indicatorTone`, `tintColor`, `badges`, `actions`, `selected`, `highlight`, `density="compact"`) | `Card` + `CardActionArea` by hand |
+| A card in a list (lot, package, file, punch item) | `ItemCard` (`title`, `overline`, `code` / `codeSuffix`, `subtitle`, `status` + `statusStripe`, `indicator` + `indicatorTone`, `tintColor`, `badges`, `actions`, `selected`, `highlight`, `size="sm"`) | `Card` + `CardActionArea` by hand |
 | A card that opens in place | `ItemCard` with `children` (click toggles, optional `hideChevron`) | `Collapse` by hand |
 | A KPI number | `StatCard` inside `StatGrid` | a big `Typography` |
 | Groups inside groups (packages → layers → lots, disciplines → folders → files) | `GroupTree` (`variant="default" \| "category"`, `renderItem` returns ListRow or ItemCard) | a recursive list by hand |
@@ -94,19 +95,26 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A table DataGrid cannot do: grouping with totals, tree rows, pinned columns, header groups, server-side sort / filter / paging, any other TanStack feature | `useAdvancedTable` + `AdvancedTable` from `@geosynk/vsw-ui/advanced-table` (`AdvancedTableToolbar`, `AdvancedTablePagination`, `selectColumn()`, `rowNumberColumn()`; see "AdvancedTable") | `useReactTable` by hand, `@tanstack/react-table` imports |
 | Cells the user edits in place (rename, change type, fix a length) | `DataGrid` column `edit` (`"text" \| "number" \| "select" \| "date"`, `editOptions`, `editable(row)`) + `onCellEdit` (see "DataGrid editing") | an input in a `cell` renderer |
 | A small static table | `DataTable` | |
+| A table that is loading, failed or empty | the table's own `loading`, `error` (`ErrorStateProps`, `onRetry`) and `empty` (`EmptyStateProps`) props; the highlighted row is `activeKey` on all three tables | a spinner or message composed around the table |
 | A chart | Nivo `Responsive*` with `theme={useNivoTheme()}` and `chartColors()` inside `ChartCard` (`@geosynk/vsw-ui/charts`) | a Nivo theme per repo, random colours |
 | Pass / fail colours in a chart | `CHART_STATUS` | series colours for status |
 | A note with bold, italic, underline, bullets or numbering | `RichTextField` (`maxLength` caps the stored HTML, `minRows`; grows with its text, never scrolls) from `@geosynk/vsw-ui/rich-text`; `RichText` to show the value read-only; `richTextToPlain` for search and export | TipTap or Quill set up in the app, a `TextField` with Markdown, `dangerouslySetInnerHTML` by hand |
 | A colour input (with alpha) | `ColorField` (`alpha` default true) from `@geosynk/vsw-ui/color` | `react-colorful` or `<input type="color">` by hand |
 | An inline GIS annotation swatch bar | `ColorSwatchBar` (`variant="circle" \| "square"`, `+` alpha picker) from `@geosynk/vsw-ui/color` | hand-built swatch strips |
-| A list panel | `SidebarPanel` template (`title` optional for headerless panels, `headerVariant="header" \| "banner"`, `padding="normal" \| "dense" \| "none"`) | |
-| One item's details | `DetailPanel` template (`headerVariant="header" \| "banner"`) | |
+| A list panel | `SidebarPanel` template (`title` optional for headerless panels, `headerVariant="header" \| "banner"`, `content="form" \| "list" \| "cards" \| "table"` sets the body padding so text lands on the panel gutter) | body padding by hand |
+| One item's details | `DetailPanel` template (`headerVariant="header" \| "banner"`, `content`) | |
+| An edit form in a panel | `FormPanel` template (`onSave`, `onCancel`, `dirty`, `valid`, `saving`, `saveError`; fields are its children) | a `<form>` + `FormFooter` composed by hand |
+| A panel that is one table | `TablePanel` template (the table fills it to the edges; `footer` for pagination) | `SidebarPanel` with zero padding by hand |
 
 ## Entry points
 
-- `@geosynk/vsw-ui/eslint` — ESLint preset that blocks the imports vsw-ui replaces (MUI controls, MUI X DataGrid and
-  date pickers, icon libraries, hand-built TanStack tables), each with a message naming the vsw-ui component. Add it
-  last in the app's `eslint.config.js`: `export default [...sdkConfig, ...vswUi];`
+- `@geosynk/vsw-ui/eslint` — ESLint preset. It blocks the imports vsw-ui replaces (MUI controls, MUI X, icon
+  libraries, hand-built TanStack tables, third-party toast / grid / chart / date libraries, emotion and `styled`),
+  each with a message naming the vsw-ui component, and it reports raw HTML controls, cosmetic keys in `sx` / `style`
+  and off-scale Typography variants. Add it last in the app's `eslint.config.js`: `export default [...sdkConfig, ...vswUi];`
+- `npx vsw-ui-check` — runs only those rules over `src` and **exits 1 on an error**. Put it in CI: the VertiGIS SDK's
+  ESLint config turns every error into a warning (`eslint-plugin-only-warn`), so `eslint` alone never fails on the gate.
+  `--strict` also fails on the hints (icon-only Button, native `title=`, raw `<svg>`).
 - `@geosynk/vsw-ui/contract/components.json` — the same catalogue as data: every component, its entry point, what it
   is for and which imports it replaces. The VertiGIS skill validator reads it (`"profile": "vsw-ui"`).
 - `@geosynk/vsw-ui` — tokens, theme, icons, components, templates.
@@ -127,9 +135,14 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 ## Sizes
 
 - Controls are **32px** (`md`, default). Use `size="sm"` (28px) only inside dense rows and compact toolbars.
+- **One name for size: `size="sm" | "md"`** on every control, row, card and table (`ListRow`, `ItemCard`, `KeyValueList`, `DataTable`, `DataGrid`, `AdvancedTable`). The older `density` / `dense` props on those still work and are deprecated. `density` now means one thing: touch sizing on `VsuiThemeProvider`.
+- Row heights are tokens (`ROW_HEIGHT_PX`: table 28 / 36, list 36 / 48, tree header 32) and follow touch density: read them with `rowHeight()` in CSS, `useRowHeightPx()` for a virtual list.
+- Gutters: text in a panel starts on `SPACE_ROLE.gutter` (16px). Rows, group headers and section headers share `SPACE_ROLE.rowInset` (8px). A template's `content` prop picks the body padding (`CONTENT_PADDING`) so both line up; never add padding to make edges meet.
 - Touch is handled by `VsuiThemeProvider density`, not by picking sizes. The default, `"auto"`, makes `sm` and `md` 44px on a coarse pointer (tablet), with rows, tabs and choice labels at least 44px and small inline targets (carets, swatches, steppers, chips) at least 32px. `"compact"` never enlarges; `"touch"` always does. Density is app-wide: one value per app. Never hard-code a control height: read `CONTROL_HEIGHT`, `rowHeight()` or `inlineTarget()` so it follows density.
 - Icons: 16 in controls, 20 in icon buttons, 24 in empty / error states — set by the components, never by hand.
 - Text: use `Typography` variants (`body2` is the host's body text, `caption` its small text). Never set `fontSize`.
+  One role per variant (`TEXT_ROLE`): `h5` panel title, `h6` dialog or card title, `subtitle1` section title, `subtitle2` row title, `body1` reading text, `body2` body, `caption` meta, `overline` eyebrow, `micro` dense metadata. `h1`–`h4` are not on the scale: they fail typecheck and lint.
+- Smaller text for a dense app is `VsuiThemeProvider textScale="compact"` (one step down, never below 11px), app-wide. Never step variants down by hand. Sizes are CSS variables (`FONT_SIZE`); canvas text reads `FONT_SIZE_PX` / `fontSizePx()`.
 
 ## Writing
 

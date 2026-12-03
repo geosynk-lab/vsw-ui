@@ -1,10 +1,11 @@
-import { Stack, Typography } from "@mui/material";
+import { Stack } from "@mui/material";
 import type * as React from "react";
 
 import { SPACE } from "../../tokens";
 import { IconButton } from "../IconButton";
 import { PanelIcon } from "./PanelIcon";
 import type { PanelIconSource } from "./PanelIcon";
+import { TruncatedText } from "../blocks/TruncatedText";
 
 export interface PanelBannerProps {
     title: string;
@@ -40,17 +41,17 @@ export function PanelBanner({ title, overline, subtitle, icon, onBack, backLabel
             {icon && !iconEnd && <PanelIcon icon={icon} size="sm" />}
             <Stack flex={1} minWidth={0}>
                 {overline && (
-                    <Typography variant="caption" component="div" noWrap title={overline} className="vsui-banner-overline">
+                    <TruncatedText text={overline} variant="caption" component="div" className="vsui-banner-overline">
                         {overline}
-                    </Typography>
+                    </TruncatedText>
                 )}
-                <Typography variant="subtitle1" component="h2" noWrap title={title} className="vsui-banner-title">
+                <TruncatedText text={title} variant="subtitle1" component="h2" className="vsui-banner-title">
                     {title}
-                </Typography>
+                </TruncatedText>
                 {subtitle && (
-                    <Typography variant="caption" component="div" noWrap title={subtitle} className="vsui-banner-subtitle">
+                    <TruncatedText text={subtitle} variant="caption" component="div" className="vsui-banner-subtitle">
                         {subtitle}
-                    </Typography>
+                    </TruncatedText>
                 )}
             </Stack>
             {actions && (

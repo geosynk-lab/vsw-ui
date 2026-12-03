@@ -5,3 +5,4 @@ export * from "./LoadingScreen";
 export * from "./ProgressBar";
 export * from "./StateViews";
 export * from "./Toast";
+export type { TableStateProps } from "./tableState";

@@ -1,4 +1,4 @@
-import { ButtonBase, GlobalStyles, Popover, Stack, Typography } from "@mui/material";
+import { ButtonBase, GlobalStyles, Popover, Stack, Tooltip, Typography } from "@mui/material";
 import * as React from "react";
 import { HexAlphaColorPicker, HexColorInput, HexColorPicker } from "react-colorful";
 
@@ -85,17 +85,17 @@ export function ColorSwatchBar({
         const selected = baseRgb(v) === currentRgb;
         const nextVal = alpha ? `${baseRgb(v)}${currentAlpha}` : baseRgb(v);
         return (
-            <ButtonBase
-                key={key}
-                disabled={disabled}
-                onClick={() => onChange(nextVal)}
-                aria-label={`${labelPrefix} ${optName(c)}`}
-                aria-pressed={selected}
-                title={optName(c)}
-                className={["vsui-color-chip", shapeClass, selected && "vsui-selected"].filter(Boolean).join(" ")}
-            >
-                <span style={{ "--vsui-color": v } as React.CSSProperties} />
-            </ButtonBase>
+            <Tooltip key={key} title={disabled ? "" : optName(c)} placement="top">
+                <ButtonBase
+                    disabled={disabled}
+                    onClick={() => onChange(nextVal)}
+                    aria-label={`${labelPrefix} ${optName(c)}`}
+                    aria-pressed={selected}
+                    className={["vsui-color-chip", shapeClass, selected && "vsui-selected"].filter(Boolean).join(" ")}
+                >
+                    <span style={{ "--vsui-color": v } as React.CSSProperties} />
+                </ButtonBase>
+            </Tooltip>
         );
     };
     const Picker = alpha ? HexAlphaColorPicker : HexColorPicker;
@@ -122,7 +122,6 @@ export function ColorSwatchBar({
                         onClick={() => onChange(noneValue)}
                         aria-label="No colour"
                         aria-pressed={isNone}
-                        title="None"
                         className={["vsui-color-chip", "vsui-color-none", shapeClass, isNone && "vsui-selected"].filter(Boolean).join(" ")}
                     />
                 )}
@@ -133,7 +132,6 @@ export function ColorSwatchBar({
                         onClick={e => setAnchor(e.currentTarget)}
                         aria-label={`Custom colour and opacity (${alphaPct(value)}%)`}
                         aria-haspopup="dialog"
-                        title={`Custom colour (${alphaPct(value)}%)`}
                         className={["vsui-color-chip", "vsui-color-plus", shapeClass, !matchesPreset && "vsui-selected"].filter(Boolean).join(" ")}
                     >
                         {!matchesPreset && <span style={{ "--vsui-color": value } as React.CSSProperties} />}

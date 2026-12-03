@@ -18,6 +18,7 @@ import { panelChromeClassRules } from "./structure/panelChrome.theme";
 import { sectionClassRules } from "./structure/section.theme";
 import { structureClassRules, structureThemeOverrides } from "./structure/structure.theme";
 import { statusBadgeRules, tagThemeOverrides } from "./tags/tags.theme";
+import { templateClassRules } from "../templates/templates.theme";
 import { treeClassRules } from "./tree/tree.theme";
 
 /** Class rules for vsw-ui pieces that are not MUI components (injected once by VsuiThemeProvider). */
@@ -31,6 +32,7 @@ export const globalClassRules = {
     ...structureClassRules,
     ...sectionClassRules,
     ...panelChromeClassRules,
+    ...templateClassRules,
     ...headerClassRules,
     ...cardClassRules,
     ...treeClassRules,

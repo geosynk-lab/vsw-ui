@@ -2,7 +2,7 @@ import { Box, ButtonBase, Collapse, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
 import { Icon } from "../../icons";
-import { CONTROL_HEIGHT, SPACE } from "../../tokens";
+import { CONTROL_HEIGHT, SPACE, SPACE_ROLE } from "../../tokens";
 
 export interface SectionProps {
     title: string;
@@ -63,12 +63,12 @@ export function Section({ title, count, action, defaultOpen, open, onToggle, flu
                         onClick={toggle}
                         disableRipple
                     >
-                        <Stack direction="row" alignItems="center" spacing={SPACE.xs} flex={1} paddingX={SPACE.xs} minHeight={CONTROL_HEIGHT.md}>
+                        <Stack direction="row" alignItems="center" spacing={SPACE.xs} flex={1} paddingX={SPACE_ROLE.rowInset} minHeight={CONTROL_HEIGHT.md}>
                             {heading}
                         </Stack>
                     </ButtonBase>
                 ) : (
-                    <Stack direction="row" alignItems="center" spacing={SPACE.xs} flex={1} paddingX={SPACE.xs} className="vsui-section-header">
+                    <Stack direction="row" alignItems="center" spacing={SPACE.xs} flex={1} paddingX={SPACE_ROLE.rowInset} className="vsui-section-header">
                         {heading}
                     </Stack>
                 )}

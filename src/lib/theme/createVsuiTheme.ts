@@ -4,6 +4,7 @@ import { componentThemeOverrides } from "../components/themeOverrides";
 import { COLOR, FONT_SIZE, FONT_WEIGHT, LINE_HEIGHT, RADIUS_ROLE, SHADOW } from "../tokens";
 
 // `<Typography variant="micro">`: 11px dense metadata and chart-side labels.
+// h1–h4 are not on the vsw-ui type scale: they fail typecheck, so no app picks a size the others do not have.
 declare module "@mui/material/styles" {
     interface TypographyVariants {
         micro: React.CSSProperties;
@@ -15,8 +16,14 @@ declare module "@mui/material/styles" {
 declare module "@mui/material/Typography" {
     interface TypographyPropsVariantOverrides {
         micro: true;
+        h1: false;
+        h2: false;
+        h3: false;
+        h4: false;
     }
 }
+
+const offScale = { fontSize: FONT_SIZE.h5, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight, letterSpacing: "normal" } as const;
 
 /**
  * The one MUI theme for every app. Cosmetics live here; components keep `sx` to layout and spacing.
@@ -37,6 +44,11 @@ export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()):
             htmlFontSize,
             // The host shell owns the font; this is the one allowed font declaration (AGENTS.md).
             fontFamily: "inherit",
+            // Off the scale (see above). Untyped code that still asks for one gets the panel title, not MUI's 96px.
+            h1: offScale,
+            h2: offScale,
+            h3: offScale,
+            h4: offScale,
             h5: { fontSize: FONT_SIZE.h5, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight },
             h6: { fontSize: FONT_SIZE.h6, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight },
             subtitle1: { fontSize: FONT_SIZE.subtitle1, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight },

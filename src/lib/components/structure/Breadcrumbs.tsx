@@ -1,7 +1,8 @@
-import { Breadcrumbs as MuiBreadcrumbs, ButtonBase, Typography } from "@mui/material";
+import { Breadcrumbs as MuiBreadcrumbs, ButtonBase } from "@mui/material";
 import type * as React from "react";
 
 import { Icon } from "../../icons";
+import { TruncatedText } from "../blocks/TruncatedText";
 
 export interface BreadcrumbItem {
     id?: string;
@@ -36,24 +37,21 @@ export function Breadcrumbs({ items, label = "Breadcrumb", maxItems = 4, classNa
                 if (!isLast && item.onClick) {
                     return (
                         <ButtonBase key={key} disableRipple onClick={item.onClick} className="vsui-crumb-btn">
-                            <Typography variant="caption" noWrap title={item.label}>
+                            <TruncatedText text={item.label} variant="caption" focusable={false}>
                                 {item.label}
-                            </Typography>
+                            </TruncatedText>
                         </ButtonBase>
                     );
                 }
                 return (
-                    <Typography
+                    <TruncatedText
                         key={key}
+                        text={item.label}
                         variant="caption"
-                        noWrap
-                        title={item.label}
                         aria-current={isLast ? "page" : undefined}
                         color={isLast ? undefined : "text.secondary"}
                         className={isLast ? "vsui-crumb-current" : undefined}
-                    >
-                        {item.label}
-                    </Typography>
+                    />
                 );
             })}
         </MuiBreadcrumbs>

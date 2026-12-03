@@ -22,6 +22,17 @@ export const DENSITY_VAR = {
 /** A row or label height that grows to the touch minimum: `max(36px, <touch min>)`. */
 export const rowHeight = (px: number): string => `max(${px}px, var(${DENSITY_VAR.targetMin}, 0px))`;
 
+/**
+ * Row heights in px on desktop, by size. Read them through `rowHeight()` in CSS and `useRowHeightPx()` for a
+ * virtual list, so rows grow to the touch minimum with density like every other control.
+ */
+export const ROW_HEIGHT_PX = {
+    table: { sm: 28, md: 36 },
+    tableHead: 32,
+    list: { sm: 36, md: 48 },
+    treeHeader: 32,
+} as const;
+
 /** A small inline target that grows to the touch minimum: `max(14px, <touch inline min>)`. */
 export const inlineTarget = (px: number): string => `max(${px}px, var(${DENSITY_VAR.targetInline}, 0px))`;
 

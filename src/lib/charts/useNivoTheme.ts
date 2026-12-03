@@ -2,11 +2,11 @@ import type { PartialTheme } from "@nivo/theming";
 import * as React from "react";
 
 import { useIsDarkTheme } from "../theme";
-import { COLOR, FONT_SIZE, RADIUS_ROLE, SHADOW } from "../tokens";
+import { COLOR, FONT_SIZE_PX, RADIUS_ROLE, SHADOW } from "../tokens";
 
 /** Chart text in px, from the same tokens as `Typography` `micro` / `caption`, so labels beside a chart match it. */
-const TEXT_PX = parseInt(FONT_SIZE.micro, 10);
-const CAPTION_PX = parseInt(FONT_SIZE.caption, 10);
+const TEXT_PX = FONT_SIZE_PX.micro;
+const CAPTION_PX = FONT_SIZE_PX.caption;
 
 /** The one Nivo theme: host text colours, 11–12px text, recessive dashed grid, vsw-ui tooltip. Pass to `theme`. */
 export function useNivoTheme(): PartialTheme {

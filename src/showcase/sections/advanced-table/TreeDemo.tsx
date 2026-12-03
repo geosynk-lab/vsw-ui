@@ -26,5 +26,5 @@ export function TreeDemo(): React.ReactElement {
         getExpandedRowModel: getExpandedRowModel(),
         enableSorting: false,
     });
-    return <AdvancedTable table={table} label="Layers and mark-ups" height={300} density="sm" fill />;
+    return <AdvancedTable table={table} label="Layers and mark-ups" height={300} size="sm" fill />;
 }

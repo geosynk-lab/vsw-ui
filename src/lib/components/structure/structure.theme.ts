@@ -1,5 +1,5 @@
 import { DISABLED_OPACITY, FOCUS, HOVER, SURFACE_HOVER, focusRingInset } from "../../theme/states";
-import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, MOTION, RADIUS_ROLE, SHADOW, SPACE_PX, Z_INDEX, rowHeight } from "../../tokens";
+import { COLOR, CONTROL_HEIGHT, FONT_SIZE, FONT_WEIGHT, MOTION, RADIUS_ROLE, ROW_HEIGHT_PX, SHADOW, SPACE_PX, Z_INDEX, rowHeight } from "../../tokens";
 
 export const structureThemeOverrides = {
     MuiTabs: {
@@ -28,10 +28,10 @@ export const structureThemeOverrides = {
     },
     MuiTableCell: {
         styleOverrides: {
-            root: { fontSize: FONT_SIZE.body2, borderBottom: `1px solid ${COLOR.border.secondary}`, padding: `0 ${SPACE_PX.md}`, height: 36 },
-            head: { fontSize: FONT_SIZE.caption, fontWeight: FONT_WEIGHT.semibold, color: COLOR.text.secondary, height: 32, backgroundColor: COLOR.surface.secondary },
+            root: { fontSize: FONT_SIZE.body2, borderBottom: `1px solid ${COLOR.border.secondary}`, padding: `0 ${SPACE_PX.md}`, height: rowHeight(ROW_HEIGHT_PX.table.md) },
+            head: { fontSize: FONT_SIZE.caption, fontWeight: FONT_WEIGHT.semibold, color: COLOR.text.secondary, height: ROW_HEIGHT_PX.tableHead, backgroundColor: COLOR.surface.secondary },
             alignRight: { fontVariantNumeric: "tabular-nums" },
-            sizeSmall: { height: 28 },
+            sizeSmall: { height: rowHeight(ROW_HEIGHT_PX.table.sm) },
         },
     },
     MuiTableRow: {

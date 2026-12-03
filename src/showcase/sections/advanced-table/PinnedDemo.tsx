@@ -68,8 +68,8 @@ export function PinnedDemo(): React.ReactElement {
             height={340}
             fill
             banded
-            density="sm"
-            activeRowId={active}
+            size="sm"
+            activeKey={active}
             onRowClick={r => setActive(r.id)}
             toolbar={<AdvancedTableToolbar table={table} />}
         />

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { DrawerPanel, Icon, IconButton, NumberField, Select, Slider, ToggleGroup } from "../../src/lib";
+import { DrawerPanel, FONT_SIZE, Icon, IconButton, NumberField, Select, Slider, ToggleGroup } from "../../src/lib";
 import { ColorSwatchBar } from "../../src/lib/color";
 import { expectNoAxeViolations, renderUi } from "./render";
 
@@ -148,7 +148,7 @@ describe("ToggleGroup size sm", () => {
         );
         const style = getComputedStyle(screen.getByRole("button", { name: "Raw" }));
         expect(style.fontWeight).toBe("400");
-        expect(style.fontSize).toBe("12px");
+        expect(style.fontSize).toBe(FONT_SIZE.caption); // var(--vsui-fs-caption, 12px)
     });
 });
 

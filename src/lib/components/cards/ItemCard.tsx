@@ -1,13 +1,14 @@
-import { ButtonBase, Collapse, Stack, Typography } from "@mui/material";
+import { ButtonBase, Collapse, Stack, Tooltip, Typography } from "@mui/material";
 import * as React from "react";
 
 import { Icon } from "../../icons";
 import type { IconProp } from "../../icons";
-import { SPACE, themeColorVar, type ThemeColor } from "../../tokens";
+import { SPACE, themeColorVar, type ControlSize, type ThemeColor } from "../../tokens";
 import { PanelIcon } from "../headers/PanelIcon";
 import type { PanelIconSource } from "../headers/PanelIcon";
 import type { BadgeTone } from "../tags";
 import { HighlightText } from "./HighlightText";
+import { TruncatedText } from "../blocks/TruncatedText";
 
 export interface ItemCardProps {
     /** Main line. */
@@ -54,7 +55,9 @@ export interface ItemCardProps {
     expanded?: boolean;
     defaultExpanded?: boolean;
     onExpandedChange?: (expanded: boolean) => void;
-    /** compact: tighter padding, one line of text max per row. */
+    /** sm: tighter padding, one line of text max per row. Default md. */
+    size?: ControlSize;
+    /** @deprecated Use `size` ("compact" is `sm`, "normal" is `md`). */
     density?: "compact" | "normal";
     className?: string;
 }
@@ -67,8 +70,9 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
     const {
         title, code, codeSuffix, subtitle, meta, overline, status, statusStripe, icon, swatch, tintColor,
         badges, actions, indicator, indicatorTone, indicatorLabel, hideChevron, highlight,
-        onClick, selected, disabled, children, density = "normal", className,
+        onClick, selected, disabled, children, className,
     } = props;
+    const density = (props.size ?? (props.density === "compact" ? "sm" : "md")) === "sm" ? "compact" : "normal";
     const [innerOpen, setInnerOpen] = React.useState(props.defaultExpanded ?? false);
     const expandable = children !== undefined;
     const open = props.expanded ?? innerOpen;
@@ -124,11 +128,11 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
                     </span>
                 )}
                 {overline && (
-                    <Typography variant="caption" component="div" noWrap title={overline} className="vsui-card-overline">
+                    <TruncatedText text={overline} variant="caption" component="div" className="vsui-card-overline" focusable={false}>
                         <HighlightText text={overline} query={highlight} />
-                    </Typography>
+                    </TruncatedText>
                 )}
-                <Typography variant="body2" component="div" noWrap title={fullTitle} className="vsui-card-title">
+                <TruncatedText text={fullTitle} variant="body2" component="div" className="vsui-card-title" focusable={false}>
                     {code && (
                         <span className="vsui-card-code">
                             <HighlightText text={code} query={highlight} />{" "}
@@ -146,29 +150,32 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
                     ) : (
                         <HighlightText text={title} query={highlight} />
                     )}
-                </Typography>
-                {subtitle && (
-                    <Typography variant="caption" component="div" noWrap={density === "compact"} title={density === "compact" ? subtitle : undefined} className="vsui-card-subtitle">
-                        <HighlightText text={subtitle} query={highlight} />
-                    </Typography>
-                )}
+                </TruncatedText>
+                {subtitle &&
+                    (density === "compact" ? (
+                        <TruncatedText text={subtitle} variant="caption" component="div" className="vsui-card-subtitle" focusable={false}>
+                            <HighlightText text={subtitle} query={highlight} />
+                        </TruncatedText>
+                    ) : (
+                        <Typography variant="caption" component="div" className="vsui-card-subtitle">
+                            <HighlightText text={subtitle} query={highlight} />
+                        </Typography>
+                    ))}
                 {meta && (
-                    <Typography variant="caption" component="div" noWrap title={meta} className="vsui-card-meta">
+                    <TruncatedText text={meta} variant="caption" component="div" className="vsui-card-meta" focusable={false}>
                         {meta}
-                    </Typography>
+                    </TruncatedText>
                 )}
             </Stack>
             {(badges ?? indicator ?? showChevron) && (
                 <Stack direction="row" spacing={SPACE.xs} alignItems="center">
                     {badges}
                     {indicator && (
-                        <span
-                            className={indicatorTone ? `vsui-card-indicator-tile vsui-tone-${indicatorTone}` : "vsui-card-indicator"}
-                            title={indicatorLabel}
-                            aria-label={indicatorLabel}
-                        >
-                            <Icon name={indicator} size="sm" />
-                        </span>
+                        <Tooltip title={indicatorLabel ?? ""} placement="top">
+                            <span className={indicatorTone ? `vsui-card-indicator-tile vsui-tone-${indicatorTone}` : "vsui-card-indicator"} aria-label={indicatorLabel}>
+                                <Icon name={indicator} size="sm" />
+                            </span>
+                        </Tooltip>
                     )}
                     {showChevron && (
                         <span className={`vsui-card-chevron${open ? " vsui-open" : ""}`}>

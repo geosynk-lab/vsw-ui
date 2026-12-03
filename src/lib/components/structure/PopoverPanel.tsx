@@ -1,8 +1,9 @@
-import { Popover, type PopoverOrigin, Stack, Typography } from "@mui/material";
+import { Popover, type PopoverOrigin, Stack } from "@mui/material";
 import type * as React from "react";
 
 import { SPACE } from "../../tokens";
 import { IconButton } from "../IconButton";
+import { TruncatedText } from "../blocks/TruncatedText";
 
 export interface PopoverPanelProps {
     open: boolean;
@@ -53,13 +54,13 @@ export function PopoverPanel({
                         className="vsui-popover-header"
                     >
                         <Stack flex={1} minWidth={0}>
-                            <Typography variant="subtitle2" noWrap title={title}>
+                            <TruncatedText text={title} variant="subtitle2">
                                 {title}
-                            </Typography>
+                            </TruncatedText>
                             {subtitle && (
-                                <Typography variant="caption" color="text.secondary" noWrap title={subtitle}>
+                                <TruncatedText text={subtitle} variant="caption" color="text.secondary">
                                     {subtitle}
-                                </Typography>
+                                </TruncatedText>
                             )}
                         </Stack>
                         <IconButton icon="close" label="Close" size="sm" onClick={onClose} />

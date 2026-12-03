@@ -88,7 +88,7 @@ export function MarkupsGridDemo(): React.ReactElement {
                     rows={rows}
                     rowKey={r => r.id}
                     fill
-                    dense
+                    size="sm"
                     height={300}
                     onCellEdit={onCellEdit}
                     toolbarStart={<StatusBadge tone="info" label="Isolated: 3" />}

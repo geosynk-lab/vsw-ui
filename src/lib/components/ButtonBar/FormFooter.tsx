@@ -1,10 +1,11 @@
-import { Stack, Typography } from "@mui/material";
+import { Stack } from "@mui/material";
 import type * as React from "react";
 
 import { SPACE } from "../../tokens";
 import type { ControlSize } from "../../tokens";
 import { Button } from "../Button";
 import { ButtonBar } from "./ButtonBar";
+import { TruncatedText } from "../blocks/TruncatedText";
 
 export interface FormFooterProps {
     onSave?: () => void;
@@ -71,9 +72,9 @@ export function FormFooter({
                 </Button>
             )}
             {status && (
-                <Typography variant="caption" color="text.secondary" noWrap title={status}>
+                <TruncatedText text={status} variant="caption" color="text.secondary">
                     {status}
-                </Typography>
+                </TruncatedText>
             )}
         </Stack>
     );

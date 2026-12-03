@@ -36,11 +36,11 @@ export function SectionDemo(): React.ReactElement {
                 <Stack className="vsui-panel-frame vsui-panel-frame-short" width={320} padding={SPACE.sm}>
                     <Section title="Open lots" count={2} defaultOpen flush action={<IconButton icon="add" label="Add lot" size="sm" />}>
                         {LOT_ROWS.filter(r => r.status === "Open").map(r => (
-                            <ListRow key={r.id} title={r.id} meta={r.title} density="sm" onClick={() => undefined} />
+                            <ListRow key={r.id} title={r.id} meta={r.title} size="sm" onClick={() => undefined} />
                         ))}
                     </Section>
                     <Section title="Closed lots" count={1} defaultOpen={false} flush>
-                        <ListRow title="LOT-122" meta="Kerb and channel" density="sm" onClick={() => undefined} />
+                        <ListRow title="LOT-122" meta="Kerb and channel" size="sm" onClick={() => undefined} />
                     </Section>
                     <Section title="Not collapsible">
                         <Typography variant="body2">A plain titled group.</Typography>

@@ -10,9 +10,14 @@
  *
  * - `@mui/material` is an allow-list: only the layout and text primitives in `contract.allowed` (type imports pass).
  * - Other replaced libraries (icons, MUI X, react-table …) are blocked with the replacement named.
+ * - Styling libraries (emotion, styled-components, @mui/system, `styled`) are blocked: the look lives in the vsw-ui theme.
+ * - JSX errors: raw `<button>` / `<input>` / `<select>` / `<textarea>` / `<table>`, cosmetic keys in `sx` / `style`,
+ *   Typography variants off the type scale (h1–h4).
  * - JSX hints (warnings): icon-only Button, native `title=`, raw `<svg>`. Raise them to "error" once an app is clean.
  */
 import { readFileSync } from "node:fs";
+
+import { noCosmeticSx, noRawControls, typographyVariants } from "./jsxRules.js";
 
 const contract = JSON.parse(readFileSync(new URL("../contract/components.json", import.meta.url), "utf8"));
 const MUI = "@mui/material";
@@ -39,6 +44,12 @@ function restrictions() {
             }
         }
     }
+    // Styling libraries: a component styled in the app looks different in every app.
+    const styling = `Do not style components in the app: use a vsw-ui component or prop, so the look comes from the vsw-ui theme. See ${DOCS}.`;
+    for (const name of ["@emotion/styled", "@emotion/react", "@emotion/css", "@mui/system", "@mui/styled-engine", "styled-components"]) {
+        paths.push({ name, message: styling });
+    }
+    paths.push({ name: "@mui/material/styles", importNames: ["styled", "alpha", "darken", "lighten", "experimentalStyled"], message: styling });
     patterns.push({
         group: ["@mui/material/*", "!@mui/material/styles"],
         message: `Import from "@mui/material" (layout and text only) or use a vsw-ui component. See ${DOCS}.`,
@@ -99,7 +110,8 @@ const noIconOnlyButton = {
 };
 
 /** title= reaches the DOM on these and becomes a native tooltip that touch and keyboard users never see. */
-const titleTargets = new Set([...allowedMui, "Button"]);
+const titleTargets = new Set([...allowedMui, "Button", "ButtonBase", "TableCell", "Chip", "CardActionArea", "ListItemButton"]);
+titleTargets.delete("Tooltip"); // its title is the tooltip content
 const noNativeTitle = {
     meta: { type: "suggestion", docs: { description: "Use Tooltip (or TruncatedText) instead of the native title attribute" }, schema: [] },
     create(context) {
@@ -132,7 +144,15 @@ const noRawSvg = {
 
 export const vswUiPlugin = {
     meta: { name: "@geosynk/vsw-ui" },
-    rules: { "mui-imports": muiImports, "no-icon-only-button": noIconOnlyButton, "no-native-title": noNativeTitle, "no-raw-svg": noRawSvg },
+    rules: {
+        "mui-imports": muiImports,
+        "no-icon-only-button": noIconOnlyButton,
+        "no-native-title": noNativeTitle,
+        "no-raw-svg": noRawSvg,
+        "no-raw-controls": noRawControls(DOCS),
+        "no-cosmetic-sx": noCosmeticSx(DOCS),
+        "typography-variants": typographyVariants(DOCS),
+    },
 };
 
 export default [
@@ -143,6 +163,9 @@ export default [
         rules: {
             "no-restricted-imports": ["error", vswUiRestrictions],
             "vsw-ui/mui-imports": "error",
+            "vsw-ui/no-raw-controls": "error",
+            "vsw-ui/no-cosmetic-sx": "error",
+            "vsw-ui/typography-variants": "error",
             "vsw-ui/no-icon-only-button": "warn",
             "vsw-ui/no-native-title": "warn",
             "vsw-ui/no-raw-svg": "warn",

@@ -1,7 +1,10 @@
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TableSortLabel } from "@mui/material";
 import * as React from "react";
 
-import { EmptyState } from "../feedback";
+import type { ControlSize } from "../../tokens";
+import { BusyLine } from "../feedback";
+import { tableStateView } from "../feedback/tableState";
+import type { TableStateProps } from "../feedback/tableState";
 
 export interface Column<R> {
     key: string;
@@ -15,17 +18,21 @@ export interface Column<R> {
     width?: number;
 }
 
-export interface DataTableProps<R> {
+export interface DataTableProps<R> extends TableStateProps {
     columns: Column<R>[];
     rows: R[];
     rowKey: (row: R) => string;
     /** Accessible name of the table. */
     label: string;
     onRowClick?: (row: R) => void;
+    /** Highlighted row (e.g. the one shown on the map). */
+    activeKey?: string;
+    /** @deprecated Use `activeKey`. */
     selectedKey?: string;
-    /** sm 28px rows (default 36px). */
+    /** sm 28px rows · md 36px (default). Rows grow to 44px under touch density. */
+    size?: ControlSize;
+    /** @deprecated Use `size="sm"`. */
     dense?: boolean;
-    emptyTitle?: string;
     /** Max height before the body scrolls (header stays). */
     maxHeight?: number;
     className?: string;
@@ -45,8 +52,13 @@ export function DataTable<R>({
     rowKey,
     label,
     onRowClick,
+    activeKey,
     selectedKey,
+    size,
     dense,
+    loading,
+    error,
+    empty,
     emptyTitle = "Nothing to show",
     maxHeight,
     className,
@@ -60,11 +72,15 @@ export function DataTable<R>({
         return [...rows].sort((a, b) => (get(a) > get(b) ? dir : get(a) < get(b) ? -dir : 0));
     }, [rows, sort, columns]);
 
-    if (rows.length === 0) return <EmptyState title={emptyTitle} />;
+    const stateView = tableStateView({ loading, error, empty, emptyTitle, hasRows: rows.length > 0 });
+    if (stateView) return stateView;
+    const active = activeKey ?? selectedKey;
+    const small = size ? size === "sm" : Boolean(dense);
 
     return (
         <TableContainer className={["vsui-table", className].filter(Boolean).join(" ")} style={maxHeight ? { maxHeight } : undefined}>
-            <Table size={dense ? "small" : "medium"} stickyHeader aria-label={label}>
+            <BusyLine open={Boolean(loading)} label="Loading rows…" />
+            <Table size={small ? "small" : "medium"} stickyHeader aria-label={label} aria-busy={loading || undefined}>
                 <TableHead>
                     <TableRow>
                         {columns.map(c => (
@@ -91,7 +107,7 @@ export function DataTable<R>({
                             <TableRow
                                 key={k}
                                 hover={Boolean(onRowClick)}
-                                selected={k === selectedKey}
+                                selected={k === active}
                                 tabIndex={onRowClick ? 0 : undefined}
                                 onClick={onRowClick ? () => onRowClick(r) : undefined}
                                 onKeyDown={

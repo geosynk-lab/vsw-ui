@@ -59,6 +59,8 @@ export function GridBodyCell<R>({
     return (
         <TableCell
             align={def?.align}
+            // A Tooltip per cell would cost a ResizeObserver per cell of a virtual grid; the full text is also readable by widening the column.
+            // eslint-disable-next-line vsw-ui/no-native-title -- see above
             title={editing || error ? undefined : cellTitle}
             padding={cell.column.id === "__select" ? "checkbox" : "normal"}
             style={{ width, maxWidth: width }}

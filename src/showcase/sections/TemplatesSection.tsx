@@ -1,6 +1,7 @@
 import { Box, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
+import { TemplatePanelsDemo } from "./TemplatePanelsDemo";
 import { LOT_ROWS, STATUS_TONE } from "./sampleData";
 import {
     Button,
@@ -21,8 +22,8 @@ import {
     StatusBadge,
     ToggleGroup,
     Toolbar,
+    type PanelState,
 } from "../../lib";
-import type { PanelState } from "../../lib";
 import { ShowcaseGroup, ShowcaseSection } from "../parts/ShowcaseSection";
 import { StarterSnippet } from "../parts/StarterSnippet";
 
@@ -87,7 +88,7 @@ export function TemplatesSection(): React.ReactElement {
                                     ) : undefined,
                             }}
                             error={{ description: "The lot service did not answer.", onRetry: () => setState("ready") }}
-                            padding="dense"
+                            content="list"
                             toolbar={
                                 <Toolbar divided>
                                     <SearchField
@@ -153,7 +154,6 @@ export function TemplatesSection(): React.ReactElement {
                         </DrawerPanel>
                     </Box>
                 </ShowcaseGroup>
-
                 <ShowcaseGroup title="DetailPanel">
                     <Box className="vsui-panel-frame">
                         <DetailPanel
@@ -201,9 +201,9 @@ export function TemplatesSection(): React.ReactElement {
                                 </>
                             ) : (
                                 <Section title="Test results" count={lot?.tests ?? 9} defaultOpen>
-                                    <ListRow title="Compaction" meta="CH 2210 · 93%" density="sm" badges={<StatusBadge tone="error" label="Fail" />} />
-                                    <ListRow title="Compaction" meta="CH 2290 · 94%" density="sm" badges={<StatusBadge tone="error" label="Fail" />} />
-                                    <ListRow title="Moisture content" meta="CH 2310 · 11.2%" density="sm" badges={<StatusBadge tone="success" label="Pass" />} />
+                                    <ListRow title="Compaction" meta="CH 2210 · 93%" size="sm" badges={<StatusBadge tone="error" label="Fail" />} />
+                                    <ListRow title="Compaction" meta="CH 2290 · 94%" size="sm" badges={<StatusBadge tone="error" label="Fail" />} />
+                                    <ListRow title="Moisture content" meta="CH 2310 · 11.2%" size="sm" badges={<StatusBadge tone="success" label="Pass" />} />
                                 </Section>
                             )}
                         </DetailPanel>
@@ -236,13 +236,14 @@ export function TemplatesSection(): React.ReactElement {
                                         title={r.title}
                                         subtitle={r.chainage}
                                         status={{ label: r.status, tone: STATUS_TONE[r.status] }}
-                                        density="compact"
+                                        size="sm"
                                     />
                                 ))}
                             </Stack>
                         </SidebarPanel>
                     </Box>
                 </ShowcaseGroup>
+                <TemplatePanelsDemo />
             </Stack>
         </ShowcaseSection>
     );

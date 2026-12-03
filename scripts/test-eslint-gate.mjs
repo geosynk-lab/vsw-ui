@@ -20,6 +20,14 @@ const BAD = {
     "MUI Modal": 'import { Modal } from "@mui/material";',
     "MUI GlobalStyles": 'import { GlobalStyles } from "@mui/material";',
     "whole MUI namespace": 'import * as Mui from "@mui/material";',
+    "emotion styled": 'import styled from "@emotion/styled";',
+    "emotion css prop": 'import { css } from "@emotion/react";',
+    "MUI system": 'import { Box } from "@mui/system";',
+    "MUI styled": 'import { styled } from "@mui/material/styles";',
+    "third-party toast": 'import { toast } from "react-toastify";',
+    "third-party grid": 'import { AgGridReact } from "ag-grid-react";',
+    "third-party chart": 'import { LineChart } from "recharts";',
+    "third-party date picker": 'import DatePicker from "react-datepicker";',
 };
 const GOOD = {
     "vsw-ui DataGrid": 'import { DataGrid } from "@geosynk/vsw-ui/data-grid";',
@@ -30,6 +38,7 @@ const GOOD = {
     "MUI type specifier": 'import { Box, type SxProps } from "@mui/material";',
     "MUI styles hook": 'import { useTheme } from "@mui/material/styles";',
     "SDK hook": 'import { useWatchAndRerender } from "@vertigis/web/ui";',
+    "nivo chart inside ChartCard": 'import { ResponsiveLine } from "@nivo/line";',
 };
 const IMPORT_RULES = new Set(["no-restricted-imports", "vsw-ui/mui-imports"]);
 
@@ -39,9 +48,21 @@ const JSX = {
     "Button with text": ['const a = <Button icon="add">Add</Button>;', null],
     "native title on a div": ['const a = <div title="Full name">Full…</div>;', "vsw-ui/no-native-title"],
     "native title on Typography": ['const a = <Typography title="Full name">Full…</Typography>;', "vsw-ui/no-native-title"],
+    "Tooltip title (its content)": ['const a = <Tooltip title="Full name"><span>Full…</span></Tooltip>;', null],
     "component title prop": ['const a = <PanelHeader title="Lots" />;', null],
     "iframe title (accessible name)": ['const a = <iframe title="Map" src="x" />;', null],
     "raw svg": ['const a = <svg viewBox="0 0 24 24"><path d="M0 0" /></svg>;', "vsw-ui/no-raw-svg"],
+    "raw button": ['const a = <button onClick={go}>Save</button>;', "vsw-ui/no-raw-controls"],
+    "raw input": ['const a = <input value={v} onChange={set} />;', "vsw-ui/no-raw-controls"],
+    "raw table": ["const a = <table><tbody /></table>;", "vsw-ui/no-raw-controls"],
+    "hidden input": ['const a = <input type="hidden" name="id" value="1" />;', null],
+    "cosmetic sx": ['const a = <Box sx={{ display: "flex", bgcolor: "red", borderRadius: 2 }} />;', "vsw-ui/no-cosmetic-sx"],
+    "cosmetic sx in a nested selector": ['const a = <Box sx={{ "&:hover": { color: "blue" } }} />;', "vsw-ui/no-cosmetic-sx"],
+    "cosmetic style": ['const a = <div style={{ fontSize: 11 }} />;', "vsw-ui/no-cosmetic-sx"],
+    "layout sx": ['const a = <Box sx={{ display: "flex", gap: 1, minWidth: 0, overflow: "auto" }} />;', null],
+    "functional style": ['const a = <img style={{ width: "100%" }} alt="" src={src} />;', null],
+    "off-scale heading": ['const a = <Typography variant="h3">Title</Typography>;', "vsw-ui/typography-variants"],
+    "on-scale heading": ['const a = <Typography variant="h6">Title</Typography>;', null],
 };
 
 const eslint = new ESLint({
@@ -60,10 +81,10 @@ for (const [cases, wantError] of [[BAD, true], [GOOD, false]]) {
     }
 }
 for (const [label, [code, rule]] of Object.entries(JSX)) {
-    const messages = (await lint(code)).filter(m => m.ruleId?.startsWith("vsw-ui/no-"));
+    const messages = (await lint(code)).filter(m => m.ruleId?.startsWith("vsw-ui/no-") || m.ruleId === "vsw-ui/typography-variants");
     const ok = rule ? messages.some(m => m.ruleId === rule) : messages.length === 0;
     if (!ok) failures++;
-    console.log(`${ok ? "ok  " : "FAIL"}  ${rule ? `warns ${rule.replace("vsw-ui/", "")} on` : "quiet on"} ${label}${!ok && messages[0] ? `: ${messages[0].ruleId}` : ""}`);
+    console.log(`${ok ? "ok  " : "FAIL"}  ${rule ? `reports ${rule.replace("vsw-ui/", "")} on` : "quiet on"} ${label}${!ok && messages[0] ? `: ${messages[0].ruleId}` : ""}`);
 }
 console.log(failures ? `FAIL  eslint gate: ${failures} case(s)` : "PASS  eslint gate");
 process.exit(failures ? 1 : 0);

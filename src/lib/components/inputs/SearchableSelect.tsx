@@ -1,4 +1,4 @@
-import { Autocomplete, Chip, TextField as MuiTextField } from "@mui/material";
+import { Autocomplete, Chip, TextField as MuiTextField, Tooltip } from "@mui/material";
 import * as React from "react";
 
 import { Field } from "./Field";
@@ -138,12 +138,9 @@ function MultiAutocomplete({ common, value, onChange, byValue, limitTags }: Mult
                             />
                         ))}
                         {extra > 0 && (
-                            <Chip
-                                size="small"
-                                label={`+${extra}`}
-                                title={selected.slice(visible.length).map(o => o.label).join(", ")}
-                                className="vsui-chip vsui-chip-selected vsui-chip-count"
-                            />
+                            <Tooltip title={selected.slice(visible.length).map(o => o.label).join(", ")} placement="top">
+                                <Chip size="small" label={`+${extra}`} className="vsui-chip vsui-chip-selected vsui-chip-count" />
+                            </Tooltip>
                         )}
                     </>
                 );

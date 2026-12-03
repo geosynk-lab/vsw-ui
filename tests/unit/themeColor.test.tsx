@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { ItemCard, StatusBadge, THEME_COLORS, isThemeColor, themeColorVar } from "../../src/lib";
+import { FONT_SIZE, ItemCard, StatusBadge, THEME_COLORS, isThemeColor, themeColorVar } from "../../src/lib";
 import { renderUi } from "./render";
 
 describe("theme colours (0.8.0)", () => {
@@ -24,7 +24,7 @@ describe("theme colours (0.8.0)", () => {
         const badge = container.querySelector(".vsui-status-badge") as HTMLElement;
         expect(badge.className).toContain("vsui-size-sm");
         const style = getComputedStyle(badge);
-        expect(style.fontSize).toBe("11px");
+        expect(style.fontSize).toBe(FONT_SIZE.micro); // var(--vsui-fs-micro, 11px)
         expect(style.height).toBe("16px");
     });
 

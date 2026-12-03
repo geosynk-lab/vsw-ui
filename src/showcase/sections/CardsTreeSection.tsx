@@ -52,7 +52,7 @@ export function CardsTreeSection(): React.ReactElement {
                             <Typography variant="caption" className="vsui-muted">
                                 Details shown in place, like the lot cards in itp and pavement.
                             </Typography>
-                            <ListRow title="Compaction" meta="CH 1480 · 97%" density="sm" badges={<><StatusBadge size="sm" label="CH-1480" /><StatusBadge tone="success" label="Pass" /></>} />
+                            <ListRow title="Compaction" meta="CH 1480 · 97%" size="sm" badges={<><StatusBadge size="sm" label="CH-1480" /><StatusBadge tone="success" label="Pass" /></>} />
                         </Stack>
                     </ItemCard>
                 </ShowcaseGroup>
@@ -60,7 +60,7 @@ export function CardsTreeSection(): React.ReactElement {
                     <Stack spacing={SPACE.xs}>
                         <SearchField value={q} onChange={setQ} placeholder="Highlight" size="sm" />
                         {LOT_ROWS.slice(0, 3).map(r => (
-                            <ItemCard key={r.id} density="compact" code={r.id} title={r.title} highlight={q} selected={selected === r.id} onClick={() => setSelected(r.id)} badges={<StatusBadge tone={STATUS_TONE[r.status]} label={r.status} />} />
+                            <ItemCard key={r.id} size="sm" code={r.id} title={r.title} highlight={q} selected={selected === r.id} onClick={() => setSelected(r.id)} badges={<StatusBadge tone={STATUS_TONE[r.status]} label={r.status} />} />
                         ))}
                     </Stack>
                 </ShowcaseGroup>

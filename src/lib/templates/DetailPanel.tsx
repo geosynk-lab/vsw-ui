@@ -7,7 +7,8 @@ import { PanelBanner } from "../components/headers";
 import type { PanelIconSource } from "../components/headers";
 import { PanelHeader, Tabs } from "../components/structure";
 import type { TabItem } from "../components/structure";
-import { SPACE } from "../tokens";
+import { CONTENT_PADDING, SPACE } from "../tokens";
+import type { PanelContent } from "../tokens";
 import type { PanelState } from "./SidebarPanel";
 import { useScrollEdges } from "./useScrollEdges";
 
@@ -32,6 +33,8 @@ export interface DetailPanelProps<T extends string> {
     empty?: EmptyStateProps;
     error?: ErrorStateProps;
     footer?: React.ReactNode;
+    /** What the body holds, so its padding puts text on the panel gutter: `"form"` (default), `"list"` or `"cards"`. */
+    content?: PanelContent;
     /** Usually a stack of Section. */
     children: React.ReactNode;
     /**
@@ -61,6 +64,7 @@ export function DetailPanel<T extends string>({
     empty = { title: "Nothing here yet" },
     error = {},
     footer,
+    content = "form",
     children,
     responsive,
     className,
@@ -106,7 +110,7 @@ export function DetailPanel<T extends string>({
                     <Tabs label={`${title} sections`} tabs={tabs} value={tab} onChange={onTabChange} />
                 </Stack>
             )}
-            <Stack ref={bodyRef} onScroll={onScroll} flex={1} minHeight={0} padding={SPACE.lg} spacing={SPACE.lg} className="vsui-panel-body">
+            <Stack ref={bodyRef} onScroll={onScroll} flex={1} minHeight={0} padding={CONTENT_PADDING[content]} spacing={SPACE.lg} className="vsui-panel-body">
                 {body}
             </Stack>
             {footer && (

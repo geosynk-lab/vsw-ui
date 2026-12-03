@@ -110,7 +110,7 @@ export function LotMappingCardDemo(): React.ReactElement {
                                     <Typography variant="caption" color="text.secondary">ITP - Type A Fill Placement</Typography>
                                 </Stack>
                                 <KeyValueList
-                                    dense
+                                    size="sm"
                                     items={[
                                         { label: "Workpack", value: "NEL-EST-TSA-6200-CRW-WPK-0002" },
                                         { label: "Design Package", value: "6100-200" },
@@ -177,7 +177,7 @@ export function LotMappingCardDemo(): React.ReactElement {
                         itemKey={f => f.id}
                         renderItem={f => (
                             <ItemCard
-                                density="compact"
+                                size="sm"
                                 title={f.name}
                                 subtitle={f.subtitle}
                                 meta={f.meta}

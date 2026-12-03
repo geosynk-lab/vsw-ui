@@ -52,6 +52,20 @@ export const tagThemeOverrides = {
             },
         },
     },
+    // Links read as text with an accent underline: the host accent is tuned for fills and may not read as text.
+    MuiLink: {
+        defaultProps: { underline: "always" },
+        styleOverrides: {
+            root: {
+                color: COLOR.text.primary,
+                textDecorationColor: COLOR.accent.primary,
+                textUnderlineOffset: "0.2em",
+                borderRadius: RADIUS_ROLE.badge,
+                [HOVER]: { textDecorationThickness: "2px" },
+                [FOCUS]: focusRing,
+            },
+        },
+    },
     MuiTooltip: {
         defaultProps: { placement: "top", arrow: true },
         styleOverrides: {

@@ -3,17 +3,47 @@
  * (0.75rem = 7.5px); each repo tuned its own rem values against that, which is one cause of drift.
  * Host reference: body text 14px, small text 12px.
  */
-export const FONT_SIZE = {
-    h5: "20px",
-    h6: "16px",
-    subtitle1: "14px",
-    subtitle2: "13px",
-    body1: "14px",
-    body2: "13px", // compact host body text
-    caption: "12px", // host small text
-    overline: "12px",
-    micro: "11px", // dense metadata: small badges, chart text
-    button: "13px",
+/** The default sizes in px. Canvas and SVG text (charts) read these; everything else reads FONT_SIZE. */
+export const FONT_SIZE_PX = {
+    h5: 20,
+    h6: 16,
+    subtitle1: 14,
+    subtitle2: 13,
+    body1: 14,
+    body2: 13, // compact host body text
+    caption: 12, // host small text
+    overline: 12,
+    micro: 11, // dense metadata: small badges, chart text
+    button: 13,
+} as const;
+
+export type FontStep = keyof typeof FONT_SIZE_PX;
+
+/** The CSS variable behind each size. VsuiThemeProvider's `textScale` sets them (see theme/textScale.ts). */
+export const fontSizeVar = (step: FontStep): string => `--vsui-fs-${step}`;
+
+const steps = Object.keys(FONT_SIZE_PX) as FontStep[];
+
+/**
+ * Text sizes. Each reads its CSS variable and falls back to the default px size, so one provider setting
+ * (`textScale`) resizes all text in an app; no app steps Typography variants down by hand.
+ */
+export const FONT_SIZE = Object.fromEntries(steps.map(s => [s, `var(${fontSizeVar(s)}, ${FONT_SIZE_PX[s]}px)`])) as Record<FontStep, string>;
+
+/**
+ * What each Typography variant is for. One role per variant, so two authors pick the same one.
+ * h1–h4 are not on the scale (they fail typecheck and lint).
+ */
+export const TEXT_ROLE = {
+    panelTitle: "h5",
+    dialogTitle: "h6",
+    sectionTitle: "subtitle1",
+    rowTitle: "subtitle2",
+    reading: "body1",
+    body: "body2",
+    meta: "caption",
+    eyebrow: "overline",
+    dense: "micro",
 } as const;
 
 export const FONT_WEIGHT = {

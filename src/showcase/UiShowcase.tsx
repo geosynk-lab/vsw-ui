@@ -4,7 +4,7 @@ import { LayoutElement } from "@vertigis/web/components";
 import * as React from "react";
 
 import { SPACE, ToggleGroup, VsuiThemeProvider } from "../lib";
-import type { Density } from "../lib";
+import type { Density, TextScale } from "../lib";
 import type { UiShowcaseModel } from "./UiShowcaseModel";
 import { ShowcaseErrorBoundary } from "./parts/ShowcaseErrorBoundary";
 import { AdvancedTableSection } from "./sections/AdvancedTableSection";
@@ -50,6 +50,7 @@ const NAV_SECTIONS = [
 export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
     const [mode, setMode] = React.useState<"light" | "dark">("light");
     const [density, setDensity] = React.useState<Density>("auto");
+    const [textScale, setTextScale] = React.useState<TextScale>("default");
     const [activeSection, setActiveSection] = React.useState<string>(NAV_SECTIONS[0].id);
 
     React.useEffect(() => {
@@ -68,7 +69,7 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
 
     return (
         <LayoutElement {...props}>
-            <VsuiThemeProvider mode={mode} density={density}>
+            <VsuiThemeProvider mode={mode} density={density} textScale={textScale}>
                 <ShowcaseErrorBoundary>
                     <Box className="vsui-showcase" data-vsui-theme={mode}>
                         <Stack component="header" spacing={SPACE.xs} className="vsui-showcase-topbar">
@@ -98,6 +99,16 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
                                             { value: "auto", label: "Auto" },
                                             { value: "compact", label: "Compact" },
                                             { value: "touch", label: "Touch" },
+                                        ]}
+                                    />
+                                    <ToggleGroup
+                                        label="Text scale"
+                                        size="sm"
+                                        value={textScale}
+                                        onChange={setTextScale}
+                                        options={[
+                                            { value: "default", label: "Text" },
+                                            { value: "compact", label: "Small text" },
                                         ]}
                                     />
                                     <ToggleGroup

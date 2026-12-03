@@ -10,7 +10,7 @@
     {
       "rule": "COMPONENT_CSS_PAIR",
       "file": "src/lib/components/ButtonBar/FormFooter.tsx",
-      "snippet": "import { Stack, Typography } from \"@mui/material\";",
+      "snippet": "import { Stack } from \"@mui/material\";",
       "count": 1
     },
     {
@@ -22,12 +22,6 @@
     {
       "rule": "COMPONENT_CSS_PAIR",
       "file": "src/lib/templates/DetailPanel.tsx",
-      "snippet": "import { Stack } from \"@mui/material\";",
-      "count": 1
-    },
-    {
-      "rule": "COMPONENT_CSS_PAIR",
-      "file": "src/lib/templates/SidebarPanel.tsx",
       "snippet": "import { Stack } from \"@mui/material\";",
       "count": 1
     },
@@ -226,7 +220,7 @@
     {
       "rule": "RAW_HTML_TEXT",
       "file": "src/lib/components/structure/SectionHeader.tsx",
-      "snippet": "{count !== undefined && <span className=\"vsui-section-count\"> \u00b7 {count}</span>}",
+      "snippet": "{count !== undefined && <span className=\"vsui-section-count\"> · {count}</span>}",
       "count": 1
     },
     {

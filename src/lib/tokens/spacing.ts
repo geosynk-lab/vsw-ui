@@ -31,6 +31,25 @@ export const SPACE_ROLE = {
     cardPadding: SPACE.md,
     panelPadding: SPACE.lg,
     emptyStatePadding: SPACE.xxl,
+    /** Where text starts and ends in a panel: header, toolbar, body and footer all line up on it. */
+    gutter: SPACE.lg,
+    /** Side padding inside a hoverable row, group header or section header, so their text shares one edge. */
+    rowInset: SPACE.sm,
 } as const;
+
+/**
+ * Body padding of a panel by what it holds, so text lands on the gutter whatever the content:
+ * rows bring their own inset (gutter − rowInset), cards sit a step inside, a form starts on the gutter,
+ * a table fills the panel.
+ */
+export const CONTENT_PADDING = {
+    list: SPACE_ROLE.gutter - SPACE_ROLE.rowInset,
+    cards: SPACE.md,
+    form: SPACE_ROLE.gutter,
+    /** Full bleed: a table or map that draws to the panel's edges and pads itself. */
+    table: 0,
+} as const;
+
+export type PanelContent = keyof typeof CONTENT_PADDING;
 
 export type SpaceStep = keyof typeof SPACE;

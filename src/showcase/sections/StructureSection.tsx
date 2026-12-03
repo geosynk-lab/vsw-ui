@@ -92,7 +92,7 @@ export function StructureSection(): React.ReactElement {
                                 key={item.id}
                                 title={item.id}
                                 icon={item.icon}
-                                density="sm"
+                                size="sm"
                                 selected={navItem === item.id}
                                 badges={item.count ? <StatusBadge label={item.count} /> : undefined}
                                 onClick={() => {
@@ -121,7 +121,7 @@ export function StructureSection(): React.ReactElement {
                     ))}
                     <ListRow title="Hover" meta="forced" icon="layers" onClick={() => undefined} className="vsui-force-hover" />
                     <ListRow title="Disabled" meta="no access" icon="layers" onClick={() => undefined} disabled />
-                    <ListRow title="Dense (36px)" icon="layers" density="sm" onClick={() => undefined} />
+                    <ListRow title="Dense (36px)" icon="layers" size="sm" onClick={() => undefined} />
                     <ListRow
                         title={rowName}
                         meta="double-click to rename"
@@ -159,13 +159,13 @@ export function StructureSection(): React.ReactElement {
                     <Stack spacing={SPACE.xs}>
                         <Note>Default density</Note>
                         <Box className="vsui-table-scroll">
-                            <DataTable label="Lots" columns={COLUMNS} rows={LOT_ROWS} rowKey={r => r.id} onRowClick={r => setSelected(r.id)} selectedKey={selected} />
+                            <DataTable label="Lots" columns={COLUMNS} rows={LOT_ROWS} rowKey={r => r.id} onRowClick={r => setSelected(r.id)} activeKey={selected} />
                         </Box>
                     </Stack>
                     <Stack spacing={SPACE.xs}>
                         <Note>Dense</Note>
                         <Box className="vsui-table-scroll">
-                            <DataTable label="Lots (dense)" dense columns={COLUMNS} rows={LOT_ROWS.slice(0, 2)} rowKey={r => r.id} />
+                            <DataTable label="Lots (dense)" size="sm" columns={COLUMNS} rows={LOT_ROWS.slice(0, 2)} rowKey={r => r.id} />
                         </Box>
                     </Stack>
                 </Stack>

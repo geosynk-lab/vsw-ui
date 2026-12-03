@@ -58,7 +58,7 @@ export function ServerDemo(): React.ReactElement {
             table={table}
             label="Mark-ups on the server"
             height={320}
-            density="sm"
+            size="sm"
             fill
             loading={loading}
             toolbar={<AdvancedTableToolbar table={table} searchPlaceholder="Search the server" />}

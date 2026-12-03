@@ -2,6 +2,7 @@ import { LinearProgress, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
 import { SPACE } from "../../tokens";
+import { TruncatedText } from "../blocks/TruncatedText";
 
 export type ProgressTone = "accent" | "success" | "warning" | "error";
 
@@ -25,9 +26,7 @@ export function ProgressBar({ value, label, detail, tone = "accent", className }
             {(label || detail) && (
                 <Stack direction="row" justifyContent="space-between" alignItems="baseline" spacing={SPACE.sm}>
                     {label && (
-                        <Typography id={labelId} variant="caption" noWrap title={label}>
-                            {label}
-                        </Typography>
+                        <TruncatedText id={labelId} text={label} variant="caption" />
                     )}
                     <Typography variant="caption" color="text.secondary" className="vsui-progress-value">
                         {summary}

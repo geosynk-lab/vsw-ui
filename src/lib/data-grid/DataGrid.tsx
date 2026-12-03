@@ -9,10 +9,12 @@ import { DATA_GRID_RULES } from "./dataGrid.theme";
 import type { CellEditValue, DataGridColumn } from "./types";
 import { useCellEditing } from "./useCellEditing";
 import { useDataGridState } from "./useDataGridState";
-import { EmptyState, SPACE } from "../index";
+import { tableStateView } from "../components/feedback/tableState";
+import { BusyLine, EmptyState, ROW_HEIGHT_PX, SPACE, useRowHeightPx } from "../index";
+import type { ControlSize, TableStateProps } from "../index";
 import { useGridWidths } from "../table-core/useGridWidths";
 
-export interface DataGridProps<R> {
+export interface DataGridProps<R> extends TableStateProps {
     /** Accessible name of the table. */
     label: string;
     columns: DataGridColumn<R>[];
@@ -23,7 +25,9 @@ export interface DataGridProps<R> {
     activeKey?: string;
     /** Checkbox column; reports selected keys. */
     onSelectionChange?: (keys: string[]) => void;
-    /** sm rows 28px (default 36px). */
+    /** sm rows 28px · md rows 36px (default). Rows grow to 44px under touch density. */
+    size?: ControlSize;
+    /** @deprecated Use `size="sm"`. */
     dense?: boolean;
     /** Alternating zebra-banded row backgrounds (can also be toggled in Table settings). */
     banded?: boolean;
@@ -44,7 +48,6 @@ export interface DataGridProps<R> {
      * The grid does not change `rows`: update them here.
      */
     onCellEdit?: (row: R, columnId: string, value: CellEditValue) => void | Promise<void>;
-    emptyTitle?: string;
     className?: string;
 }
 
@@ -57,7 +60,11 @@ export function DataGrid<R>({
     onRowClick,
     activeKey,
     onSelectionChange,
+    size,
     dense,
+    loading,
+    error,
+    empty,
     banded = false,
     height = 420,
     search = true,
@@ -88,19 +95,21 @@ export function DataGrid<R>({
         setColumnSizing,
         moveColumn,
         moveColumnStep,
-    } = useDataGridState({ columns, rows, rowKey, onSelectionChange, dense });
+    } = useDataGridState({ columns, rows, rowKey, onSelectionChange, dense: size ? size === "sm" : dense });
 
     const visibleRows = table.getRowModel().rows;
     const rootRef = React.useRef<HTMLDivElement>(null);
     const { scrollRef, setScroll, sizeOf, tableWidth } = useGridWidths(table, columnSizing, fill);
     const hintId = React.useId();
-    const rowHeight = isDense ? 28 : 36;
+    const rowHeight = useRowHeightPx(ROW_HEIGHT_PX.table[isDense ? "sm" : "md"]);
+    const stateView = tableStateView({ loading, error, empty, emptyTitle, hasRows: rows.length > 0 });
     const virtual = useVirtualizer({
         count: visibleRows.length,
         getScrollElement: () => scrollRef.current,
         estimateSize: () => rowHeight,
         overscan: 12,
     });
+    React.useEffect(() => virtual.measure(), [rowHeight, virtual]); // dense toggle, touch density
     const items = virtual.getVirtualItems();
     const padTop = items[0]?.start ?? 0;
     const padBottom = virtual.getTotalSize() - (items.at(-1)?.end ?? 0);
@@ -154,15 +163,15 @@ export function DataGrid<R>({
                 }}
             />
 
-            {rows.length === 0 ? (
-                <EmptyState title={emptyTitle} />
-            ) : (
+            {stateView ?? (
                 <TableContainer ref={setScroll} className="vsui-grid-scroll" style={{ height }}>
+                    <BusyLine open={Boolean(loading)} label="Loading rows…" />
                     <Table
                         stickyHeader
                         size={isDense ? "small" : "medium"}
                         aria-label={label}
                         aria-rowcount={visibleRows.length}
+                        aria-busy={loading || undefined}
                         style={{ width: tableWidth }}
                     >
                         <TableHead>

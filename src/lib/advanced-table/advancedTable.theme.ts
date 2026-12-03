@@ -1,4 +1,4 @@
-import { COLOR, SPACE_PX } from "../index";
+import { COLOR, FONT_WEIGHT, SPACE_PX } from "../index";
 import { TABLE_CORE_RULES } from "../table-core/tableCore.theme";
 import { SURFACE_HOVER } from "../theme/states";
 
@@ -36,7 +36,7 @@ export const ADVANCED_TABLE_RULES = {
     },
     ".vsui-advanced-table .vsui-adv-label": { overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 },
     ".vsui-advanced-table .vsui-adv-expander-space": { flex: "none", width: "var(--vsui-control-sm, 28px)" },
-    ".vsui-advanced-table .vsui-group-row .MuiTableCell-body": { fontWeight: 600 },
+    ".vsui-advanced-table .vsui-group-row .MuiTableCell-body": { fontWeight: FONT_WEIGHT.semibold },
     ".vsui-advanced-table .vsui-sub-row > .MuiTableCell-body": { whiteSpace: "normal", height: "auto", paddingBlock: SPACE_PX.sm },
     // Loading: a thin bar over the top of the rows, which dim.
     ".vsui-advanced-table .vsui-adv-loading": { position: "absolute", top: 0, left: 0, right: 0, zIndex: 4 },

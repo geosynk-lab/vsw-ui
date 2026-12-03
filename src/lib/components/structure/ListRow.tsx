@@ -1,10 +1,12 @@
-import { ButtonBase, Stack, Typography } from "@mui/material";
+import { ButtonBase, Stack } from "@mui/material";
 import type * as React from "react";
 
 import { RowRenameInput } from "./RowRenameInput";
 import { Icon } from "../../icons";
 import type { IconProp } from "../../icons";
-import { SPACE, rowHeight } from "../../tokens";
+import { ROW_HEIGHT_PX, SPACE, SPACE_ROLE, rowHeight } from "../../tokens";
+import type { ControlSize } from "../../tokens";
+import { TruncatedText } from "../blocks/TruncatedText";
 
 export interface ListRowProps {
     title: string;
@@ -26,7 +28,9 @@ export interface ListRowProps {
     selected?: boolean;
     disabled?: boolean;
     /** sm (36px, dense) · md (48px, default). */
-    density?: "sm" | "md";
+    size?: ControlSize;
+    /** @deprecated Use `size`. */
+    density?: ControlSize;
     /** Shows a text box in place of the title (inline rename). The row is not clickable while editing. */
     editing?: boolean;
     /** Called with the new, trimmed title when it changed; "" when the user cleared it (reset to an automatic name, or ignore it). */
@@ -49,7 +53,8 @@ export function ListRow({
     onDoubleClick,
     selected,
     disabled,
-    density = "md",
+    size,
+    density,
     editing,
     onRename,
     onEditEnd,
@@ -60,20 +65,20 @@ export function ListRow({
         .filter(Boolean)
         .join(" ");
     const body = (
-        <Stack direction="row" alignItems="center" spacing={SPACE.md} flex={1} minWidth={0} paddingX={SPACE.sm} minHeight={rowHeight(density === "md" ? 48 : 36)}>
+        <Stack direction="row" alignItems="center" spacing={SPACE.md} flex={1} minWidth={0} paddingX={SPACE_ROLE.rowInset} minHeight={rowHeight(ROW_HEIGHT_PX.list[size ?? density ?? "md"])}>
             {(leading ?? icon) && <span className="vsui-row-leading">{leading ?? (icon && <Icon name={icon} size="md" />)}</span>}
             <Stack flex={1} minWidth={0}>
                 {editing ? (
                     <RowRenameInput title={title} onRename={onRename} onEditEnd={onEditEnd} label={`Rename ${title}`} />
                 ) : (
-                    <Typography variant="body2" noWrap title={title}>
+                    <TruncatedText text={title} variant="body2" focusable={false}>
                         {title}
-                    </Typography>
+                    </TruncatedText>
                 )}
                 {meta && (
-                    <Typography variant="caption" className="vsui-row-meta" noWrap title={meta}>
+                    <TruncatedText text={meta} variant="caption" className="vsui-row-meta" focusable={false}>
                         {meta}
-                    </Typography>
+                    </TruncatedText>
                 )}
             </Stack>
             {badges && (

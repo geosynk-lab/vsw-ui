@@ -4,6 +4,7 @@ import * as React from "react";
 import { Icon } from "../../icons";
 import type { IconName } from "../../icons";
 import { SPACE } from "../../tokens";
+import { TruncatedText } from "../blocks/TruncatedText";
 
 interface OptionGroupContextValue {
     value: string;
@@ -136,9 +137,9 @@ export function OptionCard({
                     </span>
                 )}
                 <Stack spacing={0} flex={1} minWidth={0}>
-                    <Typography variant="subtitle2" noWrap title={title}>
+                    <TruncatedText text={title} variant="subtitle2" focusable={false}>
                         {title}
-                    </Typography>
+                    </TruncatedText>
                     {description && (
                         <Typography variant="caption" color="text.secondary">
                             {description}

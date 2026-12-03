@@ -65,8 +65,17 @@ import vswUi from "@geosynk/vsw-ui/eslint";
 export default [...sdkConfig, ...vswUi];
 ```
 
-It blocks the imports vsw-ui replaces (MUI controls, MUI X DataGrid and date pickers, icon libraries, hand-built TanStack
-tables), and each error names the vsw-ui component to use instead. It is built from `contract/components.json`.
+It blocks the imports vsw-ui replaces (MUI controls, MUI X, icon libraries, hand-built TanStack tables, third-party
+toast / grid / chart / date libraries, emotion and `styled`), and each error names the vsw-ui component to use instead.
+It also reports raw `<button>` / `<input>` / `<table>`, cosmetic keys in `sx` / `style`, and Typography variants off the
+type scale. It is built from `contract/components.json`.
+
+The VertiGIS SDK's ESLint config turns every error into a warning, so `eslint` never fails on these rules. Run the gate
+on its own in CI; it exits 1 on an error:
+
+```bash
+npx vsw-ui-check
+```
 
 ---
 

@@ -6,6 +6,7 @@ import { Icon } from "../../icons";
 import type { IconName } from "../../icons";
 import { SPACE } from "../../tokens";
 import { Button } from "../Button";
+import { TruncatedText } from "../blocks/TruncatedText";
 
 export interface BusyFact {
     label: string;
@@ -134,9 +135,9 @@ export function BusyOverlay({
                                     <Typography variant="caption" color="text.secondary" display="block">
                                         {f.label}
                                     </Typography>
-                                    <Typography variant="body2" noWrap title={f.value}>
+                                    <TruncatedText text={f.value} variant="body2">
                                         {f.value}
-                                    </Typography>
+                                    </TruncatedText>
                                 </Box>
                             ))}
                         </Stack>

@@ -1,8 +1,9 @@
-import { Stack, Typography } from "@mui/material";
+import { Stack } from "@mui/material";
 import type * as React from "react";
 
 import type { StatusTone } from "../../tokens";
 import { SPACE } from "../../tokens";
+import { TruncatedText } from "../blocks/TruncatedText";
 
 export interface StatCardProps {
     /** What is counted, short: "Lots tested". */
@@ -21,16 +22,16 @@ export function StatCard({ label, value, detail, tone, className }: StatCardProp
     const valueTitle = typeof value === "string" || typeof value === "number" ? String(value) : undefined;
     return (
         <Stack justifyContent="space-between" paddingX={SPACE.md} paddingY={SPACE.sm} className={["vsui-stat-card", tone && `vsui-tone-${tone}`, className].filter(Boolean).join(" ")}>
-            <Typography variant="overline" noWrap title={label} className="vsui-stat-label">
+            <TruncatedText text={label} variant="overline" className="vsui-stat-label" focusable={false}>
                 {label}
-            </Typography>
-            <Typography variant="h6" component="div" noWrap title={valueTitle} className="vsui-stat-value">
+            </TruncatedText>
+            <TruncatedText text={valueTitle} variant="h6" component="div" className="vsui-stat-value" focusable={false}>
                 {value}
-            </Typography>
+            </TruncatedText>
             {detail && (
-                <Typography variant="caption" noWrap title={detail} className="vsui-stat-detail">
+                <TruncatedText text={detail} variant="caption" className="vsui-stat-detail" focusable={false}>
                     {detail}
-                </Typography>
+                </TruncatedText>
             )}
         </Stack>
     );

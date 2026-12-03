@@ -1,5 +1,5 @@
 import { CONTROL_HOVER, SURFACE_HOVER, focusRingInset } from "../../theme/states";
-import { COLOR, FONT_WEIGHT, MOTION, RADIUS_ROLE, SPACE_PX } from "../../tokens";
+import { COLOR, FONT_WEIGHT, MOTION, RADIUS_ROLE, ROW_HEIGHT_PX, SPACE_PX, rowHeight } from "../../tokens";
 
 const branchGuide = `color-mix(in srgb, ${COLOR.text.primary} 22%, transparent)`;
 const leafGuide = `color-mix(in srgb, ${COLOR.text.primary} 12%, transparent)`;
@@ -23,6 +23,7 @@ export const treeClassRules = {
         textAlign: "left",
         color: COLOR.text.primary,
         borderRadius: RADIUS_ROLE.control,
+        minHeight: rowHeight(ROW_HEIGHT_PX.treeHeader),
         "&.Mui-focusVisible": focusRingInset,
     },
     ".vsui-tree-label": { fontWeight: FONT_WEIGHT.semibold },
@@ -43,7 +44,7 @@ export const treeClassRules = {
         flexShrink: 0,
     },
     ".vsui-tree-count": {
-        minWidth: "3ch",
+        minWidth: "calc(var(--vsui-tree-count-ch, 3) * 1ch)",
         textAlign: "right",
         fontVariantNumeric: "tabular-nums",
         color: COLOR.text.secondary,

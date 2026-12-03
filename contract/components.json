@@ -151,6 +151,9 @@
             "Select",
             "NativeSelect"
           ]
+        },
+        {
+          "module": "react-select"
         }
       ]
     },
@@ -214,6 +217,15 @@
         },
         {
           "module": "@mui/x-date-pickers-pro"
+        },
+        {
+          "module": "react-datepicker"
+        },
+        {
+          "module": "react-day-picker"
+        },
+        {
+          "module": "react-date-range"
         }
       ]
     },
@@ -344,6 +356,18 @@
             "Snackbar",
             "SnackbarContent"
           ]
+        },
+        {
+          "module": "notistack"
+        },
+        {
+          "module": "react-toastify"
+        },
+        {
+          "module": "react-hot-toast"
+        },
+        {
+          "module": "sonner"
         }
       ]
     },
@@ -496,7 +520,7 @@
     {
       "name": "TruncatedText",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "One line cut with \u2026 that shows the full text in a tooltip only when cut (instead of title=)",
+      "useFor": "One line cut with … that shows the full text in a tooltip only when cut (instead of title=)",
       "replaces": []
     },
     {
@@ -748,6 +772,18 @@
       "replaces": []
     },
     {
+      "name": "FormPanel",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Template for an edit panel (fields, Save / Cancel footer, dirty and saving states)",
+      "replaces": []
+    },
+    {
+      "name": "TablePanel",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Template for a panel that is one table (header, toolbar, full-bleed table, footer)",
+      "replaces": []
+    },
+    {
       "name": "Icon",
       "entry": "@geosynk/vsw-ui",
       "useFor": "Standard UI icons by registry name (domain-specific lucide-react icons may be passed as a ReactElement)",
@@ -797,6 +833,21 @@
         },
         {
           "module": "@mui/x-data-grid-premium"
+        },
+        {
+          "module": "ag-grid-react"
+        },
+        {
+          "module": "ag-grid-community"
+        },
+        {
+          "module": "react-data-grid"
+        },
+        {
+          "module": "material-react-table"
+        },
+        {
+          "module": "mui-datatables"
         }
       ]
     },
@@ -835,6 +886,30 @@
       "replaces": [
         {
           "module": "@mui/x-charts"
+        },
+        {
+          "module": "recharts"
+        },
+        {
+          "module": "chart.js"
+        },
+        {
+          "module": "react-chartjs-2"
+        },
+        {
+          "module": "victory"
+        },
+        {
+          "module": "echarts"
+        },
+        {
+          "module": "echarts-for-react"
+        },
+        {
+          "module": "apexcharts"
+        },
+        {
+          "module": "react-apexcharts"
         }
       ]
     },

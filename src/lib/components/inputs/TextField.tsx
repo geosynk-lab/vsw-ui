@@ -6,7 +6,7 @@ import type { FieldLayout } from "./Field";
 import type { ControlSize } from "../../tokens";
 
 export interface TextFieldProps
-    extends Omit<MuiTextFieldProps, "label" | "size" | "variant" | "helperText" | "error" | "onChange" | "value"> {
+    extends Omit<MuiTextFieldProps, "label" | "size" | "variant" | "color" | "helperText" | "error" | "onChange" | "value"> {
     label?: string;
     layout?: FieldLayout;
     labelWidth?: number | string;

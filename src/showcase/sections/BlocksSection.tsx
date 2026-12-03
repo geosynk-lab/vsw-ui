@@ -126,7 +126,7 @@ export function BlocksSection(): React.ReactElement {
                 <Box maxWidth={360}>
                     <ScrollArea label="Mark-ups" maxHeight={120}>
                         {["Revision cloud", "Arrow to kerb", "Area A", "Note at pit 3", "Dimension"].map(t => (
-                            <ListRow key={t} title={t} density="sm" leading={<DragHandle label={`Reorder ${t}`} />} trailing={<Avatar name="Kim Lee" label="Assigned to Kim Lee" size="sm" interactive={false} />} onClick={() => undefined} />
+                            <ListRow key={t} title={t} size="sm" leading={<DragHandle label={`Reorder ${t}`} />} trailing={<Avatar name="Kim Lee" label="Assigned to Kim Lee" size="sm" interactive={false} />} onClick={() => undefined} />
                         ))}
                     </ScrollArea>
                 </Box>

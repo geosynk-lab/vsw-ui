@@ -2,7 +2,9 @@ import { Box, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
 import { SPACE } from "../../tokens";
+import type { ControlSize } from "../../tokens";
 import { IconButton } from "../IconButton";
+import { TruncatedText } from "../blocks/TruncatedText";
 
 export interface KeyValueItem {
     label: string;
@@ -13,12 +15,16 @@ export interface KeyValueItem {
 
 export interface KeyValueListProps {
     items: readonly KeyValueItem[];
+    /** sm: tighter rows. Default md. */
+    size?: ControlSize;
+    /** @deprecated Use `size="sm"`. */
     dense?: boolean;
     className?: string;
 }
 
 /** Read-only label/value attribute rows for DetailPanel and expanded ItemCards. */
-export function KeyValueList({ items, dense = false, className }: KeyValueListProps): React.ReactElement {
+export function KeyValueList({ items, size, dense: denseProp = false, className }: KeyValueListProps): React.ReactElement {
+    const dense = size ? size === "sm" : denseProp;
     const [copiedKey, setCopiedKey] = React.useState<string | null>(null);
 
     const handleCopy = (label: string, text: string): void => {
@@ -44,13 +50,13 @@ export function KeyValueList({ items, dense = false, className }: KeyValueListPr
                         {item.label}
                     </Typography>
                     <Stack component="dd" direction="row" spacing={SPACE.xs} alignItems="center" minWidth={0} className="vsui-kv-value">
-                        <Typography
-                            variant="body2"
-                            noWrap
-                            title={typeof item.value === "string" || typeof item.value === "number" ? String(item.value) : undefined}
-                        >
-                            {item.value}
-                        </Typography>
+                        {typeof item.value === "string" || typeof item.value === "number" ? (
+                            <TruncatedText text={String(item.value)} variant="body2" />
+                        ) : (
+                            <Typography variant="body2" noWrap>
+                                {item.value}
+                            </Typography>
+                        )}
                         {item.copyValue && (
                             <IconButton
                                 icon={copiedKey === item.label ? "check" : "copy"}

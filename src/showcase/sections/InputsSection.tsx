@@ -109,7 +109,12 @@ export function InputsSection(): React.ReactElement {
                     <Stack>
                         <Switch label="Show lots on map" checked={sw} onChange={setSw} />
                         <Switch label="Auto-refresh" checked={!sw} onChange={v => setSw(!v)} />
-                        <Switch label="Disabled" checked disabled onChange={() => undefined} />
+                        <Switch label="Disabled on" checked disabled onChange={() => undefined} />
+                        <Switch label="Disabled off" checked={false} disabled onChange={() => undefined} />
+                        <Switch label="Off · hover" checked={false} onChange={() => undefined} className="vsui-force-hover" />
+                        <Switch label="On · hover" checked onChange={() => undefined} className="vsui-force-hover" />
+                        <Switch label="Off · focus" checked={false} onChange={() => undefined} className="vsui-force-focus" />
+                        <Switch label="On · focus" checked onChange={() => undefined} className="vsui-force-focus" />
                     </Stack>
                     <RadioGroup label="Status" options={STATUS} value={radio} onChange={setRadio} />
                     <RadioGroup label="Status (row)" row options={STATUS} value={radio} onChange={setRadio} />

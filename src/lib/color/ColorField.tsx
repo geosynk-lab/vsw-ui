@@ -76,7 +76,7 @@ export function ColorField({ label, layout, labelWidth, value, onChange, alpha =
     };
     const Picker = alpha ? HexAlphaColorPicker : HexColorPicker;
     const swatch = (c: string, onPick: () => void, labelText: string): React.ReactElement => (
-        <ButtonBase key={labelText + c} className={`vsui-color-chip${c.toLowerCase() === value.toLowerCase() ? " vsui-selected" : ""}`} onClick={onPick} aria-label={labelText} title={c}>
+        <ButtonBase key={labelText + c} className={`vsui-color-chip${c.toLowerCase() === value.toLowerCase() ? " vsui-selected" : ""}`} onClick={onPick} aria-label={labelText}>
             <span style={{ "--vsui-color": c } as React.CSSProperties} />
         </ButtonBase>
     );
