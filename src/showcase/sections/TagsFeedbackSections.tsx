@@ -2,7 +2,7 @@ import { Box, Stack } from "@mui/material";
 import * as React from "react";
 
 import { BusyLine, BusyOverlay, Button, Chip, EmptyState, ErrorState, InlineMessage, LoadingScreen, LoadingState, ProgressBar, SPACE, StatusBadge, TextField, Toast, ToggleGroup } from "../../lib";
-import type { BadgeTone, LoadingScreenStep, StatusTone } from "../../lib";
+import type { BadgeTone, LoadingScreenStep, StatusTone, ToastPosition } from "../../lib";
 import { ShowcaseGroup, ShowcaseNote as Note, ShowcaseSection } from "../parts/ShowcaseSection";
 
 const TONES: readonly BadgeTone[] = ["neutral", "info", "success", "warning", "error"];
@@ -68,6 +68,8 @@ export function FeedbackSection(): React.ReactElement {
         message: "LOT-104 changes were saved.",
     });
 
+    const [toastPosition, setToastPosition] = React.useState<ToastPosition>("bottom-right");
+
     const showToast = (tone: StatusTone, title: string, message: string): void => {
         setToast({ open: true, tone, title, message });
     };
@@ -112,13 +114,21 @@ export function FeedbackSection(): React.ReactElement {
                     <Button onClick={() => showToast("warning", "Offline", "Changes queued until connection returns.")}>Warning toast</Button>
                     <Button onClick={() => showToast("error", "Export failed", "Could not reach the report service.")}>Error toast</Button>
                 </Stack>
-                <Note>Auto-dismissing confirmation (bottom-right) for completed actions. For persistent notices, use InlineMessage.</Note>
+                <ToggleGroup
+                    label="Toast position"
+                    size="sm"
+                    value={toastPosition}
+                    onChange={setToastPosition}
+                    options={(["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"] as const).map(p => ({ value: p, label: p }))}
+                />
+                <Note>Auto-dismissing confirmation for completed actions, bottom-right unless position says otherwise (ToastProvider takes position too). For persistent notices, use InlineMessage.</Note>
                 <Toast
                     open={toast.open}
                     onClose={() => setToast(t => ({ ...t, open: false }))}
                     tone={toast.tone}
                     title={toast.title}
                     message={toast.message}
+                    position={toastPosition}
                     action={toast.tone === "success" ? <Button variant="ghost" size="sm" onClick={() => setToast(t => ({ ...t, open: false }))}>Undo</Button> : undefined}
                 />
             </ShowcaseGroup>

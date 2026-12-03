@@ -4,6 +4,14 @@ import type * as React from "react";
 import { InlineMessage } from "./InlineMessage";
 import type { StatusTone } from "../../tokens";
 
+/** Where the toast appears in the window. */
+export type ToastPosition = "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";
+
+const anchorOf = (position: ToastPosition) => {
+    const [vertical, horizontal] = position.split("-") as ["top" | "bottom", "left" | "center" | "right"];
+    return { vertical, horizontal };
+};
+
 export interface ToastProps {
     open: boolean;
     onClose: () => void;
@@ -16,6 +24,8 @@ export interface ToastProps {
     autoHideDuration?: number | null;
     /** Called when the close animation has finished (ToastProvider shows the next toast then). */
     onExited?: () => void;
+    /** Where it appears (default `"bottom-right"`). */
+    position?: ToastPosition;
 }
 
 /** Transient confirmation or notice (e.g. "Saved", "Copied"). For persistent panel messages, use InlineMessage. */
@@ -28,6 +38,7 @@ export function Toast({
     action,
     autoHideDuration,
     onExited,
+    position = "bottom-right",
 }: ToastProps): React.ReactElement {
     const duration = autoHideDuration === undefined ? (action || tone === "error" ? null : 4000) : autoHideDuration;
     return (
@@ -37,7 +48,7 @@ export function Toast({
                 if (reason !== "clickaway") onClose();
             }}
             autoHideDuration={duration}
-            anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+            anchorOrigin={anchorOf(position)}
             className="vsui-toast"
             slotProps={{ transition: { onExited } }}
         >

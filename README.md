@@ -31,13 +31,14 @@ npm install @geosynk/vsw-ui
 ```
 
 Peer dependencies: React 18+, `@mui/material` and `@mui/icons-material` 7, Emotion, `@vertigis/web` 5.42+ and
-`lucide-react`. The sub-entry points need their own optional peers: TanStack Table and Virtual for `data-grid`, Nivo
+`lucide-react`. The sub-entry points need their own optional peers: TanStack Table and Virtual for `data-grid` and `advanced-table`, Nivo
 0.99 for `charts`, `react-colorful` for `color`, TipTap 3 and DOMPurify for `rich-text`.
 
 | Entry point | Contents |
 |---|---|
 | `@geosynk/vsw-ui` | Theme provider, tokens, icons, controls, layout blocks and page templates |
 | `@geosynk/vsw-ui/data-grid` | `DataGrid` (TanStack Table, virtualised) |
+| `@geosynk/vsw-ui/advanced-table` | `AdvancedTable` and `useAdvancedTable`: any TanStack table (grouping, tree rows, pinned columns, header groups, server data) |
 | `@geosynk/vsw-ui/charts` | `ChartCard`, chart palette and a Nivo theme from the host tokens |
 | `@geosynk/vsw-ui/color` | `ColorField` and `ColorSwatchBar` |
 | `@geosynk/vsw-ui/rich-text` | `RichTextField` (bold, italic, underline, lists) and the read-only `RichText` |

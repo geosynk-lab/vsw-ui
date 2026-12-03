@@ -2,9 +2,10 @@ import { Box, Stack, TableCell, TableSortLabel } from "@mui/material";
 import { flexRender, type Header } from "@tanstack/react-table";
 import type * as React from "react";
 
-import { ColumnFilter } from "./ColumnFilter";
 import type { DataGridColumn } from "./types";
 import { SPACE } from "../index";
+import { ColumnFilter } from "../table-core/ColumnFilter";
+import { ColumnResizer } from "../table-core/ColumnResizer";
 
 export interface GridHeaderCellProps<R> {
     header: Header<R, unknown>;
@@ -38,25 +39,6 @@ export function GridHeaderCell<R>({
     const sorted = h.column.getIsSorted();
     const canDrag = h.column.id !== "__select";
     const curSize = size ?? h.getSize();
-    const minSize = h.column.columnDef.minSize ?? 64;
-    const maxSize = h.column.columnDef.maxSize ?? 600;
-
-    const handleResizerKeyDown = (e: React.KeyboardEvent<HTMLSpanElement>): void => {
-        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-        e.preventDefault();
-        e.stopPropagation();
-        const step = e.shiftKey ? 48 : 16;
-        const delta = e.key === "ArrowRight" ? step : -step;
-        onResizeBy(h.column.id, Math.max(minSize, Math.min(maxSize, curSize + delta)));
-    };
-
-    // TanStack starts a drag from the column's own size. With fill the column is shown wider, so first store the
-    // shown width as the user's width, then start the drag on the next tick, once that width is in table state.
-    const startResize = (e: React.MouseEvent | React.TouchEvent): void => {
-        if (Math.round(curSize) === Math.round(h.getSize())) return h.getResizeHandler()(e);
-        onResizeBy(h.column.id, Math.round(curSize));
-        setTimeout(() => h.getResizeHandler()(e), 0);
-    };
 
     // The checkbox column is not sortable, draggable or resizable: render the checkbox directly, laid out like the body cells.
     if (h.column.id === "__select") {
@@ -114,29 +96,7 @@ export function GridHeaderCell<R>({
                 {def && h.column.getCanFilter() && <ColumnFilter column={h.column} kind={def.filter === "select" ? "select" : "text"} header={def.header} />}
             </Stack>
             {canDrag && h.column.getCanResize() && (
-                <span
-                    role="separator"
-                    tabIndex={0}
-                    aria-orientation="vertical"
-                    aria-label={`Resize ${def?.header ?? h.column.id} column`}
-                    aria-valuemin={minSize}
-                    aria-valuemax={maxSize}
-                    aria-valuenow={Math.round(curSize)}
-                    draggable={false}
-                    onDragStart={e => e.preventDefault()}
-                    onMouseDown={e => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        startResize(e);
-                    }}
-                    onTouchStart={e => {
-                        e.stopPropagation();
-                        startResize(e);
-                    }}
-                    onKeyDown={handleResizerKeyDown}
-                    onClick={e => e.stopPropagation()}
-                    className={["vsui-col-resizer", h.column.getIsResizing() && "vsui-resizing"].filter(Boolean).join(" ")}
-                />
+                <ColumnResizer header={h} size={curSize} label={def?.header ?? h.column.id} onResize={onResizeBy} />
             )}
         </TableCell>
     );

@@ -1,4 +1,4 @@
-import type { ColumnSizingState, Table } from "@tanstack/react-table";
+import type { Column, ColumnSizingState, Table } from "@tanstack/react-table";
 import * as React from "react";
 
 import { fillColumnWidths } from "./fillColumnWidths";
@@ -9,9 +9,9 @@ const growsOf = (meta: unknown): boolean => (meta as { grow?: boolean } | undefi
 /**
  * The scroll element and the widths DataGrid draws with. With `fill`, a ResizeObserver measures the scroll area's
  * inner width (no border, no scrollbar) and `fillColumnWidths` stretches the columns the user has not resized.
- * The element is kept in state (not only a ref) so the observer attaches when the table first mounts.
+ * `columns` are the columns drawn (AdvancedTable leaves out grouped ones). The element is kept in state (not only a ref) so the observer attaches when the table first mounts.
  */
-export function useGridWidths<R>(table: Table<R>, columnSizing: ColumnSizingState, fill: boolean) {
+export function useGridWidths<R>(table: Table<R>, columnSizing: ColumnSizingState, fill: boolean, columns: Column<R>[] = table.getVisibleLeafColumns()) {
     const scrollRef = React.useRef<HTMLDivElement | null>(null);
     const [scrollEl, setScrollEl] = React.useState<HTMLDivElement | null>(null);
     const [containerWidth, setContainerWidth] = React.useState(0);
@@ -31,7 +31,7 @@ export function useGridWidths<R>(table: Table<R>, columnSizing: ColumnSizingStat
     const width = fill && scrollEl ? containerWidth : 0;
     const filled = width
         ? fillColumnWidths(
-              table.getVisibleLeafColumns().map(c => ({ id: c.id, width: c.getSize(), fixed: c.id === "__select" || c.id in columnSizing || !growsOf(c.columnDef.meta) })),
+              columns.map(c => ({ id: c.id, width: c.getSize(), fixed: c.id.startsWith("__") || c.id in columnSizing || !growsOf(c.columnDef.meta) })),
               width
           )
         : null;
@@ -41,6 +41,6 @@ export function useGridWidths<R>(table: Table<R>, columnSizing: ColumnSizingStat
         setScroll,
         /** Displayed width of a column: its filled width, or `base` without fill. */
         sizeOf: (id: string, base: number): number => filled?.[id] ?? base,
-        tableWidth: Math.max(table.getTotalSize(), width),
+        tableWidth: Math.max(columns.reduce((sum, c) => sum + c.getSize(), 0), width),
     };
 }

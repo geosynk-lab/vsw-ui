@@ -10,6 +10,7 @@ export default defineConfig({
     entry: {
         index: "src/lib/index.ts",
         "data-grid/index": "src/lib/data-grid/index.ts",
+        "advanced-table/index": "src/lib/advanced-table/index.ts",
         "charts/index": "src/lib/charts/index.ts",
         "color/index": "src/lib/color/index.ts",
         "rich-text/index": "src/lib/rich-text/index.ts",

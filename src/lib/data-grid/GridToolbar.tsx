@@ -2,10 +2,10 @@ import { Stack, Typography } from "@mui/material";
 import type { ColumnFiltersState, Table } from "@tanstack/react-table";
 import type * as React from "react";
 
-import { ColumnsMenu } from "./ColumnsMenu";
 import { GridSettingsMenu, type GridSettingsMenuProps } from "./GridSettingsMenu";
 import type { DataGridColumn } from "./types";
 import { Chip, SearchField, SPACE } from "../index";
+import { ColumnsMenu } from "../table-core/ColumnsMenu";
 
 export interface GridToolbarProps<R> {
     table: Table<R>;
@@ -55,7 +55,7 @@ export function GridToolbar<R>({
                 {toolbarStart}
                 <Stack direction="row" spacing={SPACE.sm} marginInlineStart="auto" alignItems="center" useFlexGap flexWrap="wrap">
                     {toolbarEnd}
-                    <ColumnsMenu table={table} columns={columns} onMoveColumn={onMoveColumn} onResetAll={settings.onResetOrder} />
+                    <ColumnsMenu table={table} labelOf={col => columns.find(c => c.id === col.id)?.header} onMoveColumn={onMoveColumn} onResetAll={settings.onResetOrder} />
                     <GridSettingsMenu table={table} {...settings} />
                 </Stack>
             </Stack>

@@ -1,9 +1,9 @@
 import * as React from "react";
 
 import { Toast } from "../feedback/Toast";
-import type { ToastProps } from "../feedback/Toast";
+import type { ToastPosition, ToastProps } from "../feedback/Toast";
 
-export type ToastOptions = Pick<ToastProps, "message" | "title" | "tone" | "action" | "autoHideDuration">;
+export type ToastOptions = Pick<ToastProps, "message" | "title" | "tone" | "action" | "autoHideDuration" | "position">;
 
 export interface ToastApi {
     /** Queues a toast; it shows when the ones before it have closed. Returns its id. */
@@ -16,9 +16,10 @@ const ToastContext = React.createContext<ToastApi | null>(null);
 
 /**
  * One toast at a time, the rest queued, for the whole widget. Put it once inside VsuiThemeProvider and call
- * useToast() anywhere below: no toast state or timers in app code.
+ * useToast() anywhere below: no toast state or timers in app code. `position` sets where toasts appear
+ * (default `"bottom-right"`); a toast's own `position` overrides it.
  */
-export function ToastProvider({ children }: { children: React.ReactNode }): React.ReactElement {
+export function ToastProvider({ children, position = "bottom-right" }: { children: React.ReactNode; position?: ToastPosition }): React.ReactElement {
     const [queue, setQueue] = React.useState<(ToastOptions & { id: number })[]>([]);
     // idle → open → closing (exit animation) → idle with the next toast.
     const [phase, setPhase] = React.useState<"idle" | "open" | "closing">("idle");
@@ -67,6 +68,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }): Reac
                     tone={current.tone}
                     action={current.action}
                     autoHideDuration={current.autoHideDuration}
+                    position={current.position ?? position}
                 />
             )}
         </ToastContext.Provider>

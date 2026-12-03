@@ -195,7 +195,7 @@
     },
     {
       "rule": "MISSING_A11Y",
-      "file": "src/lib/data-grid/ColumnFilter.tsx",
+      "file": "src/lib/table-core/ColumnFilter.tsx",
       "snippet": "<TextField",
       "count": 1
     },

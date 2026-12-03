@@ -7,7 +7,7 @@ import { expectNoAxeViolations, renderUi } from "./render";
 import { Select } from "../../src/lib";
 import { DataGrid, type DataGridColumn, type DataGridProps } from "../../src/lib/data-grid";
 import { DATA_GRID_RULES } from "../../src/lib/data-grid/dataGrid.theme";
-import { fillColumnWidths } from "../../src/lib/data-grid/fillColumnWidths";
+import { fillColumnWidths } from "../../src/lib/table-core/fillColumnWidths";
 
 interface Markup {
     id: string;

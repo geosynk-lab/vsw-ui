@@ -797,11 +797,36 @@
         },
         {
           "module": "@mui/x-data-grid-premium"
-        },
+        }
+      ]
+    },
+    {
+      "name": "AdvancedTable",
+      "entry": "@geosynk/vsw-ui/advanced-table",
+      "useFor": "A table built with TanStack: grouping with totals, tree rows, pinned columns, header groups, server-side sorting/filtering/paging or any other TanStack feature (useAdvancedTable + AdvancedTable; TanStack helpers are re-exported here). For a plain list of records use DataGrid from @geosynk/vsw-ui/data-grid",
+      "replaces": [
         {
           "module": "@tanstack/react-table"
         }
       ]
+    },
+    {
+      "name": "AdvancedTableToolbar",
+      "entry": "@geosynk/vsw-ui/advanced-table",
+      "useFor": "Search, row count, app slots and the Columns menu above an AdvancedTable",
+      "replaces": []
+    },
+    {
+      "name": "AdvancedTablePagination",
+      "entry": "@geosynk/vsw-ui/advanced-table",
+      "useFor": "Rows per page, range and previous / next under an AdvancedTable (client or server paging)",
+      "replaces": []
+    },
+    {
+      "name": "AdvancedTableExpander",
+      "entry": "@geosynk/vsw-ui/advanced-table",
+      "useFor": "The open / close chevron for a group or tree row, in a custom AdvancedTable cell",
+      "replaces": []
     },
     {
       "name": "ChartCard",

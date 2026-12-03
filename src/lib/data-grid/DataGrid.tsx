@@ -9,8 +9,8 @@ import { DATA_GRID_RULES } from "./dataGrid.theme";
 import type { CellEditValue, DataGridColumn } from "./types";
 import { useCellEditing } from "./useCellEditing";
 import { useDataGridState } from "./useDataGridState";
-import { useGridWidths } from "./useGridWidths";
 import { EmptyState, SPACE } from "../index";
+import { useGridWidths } from "../table-core/useGridWidths";
 
 export interface DataGridProps<R> {
     /** Accessible name of the table. */
@@ -116,7 +116,7 @@ export function DataGrid<R>({
     });
 
     return (
-        <Stack ref={rootRef} spacing={SPACE.sm} className={["vsui-data-grid", isBanded && "vsui-banded", className].filter(Boolean).join(" ")}>
+        <Stack ref={rootRef} spacing={SPACE.sm} className={["vsui-table-core vsui-data-grid", isBanded && "vsui-banded", className].filter(Boolean).join(" ")}>
             <GlobalStyles styles={DATA_GRID_RULES} />
             {onCellEdit && (
                 <>

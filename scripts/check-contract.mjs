@@ -14,6 +14,7 @@ import ts from "typescript";
 const ENTRY_FILES = {
     "@geosynk/vsw-ui": "src/lib/index.ts",
     "@geosynk/vsw-ui/data-grid": "src/lib/data-grid/index.ts",
+    "@geosynk/vsw-ui/advanced-table": "src/lib/advanced-table/index.ts",
     "@geosynk/vsw-ui/charts": "src/lib/charts/index.ts",
     "@geosynk/vsw-ui/color": "src/lib/color/index.ts",
     "@geosynk/vsw-ui/rich-text": "src/lib/rich-text/index.ts",

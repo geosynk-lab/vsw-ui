@@ -30,6 +30,28 @@ describe("ToastProvider", () => {
         await waitFor(() => expect(screen.queryByText("Saved")).toBeNull());
     });
 
+    it("places toasts at the provider's position unless a toast sets its own", async () => {
+        let api: ToastApi | null = null;
+        function Grab(): null {
+            api = useToast();
+            return null;
+        }
+        renderUi(
+            <ToastProvider position="top-center">
+                <Grab />
+            </ToastProvider>
+        );
+        act(() => {
+            api?.show({ message: "Saved", autoHideDuration: null });
+            api?.show({ message: "Moved", autoHideDuration: null, position: "bottom-left" });
+        });
+        const saved = (await screen.findByText("Saved")).closest(".vsui-toast");
+        expect(saved?.classList.contains("MuiSnackbar-anchorOriginTopCenter")).toBe(true);
+        act(() => api?.dismiss());
+        const moved = (await screen.findByText("Moved")).closest(".vsui-toast");
+        expect(moved?.classList.contains("MuiSnackbar-anchorOriginBottomLeft")).toBe(true);
+    });
+
     it("warns instead of crashing without a provider", () => {
         const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
         function Show(): null {

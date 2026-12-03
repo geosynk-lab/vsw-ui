@@ -53,7 +53,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A read-only status or count | `StatusBadge tone` (`size="sm"` in dense rows and card corners) | `Chip`, coloured text |
 | A status colour set in config (project or review status) | `StatusBadge color` / `ItemCard status.color` with a name from `THEME_COLORS` (check with `isThemeColor`) | a hex or rgb value from config, `sx` colour |
 | A message inside a form or panel | `InlineMessage tone` | MUI `Alert`, a red `Typography` |
-| A transient confirmation ("Saved", "Copied") | `useToast().show({ message, tone, action })` under one `ToastProvider` (queued, one at a time); `Toast` for a single controlled one | MUI `Snackbar` by hand; toast state and timers in app code |
+| A transient confirmation ("Saved", "Copied") | `useToast().show({ message, tone, action })` under one `ToastProvider` (queued, one at a time; `position="top-center"` etc. on the provider or per toast, default bottom-right); `Toast` for a single controlled one | MUI `Snackbar` by hand; toast state and timers in app code |
 | Determinate progress / QA coverage | `ProgressBar` (`value`, `label`, `detail`, `tone`) | bare `LinearProgress` |
 | A panel or list is loading | `LoadingState` (skeleton for lists, spinner for panels, linear for refresh) | a bare `CircularProgress` |
 | Multi-source startup loading page (animated strip + checklist) | `LoadingScreen` (`steps`, `onRetry`, `onExit`) | custom `PavementLoading` / `DataLoadingCard` |
@@ -90,7 +90,8 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Groups inside groups (packages → layers → lots, disciplines → folders → files) | `GroupTree` (`variant="default" \| "category"`, `renderItem` returns ListRow or ItemCard) | a recursive list by hand |
 | A record ID above a name (project ref, reference number) | `overline` on `ItemCard` or `PanelBanner` | a caption `Typography` above the title by hand |
 | Search text marked in results | `highlight` on ItemCard, or `HighlightText` | `<b>` by hand |
-| A data table with filters / columns / drag-reorder / settings / many rows | `DataGrid` from `@geosynk/vsw-ui/data-grid` (TanStack; `fill` to stretch columns, column `grow: false` to keep a width, `toolbarStart` / `toolbarEnd` slots, `settingsExtra` for app settings in the gear popover) | `useReactTable` by hand, MUI X DataGrid |
+| A data table with filters / columns / drag-reorder / settings / many rows | `DataGrid` from `@geosynk/vsw-ui/data-grid` (TanStack; `fill` to stretch columns, column `grow: false` to keep a width, `toolbarStart` / `toolbarEnd` slots, `settingsExtra` for app settings in the gear popover) | MUI X DataGrid |
+| A table DataGrid cannot do: grouping with totals, tree rows, pinned columns, header groups, server-side sort / filter / paging, any other TanStack feature | `useAdvancedTable` + `AdvancedTable` from `@geosynk/vsw-ui/advanced-table` (`AdvancedTableToolbar`, `AdvancedTablePagination`, `selectColumn()`, `rowNumberColumn()`; see "AdvancedTable") | `useReactTable` by hand, `@tanstack/react-table` imports |
 | Cells the user edits in place (rename, change type, fix a length) | `DataGrid` column `edit` (`"text" \| "number" \| "select" \| "date"`, `editOptions`, `editable(row)`) + `onCellEdit` (see "DataGrid editing") | an input in a `cell` renderer |
 | A small static table | `DataTable` | |
 | A chart | Nivo `Responsive*` with `theme={useNivoTheme()}` and `chartColors()` inside `ChartCard` (`@geosynk/vsw-ui/charts`) | a Nivo theme per repo, random colours |
@@ -110,6 +111,8 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
   is for and which imports it replaces. The VertiGIS skill validator reads it (`"profile": "vsw-ui"`).
 - `@geosynk/vsw-ui` — tokens, theme, icons, components, templates.
 - `@geosynk/vsw-ui/data-grid` — needs `@tanstack/react-table` and `@tanstack/react-virtual`.
+- `@geosynk/vsw-ui/advanced-table` — same peers as `data-grid`. Re-exports the TanStack helpers and types apps need
+  (`createColumnHelper`, `get*RowModel`, `ColumnDef`, the state types…), so apps never import `@tanstack/react-table`.
 - `@geosynk/vsw-ui/charts` — needs `@nivo/core`, `@nivo/theming` and the chart packages you use.
 - `@geosynk/vsw-ui/color` — needs `react-colorful`.
 - `@geosynk/vsw-ui/rich-text` — needs `@tiptap/react`, `@tiptap/starter-kit`, `@tiptap/extensions`, `@tiptap/pm`,
@@ -139,6 +142,22 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 - **Numbers & units**: right-align numeric columns in tables, use tabular numerals (`font-variant-numeric: tabular-nums`), put a space before units (`25 m`, `1,420 m²`, except `%` → `95%`), and use an en-dash for ranges (`CH 1450–1600`).
 - **Missing / null values**: render `—` (em-dash), never `"null"`, `"N/A"`, `"undefined"`, or blank space.
 - **Truncation vs wrapping**: truncate single-line titles, codes, and headers with `noWrap` + `minWidth={0}` on the flex parent; let form labels, helper text, descriptions, and error messages wrap naturally.
+
+## AdvancedTable
+
+- The app owns the table: `const table = useAdvancedTable({ data, columns, getRowId, ...TanStack options })`, then
+  `<AdvancedTable table={table} label="…" />`. Add the row models for what you use (`getSortedRowModel()`,
+  `getFilteredRowModel()`, `getGroupedRowModel()` + `getExpandedRowModel()`, `getPaginationRowModel()`).
+- Column `meta`: `align` (`"right"` for numbers), `filter` (`"text"` default, `"select"` with `filterFn: selectFilterFn`
+  and `getFacetedUniqueValues()`, `"none"`), `grow: false` to keep a width with `fill`, `label` when `header` is not a string.
+- Grouping: `state.grouping` plus `aggregationFn` and `aggregatedCell` on the columns; group rows show the value, a
+  count and the aggregates, and open on click. Tree rows: `getSubRows`; the first data column is indented with an expander.
+- Pinning: `columnPinning: { left: ["__select", "name"], right: ["status"] }`. Header groups: `columnHelper.group(...)`.
+- Server data: `manualPagination` / `manualSorting` / `manualFiltering`, `rowCount` from the server, `loading` while
+  fetching, and `AdvancedTablePagination` as `footer`. Fetch from the state you own (`pagination`, `sorting`,
+  `columnFilters`, `globalFilter`) and drop answers to older queries.
+- `height="fill"` takes the parent's height (the parent is a flex column or has a height). Selection is state you own,
+  so nothing is reported until the user ticks a box. `renderSubComponent` turns virtual rows off (rows vary in height).
 
 ## DataGrid editing
 
