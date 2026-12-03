@@ -48,10 +48,19 @@ export function ToolGroupDemo(): React.ReactElement {
                         <ToolGroupButton label="Areas" size="sm" items={AREAS} value={null} onSelect={toggle} disabled />
                     </Stack>
                 </Paper>
+                <Paper variant="outlined">
+                    <Stack spacing={SPACE.xs} alignItems="center" padding={SPACE.xs}>
+                        <ToolGroupButton label="Select" caret="corner" menuPlacement="side" items={SELECT} value={tool} onSelect={toggle} />
+                        <ToolGroupButton label="Lines" caret="corner" menuPlacement="side" items={LINES} value={tool} onSelect={toggle} />
+                        <ToolGroupButton label="Areas" caret="corner" menuPlacement="side" items={AREAS} value={tool} onSelect={toggle} />
+                        <ToolGroupButton label="Cloud" caret="corner" menuPlacement="side" items={CLOUD} value={tool} onSelect={toggle} />
+                    </Stack>
+                </Paper>
             </Stack>
             <Note>
                 Click runs the last tool used from the group; the caret lists the others with their shortcuts. A group with one
-                tool is a plain toggle IconButton. sm size and disabled shown in the second row.
+                tool is a plain toggle IconButton. sm size and disabled shown in the second row. Third block: caret="corner" for
+                touch and vertical rails: a small corner mark; press the active tool, or long-press any, to list the others.
             </Note>
         </ShowcaseGroup>
     );

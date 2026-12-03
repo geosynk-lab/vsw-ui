@@ -30,7 +30,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Footer actions (dialog, form, panel) | `ButtonBar` (`inset` for standalone footer padding + top border; danger in `start`) | a hand-made flex row |
 | Standard form / editor footer (Cancel, Exit, Print, Delete, Save) | `FormFooter` (`saving`, `canSave`, `status`, `size="sm"` for narrow panels, `inset`) | custom `EditorFooter` / `ValidateFooter` |
 | More actions than fit | `MenuButton` (danger items last) | a row of 5 icon buttons |
-| A family of tools in one toolbar slot (draw lines / areas, select modes) | `ToolGroupButton` (`items`, `value`, `onSelect`; click runs the last tool, caret picks another) | one IconButton per tool, or a MenuButton that hides the active tool |
+| A family of tools in one toolbar slot (draw lines / areas, select modes) | `ToolGroupButton` (`items`, `value`, `onSelect`; click runs the last tool, caret picks another; `caret="corner"` + `menuPlacement="side"` for touch and vertical rails) | one IconButton per tool, or a MenuButton that hides the active tool |
 | A drawing / selection toolbar (a row or column of tools) | `ToolRail` (`label`, `orientation`, `overflow="wrap" \| "menu"`) with `ToolRailSeparator` between groups; one Tab stop, arrow keys move | `Stack role="toolbar"` + `Divider`; every tool its own Tab stop |
 | An icon button that opens a menu or popover | `IconButton` with `open` (and `endIcon="expand"` for a list of choices; `shortcut` for the tooltip) | an icon-only `Button` that flips to primary while open |
 | Several on / off options side by side (show length, area, angles) | `ToggleGroup multiple` (`wrap` for many; `preview` for line-style samples) | loose IconButtons; Buttons with manual `aria-pressed` |
