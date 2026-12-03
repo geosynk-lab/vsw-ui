@@ -32,7 +32,7 @@
     {
       "name": "Button",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "An action with a label (secondary by default; variant primary, ghost, danger, or field for a dropdown trigger that reads like an input)",
+      "useFor": "An action with a label (secondary by default; variant primary, ghost or danger)",
       "replaces": [
         {
           "module": "@mui/material",

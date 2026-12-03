@@ -24,7 +24,6 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | The main action of a view (one) | `Button variant="primary"` | a second primary |
 | Delete / remove / irreversible | `Button variant="danger"` (in a ButtonBar `start`) | red `sx` |
 | A low-emphasis action (Reset, Cancel inline, link-like) | `Button variant="ghost"` | text links styled by hand |
-| A dropdown trigger that reads like a field (filter pill, time range, "Type ▾") | `Button variant="field" endIcon="expand"` | a bold secondary Button, `fontWeight` in app code |
 | An action with only an icon | `IconButton icon label` (`ghost`, `ghost-danger` for dense row delete, `outlined`, `primary`, `danger`, optional `badge`) | an icon in a `Button`, `<svg onClick>` |
 | An on/off icon (show layer, pin) | `IconButton selected` | colour change by hand |
 | Footer actions (dialog, form, panel) | `ButtonBar` (`inset` for standalone footer padding + top border; danger in `start`) | a hand-made flex row |

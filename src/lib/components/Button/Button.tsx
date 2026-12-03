@@ -5,13 +5,10 @@ import { Icon } from "../../icons";
 import type { IconProp } from "../../icons";
 import type { ControlSize } from "../../tokens";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "field";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 
 export interface ButtonProps extends Omit<MuiButtonProps, "variant" | "color" | "size" | "startIcon" | "endIcon"> {
-    /**
-     * secondary (outlined) is the default. One primary per view. danger for destructive actions.
-     * field: a dropdown trigger that reads like an input (regular text, caret at the end), e.g. a filter or a time range.
-     */
+    /** secondary (outlined) is the default. One primary per view. danger for destructive actions. */
     variant?: ButtonVariant;
     /** md 32px (default) · sm 28px for dense rows. */
     size?: ControlSize;
