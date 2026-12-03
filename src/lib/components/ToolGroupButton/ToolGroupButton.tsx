@@ -106,6 +106,7 @@ export function ToolGroupButton({
             size={size}
             selected={Boolean(activeInGroup)}
             disabled={disabled}
+            menuMark={corner && items.length > 1}
             onClick={onMainClick}
             {...(corner ? { "aria-haspopup": "menu" as const, "aria-expanded": menuOpen, onPointerDown: startPress, onPointerUp: endPress, onPointerLeave: endPress, onPointerCancel: endPress } : {})}
         />
@@ -113,7 +114,7 @@ export function ToolGroupButton({
     if (items.length === 1) return main;
 
     return (
-        <span ref={groupRef} className={["vsui-tool-group", `vsui-size-${size}`, corner && "vsui-tool-group--corner"].filter(Boolean).join(" ")} role="group" aria-label={label}>
+        <span ref={groupRef} className={["vsui-tool-group", `vsui-size-${size}`].filter(Boolean).join(" ")} role="group" aria-label={label}>
             {main}
             {!corner && (
                 <Tooltip title={`More ${label.toLowerCase()} tools`} placement="top">

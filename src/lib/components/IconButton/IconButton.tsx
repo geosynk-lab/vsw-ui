@@ -28,6 +28,8 @@ export interface IconButtonProps extends Omit<MuiIconButtonProps, "children" | "
     shortcut?: string;
     /** Optional count badge shown on the top-right corner when > 0. */
     badge?: number;
+    /** Draws a small corner mark: pressing this button opens a list or menu. */
+    menuMark?: boolean;
     /** Max value before showing "+" (default 99). */
     badgeMax?: number;
     /** Makes the badge a clear button: on hover or focus it turns into a red close icon. */
@@ -49,6 +51,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
         open,
         endIcon,
         shortcut,
+        menuMark,
         badge,
         badgeMax = 99,
         onBadgeClear,
@@ -67,6 +70,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
         selected && "vsui-selected",
         open && "vsui-open",
         endIcon && "vsui-has-end-icon",
+        menuMark && "vsui-icon-button--menu-mark",
         className,
     ]
         .filter(Boolean)

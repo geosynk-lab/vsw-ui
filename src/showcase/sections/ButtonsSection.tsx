@@ -92,6 +92,9 @@ export function ButtonsSection(): React.ReactElement {
                 <Stack direction="row" spacing={SPACE.sm} alignItems="center" useFlexGap flexWrap="wrap">
                     <IconButton icon="refresh" label="Refresh (md 32)" />
                     <IconButton icon="refresh" label="Refresh (sm 28)" size="sm" />
+                    <IconButton icon="filter" label="Pick a preset (menuMark)" menuMark />
+                    <IconButton icon="filter" label="Pick a preset (menuMark, sm)" menuMark size="sm" />
+                    <IconButton icon="filter" label="Pick a preset (menuMark, disabled)" menuMark disabled />
                     <IconButton icon="more" label="More actions" variant="outlined" />
                     <IconButton icon="more" label="More actions" variant="outlined" size="sm" />
                     <IconButton icon="filter" label="Active filters" variant="outlined" badge={filters} onBadgeClear={() => setFilters(0)} onClick={() => setFilters(n => n + 1)} />

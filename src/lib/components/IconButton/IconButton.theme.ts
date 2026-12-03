@@ -1,4 +1,4 @@
-import { CONTROL_ACTIVE, focusRing } from "../../theme/states";
+import { CONTROL_ACTIVE, DISABLED, focusRing } from "../../theme/states";
 import { COLOR, CONTROL_HEIGHT, RADIUS_ROLE } from "../../tokens";
 import { buttonVariantRules } from "../Button/Button.theme";
 
@@ -49,6 +49,23 @@ export const iconButtonThemeOverrides = {
                 "&.vsui-open:not(.vsui-selected)": { backgroundColor: CONTROL_ACTIVE },
                 // Icon + caret: as tall as the size, a little wider than square.
                 "&.vsui-has-end-icon": { width: "auto", paddingInline: 4, gap: 2 },
+                // Menu mark: a small triangle in the bottom-right corner says "this opens a list".
+                "&.vsui-icon-button--menu-mark": {
+                    position: "relative",
+                    "&::after": {
+                        content: '""',
+                        position: "absolute",
+                        right: 3,
+                        bottom: 3,
+                        width: 0,
+                        height: 0,
+                        borderStyle: "solid",
+                        borderWidth: "0 0 5px 5px",
+                        borderColor: `transparent transparent ${COLOR.text.secondary} transparent`,
+                        pointerEvents: "none",
+                    },
+                    [`${DISABLED}::after`]: { borderBottomColor: COLOR.text.disabled },
+                },
                 "& .vsui-icon-btn-end": { width: 14, height: 14 },
             },
         },

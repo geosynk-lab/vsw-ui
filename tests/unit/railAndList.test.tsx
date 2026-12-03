@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { IconButton, ListBox, PickerSelect, ToolRail, ToolRailSeparator } from "../../src/lib";
+import { IconButton, ListBox, PickerSelect, ToolGroupButton, ToolRail, ToolRailSeparator } from "../../src/lib";
 import type { ListBoxOption } from "../../src/lib";
 import { expectNoAxeViolations, renderUi } from "./render";
 
@@ -86,5 +86,23 @@ describe("PickerSelect", () => {
         await user.keyboard("{ArrowDown}{Enter}");
         await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
         expect(trigger.textContent).toContain("Cloud");
+    });
+});
+
+describe("IconButton menuMark", () => {
+    it("adds the menu-mark class, and a corner ToolGroupButton uses it", () => {
+        renderUi(
+            <>
+                <IconButton icon="line" label="Plain" />
+                <IconButton icon="line" label="Picker" menuMark />
+                <ToolGroupButton label="Lines" caret="corner" value={null} onSelect={() => undefined} items={[{ id: "a", label: "A", icon: "line" }, { id: "b", label: "B", icon: "polygon" }]} />
+                <ToolGroupButton label="Split" value={null} onSelect={() => undefined} items={[{ id: "a", label: "A", icon: "line" }, { id: "b", label: "B", icon: "polygon" }]} />
+            </>
+        );
+        expect(screen.getByRole("button", { name: "Plain" }).classList.contains("vsui-icon-button--menu-mark")).toBe(false);
+        expect(screen.getByRole("button", { name: "Picker" }).classList.contains("vsui-icon-button--menu-mark")).toBe(true);
+        const [corner, split] = screen.getAllByRole("button", { name: "A" });
+        expect(corner?.classList.contains("vsui-icon-button--menu-mark")).toBe(true);
+        expect(split?.classList.contains("vsui-icon-button--menu-mark")).toBe(false);
     });
 });
