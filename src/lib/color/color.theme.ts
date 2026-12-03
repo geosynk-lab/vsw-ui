@@ -44,6 +44,24 @@ export const colorClassRules = {
     ".vsui-color-pct": { fontVariantNumeric: "tabular-nums", flex: "none" },
     ".vsui-color-bar.vsui-disabled": { opacity: DISABLED_OPACITY },
     ".vsui-color-bar.vsui-color-bar-sm .vsui-color-chip": { width: inlineTarget(20), height: inlineTarget(20) },
+    // A small round swatch on a touch screen: the tap target grows to 32px, the painted circle stays 20px in its middle
+    ".vsui-color-bar.vsui-color-bar-sm .vsui-color-chip.vsui-color-bar-circle:has(> span)": {
+        background: "transparent",
+        boxShadow: "none",
+        overflow: "visible",
+        "&.vsui-selected": { outline: "none" },
+        "& > span": {
+            inset: "auto",
+            top: "50%",
+            left: "50%",
+            width: 20,
+            height: 20,
+            transform: "translate(-50%, -50%)",
+            borderRadius: "50%",
+            background: `linear-gradient(var(--vsui-color), var(--vsui-color)), ${checker}`,
+        },
+        "&.vsui-selected > span": { outline: `2px solid ${COLOR.text.primary}`, outlineOffset: 1 },
+    },
     ".vsui-color-grid": {
         display: "grid",
         gridTemplateColumns: "repeat(6, 1fr)",
