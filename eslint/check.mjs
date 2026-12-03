@@ -9,8 +9,9 @@
  * error into a warning, so `eslint` never fails on the vsw-ui gate. This runs the preset on its own, so it does.
  * Test files (*.test.*, *.spec.*) are skipped. `// eslint-disable-next-line vsw-ui/<rule> -- reason` still works.
  */
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { ESLint } from "eslint";
 
@@ -52,7 +53,16 @@ export function report(found, strict = false) {
     return errors || (strict && warnings) ? 1 : 0;
 }
 
-if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith("vsw-ui-check")) {
+// Run as a command? Compare real paths: package managers reach this file through a symlink (pnpm) or a bin shim.
+const isMain = (() => {
+    try {
+        return Boolean(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+    } catch {
+        return false;
+    }
+})();
+
+if (isMain) {
     const args = process.argv.slice(2);
     const dir = args.find(a => !a.startsWith("--")) ?? "src";
     process.exit(report(await check(dir), args.includes("--strict")));

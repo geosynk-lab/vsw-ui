@@ -1,5 +1,10 @@
 #!/usr/bin/env node
 /** Lints sample app code with the @geosynk/vsw-ui/eslint preset. Exit 1 if a case does not behave as expected. */
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
 import { ESLint } from "eslint";
 import tsParser from "@typescript-eslint/parser";
 
@@ -85,6 +90,22 @@ for (const [label, [code, rule]] of Object.entries(JSX)) {
     const ok = rule ? messages.some(m => m.ruleId === rule) : messages.length === 0;
     if (!ok) failures++;
     console.log(`${ok ? "ok  " : "FAIL"}  ${rule ? `reports ${rule.replace("vsw-ui/", "")} on` : "quiet on"} ${label}${!ok && messages[0] ? `: ${messages[0].ruleId}` : ""}`);
+}
+// The vsw-ui-check command must run, print a verdict and fail, also when reached through a symlink (as pnpm does).
+{
+    const dir = mkdtempSync(join(tmpdir(), "vsw-ui-check-"));
+    mkdirSync(join(dir, "src"));
+    writeFileSync(join(dir, "src", "Bad.tsx"), 'import { Button } from "@mui/material";\nexport const a = <button>x</button>;\n');
+    writeFileSync(join(dir, "src", "Bad.test.tsx"), "export const b = <table />;\n"); // test files are skipped
+    const link = join(dir, "linked-check.mjs");
+    symlinkSync(resolve("eslint/check.mjs"), link);
+    for (const [label, script] of [["direct", resolve("eslint/check.mjs")], ["through a symlink", link]]) {
+        const run = spawnSync(process.execPath, [script, join(dir, "src")], { encoding: "utf8" });
+        const ok = run.status === 1 && /FAIL {2}vsw-ui-check: 2 error\(s\)/.test(run.stdout);
+        if (!ok) failures++;
+        console.log(`${ok ? "ok  " : "FAIL"}  vsw-ui-check ${label} exits 1 and reports 2 errors${ok ? "" : `: status ${run.status}, output "${run.stdout.trim().split("\n").pop() ?? ""}"`}`);
+    }
+    rmSync(dir, { recursive: true, force: true });
 }
 console.log(failures ? `FAIL  eslint gate: ${failures} case(s)` : "PASS  eslint gate");
 process.exit(failures ? 1 : 0);
