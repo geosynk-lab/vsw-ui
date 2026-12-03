@@ -19,6 +19,15 @@ describe("theme colours (0.8.0)", () => {
         expect(badge.style.getPropertyValue("--vsui-badge-color")).toBe("var(--alertGreenBackground, #006e36)");
     });
 
+    it("StatusBadge size sm is the small badge: 11px text, 16px tall", () => {
+        const { container } = renderUi(<StatusBadge label="6100-361" size="sm" />);
+        const badge = container.querySelector(".vsui-status-badge") as HTMLElement;
+        expect(badge.className).toContain("vsui-size-sm");
+        const style = getComputedStyle(badge);
+        expect(style.fontSize).toBe("11px");
+        expect(style.height).toBe("16px");
+    });
+
     it("ItemCard status.color colours the dot and the stripe", () => {
         const { container } = renderUi(<ItemCard title="Western Main" status={{ label: "Approved", color: "primaryAccent" }} statusStripe />);
         const root = container.querySelector(".vsui-item-card") as HTMLElement;

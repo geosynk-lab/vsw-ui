@@ -12,6 +12,7 @@ export const FONT_SIZE = {
     body2: "13px", // compact host body text
     caption: "12px", // host small text
     overline: "12px",
+    micro: "11px", // dense metadata: small badges, chart text
     button: "13px",
 } as const;
 

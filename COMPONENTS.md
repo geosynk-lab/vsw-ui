@@ -50,7 +50,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A setting that applies at once | `Switch` | Checkbox |
 | A number / range within limits (opacity, chainage) | `Slider` | |
 | A filter pill, a picked value, an active filter | `Chip` (`selected`, `onRemove`) | `StatusBadge` |
-| A read-only status or count | `StatusBadge tone` | `Chip`, coloured text |
+| A read-only status or count | `StatusBadge tone` (`size="sm"` in dense rows and card corners) | `Chip`, coloured text |
 | A status colour set in config (project or review status) | `StatusBadge color` / `ItemCard status.color` with a name from `THEME_COLORS` (check with `isThemeColor`) | a hex or rgb value from config, `sx` colour |
 | A message inside a form or panel | `InlineMessage tone` | MUI `Alert`, a red `Typography` |
 | A transient confirmation ("Saved", "Copied") | `useToast().show({ message, tone, action })` under one `ToastProvider` (queued, one at a time); `Toast` for a single controlled one | MUI `Snackbar` by hand; toast state and timers in app code |

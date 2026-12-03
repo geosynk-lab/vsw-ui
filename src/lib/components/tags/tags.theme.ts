@@ -75,6 +75,7 @@ export const statusBadgeRules = {
         fontWeight: FONT_WEIGHT.semibold,
         lineHeight: 1,
         whiteSpace: "nowrap",
+        "&.vsui-size-sm": { height: 16, padding: `0 ${SPACE_PX.xs}`, fontSize: FONT_SIZE.micro, fontWeight: FONT_WEIGHT.medium },
         "&.vsui-tone-neutral": { backgroundColor: COLOR.surface.secondary, color: COLOR.text.secondary, borderColor: COLOR.border.primary },
         "&.vsui-tone-info": tone(COLOR.status.info),
         "&.vsui-tone-success": tone(COLOR.status.success),
