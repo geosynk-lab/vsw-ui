@@ -79,6 +79,7 @@ export function InputsSection(): React.ReactElement {
                 <Box className="vsui-grid vsui-grid-field">
                     <Select label="Status" options={STATUS} value={status} onChange={setStatus} />
                     <Select<Status> label="Status (disabled)" options={STATUS} value="open" onChange={() => undefined} disabled />
+                    <Select ariaLabel="Status" options={STATUS} value={status} onChange={setStatus} size="sm" />
                     <SearchableSelect label="Lot" options={LOTS} value={lot} onChange={setLot} placeholder="Type a lot number" />
                     <SearchableSelect label="Lots (multiple)" multiple options={LOTS} value={lots} onChange={setLots} />
                     <SearchableSelect label="Lots (compact +N)" multiple limitTags={1} options={LOTS} value={lots} onChange={setLots} helperText="Shows first chip + remaining count" />
@@ -130,7 +131,9 @@ export function InputsSection(): React.ReactElement {
                         marks={[{ value: 0, label: "0" }, { value: 2000, label: "2000" }, { value: 4000, label: "4000" }]}
                     />
                     <Slider label="Disabled" value={40} onChange={() => undefined} min={0} max={100} disabled />
+                    <Slider label="Chart date range" valueDisplay="ends" value={range} onChange={setRange} min={0} max={4000} step={50} format={n => `CH ${n}`} />
                 </Box>
+                <Note>valueDisplay=&quot;ends&quot;: no visible label; the values sit under the track ends in micro text, the size of chart axis labels. Use it under a chart.</Note>
             </ShowcaseGroup>
 
             <ShowcaseGroup title="DateField · DateTimeField · DateRangeField (MUI-X-style calendar)">

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { DrawerPanel, Icon, IconButton, NumberField, Select, ToggleGroup } from "../../src/lib";
+import { DrawerPanel, Icon, IconButton, NumberField, Select, Slider, ToggleGroup } from "../../src/lib";
 import { ColorSwatchBar } from "../../src/lib/color";
 import { expectNoAxeViolations, renderUi } from "./render";
 
@@ -100,6 +100,23 @@ describe("Select", () => {
         expect(screen.getByRole("combobox", { name: /Length unit/ })).toBeTruthy();
         await expectNoAxeViolations();
     });
+
+    it("names its combobox from ariaLabel when there is no visible label", async () => {
+        const { container } = renderUi(
+            <Select<"m" | "ft">
+                ariaLabel="Length unit"
+                value="m"
+                onChange={() => undefined}
+                options={[
+                    { value: "m", label: "Metres" },
+                    { value: "ft", label: "Feet" },
+                ]}
+            />
+        );
+        expect(screen.getByRole("combobox", { name: "Length unit" })).toBeTruthy();
+        expect(container.querySelector(".vsui-field-label, label")).toBeNull();
+        await expectNoAxeViolations();
+    });
 });
 
 describe("Icon", () => {
@@ -132,5 +149,24 @@ describe("ToggleGroup size sm", () => {
         const style = getComputedStyle(screen.getByRole("button", { name: "Raw" }));
         expect(style.fontWeight).toBe("400");
         expect(style.fontSize).toBe("12px");
+    });
+});
+
+describe("Slider", () => {
+    it('valueDisplay="ends": names the thumbs from label and shows from/to under the track in micro text', async () => {
+        const { container } = renderUi(
+            <Slider label="Chart date range" valueDisplay="ends" value={[10, 90]} onChange={() => undefined} min={0} max={100} format={n => `D${n}`} />
+        );
+        expect(screen.getAllByRole("slider", { name: "Chart date range" })).toHaveLength(2);
+        expect(container.querySelector(".vsui-field-label")).toBeNull();
+        const ends = container.querySelectorAll(".vsui-slider-ends .MuiTypography-micro");
+        expect(Array.from(ends, e => e.textContent)).toEqual(["D10", "D90"]);
+        await expectNoAxeViolations();
+    });
+
+    it("keeps the label and value header by default", () => {
+        const { container } = renderUi(<Slider label="Opacity" value={40} onChange={() => undefined} min={0} max={100} />);
+        expect(screen.getByRole("slider", { name: "Opacity" })).toBeTruthy();
+        expect(container.querySelector(".vsui-slider-ends")).toBeNull();
     });
 });

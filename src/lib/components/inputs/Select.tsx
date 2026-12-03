@@ -13,6 +13,8 @@ export interface SelectOption<T extends string = string> {
 
 export interface SelectProps<T extends string> {
     label?: string;
+    /** Accessible name when there is no visible `label` (e.g. a toolbar dropdown whose options explain themselves). */
+    ariaLabel?: string;
     layout?: FieldLayout;
     labelWidth?: number | string;
     options: SelectOption<NoInfer<T>>[];
@@ -29,7 +31,9 @@ export interface SelectProps<T extends string> {
 }
 
 /** Pick one of a fixed list (up to ~15 options). Longer or searchable lists → SearchableSelect. */
-export function Select<T extends string>({ options, value, onChange, placeholder = "Select…", ...rest }: SelectProps<T>): React.ReactElement {
+export function Select<T extends string>({ options, value, onChange, placeholder = "Select…", ariaLabel, ...rest }: SelectProps<T>): React.ReactElement {
+    // A visible label names the combobox via aria-labelledby (TextField); otherwise MUI puts this on the combobox div.
+    const htmlInput = ariaLabel && !rest.label ? { "aria-label": ariaLabel } : undefined;
     return (
         <TextField
             {...rest}
@@ -37,6 +41,7 @@ export function Select<T extends string>({ options, value, onChange, placeholder
             value={value}
             onChange={v => onChange(v as T)}
             slotProps={{
+                htmlInput,
                 select: {
                     displayEmpty: true,
                     renderValue: (v: unknown) =>

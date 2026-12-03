@@ -35,7 +35,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Several on / off options side by side (show length, area, angles) | `ToggleGroup multiple` (`wrap` for many; `preview` for line-style samples) | loose IconButtons; Buttons with manual `aria-pressed` |
 | Pick one of 2–4 short options (view, unit) | `ToggleGroup` | Tabs, radio buttons |
 | Pick one of 2–5 options, all visible, with words | `RadioGroup` | |
-| Pick one of a short fixed list | `Select` | |
+| Pick one of a short fixed list | `Select` (`ariaLabel` when there is no visible label) | |
 | Pick from a long list / type to filter / multi-select | `SearchableSelect` (`limitTags={1}` for compact `+N` counter) | `Autocomplete` from MUI |
 | Pick from rich options: picture, second line, groups, tiles, search (symbol, style, template) | `PickerSelect` (`renderValue`, `listLayout="grid"`, `columns="auto"`, `searchable`, `loading`, `empty`; `aria-label` when there is no visible label); `ListBox` when the list is always visible | Button + PopoverPanel + TextField with `role="option"` on buttons |
 | Text input | `TextField` (label above, or beside via `layout="inline"` + `labelWidth`, hint / error below) | floating MUI labels |
@@ -48,7 +48,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Active filter chips + Clear all | `ActiveFilters` | hand-built chip rows |
 | A choice applied later (Save / Apply) | `Checkbox` | Switch |
 | A setting that applies at once | `Switch` | Checkbox |
-| A number / range within limits (opacity, chainage) | `Slider` | |
+| A number / range within limits (opacity, chainage) | `Slider` (`valueDisplay="ends"` under a chart: values under the track ends in `micro` text) | two native range inputs |
 | A filter pill, a picked value, an active filter | `Chip` (`selected`, `onRemove`) | `StatusBadge` |
 | A read-only status or count | `StatusBadge tone` (`size="sm"` in dense rows and card corners) | `Chip`, coloured text |
 | A status colour set in config (project or review status) | `StatusBadge color` / `ItemCard status.color` with a name from `THEME_COLORS` (check with `isThemeColor`) | a hex or rgb value from config, `sx` colour |

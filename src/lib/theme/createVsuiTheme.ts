@@ -3,6 +3,21 @@ import { createTheme, type Theme } from "@mui/material/styles";
 import { componentThemeOverrides } from "../components/themeOverrides";
 import { COLOR, FONT_SIZE, FONT_WEIGHT, LINE_HEIGHT, RADIUS_ROLE, SHADOW } from "../tokens";
 
+// `<Typography variant="micro">`: 11px dense metadata and chart-side labels.
+declare module "@mui/material/styles" {
+    interface TypographyVariants {
+        micro: React.CSSProperties;
+    }
+    interface TypographyVariantsOptions {
+        micro?: React.CSSProperties;
+    }
+}
+declare module "@mui/material/Typography" {
+    interface TypographyPropsVariantOverrides {
+        micro: true;
+    }
+}
+
 /**
  * The one MUI theme for every app. Cosmetics live here; components keep `sx` to layout and spacing.
  * Component-specific overrides are added next to each component as it is built (step 4).
@@ -30,12 +45,14 @@ export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()):
             body2: { fontSize: FONT_SIZE.body2, lineHeight: LINE_HEIGHT.normal },
             caption: { fontSize: FONT_SIZE.caption, lineHeight: LINE_HEIGHT.normal },
             overline: { fontSize: FONT_SIZE.overline, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight, letterSpacing: "0.06em" },
+            // Same size as chart axis text (useNivoTheme), so labels beside a chart match its ticks.
+            micro: { fontSize: FONT_SIZE.micro, lineHeight: LINE_HEIGHT.normal },
             button: { fontSize: FONT_SIZE.button, fontWeight: FONT_WEIGHT.semibold, textTransform: "none" },
         },
         components: {
             MuiTypography: {
                 // Subtitles are not headings; a real heading sets `component`.
-                defaultProps: { variantMapping: { subtitle1: "div", subtitle2: "div" } },
+                defaultProps: { variantMapping: { subtitle1: "div", subtitle2: "div", micro: "span" } },
                 styleOverrides: {
                     root: { color: "inherit" },
                 },

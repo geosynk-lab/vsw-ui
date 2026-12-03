@@ -2,7 +2,11 @@ import type { PartialTheme } from "@nivo/theming";
 import * as React from "react";
 
 import { useIsDarkTheme } from "../theme";
-import { COLOR, RADIUS_ROLE, SHADOW } from "../tokens";
+import { COLOR, FONT_SIZE, RADIUS_ROLE, SHADOW } from "../tokens";
+
+/** Chart text in px, from the same tokens as `Typography` `micro` / `caption`, so labels beside a chart match it. */
+const TEXT_PX = parseInt(FONT_SIZE.micro, 10);
+const CAPTION_PX = parseInt(FONT_SIZE.caption, 10);
 
 /** The one Nivo theme: host text colours, 11–12px text, recessive dashed grid, vsw-ui tooltip. Pass to `theme`. */
 export function useNivoTheme(): PartialTheme {
@@ -10,21 +14,21 @@ export function useNivoTheme(): PartialTheme {
     return React.useMemo<PartialTheme>(
         () => ({
             background: "transparent",
-            text: { fontFamily: "inherit", fontSize: 11, fill: COLOR.text.secondary, outlineWidth: 0, outlineColor: "transparent" },
+            text: { fontFamily: "inherit", fontSize: TEXT_PX, fill: COLOR.text.secondary, outlineWidth: 0, outlineColor: "transparent" },
             axis: {
                 domain: { line: { stroke: COLOR.border.primary, strokeWidth: 1 } },
-                legend: { text: { fill: COLOR.text.secondary, fontSize: 12, fontWeight: 600 } },
-                ticks: { line: { stroke: COLOR.border.primary, strokeWidth: 1 }, text: { fill: COLOR.text.secondary, fontSize: 11 } },
+                legend: { text: { fill: COLOR.text.secondary, fontSize: CAPTION_PX, fontWeight: 600 } },
+                ticks: { line: { stroke: COLOR.border.primary, strokeWidth: 1 }, text: { fill: COLOR.text.secondary, fontSize: TEXT_PX } },
             },
             grid: { line: { stroke: COLOR.border.secondary, strokeWidth: 1, strokeDasharray: "2 2" } },
-            legends: { text: { fill: COLOR.text.secondary, fontSize: 11 } },
-            labels: { text: { fill: COLOR.text.primary, fontSize: 11, fontWeight: 600 } },
+            legends: { text: { fill: COLOR.text.secondary, fontSize: TEXT_PX } },
+            labels: { text: { fill: COLOR.text.primary, fontSize: TEXT_PX, fontWeight: 600 } },
             crosshair: { line: { stroke: COLOR.text.secondary, strokeWidth: 1, strokeOpacity: 0.6, strokeDasharray: "4 4" } },
             tooltip: {
                 container: {
                     background: COLOR.surface.primary,
                     color: COLOR.text.primary,
-                    fontSize: 12,
+                    fontSize: CAPTION_PX,
                     borderRadius: RADIUS_ROLE.surface,
                     boxShadow: SHADOW.overlay,
                     border: `1px solid ${COLOR.border.primary}`,

@@ -21,6 +21,13 @@ export interface SliderProps<V extends Value> {
     marks?: { value: number; label?: string }[];
     /** Formats the value shown beside the label and on the thumb (units, chainage). */
     format?: (n: number) => string;
+    /**
+     * "header" (default): the label and current value above the track.
+     * "ends": no visible label (it names the thumbs instead); the values sit under the track ends in `micro`
+     * text, the same size as chart axis text, so a slider under a chart lines up with it. A range shows
+     * [from, to]; a single value shows the limits.
+     */
+    valueDisplay?: "header" | "ends";
     disabled?: boolean;
     helperText?: string;
     className?: string;
@@ -37,25 +44,31 @@ export function Slider<V extends Value>({
     step = 1,
     marks,
     format = String,
+    valueDisplay = "header",
     disabled,
     helperText,
     className,
 }: SliderProps<V>): React.ReactElement {
     const id = React.useId();
     const messageId = React.useId();
+    const ends = valueDisplay === "ends";
     const shown = Array.isArray(value) ? `${format(value[0])} – ${format(value[1])}` : format(value);
+    const [from, to] = Array.isArray(value) ? value : [min, max];
     return (
         <Field messageId={messageId} helperText={helperText} disabled={disabled} className={className}>
-            <Stack direction="row" justifyContent="space-between" alignItems="baseline" spacing={SPACE.sm}>
-                <Typography variant="caption" component="label" id={id} className="vsui-field-label">
-                    {label}
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
-                    {shown}
-                </Typography>
-            </Stack>
+            {!ends && (
+                <Stack direction="row" justifyContent="space-between" alignItems="baseline" spacing={SPACE.sm}>
+                    <Typography variant="caption" component="label" id={id} className="vsui-field-label">
+                        {label}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                        {shown}
+                    </Typography>
+                </Stack>
+            )}
             <MuiSlider
-                aria-labelledby={id}
+                aria-label={ends ? label : undefined}
+                aria-labelledby={ends ? undefined : id}
                 aria-describedby={helperText ? messageId : undefined}
                 value={value}
                 onChange={(_e, v) => onChange(v as V)}
@@ -69,6 +82,16 @@ export function Slider<V extends Value>({
                 valueLabelFormat={format}
                 disableSwap
             />
+            {ends && (
+                <Stack direction="row" justifyContent="space-between" spacing={SPACE.sm} minWidth={0} className="vsui-slider-ends">
+                    <Typography variant="micro" color="text.secondary" noWrap>
+                        {format(from)}
+                    </Typography>
+                    <Typography variant="micro" color="text.secondary" noWrap flexShrink={0}>
+                        {format(to)}
+                    </Typography>
+                </Stack>
+            )}
         </Field>
     );
 }
