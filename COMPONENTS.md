@@ -88,7 +88,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A card in a list (lot, package, file, punch item) | `ItemCard` (`title`, `overline`, `code` / `codeSuffix`, `subtitle`, `status` + `statusStripe`, `indicator` + `indicatorTone`, `tintColor`, `badges`, `actions`, `selected`, `highlight`, `size="sm"`) | `Card` + `CardActionArea` by hand |
 | A card that opens in place | `ItemCard` with `children` (click toggles, optional `hideChevron`) | `Collapse` by hand |
 | A KPI number | `StatCard` inside `StatGrid` | a big `Typography` |
-| Groups inside groups (packages → layers → lots, disciplines → folders → files) | `GroupTree` (`variant="default" \| "category"`, `renderItem` returns ListRow or ItemCard) | a recursive list by hand |
+| Groups inside groups (packages → layers → lots, disciplines → folders → files) | `GroupTree` (`variant="default" \| "category"`, `renderItem` returns ListRow or ItemCard; open state from `defaultOpen`, or controlled by `expanded` (group ids, any depth) + `onToggle(id, open)` when a store owns it) | a recursive list by hand |
 | A record ID above a name (project ref, reference number) | `overline` on `ItemCard` or `PanelBanner` | a caption `Typography` above the title by hand |
 | Search text marked in results | `highlight` on ItemCard, or `HighlightText` | `<b>` by hand |
 | A data table with filters / columns / drag-reorder / settings / many rows | `DataGrid` from `@geosynk/vsw-ui/data-grid` (TanStack; `fill` to stretch columns, column `grow: false` to keep a width, `toolbarStart` / `toolbarEnd` slots, `settingsExtra` for app settings in the gear popover) | MUI X DataGrid |

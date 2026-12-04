@@ -10,6 +10,7 @@ import type { PanelIconSource } from "../headers/PanelIcon";
 import { StatusBadge } from "../tags";
 
 export interface TreeGroup<T> {
+    /** Stable id of the group. Unique across the whole tree (all depths): it is the key in `expanded` and `onToggle`. */
     id: string;
     label: string;
     /** Small caption above the label: what kind of group this is ("Package", "Alignment"). */
@@ -35,8 +36,16 @@ export interface GroupTreeProps<T> {
      *   strong icon tiles, branch connector ticks on sub-groups, aligned tabular counts, and trailing chevron.
      */
     variant?: "default" | "category";
-    /** Which groups start open: all, only top-level, or none. Default "top". */
+    /** Which groups start open: all, only top-level, or none. Default "top". Ignored when `expanded` is passed. */
     defaultOpen?: "all" | "top" | "none";
+    /**
+     * Ids of the open groups, at any depth. Passing it makes the tree controlled: open state comes only from this,
+     * and a header click calls `onToggle` instead of opening or closing the group. Omit it to let the tree keep its
+     * own open state (`defaultOpen`).
+     */
+    expanded?: ReadonlySet<string> | readonly string[];
+    /** Called when a group header is clicked, with the group's id and the open state it asks for. Also called when uncontrolled. */
+    onToggle?: (id: string, open: boolean) => void;
     /** Items shown per group before "Show more". Default 20. */
     pageSize?: number;
     /** Accessible name of the tree. */
@@ -56,10 +65,13 @@ export function GroupTree<T>({
     itemKey,
     variant = "category",
     defaultOpen = "top",
+    expanded,
+    onToggle,
     pageSize = 20,
     label,
     className,
 }: GroupTreeProps<T>): React.ReactElement {
+    const expandedSet = React.useMemo(() => (expanded === undefined ? undefined : new Set(expanded)), [expanded]);
     const classes = ["vsui-tree", variant === "category" && "vsui-tree-category", className].filter(Boolean).join(" ");
     return (
         <Stack
@@ -79,6 +91,8 @@ export function GroupTree<T>({
                     renderItem={renderItem}
                     itemKey={itemKey}
                     defaultOpen={defaultOpen}
+                    expanded={expandedSet}
+                    onToggle={onToggle}
                     pageSize={pageSize}
                 />
             ))}
@@ -86,15 +100,22 @@ export function GroupTree<T>({
     );
 }
 
-interface NodeProps<T> extends Pick<GroupTreeProps<T>, "renderItem" | "itemKey" | "pageSize"> {
+interface NodeProps<T> extends Pick<GroupTreeProps<T>, "renderItem" | "itemKey" | "pageSize" | "onToggle"> {
     group: TreeGroup<T>;
     depth: number;
     variant: NonNullable<GroupTreeProps<T>["variant"]>;
     defaultOpen: NonNullable<GroupTreeProps<T>["defaultOpen"]>;
+    /** Set when the tree is controlled. */
+    expanded?: ReadonlySet<string>;
 }
 
-function GroupNode<T>({ group, depth, variant, renderItem, itemKey, defaultOpen, pageSize = 20 }: NodeProps<T>): React.ReactElement {
-    const [open, setOpen] = React.useState(defaultOpen === "all" || (defaultOpen === "top" && depth === 0));
+function GroupNode<T>({ group, depth, variant, renderItem, itemKey, defaultOpen, expanded, onToggle, pageSize = 20 }: NodeProps<T>): React.ReactElement {
+    const [ownOpen, setOwnOpen] = React.useState(defaultOpen === "all" || (defaultOpen === "top" && depth === 0));
+    const open = expanded ? expanded.has(group.id) : ownOpen;
+    const toggle = (): void => {
+        if (!expanded) setOwnOpen(!open);
+        onToggle?.(group.id, !open);
+    };
     const [limit, setLimit] = React.useState(pageSize);
     const id = React.useId();
     const items = group.items ?? [];
@@ -122,7 +143,7 @@ function GroupNode<T>({ group, depth, variant, renderItem, itemKey, defaultOpen,
                 <ButtonBase
                     disableRipple
                     disabled={empty}
-                    onClick={() => setOpen(!open)}
+                    onClick={toggle}
                     aria-expanded={empty ? undefined : open}
                     aria-controls={empty ? undefined : id}
                     className="vsui-tree-hit"
@@ -159,7 +180,7 @@ function GroupNode<T>({ group, depth, variant, renderItem, itemKey, defaultOpen,
                         disabled={empty}
                         tabIndex={-1}
                         aria-hidden
-                        onClick={() => setOpen(!open)}
+                        onClick={toggle}
                         className="vsui-tree-end"
                     >
                         {group.count !== undefined && (
@@ -187,6 +208,8 @@ function GroupNode<T>({ group, depth, variant, renderItem, itemKey, defaultOpen,
                                 renderItem={renderItem}
                                 itemKey={itemKey}
                                 defaultOpen={defaultOpen}
+                                expanded={expanded}
+                                onToggle={onToggle}
                                 pageSize={pageSize}
                             />
                         ))}

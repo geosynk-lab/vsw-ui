@@ -1,6 +1,7 @@
 import { Box, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
+import { GroupTreeControlledDemo } from "./GroupTreeControlledDemo";
 import { LotMappingCardDemo } from "./LotAndDesignDemos";
 import { LOT_ROWS, STATUS_TONE } from "./sampleData";
 import { IconButton, ItemCard, ListRow, OptionCard, OptionCardGroup, SearchField, SPACE, StatCard, StatGrid, StatusBadge } from "../../lib";
@@ -99,6 +100,8 @@ export function CardsTreeSection(): React.ReactElement {
             </ShowcaseGroup>
 
             <LotMappingCardDemo />
+
+            <GroupTreeControlledDemo />
         </ShowcaseSection>
     );
 }
