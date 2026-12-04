@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { Avatar, FloatingPanel, ListBox, MenuButton, PickerSelect, Section } from "../../src/lib";
+import { Avatar, Dialog, FloatingPanel, ListBox, MenuButton, PickerSelect, Section } from "../../src/lib";
 import { expectNoAxeViolations, renderUi } from "./render";
 
 describe("Section", () => {
@@ -91,5 +91,38 @@ describe("MenuButton confirm", () => {
         await user.click(screen.getByRole("button", { name: "Delete" }));
         expect(onClick).toHaveBeenCalledTimes(1);
         await waitFor(() => expect(dialog.isConnected).toBe(false));
+    });
+});
+
+describe("Dialog", () => {
+    it("shows the title row and close button by default", async () => {
+        const user = userEvent.setup();
+        const onClose = vi.fn();
+        renderUi(
+            <Dialog open onClose={onClose} title="Edit lot">
+                body
+            </Dialog>
+        );
+        expect(screen.getByRole("dialog", { name: "Edit lot" })).toBeTruthy();
+        await user.click(screen.getByRole("button", { name: "Close" }));
+        expect(onClose).toHaveBeenCalled();
+    });
+
+    it("headerless drops the title row and close button, keeps content, actions, aria-label and Escape", async () => {
+        const user = userEvent.setup();
+        const onClose = vi.fn();
+        renderUi(
+            <Dialog open onClose={onClose} headerless title="Lot summary" actions={<button type="button">Done</button>}>
+                body
+            </Dialog>
+        );
+        const dialog = screen.getByRole("dialog", { name: "Lot summary" });
+        expect(dialog.getAttribute("aria-label")).toBe("Lot summary");
+        expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
+        expect(screen.queryByRole("heading")).toBeNull();
+        expect(screen.getByText("body")).toBeTruthy();
+        expect(screen.getByRole("button", { name: "Done" })).toBeTruthy();
+        await user.keyboard("{Escape}");
+        expect(onClose).toHaveBeenCalled();
     });
 });

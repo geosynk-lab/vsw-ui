@@ -31,6 +31,7 @@ const INITIAL_FILTERS: ActiveFilterItem[] = [
 /** Dialogs, active filters, breadcrumbs, popover panel, selection bar, key-value list, stepper, and legend demos. */
 export function StructureExtrasGroup(): React.ReactElement {
     const [dialog, setDialog] = React.useState(false);
+    const [headerlessOpen, setHeaderlessOpen] = React.useState(false);
     const [confirmOpen, setConfirmOpen] = React.useState(false);
     const [activeFilters, setActiveFilters] = React.useState<ActiveFilterItem[]>(INITIAL_FILTERS);
     const [step, setStep] = React.useState(1);
@@ -55,6 +56,7 @@ export function StructureExtrasGroup(): React.ReactElement {
             <ShowcaseGroup title="Dialog · ConfirmDialog · PopoverPanel">
                 <Stack direction="row" spacing={SPACE.sm} useFlexGap flexWrap="wrap">
                     <Button onClick={() => setDialog(true)}>Open form dialog</Button>
+                    <Button onClick={() => setHeaderlessOpen(true)}>Open headerless dialog</Button>
                     <Button variant="danger" icon="delete" onClick={() => setConfirmOpen(true)}>
                         Open confirm dialog
                     </Button>
@@ -101,6 +103,15 @@ export function StructureExtrasGroup(): React.ReactElement {
                         <TextField label="Title" value={dialogTitle} onChange={setDialogTitle} />
                         <TextField label="Chainage" value={dialogChainage} onChange={setDialogChainage} helperText="From – to, in metres" />
                     </Stack>
+                </Dialog>
+                <Dialog
+                    open={headerlessOpen}
+                    onClose={() => setHeaderlessOpen(false)}
+                    headerless
+                    title="Lot summary"
+                    actions={<Button variant="primary" onClick={() => setHeaderlessOpen(false)}>Close</Button>}
+                >
+                    <Stack spacing={SPACE.md}>LOT-104 · CH 1450–1600</Stack>
                 </Dialog>
                 <ConfirmDialog
                     open={confirmOpen}
