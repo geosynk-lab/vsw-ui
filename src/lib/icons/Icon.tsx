@@ -1,6 +1,7 @@
 import * as React from "react";
 
-import { ICON_SIZE, ICON_STROKE, type IconSize } from "../tokens";
+import { useIsDarkTheme } from "../theme/useIsDarkTheme";
+import { ICON_SIZE, ICON_STROKE, resolveDataColor, type DataColor, type IconSize, type StatusTone } from "../tokens";
 import { customIcon, type CustomIconName } from "./custom";
 import { ICONS, type IconName, type IconSource } from "./registry";
 
@@ -14,13 +15,36 @@ export interface IconProps {
     size?: IconSize;
     /** Accessible label. Without it the icon is decorative and hidden from screen readers. */
     title?: string;
+    /** Status colour (success / error / warning / info, the panel-readable status text colours) or neutral (secondary text). Default: currentColor. */
+    tone?: StatusTone | "neutral";
+    /** A data colour (`{ status: "good" }`, `{ palette, key }`…) in place of `tone`, to match a chart, track or map. */
+    color?: DataColor;
     className?: string;
     /** Forwarded so MUI slots like Chip deleteIcon receive click handlers. */
     onClick?: React.MouseEventHandler<SVGSVGElement>;
 }
 
-/** Standard icon wrapper. Size and colour (currentColor) are fixed here. */
-export function Icon({ name, size = "sm", title, className, onClick }: IconProps): React.ReactElement {
+/** Draws an icon in a DataColor (its own component, so plain icons never subscribe to the theme mode). */
+function DataColorIcon({ color, className, ...rest }: IconProps & { color: DataColor }): React.ReactElement {
+    const fill = resolveDataColor(color, useIsDarkTheme()).cssFill;
+    return (
+        <span className={["vsui-icon-colored vsui-icon-data", className].filter(Boolean).join(" ")} style={{ "--vsui-icon-color": fill } as React.CSSProperties}>
+            <Icon {...rest} />
+        </span>
+    );
+}
+
+/** Standard icon wrapper. Size is fixed here; colour is currentColor unless `tone` or `color` is given. */
+export function Icon(props: IconProps): React.ReactElement {
+    const { name, size = "sm", title, tone, color, className, onClick } = props;
+    if (color) return <DataColorIcon {...props} color={color} tone={undefined} />;
+    if (tone) {
+        return (
+            <span className={["vsui-icon-colored", `vsui-icon-tone-${tone}`, className].filter(Boolean).join(" ")}>
+                <Icon name={name} size={size} title={title} onClick={onClick} />
+            </span>
+        );
+    }
     const px = ICON_SIZE[size];
     const a11y = title ? { role: "img", "aria-label": title } : { "aria-hidden": true };
 

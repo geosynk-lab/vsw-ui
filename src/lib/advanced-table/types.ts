@@ -7,8 +7,8 @@ import type { RowData } from "@tanstack/react-table";
 declare module "@tanstack/react-table" {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars -- the type parameters must match TanStack's declaration
     interface ColumnMeta<TData extends RowData, TValue> {
-        /** Cell and header alignment. Numbers: "right". Default "left". */
-        align?: "left" | "right";
+        /** Cell and header alignment. Numbers: "right"; short codes, flags and icons: "center". Default "left". */
+        align?: "left" | "center" | "right";
         /** The header's filter button: text (contains), select (pick values; needs `filterFn: selectFilterFn`), none. Default text. */
         filter?: "text" | "select" | "none";
         /** With `fill`, the column takes a share of the spare width. Default true. */

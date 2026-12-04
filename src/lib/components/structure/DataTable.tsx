@@ -14,7 +14,8 @@ export interface Column<R> {
     render?: (row: R) => React.ReactNode;
     /** Value used for sorting. Omit to make the column not sortable. */
     sortValue?: (row: R) => string | number;
-    align?: "left" | "right";
+    /** Numbers "right"; short codes, flags and icons "center". Default "left". */
+    align?: "left" | "center" | "right";
     /** Fixed width, e.g. 96. */
     width?: number;
     /** This column names the row (the lot, the layer): its cells are `<th scope="row">`, so screen readers announce it with every cell. */

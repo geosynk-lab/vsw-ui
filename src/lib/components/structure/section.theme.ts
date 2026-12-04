@@ -6,6 +6,7 @@ import { COLOR, MOTION, SPACE_PX } from "../../tokens";
  */
 export const sectionClassRules = {
     ".vsui-section-header .vsui-section-chevron": { display: "inline-flex", color: COLOR.text.secondary, transition: `transform ${MOTION.fast} ${MOTION.ease}` },
+    ".vsui-section-header .vsui-section-icon": { display: "inline-flex", flex: "none", color: COLOR.text.secondary },
     ".vsui-section-header[aria-expanded='false'] .vsui-section-chevron": { transform: "rotate(-90deg)" },
     ".vsui-section.vsui-section-collapsible": { borderTop: `1px solid ${COLOR.border.secondary}`, paddingTop: SPACE_PX.xs },
     ".vsui-section-collapsible > .MuiCollapse-root .vsui-section-body": { paddingLeft: SPACE_PX.xl, paddingBottom: SPACE_PX.md },

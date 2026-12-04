@@ -5,6 +5,7 @@ import { ResponsivePie } from "@nivo/pie";
 import { ResponsiveScatterPlot } from "@nivo/scatterplot";
 import * as React from "react";
 
+import { HistogramDemos } from "./HistogramDemos";
 import { IconButton, SPACE, ToggleGroup, useIsDarkTheme } from "../../lib";
 import { ChartCard, ChartTooltip, CHART_STATUS, chartColors, chartContrastText, useNivoTheme } from "../../lib/charts";
 import { ColorField, ColorSwatchBar } from "../../lib/color";
@@ -103,6 +104,7 @@ export function ChartsSection(): React.ReactElement {
             <Typography variant="caption" className="vsui-muted">
                 Status colours (good / critical) only for status meaning; series use CHART_COLORS in order. A single series needs no legend; 2+ always show one.
             </Typography>
+            <HistogramDemos />
         </ShowcaseSection>
     );
 }

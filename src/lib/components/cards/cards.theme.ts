@@ -11,17 +11,47 @@ const toneText = {
     "&.vsui-theme-color": { color: COLOR.text.primary },
 };
 
+/** The card surface shared by ItemCard and SurfaceCard: border, hover, selected, expanded. */
+const surfaceRules = {
+    border: `1px solid ${COLOR.border.primary}`,
+    borderRadius: RADIUS_ROLE.surface,
+    backgroundColor: COLOR.surface.primary,
+    color: COLOR.text.primary,
+    overflow: "hidden",
+    transition: `border-color ${MOTION.fast} ${MOTION.ease}, background-color ${MOTION.fast} ${MOTION.ease}`,
+    "&.vsui-clickable:hover, &.vsui-force-hover": { backgroundColor: SURFACE_HOVER, borderColor: COLOR.text.secondary },
+    "&.vsui-selected": { borderColor: COLOR.accent.primary, backgroundColor: COLOR.interactive.itemSelected },
+    "&.vsui-expanded": { borderColor: COLOR.text.primary, boxShadow: `inset 0 0 0 1px ${COLOR.text.primary}` },
+} as const;
+
+/** Stripe, disabled and hit area: after any tint rules, so the stripe colour wins over a tinted border. */
+const surfaceEdgeRules = {
+    "&.vsui-status-stripe": { borderInlineStartWidth: 3 },
+    "&.vsui-stripe-info": { borderInlineStartColor: COLOR.status.info.solid },
+    "&.vsui-stripe-success": { borderInlineStartColor: COLOR.status.success.solid },
+    "&.vsui-stripe-warning": { borderInlineStartColor: COLOR.status.warning.solid },
+    "&.vsui-stripe-error": { borderInlineStartColor: COLOR.status.error.solid },
+    "&.vsui-stripe-neutral": { borderInlineStartColor: COLOR.border.primary },
+    "&.vsui-stripe-theme": { borderInlineStartColor: "var(--vsui-card-stripe)" },
+    "&.vsui-disabled": { opacity: DISABLED_OPACITY },
+    "& .vsui-card-hit": { flex: 1, minWidth: 0, display: "flex", justifyContent: "flex-start", textAlign: "left", color: "inherit" },
+    "& .vsui-card-hit.Mui-focusVisible, &.vsui-force-focus .vsui-card-hit": { ...focusRingInset, borderRadius: RADIUS_ROLE.surface },
+} as const;
+
 export const cardClassRules = {
+    ".vsui-surface-card": {
+        ...surfaceRules,
+        ...surfaceEdgeRules,
+        "& .vsui-card-hit": { ...surfaceEdgeRules["& .vsui-card-hit"], alignItems: "stretch" },
+        // outline: the accent edge (border + 1px inset ring = 2px) without the tint, for cards that carry their own colour.
+        "&.vsui-selected[data-selected-style='outline']": {
+            backgroundColor: COLOR.surface.primary,
+            boxShadow: `inset 0 0 0 1px ${COLOR.accent.primary}`,
+            "&.vsui-clickable:hover, &.vsui-force-hover": { backgroundColor: SURFACE_HOVER },
+        },
+    },
     ".vsui-item-card": {
-        border: `1px solid ${COLOR.border.primary}`,
-        borderRadius: RADIUS_ROLE.surface,
-        backgroundColor: COLOR.surface.primary,
-        color: COLOR.text.primary,
-        overflow: "hidden",
-        transition: `border-color ${MOTION.fast} ${MOTION.ease}, background-color ${MOTION.fast} ${MOTION.ease}`,
-        "&.vsui-clickable:hover, &.vsui-force-hover": { backgroundColor: SURFACE_HOVER, borderColor: COLOR.text.secondary },
-        "&.vsui-selected": { borderColor: COLOR.accent.primary, backgroundColor: COLOR.interactive.itemSelected },
-        "&.vsui-expanded": { borderColor: COLOR.text.primary, boxShadow: `inset 0 0 0 1px ${COLOR.text.primary}` },
+        ...surfaceRules,
         "&.vsui-tinted": {
             backgroundColor: `color-mix(in srgb, var(--vsui-card-tint) 16%, ${COLOR.surface.primary})`,
             borderColor: `color-mix(in srgb, var(--vsui-card-tint) 55%, ${COLOR.border.primary})`,
@@ -30,16 +60,7 @@ export const cardClassRules = {
                 borderColor: "var(--vsui-card-tint)",
             },
         },
-        "&.vsui-status-stripe": { borderInlineStartWidth: 3 },
-        "&.vsui-stripe-info": { borderInlineStartColor: COLOR.status.info.solid },
-        "&.vsui-stripe-success": { borderInlineStartColor: COLOR.status.success.solid },
-        "&.vsui-stripe-warning": { borderInlineStartColor: COLOR.status.warning.solid },
-        "&.vsui-stripe-error": { borderInlineStartColor: COLOR.status.error.solid },
-        "&.vsui-stripe-neutral": { borderInlineStartColor: COLOR.border.primary },
-        "&.vsui-stripe-theme": { borderInlineStartColor: "var(--vsui-card-stripe)" },
-        "&.vsui-disabled": { opacity: DISABLED_OPACITY },
-        "& .vsui-card-hit": { flex: 1, minWidth: 0, display: "flex", justifyContent: "flex-start", textAlign: "left", color: "inherit" },
-        "& .vsui-card-hit.Mui-focusVisible, &.vsui-force-focus .vsui-card-hit": { ...focusRingInset, borderRadius: RADIUS_ROLE.surface },
+        ...surfaceEdgeRules,
         "& .vsui-card-title": { fontWeight: FONT_WEIGHT.semibold },
         "& .vsui-card-prefix": { fontWeight: FONT_WEIGHT.regular, color: COLOR.text.secondary },
         "& .vsui-card-code": { fontWeight: FONT_WEIGHT.bold },
@@ -76,7 +97,14 @@ export const cardClassRules = {
         backgroundColor: "var(--vsui-swatch)",
         border: `1px solid ${COLOR.border.primary}`,
     },
-    ".vsui-mark": { backgroundColor: COLOR.emphasizedButton.bg, color: COLOR.emphasizedButton.fg, borderRadius: RADIUS_ROLE.badge, padding: "0 1px" },
+    ".vsui-mark": {
+        backgroundColor: COLOR.emphasizedButton.bg,
+        color: COLOR.emphasizedButton.fg,
+        borderRadius: RADIUS_ROLE.badge,
+        padding: "0 1px",
+        // subtle: a neutral grey wash that keeps the text colour (dense results, many matches).
+        "&.vsui-mark-subtle": { backgroundColor: `color-mix(in srgb, ${COLOR.text.primary} 16%, transparent)`, color: "inherit" },
+    },
     ".vsui-stat-grid": { display: "grid", gap: SPACE_PX.sm, gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))" },
     ".vsui-stat-card": {
         minHeight: 72,

@@ -26,8 +26,12 @@ export interface SliderProps<V extends Value> {
      * "ends": no visible label (it names the thumbs instead); the values sit under the track ends in `micro`
      * text, the same size as chart axis text, so a slider under a chart lines up with it. A range shows
      * [from, to]; a single value shows the limits.
+     * "inline": label | track | value on one row (a compact setting in a list or a toolbar).
+     * "none": no visible value (the thumb's value label still shows while dragging); the label stays above.
      */
-    valueDisplay?: "header" | "ends";
+    valueDisplay?: "header" | "ends" | "inline" | "none";
+    /** inline only: width of the label in px, so stacked inline sliders line up. Default: the label's own width. */
+    labelWidth?: number;
     /** What screen readers read for a value ("10 m", "CH 1450"). Default `format`. */
     valueText?: (n: number) => string;
     /** Accessible name of the thumb(s) when it should say more than the visible label ("Chainage window, CH 0 to 2400"). */
@@ -55,6 +59,7 @@ export function Slider<V extends Value>({
     marks,
     format = String,
     valueDisplay = "header",
+    labelWidth,
     ariaLabel,
     valueText,
     reversed = false,
@@ -74,40 +79,89 @@ export function Slider<V extends Value>({
         if (!reversed) return v as V;
         return (Array.isArray(v) ? [flip(v[1]), flip(v[0])] : flip(v)) as V;
     };
+    const inline = valueDisplay === "inline";
+    const labelEl = (
+        <Typography
+            variant="caption"
+            component="label"
+            id={id}
+            className="vsui-field-label"
+            noWrap={inline}
+            flexShrink={0}
+            width={inline ? labelWidth : undefined}
+        >
+            {label}
+        </Typography>
+    );
+    const slider = (
+        <MuiSlider
+            aria-label={ariaLabel ?? (ends ? label : undefined)}
+            aria-labelledby={ends || ariaLabel ? undefined : id}
+            aria-describedby={helperText ? messageId : undefined}
+            value={reversed ? flipValue(value) : value}
+            onChange={(_e, v) => onChange(flipValue(v))}
+            onChangeCommitted={onChangeCommitted && ((_e, v) => onChangeCommitted(flipValue(v)))}
+            min={min}
+            max={max}
+            step={step}
+            marks={reversed ? marks?.map(m => ({ ...m, value: flip(m.value) })) : marks}
+            disabled={disabled}
+            valueLabelDisplay="auto"
+            scale={reversed ? flip : undefined}
+            // scale() also mirrors aria-valuemin / max; keep them as the real limits.
+            slotProps={reversed ? { input: { "aria-valuemin": min, "aria-valuemax": max } } : undefined}
+            valueLabelFormat={format}
+            getAriaValueText={n => (valueText ?? format)(n)}
+            disableSwap
+        />
+    );
+    if (inline) {
+        return (
+            <Field messageId={messageId} helperText={helperText} disabled={disabled} className={className}>
+                <Stack
+                    direction="row"
+                    alignItems="center"
+                    spacing={SPACE.md}
+                    minWidth={0}
+                    className="vsui-slider-inline"
+                >
+                    {labelEl}
+                    <Stack flex={1} minWidth={0} justifyContent="center">
+                        {slider}
+                    </Stack>
+                    <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        noWrap
+                        flexShrink={0}
+                        className="vsui-slider-inline-value"
+                    >
+                        {shown}
+                    </Typography>
+                </Stack>
+            </Field>
+        );
+    }
     return (
         <Field messageId={messageId} helperText={helperText} disabled={disabled} className={className}>
-            {!ends && (
+            {valueDisplay === "none" && labelEl}
+            {valueDisplay === "header" && (
                 <Stack direction="row" justifyContent="space-between" alignItems="baseline" spacing={SPACE.sm}>
-                    <Typography variant="caption" component="label" id={id} className="vsui-field-label">
-                        {label}
-                    </Typography>
+                    {labelEl}
                     <Typography variant="caption" color="text.secondary">
                         {shown}
                     </Typography>
                 </Stack>
             )}
-            <MuiSlider
-                aria-label={ariaLabel ?? (ends ? label : undefined)}
-                aria-labelledby={ends || ariaLabel ? undefined : id}
-                aria-describedby={helperText ? messageId : undefined}
-                value={reversed ? flipValue(value) : value}
-                onChange={(_e, v) => onChange(flipValue(v))}
-                onChangeCommitted={onChangeCommitted && ((_e, v) => onChangeCommitted(flipValue(v)))}
-                min={min}
-                max={max}
-                step={step}
-                marks={reversed ? marks?.map(m => ({ ...m, value: flip(m.value) })) : marks}
-                disabled={disabled}
-                valueLabelDisplay="auto"
-                scale={reversed ? flip : undefined}
-                // scale() also mirrors aria-valuemin / max; keep them as the real limits.
-                slotProps={reversed ? { input: { "aria-valuemin": min, "aria-valuemax": max } } : undefined}
-                valueLabelFormat={format}
-                getAriaValueText={n => (valueText ?? format)(n)}
-                disableSwap
-            />
+            {slider}
             {ends && (
-                <Stack direction="row" justifyContent="space-between" spacing={SPACE.sm} minWidth={0} className="vsui-slider-ends">
+                <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    spacing={SPACE.sm}
+                    minWidth={0}
+                    className="vsui-slider-ends"
+                >
                     <Typography variant="micro" color="text.secondary" noWrap>
                         {format(reversed ? to : from)}
                     </Typography>

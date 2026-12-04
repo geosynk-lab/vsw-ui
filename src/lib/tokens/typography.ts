@@ -42,6 +42,8 @@ export const TEXT_ROLE = {
     reading: "body1",
     body: "body2",
     meta: "caption",
+    /** Bold caption: a label or figure that must stand out in caption-size text. */
+    metaStrong: "captionStrong",
     eyebrow: "overline",
     dense: "micro",
 } as const;

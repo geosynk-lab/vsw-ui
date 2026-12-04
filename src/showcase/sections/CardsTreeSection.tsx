@@ -3,6 +3,7 @@ import * as React from "react";
 
 import { GroupTreeControlledDemo } from "./GroupTreeControlledDemo";
 import { LotMappingCardDemo } from "./LotAndDesignDemos";
+import { SurfaceCardDemos } from "./SurfaceCardDemos";
 import { LOT_ROWS, STATUS_TONE } from "./sampleData";
 import { IconButton, ItemCard, ListRow, OptionCard, OptionCardGroup, SearchField, SPACE, StatCard, StatGrid, StatusBadge } from "../../lib";
 import { ShowcaseGroup, ShowcaseSection } from "../parts/ShowcaseSection";
@@ -98,6 +99,8 @@ export function CardsTreeSection(): React.ReactElement {
                     <StatCard label="Failed" value="5" detail="needs action" tone="error" />
                 </StatGrid>
             </ShowcaseGroup>
+
+            <SurfaceCardDemos />
 
             <LotMappingCardDemo />
 

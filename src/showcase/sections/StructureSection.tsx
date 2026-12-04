@@ -1,6 +1,7 @@
 import { Box, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
+import { CompactControlDemos } from "./CompactControlDemos";
 import { SectionDemo } from "./SectionDemo";
 import { StructureExtrasGroup } from "./StructureExtrasGroup";
 import { LOT_ROWS, STATUS_TONE } from "./sampleData";
@@ -136,6 +137,8 @@ export function StructureSection(): React.ReactElement {
             </ShowcaseGroup>
 
             <SectionDemo />
+
+            <CompactControlDemos />
 
             <ShowcaseGroup title="Tabs">
                 <Box className="vsui-narrow">

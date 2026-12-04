@@ -1,11 +1,12 @@
-import { Box, CircularProgress, Divider, Paper, Stack, Typography } from "@mui/material";
+import { Box, Divider, Paper, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
-import { Icon } from "../../icons";
 import { useIsDarkTheme } from "../../theme/useIsDarkTheme";
 import { SPACE, dataColorVars, type DataColor, type DataFill } from "../../tokens";
 import { Button } from "../Button";
-import { bucketStripSegments } from "./loadingStrip";
+import { LoadingSteps } from "./LoadingSteps";
+import { bucketStripSegments, type SegmentFold } from "./loadingStrip";
+import { useEasedNumber } from "./useEasedNumber";
 
 export type LoadingStepStatus = "waiting" | "loading" | "received" | "error";
 
@@ -27,9 +28,20 @@ export interface LoadingScreenProps {
     /**
      * One strip segment per item (lots by pass / fail, for example), in place of the 40 neutral segments. Segments
      * fill left to right with progress, each in its own colour and fill (`{ status: "good" }`, `fill: "hatched"`).
-     * More than 40 items are folded into 40 drawn segments, each in the most common colour of its run.
+     * More than 40 items are folded into 40 drawn segments (see `segmentFold`).
      */
     segments?: readonly { color?: DataColor; fill?: DataFill }[];
+    /**
+     * How a run of items becomes one drawn segment when there are more than 40: majority (default) takes the most
+     * common colour; worst takes the most severe (critical > warning > good > neutral), so one failure still shows.
+     */
+    segmentFold?: SegmentFold;
+    /** The figure when loading failed: count (default) shows received / total sources; percent shows the percentage. */
+    failureFigure?: "count" | "percent";
+    /** eased: the big figure counts up smoothly to each new value (instant under prefers-reduced-motion). Default instant. */
+    figureMotion?: "instant" | "eased";
+    /** Where Retry / Exit sit when loading fails: actions (default) under the text, or heading beside the title. */
+    retryPlacement?: "actions" | "heading";
     /**
      * 0–100: drives the big figure, the strip and `aria-valuenow` in place of the share of received steps (a batched
      * download after every source has answered, for example). Omit it to follow the steps.
@@ -46,38 +58,6 @@ export interface LoadingScreenProps {
 
 const SEGMENTS = 40;
 
-const STEP_TEXT: Record<LoadingStepStatus, string> = {
-    waiting: "Waiting…",
-    loading: "Loading…",
-    received: "Received",
-    error: "Failed",
-};
-
-function StepGlyph({ status }: { status: LoadingStepStatus }): React.ReactElement {
-    if (status === "received") {
-        return (
-            <span className="vsui-ls-glyph vsui-ls-glyph-ok" aria-hidden="true">
-                <Icon name="check" size="sm" />
-            </span>
-        );
-    }
-    if (status === "error") {
-        return (
-            <span className="vsui-ls-glyph vsui-ls-glyph-err" aria-hidden="true">
-                <Icon name="error" size="sm" />
-            </span>
-        );
-    }
-    if (status === "loading") {
-        return (
-            <span className="vsui-ls-glyph vsui-ls-glyph-spin" aria-hidden="true">
-                <CircularProgress size={16} />
-            </span>
-        );
-    }
-    return <span className="vsui-ls-glyph vsui-ls-glyph-wait" aria-hidden="true" />;
-}
-
 /**
  * Standardized animated startup / data-source loading screen (ported from Pavement / ITP / Design / Annotator).
  * Displays a hero percentage, animated segmented strip, and per-source status checklist with Retry on failure.
@@ -90,6 +70,10 @@ export function LoadingScreen({
     stripEndLabel = "Ready",
     stripCaption,
     segments,
+    segmentFold = "majority",
+    failureFigure = "count",
+    figureMotion = "instant",
+    retryPlacement = "actions",
     progress,
     onRetry,
     retryLabel = "Retry",
@@ -103,10 +87,12 @@ export function LoadingScreen({
     const done = steps.length > 0 && received === steps.length;
     const stepPct = steps.length ? Math.round((received / steps.length) * 100) : 0;
     const pct = progress !== undefined && Number.isFinite(progress) ? Math.round(Math.max(0, Math.min(100, progress))) : stepPct;
-    const strip = React.useMemo(() => (segments ? bucketStripSegments(segments, SEGMENTS) : undefined), [segments]);
+    const strip = React.useMemo(() => (segments ? bucketStripSegments(segments, SEGMENTS, segmentFold) : undefined), [segments, segmentFold]);
     const segmentCount = strip?.length || SEGMENTS;
     const filledSegments = Math.round((pct / 100) * segmentCount);
     const isDark = useIsDarkTheme();
+    const countFigure = failed && failureFigure === "count";
+    const figure = useEasedNumber(countFigure ? received : pct, figureMotion === "eased", countFigure ? "count" : "percent");
 
     const heading = title ?? (failed ? "Failed to load" : done ? "All data received" : "Loading data sources…");
     const sub =
@@ -117,6 +103,21 @@ export function LoadingScreen({
               ? "Opening your workspace…"
               : "Connecting to layers and project services…");
 
+    const retry = failed && (onRetry || onExit) && (
+        <Stack direction="row" spacing={SPACE.sm} flex="none">
+            {onRetry && (
+                <Button icon="refresh" size="sm" onClick={onRetry}>
+                    {retryLabel}
+                </Button>
+            )}
+            {onExit && (
+                <Button icon="exit" size="sm" onClick={onExit}>
+                    {exitLabel}
+                </Button>
+            )}
+        </Stack>
+    );
+
     return (
         <Paper
             variant="outlined"
@@ -125,35 +126,25 @@ export function LoadingScreen({
             <Stack spacing={SPACE.lg} padding={SPACE.lg}>
                 <Stack direction="row" spacing={SPACE.md} alignItems="flex-start" justifyContent="space-between">
                     <Stack spacing={SPACE.xs} flex={1} minWidth={0} alignItems="flex-start">
-                        <Box role="status" aria-live="polite">
-                            <Typography variant="h6" component="h2">
-                                {heading}
-                            </Typography>
-                            <Typography variant="body2" color="text.secondary">
-                                {sub}
-                            </Typography>
-                        </Box>
-                        {failed && (onRetry || onExit) && (
-                            <Stack direction="row" spacing={SPACE.sm} paddingTop={SPACE.xs}>
-                                {onRetry && (
-                                    <Button icon="refresh" size="sm" onClick={onRetry}>
-                                        {retryLabel}
-                                    </Button>
-                                )}
-                                {onExit && (
-                                    <Button icon="exit" size="sm" onClick={onExit}>
-                                        {exitLabel}
-                                    </Button>
-                                )}
-                            </Stack>
-                        )}
+                        <Stack direction="row" alignItems="flex-start" spacing={SPACE.md} width="100%" minWidth={0}>
+                            <Box role="status" aria-live="polite" flex={1} minWidth={0}>
+                                <Typography variant="h6" component="h2">
+                                    {heading}
+                                </Typography>
+                                <Typography variant="body2" color="text.secondary">
+                                    {sub}
+                                </Typography>
+                            </Box>
+                            {retryPlacement === "heading" && retry}
+                        </Stack>
+                        {retryPlacement === "actions" && retry && <Box paddingTop={SPACE.xs}>{retry}</Box>}
                     </Stack>
                     <Stack direction="row" alignItems="baseline" spacing={SPACE.xs} className={["vsui-ls-figure", failed && "vsui-ls-figure-err"].filter(Boolean).join(" ")}>
                         <Typography variant="h5" component="span" className="vsui-ls-num">
-                            {failed ? `${received}` : `${pct}`}
+                            {`${figure}`}
                         </Typography>
                         <Typography variant="body2" component="span" className="vsui-ls-unit">
-                            {failed ? `/${steps.length}` : "%"}
+                            {countFigure ? `/${steps.length}` : "%"}
                         </Typography>
                     </Stack>
                 </Stack>
@@ -204,28 +195,7 @@ export function LoadingScreen({
 
                 <Divider />
 
-                <Stack spacing={SPACE.sm}>
-                    {steps.map(step => (
-                        <Stack key={step.id} direction="row" spacing={SPACE.sm} alignItems="center">
-                            <StepGlyph status={step.status} />
-                            <Typography
-                                variant="body2"
-                                flex={1}
-                                minWidth={0}
-                                noWrap
-                                color={step.status === "waiting" ? "text.secondary" : undefined}
-                            >
-                                {step.label}
-                            </Typography>
-                            <Typography
-                                variant="caption"
-                                className={`vsui-ls-state vsui-ls-state-${step.status}`}
-                            >
-                                {STEP_TEXT[step.status]}
-                            </Typography>
-                        </Stack>
-                    ))}
-                </Stack>
+                <LoadingSteps steps={steps} />
             </Stack>
         </Paper>
     );

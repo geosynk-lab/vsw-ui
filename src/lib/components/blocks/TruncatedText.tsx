@@ -6,7 +6,7 @@ export interface TruncatedTextProps {
     text: string;
     /** What is drawn, when it is not the plain text (highlighted search matches). Default `text`. */
     children?: React.ReactNode;
-    variant?: "h6" | "subtitle1" | "subtitle2" | "body1" | "body2" | "caption" | "overline" | "micro";
+    variant?: "h6" | "subtitle1" | "subtitle2" | "body1" | "body2" | "caption" | "captionStrong" | "overline" | "micro";
     color?: "text.secondary";
     /** The element to render (e.g. "div", "h2"). */
     component?: React.ElementType;

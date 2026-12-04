@@ -71,6 +71,12 @@ export const chainageClassRules = {
     // No side padding: the track area starts exactly at the label width, so markers and the ruler line up.
     ".vsui-chainage-row-track": { minWidth: 0, padding: `${SPACE_PX.xs} 0` },
     ".vsui-chainage-row-rule": { height: 0, borderTop: `1px dashed ${COLOR.border.separator}` },
+    // titleAlign="track": the title starts at the track's left edge; a group's rule runs on after it.
+    ".vsui-chainage-row-track-title": {
+        "& > .vsui-chainage-row-rule": { flex: 1, minWidth: SPACE_PX.lg },
+        "& > .vsui-chainage-row-toggle": { flex: "0 1 auto" },
+    },
+    ".vsui-chainage-row-title": { borderRadius: RADIUS_ROLE.control, outline: "none", "&:focus-visible": focusRingInset },
     ".vsui-chainage-row-toggle": {
         flex: 1,
         minWidth: 0,
@@ -84,7 +90,14 @@ export const chainageClassRules = {
         "&[aria-expanded='false'] .vsui-chainage-row-chevron": { transform: "rotate(-90deg)" },
     },
     ".vsui-chainage-ruler": { minHeight: 0 },
-    ".vsui-chainage-ticks": { position: "relative", height: 20 },
+    ".vsui-chainage-ruler-label": { alignSelf: "center" },
+    ".vsui-chainage-ticks": {
+        position: "relative",
+        height: 20,
+        // tickPlacement="above": labels above, tick marks at the bottom pointing at the tracks under the ruler.
+        "&[data-placement='above'] .vsui-chainage-tick::before": { top: "auto", bottom: 0 },
+        "&[data-placement='above'] .vsui-chainage-tick-label": { top: "auto", bottom: 6 },
+    },
     ".vsui-chainage-tick": {
         position: "absolute",
         top: 0,

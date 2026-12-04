@@ -76,21 +76,45 @@ export const tagThemeOverrides = {
     },
 } as const;
 
+/** The badge box. Repeated for the clickable badge, whose ButtonBase reset would otherwise win (same specificity, inserted later). */
+const badgeBox = {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: SPACE_PX.xs,
+    height: 20,
+    padding: `0 ${SPACE_PX.sm}`,
+    borderRadius: RADIUS_ROLE.badge,
+    border: "1px solid transparent",
+    fontSize: FONT_SIZE.caption,
+    fontWeight: FONT_WEIGHT.semibold,
+    lineHeight: 1,
+    whiteSpace: "nowrap",
+} as const;
+
 /** StatusBadge rules (plain CSS class, not an MUI component). */
 export const statusBadgeRules = {
+    ".MuiButtonBase-root.vsui-status-badge": {
+        ...badgeBox,
+        verticalAlign: "middle",
+        cursor: "pointer",
+        // Hover: a hairline ring inside the badge (its fill is a status meaning, so it does not change); the shared focus ring.
+        [HOVER]: { boxShadow: `inset 0 0 0 1px ${COLOR.text.secondary}` },
+        [FOCUS]: focusRing,
+        "&.vsui-size-sm": { height: inlineTarget(16) },
+    },
     ".vsui-status-badge": {
-        display: "inline-flex",
-        alignItems: "center",
-        gap: SPACE_PX.xs,
-        height: 20,
-        padding: `0 ${SPACE_PX.sm}`,
-        borderRadius: RADIUS_ROLE.badge,
-        border: "1px solid transparent",
-        fontSize: FONT_SIZE.caption,
-        fontWeight: FONT_WEIGHT.semibold,
-        lineHeight: 1,
-        whiteSpace: "nowrap",
+        ...badgeBox,
         "&.vsui-size-sm": { height: 16, padding: `0 ${SPACE_PX.xs}`, fontSize: FONT_SIZE.micro, fontWeight: FONT_WEIGHT.medium },
+        // value: a two-part pill, label | value, split by a hairline in the badge's own text colour.
+        "& .vsui-badge-value": {
+            alignSelf: "stretch",
+            display: "inline-flex",
+            alignItems: "center",
+            paddingLeft: SPACE_PX.xs,
+            borderLeft: "1px solid color-mix(in srgb, currentColor 35%, transparent)",
+            fontWeight: FONT_WEIGHT.bold,
+            fontVariantNumeric: "tabular-nums",
+        },
         "&.vsui-tone-neutral": { backgroundColor: COLOR.surface.secondary, color: COLOR.text.secondary, borderColor: COLOR.border.primary },
         "&.vsui-tone-info": tone(COLOR.status.info),
         "&.vsui-tone-success": tone(COLOR.status.success),

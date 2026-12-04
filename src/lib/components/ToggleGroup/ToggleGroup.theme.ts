@@ -9,7 +9,10 @@ export const toggleGroupThemeOverrides = {
                 borderRadius: RADIUS_ROLE.control,
                 // wrap: separate rounded buttons with a gap, so rows can break (MUI joins grouped buttons).
                 "&.vsui-toggle-wrap": { flexWrap: "wrap", gap: SPACE_PX.xs },
-                "&.vsui-toggle-wrap .MuiToggleButton-root": {
+                // separate: the same separate buttons on one row, sharing the full width equally.
+                "&.vsui-toggle-separate": { display: "flex", width: "100%", gap: SPACE_PX.xs },
+                "&.vsui-toggle-separate .MuiToggleButton-root": { flex: "1 1 0", minWidth: 0 },
+                "&.vsui-toggle-wrap .MuiToggleButton-root, &.vsui-toggle-separate .MuiToggleButton-root": {
                     marginLeft: 0,
                     borderRadius: RADIUS_ROLE.control,
                     borderLeftColor: COLOR.button.border,

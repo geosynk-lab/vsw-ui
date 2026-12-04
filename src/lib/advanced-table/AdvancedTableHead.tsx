@@ -9,6 +9,7 @@ import type { PinInfo } from "./pinning";
 import { SPACE } from "../index";
 import { ColumnFilter } from "../table-core/ColumnFilter";
 import { ColumnResizer } from "../table-core/ColumnResizer";
+import { justifyFor } from "../table-core/align";
 
 /** The name used for a column's filter title and resize handle. */
 export function headerLabel<R>(h: Header<R, unknown>): string {
@@ -43,7 +44,7 @@ function HeadCell<R>({ header: h, table, pin, width, span }: HeadCellProps<R>): 
     return (
         <TableCell align={meta?.align} sortDirection={sorted || false} className={classes} style={style}>
             <Stack direction="row" alignItems="center" spacing={SPACE.xs} width="100%" minWidth={0}>
-                <Box display="flex" alignItems="center" flex={1} minWidth={0} justifyContent={meta?.align === "right" ? "flex-end" : "flex-start"}>
+                <Box display="flex" alignItems="center" flex={1} minWidth={0} justifyContent={justifyFor(meta?.align)}>
                     {h.column.getCanSort() ? (
                         <TableSortLabel active={Boolean(sorted)} direction={sorted || "asc"} onClick={h.column.getToggleSortingHandler()}>
                             {flexRender(h.column.columnDef.header, h.getContext())}

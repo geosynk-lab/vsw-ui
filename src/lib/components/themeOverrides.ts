@@ -1,3 +1,4 @@
+import { iconClassRules } from "../icons/icon.theme";
 import { scrollbarClassRules } from "../theme/scrollbarRules";
 import { reducedMotionRules } from "../tokens";
 import { buttonThemeOverrides } from "./Button/Button.theme";
@@ -16,6 +17,8 @@ import { searchClassRules } from "./inputs/inputsControls.theme";
 import { listBoxClassRules } from "./inputs/listbox/listbox.theme";
 import { strokeClassRules } from "./stroke/stroke.theme";
 import { dataTableClassRules } from "./structure/dataTable.theme";
+import { legendClassRules } from "./structure/legend.theme";
+import { pagerClassRules } from "./structure/pager.theme";
 import { panelChromeClassRules } from "./structure/panelChrome.theme";
 import { sectionClassRules } from "./structure/section.theme";
 import { structureClassRules, structureThemeOverrides } from "./structure/structure.theme";
@@ -26,6 +29,7 @@ import { treeClassRules } from "./tree/tree.theme";
 /** Class rules for vsw-ui pieces that are not MUI components (injected once by VsuiThemeProvider). */
 export const globalClassRules = {
     ...scrollbarClassRules,
+    ...iconClassRules,
     ...iconButtonClassRules,
     ...toolGroupButtonClassRules,
     ...toolRailClassRules,
@@ -33,6 +37,8 @@ export const globalClassRules = {
     ...stateViewRules,
     ...structureClassRules,
     ...dataTableClassRules,
+    ...legendClassRules,
+    ...pagerClassRules,
     ...sectionClassRules,
     ...panelChromeClassRules,
     ...templateClassRules,
@@ -49,6 +55,18 @@ export const globalClassRules = {
     // Custom (ReactElement) icons fill the size box Icon gives them, whatever width/height the SVG carries.
     ".vsui-custom-icon": { display: "inline-flex", flex: "none", alignItems: "center", justifyContent: "center" },
     ".vsui-custom-icon > svg": { width: "100%", height: "100%" },
+    // Read by screen readers, not drawn (BarHistogram's bin summary, SurfaceCard's selected cue).
+    ".vsui-visually-hidden": {
+        position: "absolute",
+        width: 1,
+        height: 1,
+        padding: 0,
+        margin: -1,
+        overflow: "hidden",
+        clip: "rect(0 0 0 0)",
+        whiteSpace: "nowrap",
+        border: 0,
+    },
     ...reducedMotionRules,
 };
 

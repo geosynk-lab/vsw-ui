@@ -1,3 +1,4 @@
+import { ButtonBase } from "@mui/material";
 import type * as React from "react";
 
 import { useIsDarkTheme } from "../../theme/useIsDarkTheme";
@@ -22,13 +23,32 @@ export interface StatusBadgeProps {
     fill?: DataFill;
     /** md (default) or sm: a smaller badge for dense rows and card corners (codes, ids). */
     size?: "sm" | "md";
+    /** A second part after a divider: a two-part `label | value` pill ("Fail | 12", "IRI | 2.4"). */
+    value?: string;
+    /** Makes the badge a button (open the details it summarises). For a filter pill use Chip. */
+    onClick?: (event: React.MouseEvent<HTMLElement>) => void;
+    /**
+     * With `onClick`: the button's name when the text alone is not enough. It must contain the visible text, so
+     * voice users can say what they see (WCAG 2.5.3): label "Fail", value "12" → "Fail 12, show failed lots".
+     */
+    ariaLabel?: string;
     className?: string;
 }
 
-/** A read-only status or count. Not clickable — for a clickable pill use Chip. */
-export function StatusBadge({ label, tone = "neutral", solid, dot, color, fill, size = "md", className }: StatusBadgeProps): React.ReactElement {
+/** A status or count. Read-only unless `onClick` is given; then it is a button that keeps the badge look. */
+export function StatusBadge({ label, tone = "neutral", solid, dot, color, fill, size = "md", value, onClick, ariaLabel, className }: StatusBadgeProps): React.ReactElement {
     const isDark = useIsDarkTheme();
-    const classes = ["vsui-status-badge", color ? "vsui-theme-color" : `vsui-tone-${tone}`, solid && "vsui-solid", size === "sm" && "vsui-size-sm", className].filter(Boolean).join(" ");
+    const classes = [
+        "vsui-status-badge",
+        color ? "vsui-theme-color" : `vsui-tone-${tone}`,
+        solid && "vsui-solid",
+        size === "sm" && "vsui-size-sm",
+        value !== undefined && "vsui-badge-split",
+        onClick && "vsui-clickable",
+        className,
+    ]
+        .filter(Boolean)
+        .join(" ");
     let style: React.CSSProperties | undefined;
     if (isDataColor(color)) {
         const vars = dataColorVars(color, isDark);
@@ -36,10 +56,29 @@ export function StatusBadge({ label, tone = "neutral", solid, dot, color, fill, 
     } else if (color) {
         style = { "--vsui-badge-color": themeColorVar(color) } as React.CSSProperties;
     }
+    // The space between the two parts is not drawn (flex items), but screen readers read "Fail 12", not "Fail12".
+    const content = (
+        <>
+            {dot && <span className="vsui-status-dot" aria-hidden />}
+            {value === undefined ? (
+                label
+            ) : (
+                <>
+                    <span className="vsui-badge-label">{label}</span> <span className="vsui-badge-value">{value}</span>
+                </>
+            )}
+        </>
+    );
+    if (onClick) {
+        return (
+            <ButtonBase component="span" disableRipple onClick={onClick} aria-label={ariaLabel} className={classes} style={style} data-fill={color ? fill : undefined}>
+                {content}
+            </ButtonBase>
+        );
+    }
     return (
         <span className={classes} style={style} data-fill={color ? fill : undefined}>
-            {dot && <span className="vsui-status-dot" aria-hidden />}
-            {label}
+            {content}
         </span>
     );
 }

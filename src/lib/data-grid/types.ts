@@ -22,7 +22,8 @@ export interface DataGridColumn<R> {
     cell?: (row: R) => React.ReactNode;
     /** text (contains) · select (pick values; good for status, type) · none. Default: text. */
     filter?: "text" | "select" | "none";
-    align?: "left" | "right";
+    /** Numbers "right"; short codes, flags and icons "center". Default "left". */
+    align?: "left" | "center" | "right";
     /** Width in px. */
     width?: number;
     /** With `fill`, the column takes a share of the spare width. Default true; false keeps `width` (row numbers, icons). */

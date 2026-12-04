@@ -4,18 +4,22 @@ import { componentThemeOverrides } from "../components/themeOverrides";
 import { COLOR, FONT_SIZE, FONT_WEIGHT, LINE_HEIGHT, RADIUS_ROLE, SHADOW } from "../tokens";
 
 // `<Typography variant="micro">`: 11px dense metadata and chart-side labels.
+// `<Typography variant="captionStrong">`: caption size, semibold (a label in a dense row, a figure beside a caption).
 // h1–h4 are not on the vsw-ui type scale: they fail typecheck, so no app picks a size the others do not have.
 declare module "@mui/material/styles" {
     interface TypographyVariants {
         micro: React.CSSProperties;
+        captionStrong: React.CSSProperties;
     }
     interface TypographyVariantsOptions {
         micro?: React.CSSProperties;
+        captionStrong?: React.CSSProperties;
     }
 }
 declare module "@mui/material/Typography" {
     interface TypographyPropsVariantOverrides {
         micro: true;
+        captionStrong: true;
         h1: false;
         h2: false;
         h3: false;
@@ -59,12 +63,14 @@ export function createVsuiTheme(isDark: boolean, htmlFontSize = rootFontSize()):
             overline: { fontSize: FONT_SIZE.overline, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.tight, letterSpacing: "0.06em" },
             // Same size as chart axis text (useNivoTheme), so labels beside a chart match its ticks.
             micro: { fontSize: FONT_SIZE.micro, lineHeight: LINE_HEIGHT.normal },
+            // On the scale: the caption size with weight, not a new size.
+            captionStrong: { fontSize: FONT_SIZE.caption, fontWeight: FONT_WEIGHT.semibold, lineHeight: LINE_HEIGHT.normal },
             button: { fontSize: FONT_SIZE.button, fontWeight: FONT_WEIGHT.semibold, textTransform: "none" },
         },
         components: {
             MuiTypography: {
                 // Subtitles are not headings; a real heading sets `component`.
-                defaultProps: { variantMapping: { subtitle1: "div", subtitle2: "div", micro: "span" } },
+                defaultProps: { variantMapping: { subtitle1: "div", subtitle2: "div", micro: "span", captionStrong: "span" } },
                 styleOverrides: {
                     root: { color: "inherit" },
                 },

@@ -7,7 +7,7 @@ export const MOTION = {
 
 export const reducedMotionRules = {
     "@media (prefers-reduced-motion: reduce)": {
-        ".vsui-item-card, .vsui-option-card, .vsui-card-chevron, .vsui-section-chevron, .vsui-tree-chevron, .vsui-ls-seg, .vsui-cal-day, .vsui-chainage-seg, .vsui-chainage-row-chevron, .MuiCollapse-root": {
+        ".vsui-item-card, .vsui-surface-card, .vsui-option-card, .vsui-card-chevron, .vsui-section-chevron, .vsui-tree-chevron, .vsui-ls-seg, .vsui-cal-day, .vsui-chainage-seg, .vsui-chainage-row-chevron, .vsui-pager-dot-mark, .MuiCollapse-root": {
             transition: "none",
         },
         ".vsui-drawer-side, .vsui-ls-seg-done, .vsui-ls-seg-error, .vsui-ls-seg-data, .vsui-ls-seg-next, .vsui-ls-centre-move::before": {

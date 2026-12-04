@@ -1,6 +1,7 @@
 import { Box, Stack } from "@mui/material";
 import * as React from "react";
 
+import { LoadingOptionsDemo } from "./DockAndLoadingDemos";
 import { BusyLine, BusyOverlay, Button, Chip, EmptyState, ErrorState, InlineMessage, LoadingScreen, LoadingState, ProgressBar, SPACE, StatusBadge, TextField, Toast, ToggleGroup } from "../../lib";
 import type { BadgeTone, LoadingScreenStep, StatusTone, ToastPosition } from "../../lib";
 import { ShowcaseGroup, ShowcaseNote as Note, ShowcaseSection } from "../parts/ShowcaseSection";
@@ -163,6 +164,7 @@ export function FeedbackSection(): React.ReactElement {
                 </Stack>
                 <Note>Standardized animated startup screen (replaces PavementLoading / DataLoadingCard across Pavement, ITP, Design, and Annotator).</Note>
             </ShowcaseGroup>
+            <LoadingOptionsDemo />
             <ShowcaseGroup title="BusyOverlay &amp; BusyLine (saving / PDF wait overlay)">
                 <Stack spacing={SPACE.sm} className="vsui-narrow-wide">
                     <ToggleGroup

@@ -25,21 +25,19 @@ function publicComponents() {
     const program = ts.createProgram(Object.values(ENTRY_FILES), config.options);
     const checker = program.getTypeChecker();
     const out = {};
+    const values = {};
     for (const [entry, file] of Object.entries(ENTRY_FILES)) {
         const moduleSymbol = checker.getSymbolAtLocation(program.getSourceFile(file));
-        out[entry] = checker
+        values[entry] = checker
             .getExportsOfModule(moduleSymbol)
-            .filter(s => {
-                const target = s.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(s) : s;
-                return target.flags & ts.SymbolFlags.Value && /^[A-Z][a-z]/.test(s.name);
-            })
-            .map(s => s.name)
-            .sort();
+            .filter(s => (s.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(s) : s).flags & ts.SymbolFlags.Value)
+            .map(s => s.name);
+        out[entry] = values[entry].filter(name => /^[A-Z][a-z]/.test(name)).sort();
     }
-    return out;
+    return { out, values };
 }
 
-const exported = publicComponents();
+const { out: exported, values: exportedValues } = publicComponents();
 if (process.argv.includes("--list")) {
     for (const [entry, names] of Object.entries(exported)) console.log(`${entry} (${names.length}): ${names.join(" ")}`);
     process.exit(0);
@@ -57,6 +55,11 @@ for (const [entry, names] of Object.entries(exported)) {
 for (const c of contract.components) {
     if (!exported[c.entry]?.includes(c.name)) problems.push(`contract lists ${c.name} under ${c.entry}, which does not export it`);
     if (!c.useFor) problems.push(`${c.name} has no useFor`);
+}
+// Helpers (non-component functions) must be value exports of the entry they are listed under.
+for (const h of contract.helpers?.items ?? []) {
+    if (!exportedValues[h.entry]?.includes(h.name)) problems.push(`contract helper ${h.name} is not exported by ${h.entry}`);
+    if (!h.useFor) problems.push(`helper ${h.name} has no useFor`);
 }
 for (const [name, reason] of Object.entries(contract.internal ?? {})) {
     if (!reason) problems.push(`internal ${name} needs a reason`);
@@ -80,4 +83,4 @@ if (problems.length) {
     console.error(`FAIL  contract: ${problems.length} problem(s)`);
     process.exit(1);
 }
-console.log(`PASS  contract: ${contract.components.length} components, ${internal.size} internal`);
+console.log(`PASS  contract: ${contract.components.length} components, ${contract.helpers?.items?.length ?? 0} helpers, ${internal.size} internal`);
