@@ -1,4 +1,5 @@
 import { Box, GlobalStyles, Stack, Typography } from "@mui/material";
+import type { Breakpoint } from "@mui/material/styles";
 import type * as React from "react";
 
 import { EmptyState, ErrorState, LoadingState } from "../components/feedback";
@@ -32,6 +33,14 @@ export interface ChartCardProps {
     aside?: React.ReactNode;
     /** Width of `aside` in px. Default 240. */
     asideWidth?: number;
+    /**
+     * Below this breakpoint the side panel stacks under the plot at full width (a narrow dock on a tablet); from it up
+     * it sits beside the plot. Best with `header="full"`. Default: always beside. It follows the viewport width (MUI
+     * breakpoints are media queries), not the card's own width: a narrow card on a wide screen keeps its aside beside.
+     */
+    asideStackBelow?: Breakpoint;
+    /** Content under the plot and the side panel, full width (a note, a data source line, a Slider over the axis). */
+    footer?: React.ReactNode;
     /** Plot height in px. Default 240. */
     height?: number;
     state?: "ready" | "loading" | "empty" | "error";
@@ -53,6 +62,8 @@ export function ChartCard({
     header = "plot",
     aside,
     asideWidth = 240,
+    asideStackBelow,
+    footer,
     height = 240,
     state = "ready",
     emptyTitle = "No data for this selection",
@@ -115,19 +126,27 @@ export function ChartCard({
             </div>
         </Stack>
     );
+    // asideStackBelow: column under the breakpoint, row from it; the side panel takes the full width when stacked.
+    const at = <T,>(below: T, from: T): T | Partial<Record<Breakpoint, T>> => (asideStackBelow ? { xs: below, [asideStackBelow]: from } : from);
     const side = aside !== undefined && aside !== null && aside !== false && (
-        <Box flex="none" width={asideWidth} maxWidth="40%" minWidth={0} className="vsui-chart-aside">
+        <Box flex="none" width={at<number | string>("100%", asideWidth)} maxWidth={at("100%", "40%")} minWidth={0} className="vsui-chart-aside">
             {aside}
         </Box>
     );
     // No side panel: the title is always over the plot, as before.
     const fullHeader = header === "full" || !side;
     return (
-        <Stack spacing={SPACE.sm} padding={SPACE.md} className={["vsui-chart-card", className].filter(Boolean).join(" ")} data-header={side ? header : undefined}>
+        <Stack
+            spacing={SPACE.sm}
+            padding={SPACE.md}
+            className={["vsui-chart-card", className].filter(Boolean).join(" ")}
+            data-header={side ? header : undefined}
+            data-aside-stack={side && asideStackBelow ? asideStackBelow : undefined}
+        >
             <GlobalStyles styles={chartClassRules} />
             {fullHeader && heading}
             {side ? (
-                <Stack direction="row" spacing={SPACE.md} alignItems="stretch" minWidth={0}>
+                <Stack direction={at<"column" | "row">("column", "row")} spacing={SPACE.md} alignItems="stretch" minWidth={0}>
                     {fullHeader ? (
                         plot
                     ) : (
@@ -141,6 +160,7 @@ export function ChartCard({
             ) : (
                 plot
             )}
+            {footer !== undefined && footer !== null && footer !== false && <Box minWidth={0} className="vsui-chart-footer">{footer}</Box>}
         </Stack>
     );
 }

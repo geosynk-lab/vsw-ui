@@ -14,6 +14,8 @@ export const SPACE = {
 
 export const SPACE_PX = {
     none: "0px",
+    /** 2px: CSS only (no SPACE step), for hairline insets inside tiny chips (xs badges, labels on track segments). */
+    xxs: "2px",
     xs: "4px",
     sm: "8px",
     md: "12px",

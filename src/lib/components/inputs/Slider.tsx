@@ -30,6 +30,11 @@ export interface SliderProps<V extends Value> {
      * "none": no visible value (the thumb's value label still shows while dragging); the label stays above.
      */
     valueDisplay?: "header" | "ends" | "inline" | "none";
+    /**
+     * Hides the label visually; it stays in the DOM as the slider's accessible name. With `valueDisplay="none"` only
+     * the track and thumbs show (a slider under a chart whose title already says what it is).
+     */
+    hideLabel?: boolean;
     /** inline only: width of the label in px, so stacked inline sliders line up. Default: the label's own width. */
     labelWidth?: number;
     /** What screen readers read for a value ("10 m", "CH 1450"). Default `format`. */
@@ -59,6 +64,7 @@ export function Slider<V extends Value>({
     marks,
     format = String,
     valueDisplay = "header",
+    hideLabel = false,
     labelWidth,
     ariaLabel,
     valueText,
@@ -80,15 +86,17 @@ export function Slider<V extends Value>({
         return (Array.isArray(v) ? [flip(v[1]), flip(v[0])] : flip(v)) as V;
     };
     const inline = valueDisplay === "inline";
+    // hideLabel: the label leaves every spaced row (so it takes no gap) and goes last in the field, out of flow.
+    const shownLabel = (el: React.ReactElement): React.ReactElement | null => (hideLabel ? null : el);
     const labelEl = (
         <Typography
             variant="caption"
             component="label"
             id={id}
-            className="vsui-field-label"
+            className={hideLabel ? "vsui-field-label vsui-visually-hidden" : "vsui-field-label"}
             noWrap={inline}
             flexShrink={0}
-            width={inline ? labelWidth : undefined}
+            width={inline && !hideLabel ? labelWidth : undefined}
         >
             {label}
         </Typography>
@@ -125,7 +133,7 @@ export function Slider<V extends Value>({
                     minWidth={0}
                     className="vsui-slider-inline"
                 >
-                    {labelEl}
+                    {shownLabel(labelEl)}
                     <Stack flex={1} minWidth={0} justifyContent="center">
                         {slider}
                     </Stack>
@@ -139,15 +147,22 @@ export function Slider<V extends Value>({
                         {shown}
                     </Typography>
                 </Stack>
+                {hideLabel && labelEl}
             </Field>
         );
     }
     return (
         <Field messageId={messageId} helperText={helperText} disabled={disabled} className={className}>
-            {valueDisplay === "none" && labelEl}
+            {valueDisplay === "none" && shownLabel(labelEl)}
             {valueDisplay === "header" && (
-                <Stack direction="row" justifyContent="space-between" alignItems="baseline" spacing={SPACE.sm}>
-                    {labelEl}
+                <Stack
+                    direction="row"
+                    justifyContent={hideLabel ? "flex-end" : "space-between"}
+                    alignItems="baseline"
+                    spacing={SPACE.sm}
+                    className="vsui-slider-header"
+                >
+                    {shownLabel(labelEl)}
                     <Typography variant="caption" color="text.secondary">
                         {shown}
                     </Typography>
@@ -170,6 +185,7 @@ export function Slider<V extends Value>({
                     </Typography>
                 </Stack>
             )}
+            {hideLabel && !ends && labelEl}
         </Field>
     );
 }

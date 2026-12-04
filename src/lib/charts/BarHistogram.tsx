@@ -35,6 +35,11 @@ export interface BarHistogramProps {
     legend?: readonly LegendItem[];
     /** Top of the value scale. Default: the largest bin total. */
     max?: number;
+    /**
+     * The least height a non-empty bin draws at, as a fraction of the plot height (0.06 = 6%), so a bin of 1 next to
+     * a bin of 500 still shows. Empty bins stay flat. Default 0 (a 2px sliver). The summary and tooltips keep the real values.
+     */
+    minBarFraction?: number;
     /** How a value is said in the summary and tooltips. Default `toLocaleString()`. */
     formatValue?: (n: number) => string;
     className?: string;
@@ -54,11 +59,12 @@ function binSummary(bin: HistogramBin, fmt: (n: number) => string): string {
  * summary of every bin; with per-bin tooltips each bar is its own named image instead, and the non-empty bars
  * that have a tooltip take focus.
  */
-export function BarHistogram({ bins, height = 160, ariaLabel, legend, max, formatValue, className }: BarHistogramProps): React.ReactElement {
+export function BarHistogram({ bins, height = 160, ariaLabel, legend, max, minBarFraction = 0, formatValue, className }: BarHistogramProps): React.ReactElement {
     const isDark = useIsDarkTheme();
     const summaryId = React.useId();
     const fmt = formatValue ?? ((n: number) => n.toLocaleString());
     const top = Math.max(max ?? 0, ...bins.map(total), 1);
+    const floor = Number.isFinite(minBarFraction) ? Math.min(1, Math.max(0, minBarFraction)) : 0;
     const perBin = bins.some(b => b.tooltip !== undefined);
     const summary = bins.map(b => binSummary(b, fmt)).join("; ");
 
@@ -70,7 +76,7 @@ export function BarHistogram({ bins, height = 160, ariaLabel, legend, max, forma
             <Stack
                 justifyContent="flex-end"
                 width="100%"
-                height={`${(binTotal / top) * 100}%`}
+                height={`${(binTotal > 0 ? Math.max(binTotal / top, floor) : 0) * 100}%`}
                 minHeight={binTotal > 0 ? 2 : 0}
                 className="vsui-histogram-bar"
                 {...(perBin ? { role: "img", "aria-label": binSummary(bin, fmt), tabIndex: focusable ? 0 : undefined } : {})}

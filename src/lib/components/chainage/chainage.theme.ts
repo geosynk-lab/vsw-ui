@@ -48,7 +48,7 @@ export const chainageClassRules = {
         ...dataFillRules("var(--vsui-data-fill)", "var(--vsui-data-text)"),
         "& .vsui-chainage-seg-label": { maxWidth: "100%", lineHeight: 1.1, fontWeight: FONT_WEIGHT.semibold, color: "inherit" },
         // Text on stripes or a tint sits on a panel-coloured chip so it stays readable.
-        "&[data-fill='hatched'] .vsui-chainage-seg-label": { padding: "0 2px", borderRadius: RADIUS_ROLE.badge, backgroundColor: COLOR.surface.primary },
+        "&[data-fill='hatched'] .vsui-chainage-seg-label": { padding: `0 ${SPACE_PX.xxs}`, borderRadius: RADIUS_ROLE.badge, backgroundColor: COLOR.surface.primary },
         "& .vsui-chainage-seg-sublabel": { maxWidth: "100%", lineHeight: 1.1, color: "inherit", opacity: 0.85 },
         "&.vsui-clickable": { cursor: "pointer", [HOVER]: { transform: "translateY(-1px)", boxShadow: SHADOW.raised, zIndex: Z_INDEX.focus } },
         "&[data-active='true']": { zIndex: Z_INDEX.focus, boxShadow: `0 0 0 2px ${COLOR.surface.primary}, 0 0 0 3px ${COLOR.text.primary}` },
@@ -72,6 +72,7 @@ export const chainageClassRules = {
     ".vsui-chainage-row-track": { minWidth: 0, padding: `${SPACE_PX.xs} 0` },
     ".vsui-chainage-row-rule": { height: 0, borderTop: `1px dashed ${COLOR.border.separator}` },
     // titleAlign="track": the title starts at the track's left edge; a group's rule runs on after it.
+    // titleAlign="center": the title keeps its own width, centred between two rules that share the rest.
     ".vsui-chainage-row-track-title": {
         "& > .vsui-chainage-row-rule": { flex: 1, minWidth: SPACE_PX.lg },
         "& > .vsui-chainage-row-toggle": { flex: "0 1 auto" },
@@ -127,7 +128,7 @@ export const chainageClassRules = {
         display: "inline-flex",
         alignItems: "center",
         gap: SPACE_PX.xs,
-        padding: "0 2px",
+        padding: `0 ${SPACE_PX.xxs}`,
         borderRadius: RADIUS_ROLE.badge,
         backgroundColor: COLOR.surface.primary,
         whiteSpace: "nowrap",

@@ -101,10 +101,34 @@ export const statusBadgeRules = {
         [HOVER]: { boxShadow: `inset 0 0 0 1px ${COLOR.text.secondary}` },
         [FOCUS]: focusRing,
         "&.vsui-size-sm": { height: inlineTarget(16) },
+        // xs is 14px tall: an invisible 24 x 24px hit area around it meets WCAG 2.5.8 (target size, minimum).
+        "&.vsui-size-xs": {
+            height: inlineTarget(14),
+            position: "relative",
+            "&::before": {
+                content: '""',
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                width: "max(100%, 24px)",
+                height: "max(100%, 24px)",
+                transform: "translate(-50%, -50%)",
+            },
+        },
     },
     ".vsui-status-badge": {
         ...badgeBox,
         "&.vsui-size-sm": { height: 16, padding: `0 ${SPACE_PX.xs}`, fontSize: FONT_SIZE.micro, fontWeight: FONT_WEIGHT.medium },
+        // xs: code badges on dense cards; the same micro text in a tighter box, a smaller dot.
+        "&.vsui-size-xs": {
+            height: 14,
+            gap: SPACE_PX.xxs,
+            padding: `0 ${SPACE_PX.xxs}`,
+            fontSize: FONT_SIZE.micro,
+            fontWeight: FONT_WEIGHT.medium,
+            "& .vsui-status-dot": { width: 4, height: 4 },
+            "& .vsui-badge-value": { paddingLeft: SPACE_PX.xxs },
+        },
         // value: a two-part pill, label | value, split by a hairline in the badge's own text colour.
         "& .vsui-badge-value": {
             alignSelf: "stretch",
