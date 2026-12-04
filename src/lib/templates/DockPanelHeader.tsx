@@ -7,11 +7,11 @@ import { SPACE, SPACE_PX, SPACE_ROLE, type ControlSize, type SpaceStep } from ".
 
 const isShown = (n: React.ReactNode): boolean => n !== undefined && n !== null && n !== false;
 
-/** A SPACE step, or one per breakpoint, as MUI spacing multipliers; undefined keeps the panel gutter. */
+/** A SPACE step, or one per breakpoint, as MUI spacing multipliers; undefined (or a missing xs) keeps the panel gutter. */
 function headerPaddingX(padding?: SpaceStep | Partial<Record<Breakpoint, SpaceStep>>): number | Partial<Record<Breakpoint, number>> {
     if (padding === undefined) return SPACE_ROLE.gutter;
     if (typeof padding === "string") return SPACE[padding];
-    const out: Partial<Record<Breakpoint, number>> = {};
+    const out: Partial<Record<Breakpoint, number>> = { xs: SPACE_ROLE.gutter };
     for (const [bp, step] of Object.entries(padding) as [Breakpoint, SpaceStep | undefined][]) {
         if (step !== undefined) out[bp] = SPACE[step];
     }
