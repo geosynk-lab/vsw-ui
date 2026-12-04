@@ -25,13 +25,14 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | The main action of a view (one) | `Button variant="primary"` | a second primary |
 | Delete / remove / irreversible | `Button variant="danger"` (in a ButtonBar `start`) | red `sx` |
 | A low-emphasis action (Reset, Cancel inline, link-like) | `Button variant="ghost"` | text links styled by hand |
-| An action with only an icon | `IconButton icon label` (`ghost`, `ghost-danger` for dense row delete, `outlined`, `primary`, `danger`, optional `badge`) | an icon in a `Button`, `<svg onClick>` |
+| An action with only an icon | `IconButton icon label` (`ghost`, `ghost-danger` for dense row delete, `outlined`, `primary`, `danger`, optional `badge`; `tooltip` for longer text or content than the short `label`, `tooltipPlacement="right"` in a vertical toolbar) | an icon in a `Button`, `<svg onClick>` |
 | An on/off icon (show layer, pin) | `IconButton selected` | colour change by hand |
 | Footer actions (dialog, form, panel) | `ButtonBar` (`inset` for standalone footer padding + top border; danger in `start`) | a hand-made flex row |
 | Standard form / editor footer (Cancel, Exit, Print, Delete, Save) | `FormFooter` (`saving`, `canSave`, `status`, `size="sm"` for narrow panels, `inset`) | custom `EditorFooter` / `ValidateFooter` |
 | More actions than fit | `MenuButton` (danger items last) | a row of 5 icon buttons |
 | A family of tools in one toolbar slot (draw lines / areas, select modes) | `ToolGroupButton` (`items`, `value`, `onSelect`; click runs the last tool, caret picks another; `caret="corner"` + `menuPlacement="side"` for touch and vertical rails) | one IconButton per tool, or a MenuButton that hides the active tool |
 | A drawing / selection toolbar (a row or column of tools) | `ToolRail` (`label`, `orientation`, `overflow="wrap" \| "menu"`) with `ToolRailSeparator` between groups; one Tab stop, arrow keys move | `Stack role="toolbar"` + `Divider`; every tool its own Tab stop |
+| An icon button that collapses / expands something (a dock, a section) | `IconButton expanded` (aria-expanded only: no popup flag, no open tint) | `open` (that is for menus) |
 | An icon button that opens a menu or popover | `IconButton` with `open` (and `endIcon="expand"` for a list of choices; `menuMark` for a small corner mark on a button that opens a list or picker; `shortcut` for the tooltip) | an icon-only `Button` that flips to primary while open |
 | Several on / off options side by side (show length, area, angles) | `ToggleGroup multiple` (`wrap` for many; `preview` for line-style samples) | loose IconButtons; Buttons with manual `aria-pressed` |
 | Pick one of 2–4 short options (view, unit) | `ToggleGroup` | Tabs, radio buttons |
@@ -49,15 +50,17 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Active filter chips + Clear all | `ActiveFilters` | hand-built chip rows |
 | A choice applied later (Save / Apply) | `Checkbox` | Switch |
 | A setting that applies at once | `Switch` | Checkbox |
-| A number / range within limits (opacity, chainage) | `Slider` (`valueDisplay="ends"` under a chart: values under the track ends in `micro` text) | two native range inputs |
+| A number / range within limits (opacity, chainage) | `Slider` (`valueDisplay="ends"` under a chart: values under the track ends in `micro` text; `reversed` to match a reversed ChainageTrack; `ariaLabel` for a fuller thumb name; screen readers read `format` (or `valueText`), "10 m" not "10") | two native range inputs |
 | A filter pill, a picked value, an active filter | `Chip` (`selected`, `onRemove`) | `StatusBadge` |
 | A read-only status or count | `StatusBadge tone` (`size="sm"` in dense rows and card corners) | `Chip`, coloured text |
+| The colour of a thing in the data (a layer, a test result, a series) | a `DataColor`: `{ palette, key }` (app calls `registerPalettes` once at bootstrap; an entry is `"#hex"` or `{ fill, text }`), `{ status }` (CHART_STATUS), `{ series: 0–7 }`, `{ tone }`, `{ theme }`; `DataFill` `solid` · `hatched` (gap) · `dashed` (error) · `empty` (not commenced). For canvas / maps / Plotly: `resolveDataColor(c, isDark)` → `{ fill, text }` hex | hex in app code, a colour lookup table per repo |
+| A status or label in a data colour (layer code, lot result) | `StatusBadge color={DataColor} fill` | a `Chip` or `Box` coloured by hand |
 | A status colour set in config (project or review status) | `StatusBadge color` / `ItemCard status.color` with a name from `THEME_COLORS` (check with `isThemeColor`) | a hex or rgb value from config, `sx` colour |
 | A message inside a form or panel | `InlineMessage tone` | MUI `Alert`, a red `Typography` |
 | A transient confirmation ("Saved", "Copied") | `useToast().show({ message, tone, action })` under one `ToastProvider` (queued, one at a time; `position="top-center"` etc. on the provider or per toast, default bottom-right); `Toast` for a single controlled one | MUI `Snackbar` by hand; toast state and timers in app code |
-| Determinate progress / QA coverage | `ProgressBar` (`value`, `label`, `detail`, `tone`) | bare `LinearProgress` |
+| Determinate progress / QA coverage | `ProgressBar` (`value`, `label`, `detail`, `tone`; `segments` with DataColors for a stacked pass / fail / missing bar: each part a `value` percent or a `count`, normalised to `total` or to the sum) | bare `LinearProgress` |
 | A panel or list is loading | `LoadingState` (skeleton for lists, spinner for panels, linear for refresh) | a bare `CircularProgress` |
-| Multi-source startup loading page (animated strip + checklist) | `LoadingScreen` (`steps`, `onRetry`, `onExit`) | custom `PavementLoading` / `DataLoadingCard` |
+| Multi-source startup loading page (animated strip + checklist) | `LoadingScreen` (`steps`, `onRetry`, `onExit`; `segments` colours the strip per item with DataColors, folded to 40 drawn segments by the most common colour of each run; `progress` 0–100 drives the figure for batched downloads) | custom `PavementLoading` / `DataLoadingCard` |
 | Blocking wait overlay for Save / PDF / Export (animated icon + optional progress/facts/cancel) | `BusyOverlay` (`icon="save" \| "print"`, `progress`, `facts`, `onCancel`) or `BusyLine` | custom `SavingOverlay` / `PrintProgressOverlay` |
 | Catching runtime errors in a panel | `ErrorBoundary` (renders `ErrorState` + Retry) | per-repo error boundaries |
 | Nothing to show / no results | `EmptyState` (`icon="search"` for no results) | "No data" text |
@@ -68,7 +71,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | An item in a list | `ListRow` (title, meta, icon, badges, trailing, actions, selected; `onClick(event)` for Ctrl / Shift; `editing` + `onRename` for inline rename; `""` means the name was cleared) | `ButtonBase` rows, `ListItemButton`, a wrapper div to read modifier keys |
 | Read-only attribute pairs in a detail view | `KeyValueList` (`items`, `copyValue`, `dense`) | hand-built `Stack` pairs |
 | Views of the same item (Details / Tests / Files) | `Tabs` | ToggleGroup |
-| Tabular data in a panel | `DataTable` (sortable, numbers right) | MUI `Table` by hand |
+| Tabular data in a panel | `DataTable` (sortable, numbers right; column `rowHeader` makes that column `th scope="row"`) | MUI `Table` by hand |
 | A modal | `Dialog` (title, close, ButtonBar footer; sm / md / lg; `headerless` drops the title row and close button and gives the content even padding on all sides, so a `PanelBanner` first child sits inset evenly; `title` then becomes the `aria-label`) | MUI `Dialog` by hand |
 | A delete / confirmation prompt | `ConfirmDialog` (`danger`, `confirmLabel`); `Popconfirm` for a quick yes / no next to the button; `MenuAction.confirm` for a menu item | a full `Dialog` by hand; a confirm inside a toast |
 | Slide-over filter / sort sheet or slide-out drawer menu | `DrawerPanel` (`open`, `onClose`, `side="full" \| "left" \| "right"`, `footer`) | hand-positioned overlays |
@@ -82,10 +85,10 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Hierarchical drill-down path (3+ levels) | `Breadcrumbs` (`items`, `maxItems`) | hand-joined `/` strings |
 | Contextual bulk actions for selected rows/cards | `SelectionBar` (`count`, `onClear`, actions) | custom selection banner |
 | Compact multi-step wizard bar (360px panels) | `Stepper` (`steps`, `activeStep`, `onStepClick`) | bulky MUI `Stepper` |
-| Map or chart legend (dot / swatch / line) | `Legend` (`items`, `direction`, click-to-toggle) | hand-built legend rows |
+| Map or chart legend (dot / swatch / line) | `Legend` (`items` with DataColor `color`, `fill`, `line="dashed"`; toggleable series: `off` + `onToggle` on the Legend or the item; `ariaLabel`, `tooltip` per item) | hand-built legend rows |
 | Radio-style selectable mode / format card | `OptionCardGroup` + `OptionCard` (`value`, `title`, `description`, `icon`) | hand-built selectable `Paper` |
 | The brand header of a widget or form | `PanelBanner` (icon left; with `onBack` the icon moves right; `overline`, `subtitle`, `actions`) | a yellow `Paper` by hand |
-| A card in a list (lot, package, file, punch item) | `ItemCard` (`title`, `overline`, `code` / `codeSuffix`, `subtitle`, `status` + `statusStripe`, `indicator` + `indicatorTone`, `tintColor`, `badges`, `actions`, `selected`, `highlight`, `size="sm"`) | `Card` + `CardActionArea` by hand |
+| A card in a list (lot, package, file, punch item) | `ItemCard` (`title`, `overline`, `code` / `codeSuffix`, `subtitle`, `status` + `statusStripe`, `indicator` + `indicatorTone`, `tintColor`, `badges`, `actions`, `selected`, `highlight`, `size="sm"`; `body` for an always-visible metadata grid that is not the expandable part; `onClick(event)` for Ctrl / Cmd / Shift multi-select) | `Card` + `CardActionArea` by hand |
 | A card that opens in place | `ItemCard` with `children` (click toggles, optional `hideChevron`) | `Collapse` by hand |
 | A KPI number | `StatCard` inside `StatGrid` | a big `Typography` |
 | Groups inside groups (packages → layers → lots, disciplines → folders → files) | `GroupTree` (`variant="default" \| "category"`, `renderItem` returns ListRow or ItemCard; open state from `defaultOpen`, or controlled by `expanded` (group ids, any depth) + `onToggle(id, open)` when a store owns it) | a recursive list by hand |
@@ -95,9 +98,15 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A table DataGrid cannot do: grouping with totals, tree rows, pinned columns, header groups, server-side sort / filter / paging, any other TanStack feature | `useAdvancedTable` + `AdvancedTable` from `@geosynk/vsw-ui/advanced-table` (`AdvancedTableToolbar`, `AdvancedTablePagination`, `selectColumn()`, `rowNumberColumn()`; see "AdvancedTable") | `useReactTable` by hand, `@tanstack/react-table` imports |
 | Cells the user edits in place (rename, change type, fix a length) | `DataGrid` column `edit` (`"text" \| "number" \| "select" \| "date"`, `editOptions`, `editable(row)`) + `onCellEdit` (see "DataGrid editing") | an input in a `cell` renderer |
 | A small static table | `DataTable` | |
+| A heat-map matrix (pass rate by lot × layer) | `DataTable` column `cellColor: row => DataColor \| undefined` (filled cell, contrast-safe text) | cell `render` returning a coloured `Box` |
 | A table that is loading, failed or empty | the table's own `loading`, `error` (`ErrorStateProps`, `onRetry`) and `empty` (`EmptyStateProps`) props; the highlighted row is `activeKey` on all three tables | a spinner or message composed around the table |
+| Ranges along a chainage (pavement layers, conformance by lot, work status) | `ChainageTrack` (one Tab stop, arrows in screen order; `segments` with DataColor + fill, `boundaries`, `activeId`, `onSegmentClick(seg, el)`, `reversed`, `size`) inside `ChainageRow` (`variant="track" \| "group" \| "subgroup"`, `labelWidth`; group collapses with `open` / `onToggle`) | absolutely positioned `Box`es with hex backgrounds |
+| The chainage axis under / over tracks | `ChainageRuler` (`ticks`, `format`, `labelWidth`, `startLabel` / `endLabel`) | hand-placed tick labels |
+| A cursor or boundary line across a chainage chart | `ChainageMarker` (`at` + `min` / `max` + `labelWidth`, or `px`; `variant="cursor" \| "boundary"`, `label`, `badge`, `tooltip`, `topOffset` / `bottomOffset`) inside the chart's `position: relative` box | a 1px `Box` with a border colour |
+| Details on hover / focus with a title and rich content | `RichTooltip` (`title`, `content`, `interactive`; never buttons or links inside: use `PopoverPanel`) | a dark `Tooltip` stuffed with layout |
 | A chart | Nivo `Responsive*` with `theme={useNivoTheme()}` and `chartColors()` inside `ChartCard` (`@geosynk/vsw-ui/charts`) | a Nivo theme per repo, random colours |
 | Pass / fail colours in a chart | `CHART_STATUS` | series colours for status |
+| A custom Nivo `tooltip` / `sliceTooltip` renderer | return `ChartTooltip` (`title`, `rows` with DataColor dots, `children`) from `@geosynk/vsw-ui/charts` | a hand-styled `Paper` / `Box` |
 | A note with bold, italic, underline, bullets or numbering | `RichTextField` (`maxLength` caps the stored HTML, `minRows`; grows with its text, never scrolls) from `@geosynk/vsw-ui/rich-text`; `RichText` to show the value read-only; `richTextToPlain` for search and export | TipTap or Quill set up in the app, a `TextField` with Markdown, `dangerouslySetInnerHTML` by hand |
 | A colour input (with alpha) | `ColorField` (`alpha` default true) from `@geosynk/vsw-ui/color` | `react-colorful` or `<input type="color">` by hand |
 | An inline GIS annotation swatch bar | `ColorSwatchBar` (`variant="circle" \| "square"`, `+` alpha picker) from `@geosynk/vsw-ui/color` | hand-built swatch strips |

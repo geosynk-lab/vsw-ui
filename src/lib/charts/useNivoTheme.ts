@@ -2,7 +2,8 @@ import type { PartialTheme } from "@nivo/theming";
 import * as React from "react";
 
 import { useIsDarkTheme } from "../theme";
-import { COLOR, FONT_SIZE_PX, RADIUS_ROLE, SHADOW } from "../tokens";
+import { COLOR, FONT_SIZE_PX } from "../tokens";
+import { chartTooltipSurface } from "./charts.theme";
 
 /** Chart text in px, from the same tokens as `Typography` `micro` / `caption`, so labels beside a chart match it. */
 const TEXT_PX = FONT_SIZE_PX.micro;
@@ -24,17 +25,7 @@ export function useNivoTheme(): PartialTheme {
             legends: { text: { fill: COLOR.text.secondary, fontSize: TEXT_PX } },
             labels: { text: { fill: COLOR.text.primary, fontSize: TEXT_PX, fontWeight: 600 } },
             crosshair: { line: { stroke: COLOR.text.secondary, strokeWidth: 1, strokeOpacity: 0.6, strokeDasharray: "4 4" } },
-            tooltip: {
-                container: {
-                    background: COLOR.surface.primary,
-                    color: COLOR.text.primary,
-                    fontSize: CAPTION_PX,
-                    borderRadius: RADIUS_ROLE.surface,
-                    boxShadow: SHADOW.overlay,
-                    border: `1px solid ${COLOR.border.primary}`,
-                    padding: "6px 10px",
-                },
-            },
+            tooltip: { container: { ...chartTooltipSurface } },
         }),
         // The tokens are CSS variables, so the theme follows the host; isDark re-renders charts on a switch.
         // eslint-disable-next-line react-hooks/exhaustive-deps

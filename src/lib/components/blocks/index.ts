@@ -7,3 +7,4 @@ export * from "./ScrollArea";
 export * from "./Thumbnail";
 export * from "./ToastProvider";
 export * from "./TruncatedText";
+export * from "./RichTooltip";

@@ -1,7 +1,7 @@
 import { Paper, Tooltip, Typography } from "@mui/material";
 import type * as React from "react";
 
-import { CHART_COLORS } from "../../charts/palette";
+import { CHART_COLORS } from "../../tokens/chartPalette";
 
 export interface AvatarProps {
     /** The person's name: gives the initials and the ring colour, and by default the tooltip and accessible name. */

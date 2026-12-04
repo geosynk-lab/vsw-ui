@@ -7,6 +7,7 @@ import { toolGroupButtonClassRules } from "./ToolGroupButton/ToolGroupButton.the
 import { toolRailClassRules } from "./ToolRail/ToolRail.theme";
 import { blockClassRules } from "./blocks/blocks.theme";
 import { cardClassRules } from "./cards/cards.theme";
+import { chainageClassRules } from "./chainage/chainage.theme";
 import { feedbackThemeOverrides, stateViewRules } from "./feedback/feedback.theme";
 import { headerClassRules } from "./headers/headers.theme";
 import { dateClassRules } from "./inputs/date.theme";
@@ -14,6 +15,7 @@ import { inputFieldClassRules, inputThemeOverrides } from "./inputs/inputs.theme
 import { searchClassRules } from "./inputs/inputsControls.theme";
 import { listBoxClassRules } from "./inputs/listbox/listbox.theme";
 import { strokeClassRules } from "./stroke/stroke.theme";
+import { dataTableClassRules } from "./structure/dataTable.theme";
 import { panelChromeClassRules } from "./structure/panelChrome.theme";
 import { sectionClassRules } from "./structure/section.theme";
 import { structureClassRules, structureThemeOverrides } from "./structure/structure.theme";
@@ -30,6 +32,7 @@ export const globalClassRules = {
     ...statusBadgeRules,
     ...stateViewRules,
     ...structureClassRules,
+    ...dataTableClassRules,
     ...sectionClassRules,
     ...panelChromeClassRules,
     ...templateClassRules,
@@ -38,6 +41,7 @@ export const globalClassRules = {
     ...treeClassRules,
     ...blockClassRules,
     ...strokeClassRules,
+    ...chainageClassRules,
     ...inputFieldClassRules,
     ...searchClassRules,
     ...listBoxClassRules,

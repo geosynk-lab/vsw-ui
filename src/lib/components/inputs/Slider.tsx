@@ -28,6 +28,16 @@ export interface SliderProps<V extends Value> {
      * [from, to]; a single value shows the limits.
      */
     valueDisplay?: "header" | "ends";
+    /** What screen readers read for a value ("10 m", "CH 1450"). Default `format`. */
+    valueText?: (n: number) => string;
+    /** Accessible name of the thumb(s) when it should say more than the visible label ("Chainage window, CH 0 to 2400"). */
+    ariaLabel?: string;
+    /**
+     * Draws `max` on the left and `min` on the right, to match a reversed ChainageTrack (a road surveyed against
+     * the direction of travel). Values, `marks`, `format` and the arrow keys keep meaning chainage: the right arrow
+     * moves the thumb right, so it lowers the value.
+     */
+    reversed?: boolean;
     disabled?: boolean;
     helperText?: string;
     className?: string;
@@ -45,6 +55,9 @@ export function Slider<V extends Value>({
     marks,
     format = String,
     valueDisplay = "header",
+    ariaLabel,
+    valueText,
+    reversed = false,
     disabled,
     helperText,
     className,
@@ -54,6 +67,13 @@ export function Slider<V extends Value>({
     const ends = valueDisplay === "ends";
     const shown = Array.isArray(value) ? `${format(value[0])} – ${format(value[1])}` : format(value);
     const [from, to] = Array.isArray(value) ? value : [min, max];
+    // Reversed: the MUI slider runs on mirrored numbers (min + max - v); `scale` maps them back, so the thumb's
+    // aria-valuenow, aria-valuetext and value label all carry the real chainage. onChange values are mapped back too.
+    const flip = (n: number): number => (reversed ? min + max - n : n);
+    const flipValue = (v: number | number[]): V => {
+        if (!reversed) return v as V;
+        return (Array.isArray(v) ? [flip(v[1]), flip(v[0])] : flip(v)) as V;
+    };
     return (
         <Field messageId={messageId} helperText={helperText} disabled={disabled} className={className}>
             {!ends && (
@@ -67,28 +87,32 @@ export function Slider<V extends Value>({
                 </Stack>
             )}
             <MuiSlider
-                aria-label={ends ? label : undefined}
-                aria-labelledby={ends ? undefined : id}
+                aria-label={ariaLabel ?? (ends ? label : undefined)}
+                aria-labelledby={ends || ariaLabel ? undefined : id}
                 aria-describedby={helperText ? messageId : undefined}
-                value={value}
-                onChange={(_e, v) => onChange(v as V)}
-                onChangeCommitted={onChangeCommitted && ((_e, v) => onChangeCommitted(v as V))}
+                value={reversed ? flipValue(value) : value}
+                onChange={(_e, v) => onChange(flipValue(v))}
+                onChangeCommitted={onChangeCommitted && ((_e, v) => onChangeCommitted(flipValue(v)))}
                 min={min}
                 max={max}
                 step={step}
-                marks={marks}
+                marks={reversed ? marks?.map(m => ({ ...m, value: flip(m.value) })) : marks}
                 disabled={disabled}
                 valueLabelDisplay="auto"
+                scale={reversed ? flip : undefined}
+                // scale() also mirrors aria-valuemin / max; keep them as the real limits.
+                slotProps={reversed ? { input: { "aria-valuemin": min, "aria-valuemax": max } } : undefined}
                 valueLabelFormat={format}
+                getAriaValueText={n => (valueText ?? format)(n)}
                 disableSwap
             />
             {ends && (
                 <Stack direction="row" justifyContent="space-between" spacing={SPACE.sm} minWidth={0} className="vsui-slider-ends">
                     <Typography variant="micro" color="text.secondary" noWrap>
-                        {format(from)}
+                        {format(reversed ? to : from)}
                     </Typography>
                     <Typography variant="micro" color="text.secondary" noWrap flexShrink={0}>
-                        {format(to)}
+                        {format(reversed ? from : to)}
                     </Typography>
                 </Stack>
             )}

@@ -13,3 +13,4 @@ export * from "./cards";
 export * from "./tree";
 export * from "./blocks";
 export * from "./stroke";
+export * from "./chainage";

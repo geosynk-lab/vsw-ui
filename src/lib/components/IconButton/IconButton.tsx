@@ -1,4 +1,4 @@
-import { Badge, IconButton as MuiIconButton, Tooltip, type IconButtonProps as MuiIconButtonProps } from "@mui/material";
+import { Badge, IconButton as MuiIconButton, Tooltip, type IconButtonProps as MuiIconButtonProps, type TooltipProps } from "@mui/material";
 import * as React from "react";
 
 import { Icon } from "../../icons";
@@ -22,6 +22,11 @@ export interface IconButtonProps extends Omit<MuiIconButtonProps, "children" | "
      * Pass it whenever the button opens something; aria-haspopup defaults to "true".
      */
     open?: boolean;
+    /**
+     * For a collapse / expand control (a section, a dock, a tree branch): sets aria-expanded only, with no popup
+     * flag and no "open" tint. Use `open` for a button that opens a menu or popover.
+     */
+    expanded?: boolean;
     /** Small icon after the main one, usually "expand" for a button that opens a list of choices. */
     endIcon?: IconProp;
     /** Keyboard shortcut shown in the tooltip, e.g. "L" or "Ctrl+Z". Display only: the app owns the binding. */
@@ -36,8 +41,14 @@ export interface IconButtonProps extends Omit<MuiIconButtonProps, "children" | "
     onBadgeClear?: () => void;
     /** Name of the clear action (default "Clear {label}"). */
     badgeClearLabel?: string;
-    /** Set false only where a visible label sits right next to the button. */
-    tooltip?: boolean;
+    /**
+     * The tooltip. Default (true) shows `label` (and `shortcut`). Pass longer text or rich content to explain more
+     * than the short accessible name ("Zoom to the selected lots on the map"); `label` stays the button's name.
+     * Set false only where a visible label sits right next to the button.
+     */
+    tooltip?: boolean | React.ReactNode;
+    /** Where the tooltip opens. Default "top"; a vertical toolbar on the left wants "right". */
+    tooltipPlacement?: TooltipProps["placement"];
 }
 
 /** A button with only an icon. Always has a label and a tooltip on top. */
@@ -49,6 +60,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
         size = "md",
         selected,
         open,
+        expanded,
         endIcon,
         shortcut,
         menuMark,
@@ -57,6 +69,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
         onBadgeClear,
         badgeClearLabel,
         tooltip = true,
+        tooltipPlacement = "top",
         className,
         disabled,
         ...rest
@@ -77,7 +90,8 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
         .join(" ");
     const hasBadge = badge !== undefined && badge > 0;
     const accessibleLabel = hasBadge ? `${label} (${badge})` : label;
-    const tooltipText = shortcut ? `${accessibleLabel} (${shortcut})` : accessibleLabel;
+    const tooltipBase: React.ReactNode = tooltip === true ? accessibleLabel : tooltip;
+    const tooltipText = shortcut && typeof tooltipBase === "string" ? `${tooltipBase} (${shortcut})` : tooltipBase;
     const button = (
         <MuiIconButton
             ref={ref}
@@ -85,7 +99,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
             disabled={disabled}
             aria-label={accessibleLabel}
             aria-pressed={selected}
-            aria-expanded={open}
+            aria-expanded={open ?? expanded}
             aria-haspopup={rest["aria-haspopup"] ?? (open === undefined ? undefined : true)}
             className={classes}
         >
@@ -93,8 +107,8 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
             {endIcon && <Icon name={endIcon} size="sm" className="vsui-icon-btn-end" />}
         </MuiIconButton>
     );
-    const withTooltip = !tooltip ? button : (
-        <Tooltip title={tooltipText} placement="top">
+    const withTooltip = tooltip === false || tooltip === null || tooltip === undefined || tooltip === "" ? button : (
+        <Tooltip title={tooltipText} placement={tooltipPlacement} describeChild={tooltip !== true}>
             {/* A disabled button fires no events, so the tooltip listens on a wrapper. */}
             {disabled ? <span className="vsui-tooltip-anchor">{button}</span> : button}
         </Tooltip>

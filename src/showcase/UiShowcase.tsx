@@ -11,6 +11,7 @@ import { AdvancedTableSection } from "./sections/AdvancedTableSection";
 import { BlocksSection } from "./sections/BlocksSection";
 import { ButtonsSection } from "./sections/ButtonsSection";
 import { CardsTreeSection } from "./sections/CardsTreeSection";
+import { ChainageSection } from "./sections/ChainageSection";
 import { ChartsSection, ColorSection } from "./sections/ChartsColorSections";
 import { DataSection } from "./sections/DataSection";
 import { FoundationsSection } from "./sections/FoundationsSection";
@@ -39,6 +40,7 @@ const NAV_SECTIONS = [
     { id: "blocks", label: "Blocks" },
     { id: "data-grid", label: "DataGrid" },
     { id: "advanced-table", label: "AdvancedTable" },
+    { id: "chainage", label: "Chainage" },
     { id: "charts", label: "Charts" },
     { id: "color", label: "Colour" },
     { id: "rich-text", label: "Rich text" },
@@ -155,6 +157,7 @@ export default function UiShowcase(props: UiShowcaseProps): React.ReactElement {
                             <BlocksSection />
                             <DataSection />
                             <AdvancedTableSection />
+                            <ChainageSection />
                             <ChartsSection />
                             <ColorSection />
                             <RichTextSection />

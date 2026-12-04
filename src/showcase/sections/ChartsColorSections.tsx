@@ -6,7 +6,7 @@ import { ResponsiveScatterPlot } from "@nivo/scatterplot";
 import * as React from "react";
 
 import { IconButton, SPACE, ToggleGroup, useIsDarkTheme } from "../../lib";
-import { ChartCard, CHART_STATUS, chartColors, chartContrastText, useNivoTheme } from "../../lib/charts";
+import { ChartCard, ChartTooltip, CHART_STATUS, chartColors, chartContrastText, useNivoTheme } from "../../lib/charts";
 import { ColorField, ColorSwatchBar } from "../../lib/color";
 import { ShowcaseGroup, ShowcaseSection } from "../parts/ShowcaseSection";
 
@@ -43,6 +43,9 @@ export function ChartsSection(): React.ReactElement {
                         innerPadding={2}
                         borderRadius={4}
                         enableLabel={false}
+                        tooltip={({ id, value, indexValue }) => (
+                            <ChartTooltip title={String(indexValue)} rows={[{ label: String(id), value: `${value} tests`, color: { status: id === "Passed" ? "good" : "critical" } }]} />
+                        )}
                         axisLeft={{ tickSize: 0, tickPadding: 6 }}
                         axisBottom={{ tickSize: 0, tickPadding: 6 }}
                         enableGridY

@@ -1,14 +1,13 @@
 import { ButtonBase, Collapse, Stack, Tooltip, Typography } from "@mui/material";
 import * as React from "react";
 
+import { HighlightText } from "./HighlightText";
 import { Icon } from "../../icons";
 import type { IconProp } from "../../icons";
-import { SPACE, themeColorVar, type ControlSize, type ThemeColor } from "../../tokens";
+import { SPACE, themeColorVar, type BadgeTone, type ControlSize, type ThemeColor } from "../../tokens";
+import { TruncatedText } from "../blocks/TruncatedText";
 import { PanelIcon } from "../headers/PanelIcon";
 import type { PanelIconSource } from "../headers/PanelIcon";
-import type { BadgeTone } from "../tags";
-import { HighlightText } from "./HighlightText";
-import { TruncatedText } from "../blocks/TruncatedText";
 
 export interface ItemCardProps {
     /** Main line. */
@@ -47,9 +46,18 @@ export interface ItemCardProps {
     hideChevron?: boolean;
     /** Search text to highlight in overline, code, title and subtitle. */
     highlight?: string;
-    onClick?: () => void;
+    /**
+     * Click or Enter / Space on the card (the browser turns both keys into a click). The event carries
+     * Ctrl / Cmd / Shift, so a list can do multi-select (`event.ctrlKey || event.metaKey` toggles, `event.shiftKey` extends).
+     */
+    onClick?: (event: React.MouseEvent<HTMLElement>) => void;
     selected?: boolean;
     disabled?: boolean;
+    /**
+     * Always-visible content under the header (a metadata grid, a mini track). Not part of the expandable area,
+     * so it does not change `aria-expanded`, and it is outside the card's click target (it may hold controls).
+     */
+    body?: React.ReactNode;
     /** Content shown when the card is expanded. With children and no onClick, a click toggles it. */
     children?: React.ReactNode;
     expanded?: boolean;
@@ -70,7 +78,7 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
     const {
         title, code, codeSuffix, subtitle, meta, overline, status, statusStripe, icon, swatch, tintColor,
         badges, actions, indicator, indicatorTone, indicatorLabel, hideChevron, highlight,
-        onClick, selected, disabled, children, className,
+        onClick, selected, disabled, body, children, className,
     } = props;
     const density = (props.size ?? (props.density === "compact" ? "sm" : "md")) === "sm" ? "compact" : "normal";
     const [innerOpen, setInnerOpen] = React.useState(props.defaultExpanded ?? false);
@@ -210,6 +218,11 @@ export function ItemCard(props: ItemCardProps): React.ReactElement {
                     </Stack>
                 )}
             </Stack>
+            {body !== undefined && body !== null && (
+                <Stack paddingX={pad} paddingBottom={pad} minWidth={0} className="vsui-card-fixed-body">
+                    {body}
+                </Stack>
+            )}
             {expandable && (
                 <Collapse in={open} unmountOnExit id={bodyId}>
                     <div className="vsui-card-body">{children}</div>

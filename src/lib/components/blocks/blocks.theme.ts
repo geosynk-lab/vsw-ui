@@ -1,5 +1,5 @@
 import { CONTROL_HOVER, FOCUS, HOVER, focusRing, focusRingInset } from "../../theme/states";
-import { COLOR, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX, Z_INDEX, inlineTarget } from "../../tokens";
+import { COLOR, FONT_SIZE, FONT_WEIGHT, RADIUS, RADIUS_ROLE, SHADOW, SPACE_PX, Z_INDEX, inlineTarget } from "../../tokens";
 
 const edge = `color-mix(in srgb, ${COLOR.text.primary} 22%, transparent)`;
 const halo = COLOR.surface.primary;
@@ -76,5 +76,24 @@ export const blockClassRules = {
         // A halo in the panel colour keeps the label readable on imagery and busy basemaps.
         textShadow: `0 0 2px ${halo}, 0 0 2px ${halo}, 0 0 3px ${halo}, 0 0 4px ${halo}`,
         "&[data-tone='accent']": { color: COLOR.accent.primary },
+    },
+    // RichTooltip: a light card (the plain tooltip is dark). Doubled with the MUI class to win over its override.
+    ".MuiTooltip-tooltip.vsui-rich-tooltip": {
+        maxWidth: 320,
+        padding: `${SPACE_PX.sm} ${SPACE_PX.md}`,
+        borderRadius: RADIUS.md,
+        border: `1px solid ${COLOR.border.primary}`,
+        boxShadow: SHADOW.overlay,
+        backgroundColor: COLOR.surface.primary,
+        color: COLOR.text.primary,
+        fontSize: FONT_SIZE.caption,
+        fontWeight: FONT_WEIGHT.regular,
+    },
+    // ChartTooltip (charts entry) rows: here so they apply with or without a ChartCard around the chart.
+    ".vsui-chart-tooltip-key": { flex: "none", width: 8, height: 8, borderRadius: "50%", backgroundColor: "var(--vsui-key)" },
+    ".vsui-chart-tooltip-value": { fontVariantNumeric: "tabular-nums", fontWeight: FONT_WEIGHT.semibold },
+    ".MuiTooltip-arrow.vsui-rich-tooltip-arrow": {
+        color: COLOR.surface.primary,
+        "&::before": { border: `1px solid ${COLOR.border.primary}` },
     },
 } as const;
