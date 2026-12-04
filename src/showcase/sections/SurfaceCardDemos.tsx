@@ -1,7 +1,7 @@
 import { Box, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
-import { HighlightText, IconButton, KeyValueList, Pager, SPACE, StatCard, StatGrid, StatusBadge, SurfaceCard } from "../../lib";
+import { Button, HighlightText, IconButton, KeyValueList, Pager, SPACE, StatCard, StatGrid, StatusBadge, SurfaceCard } from "../../lib";
 import { ShowcaseGroup, ShowcaseNote as Note } from "../parts/ShowcaseSection";
 
 const LOTS = [
@@ -16,6 +16,8 @@ export function SurfaceCardDemos(): React.ReactElement {
     const [selected, setSelected] = React.useState("LOT-102");
     const [style, setStyle] = React.useState<"tint" | "outline">("tint");
     const [page, setPage] = React.useState(0);
+    const [sheetOpen, setSheetOpen] = React.useState(true);
+    const [openLot, setOpenLot] = React.useState<string | undefined>("LOT-101");
     return (
         <>
             <ShowcaseGroup title="SurfaceCard · custom layout · stripe (tone or DataColor) · selected tint / outline">
@@ -49,6 +51,66 @@ export function SurfaceCardDemos(): React.ReactElement {
                     </SurfaceCard>
                 </Box>
                 <Note>With onClick the body is one button (named by ariaLabel); controls go in actions, outside it.</Note>
+            </ShowcaseGroup>
+            <ShowcaseGroup title="SurfaceCard · padding xs / per axis · fill · inline sheet (open) · details (detailsOpen)">
+                <Stack spacing={SPACE.sm}>
+                    <SurfaceCard padding="xs">
+                        <Pager count={PAGES.length} active={page} onChange={setPage} label="Strip pages" labels={PAGES} showCurrent />
+                    </SurfaceCard>
+                    <SurfaceCard padding={{ x: "sm", y: "xs" }}>
+                        <Stack direction="row" justifyContent="space-between" alignItems="center">
+                            <StatusBadge label="DSA-1" tone="info" size="sm" />
+                            <Typography variant="caption" color="text.secondary">
+                                545 mm
+                            </Typography>
+                        </Stack>
+                    </SurfaceCard>
+                    <Stack direction="row" spacing={SPACE.sm} height={160}>
+                        <SurfaceCard padding="sm" fill>
+                            <Typography variant="caption" color="text.secondary">
+                                fill: the card takes the height of the row
+                            </Typography>
+                        </SurfaceCard>
+                        <SurfaceCard padding="none" fill>
+                            <Box flex={1} display="flex" alignItems="center" justifyContent="center">
+                                <Typography variant="caption" color="text.secondary">
+                                    A map canvas or iframe with flex: 1
+                                </Typography>
+                            </Box>
+                        </SurfaceCard>
+                    </Stack>
+                    <Box>
+                        <Button size="sm" variant="ghost" onClick={() => setSheetOpen(o => !o)} aria-expanded={sheetOpen}>
+                            {sheetOpen ? "Hide filters" : "Show filters"}
+                        </Button>
+                    </Box>
+                    <SurfaceCard open={sheetOpen}>
+                        <Typography variant="caption" color="text.secondary">
+                            An inline sheet: it pushes the list below down and is unmounted while closed.
+                        </Typography>
+                    </SurfaceCard>
+                    {LOTS.slice(0, 2).map(lot => (
+                        <SurfaceCard
+                            key={lot.id}
+                            statusStripe={lot.stripe}
+                            selected={openLot === lot.id}
+                            selectedStyle="outline"
+                            onClick={() => setOpenLot(o => (o === lot.id ? undefined : lot.id))}
+                            ariaLabel={`${lot.id}, ${lot.result}`}
+                            detailsOpen={openLot === lot.id}
+                            details={
+                                <Box padding={SPACE.md}>
+                                    <KeyValueList dense items={[{ label: "Layer", value: "Base course" }, { label: "Tests", value: "9" }]} />
+                                </Box>
+                            }
+                        >
+                            <Typography variant="subtitle2" component="span">
+                                {lot.id}
+                            </Typography>
+                        </SurfaceCard>
+                    ))}
+                </Stack>
+                <Note>details open from app state (here the selection); the card click only selects.</Note>
             </ShowcaseGroup>
             <ShowcaseGroup title="StatGrid columns ({ xs: 2, md: 4 })">
                 <StatGrid columns={{ xs: 2, md: 4 }}>

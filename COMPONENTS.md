@@ -91,8 +91,11 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Radio-style selectable mode / format card | `OptionCardGroup` + `OptionCard` (`value`, `title`, `description`, `icon`) | hand-built selectable `Paper` |
 | The brand header of a widget or form | `PanelBanner` (icon left; with `onBack` the icon moves right; `overline`, `subtitle`, `actions`) | a yellow `Paper` by hand |
 | A card in a list (lot, package, file, punch item) | `ItemCard` (`title`, `overline`, `code` / `codeSuffix`, `subtitle`, `status` + `statusStripe`, `indicator` + `indicatorTone`, `tintColor`, `badges`, `actions`, `selected`, `highlight`, `size="sm"`; `body` for an always-visible metadata grid that is not the expandable part; `onClick(event)` for Ctrl / Cmd / Shift multi-select) | `Card` + `CardActionArea` by hand |
-| A card with your own layout inside (a lot summary grid, a mini chart) that needs the card look: stripe, hover, selected | `SurfaceCard` (`statusStripe` tone or DataColor, `selected` + `selectedStyle="tint" \| "outline"`, `clickable`, `onClick(event)` + `ariaLabel` (the body is one button), `actions` outside it, `padding`) | ItemCard's internal `vsui-*` classes on a MUI `Card` |
+| A card with your own layout inside (a lot summary grid, a mini chart) that needs the card look: stripe, hover, selected | `SurfaceCard` (`statusStripe` tone or DataColor, `selected` + `selectedStyle="tint" \| "outline"`, `clickable`, `onClick(event)` + `ariaLabel` (the body is one button), `actions` outside it, `padding` (`"xs"` 4px to `"md"`, or per axis `{ x, y }`), `fill` to stretch to the parent's height) | ItemCard's internal `vsui-*` classes on a MUI `Card` |
+| An outlined surface: a group of fields, a thin bordered strip (`padding="xs"` or `{ x: "sm", y: "xs" }`), the frame of an iframe or map canvas that fills its parent (`padding="none"` + `fill`, the content `flex: 1`) | `SurfaceCard` | `Paper variant="outlined"` with padding / border `sx` |
+| A sheet that opens inline under a toolbar and pushes the list down (filters, options) | `SurfaceCard` `open` (height transition, unmounted while closed) | `Collapse` + outlined `Paper` by hand |
 | A card that opens in place | `ItemCard` with `children` (click toggles, optional `hideChevron`) | `Collapse` by hand |
+| A custom card whose detail area opens from app state (a selection), not a click on the card | `SurfaceCard` `details` + `detailsOpen` (+ `detailsId` for `aria-controls`): under a divider, unmounted while closed | `Collapse` inside a `SurfaceCard` by hand |
 | A KPI number | `StatCard` inside `StatGrid` (`columns={4}` or `{ xs: 2, md: 4 }` for a fixed grid; `gap="xs" | "sm" | "md"`) | a big `Typography` |
 | Groups inside groups (packages → layers → lots, disciplines → folders → files) | `GroupTree` (`variant="default" \| "category"`, `renderItem` returns ListRow or ItemCard; open state from `defaultOpen`, or controlled by `expanded` (group ids, any depth) + `onToggle(id, open)` when a store owns it) | a recursive list by hand |
 | A record ID above a name (project ref, reference number) | `overline` on `ItemCard` or `PanelBanner` | a caption `Typography` above the title by hand |
@@ -158,6 +161,18 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 - Text: use `Typography` variants (`body2` is the host's body text, `caption` its small text). Never set `fontSize`.
   One role per variant (`TEXT_ROLE`): `h5` panel title, `h6` dialog or card title, `subtitle1` section title, `subtitle2` row title, `body1` reading text, `body2` body, `caption` meta, `captionStrong` bold meta (a label or figure in caption-size text), `overline` eyebrow, `micro` dense metadata. `h1`–`h4` are not on the scale: they fail typecheck and lint.
 - Smaller text for a dense app is `VsuiThemeProvider textScale="compact"` (one step down, never below 11px), app-wide. Never step variants down by hand. Sizes are CSS variables (`FONT_SIZE`); canvas text reads `FONT_SIZE_PX` / `fontSizePx()`.
+
+## Changes in 0.19.0
+
+Everything is backward compatible: new optional props, and one widened type (`SurfaceCard` `padding`). The defaults
+keep the 0.18 look.
+
+- `SurfaceCard`: `padding` adds `"xs"` (4px) and takes one step per axis, `{ x: "sm", y: "xs" }` (a missing axis is
+  `"md"`; types `SurfacePadding`, `SurfacePaddingStep`); `fill` stretches the card to its parent (`flex: 1`, at least
+  100% of its height) and makes the body a column, so a child with `flex: 1` (a chart, an iframe, a map canvas) takes
+  the rest; `open` makes it an inline sheet that opens and closes with a height transition (`timeout="auto"`) and is
+  unmounted while closed; `details` + `detailsOpen` (controlled) show a region under the body after a divider,
+  unmounted while closed, with `detailsId` for the opener's `aria-controls`.
 
 ## Changes in 0.18.0
 
