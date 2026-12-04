@@ -1,10 +1,22 @@
 import { Box, Stack } from "@mui/material";
+import type { Breakpoint } from "@mui/material/styles";
 import type * as React from "react";
 
 import { IconButton } from "../components/IconButton";
-import { SPACE, SPACE_PX, SPACE_ROLE, type ControlSize } from "../tokens";
+import { SPACE, SPACE_PX, SPACE_ROLE, type ControlSize, type SpaceStep } from "../tokens";
 
 const isShown = (n: React.ReactNode): boolean => n !== undefined && n !== null && n !== false;
+
+/** A SPACE step, or one per breakpoint, as MUI spacing multipliers; undefined keeps the panel gutter. */
+function headerPaddingX(padding?: SpaceStep | Partial<Record<Breakpoint, SpaceStep>>): number | Partial<Record<Breakpoint, number>> {
+    if (padding === undefined) return SPACE_ROLE.gutter;
+    if (typeof padding === "string") return SPACE[padding];
+    const out: Partial<Record<Breakpoint, number>> = {};
+    for (const [bp, step] of Object.entries(padding) as [Breakpoint, SpaceStep | undefined][]) {
+        if (step !== undefined) out[bp] = SPACE[step];
+    }
+    return out;
+}
 
 export interface DockPanelHeaderProps {
     start?: React.ReactNode;
@@ -18,6 +30,10 @@ export interface DockPanelHeaderProps {
     closeLabel: string;
     actionSize: ControlSize;
     bodyId: string;
+    /** Side padding (SPACE step or per breakpoint). Default the panel gutter. */
+    padding?: SpaceStep | Partial<Record<Breakpoint, SpaceStep>>;
+    /** Least header height in px. Default 40. */
+    minHeight?: number;
 }
 
 /**
@@ -38,7 +54,10 @@ export function DockPanelHeader({
     closeLabel,
     actionSize,
     bodyId,
+    padding,
+    minHeight = 40,
 }: DockPanelHeaderProps): React.ReactElement {
+    const paddingX = headerPaddingX(padding);
     const hasCenter = isShown(center);
     const hasEnd = isShown(end) || isShown(actions) || Boolean(onMinimisedChange) || Boolean(onClose);
     const right = hasEnd && (
@@ -74,7 +93,7 @@ export function DockPanelHeader({
     );
     if (!hasCenter) {
         return (
-            <Stack direction="row" alignItems="center" spacing={SPACE.sm} minHeight={40} paddingX={SPACE_ROLE.gutter} paddingY={SPACE.xs} className="vsui-dock-header">
+            <Stack direction="row" alignItems="center" spacing={SPACE.sm} minHeight={minHeight} paddingX={paddingX} paddingY={SPACE.xs} className="vsui-dock-header">
                 {left}
                 {right}
             </Stack>
@@ -86,8 +105,8 @@ export function DockPanelHeader({
             gridTemplateColumns="minmax(0, 1fr) auto minmax(min-content, 1fr)"
             alignItems="center"
             columnGap={SPACE.sm}
-            minHeight={40}
-            paddingX={SPACE_ROLE.gutter}
+            minHeight={minHeight}
+            paddingX={paddingX}
             paddingY={SPACE.xs}
             className="vsui-dock-header"
             data-layout="grid"

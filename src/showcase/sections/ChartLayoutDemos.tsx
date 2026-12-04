@@ -1,7 +1,7 @@
 import { Stack, Typography } from "@mui/material";
 import type * as React from "react";
 
-import { SPACE, StatusBadge, type DataColor } from "../../lib";
+import { ListRow, SPACE, StatusBadge, type DataColor } from "../../lib";
 import { BarHistogram, ChartCard, type HistogramBin } from "../../lib/charts";
 import { ShowcaseGroup } from "../parts/ShowcaseSection";
 
@@ -14,10 +14,12 @@ const SKEWED: HistogramBin[] = [1, 2, 480, 36, 1].map((n, i) => ({
     segments: [{ value: n, color: i === 0 || i === 4 ? FAIL : PASS, label: i === 0 || i === 4 ? "Fail" : "Pass" }],
 }));
 
-/** ChartCard asideStackBelow + footer, BarHistogram minBarFraction. */
+const LOTS = Array.from({ length: 14 }, (_, i) => ({ id: `LOT-${101 + i}`, fail: (i * 7) % 4 }));
+
+/** ChartCard asideStackBelow + footer, BarHistogram minBarFraction; 0.18: footerSpan, responsive asideWidth, asideScroll. */
 export function ChartLayoutDemos(): React.ReactElement {
     return (
-        <ShowcaseGroup title='ChartCard header="full" · asideStackBelow="md" · footer · BarHistogram minBarFraction={0.06}'>
+        <ShowcaseGroup title='ChartCard header="full" · asideStackBelow="md" · footer · footerSpan · asideScroll · BarHistogram minBarFraction={0.06}'>
             <ChartCard
                 title="Elevation deviation"
                 subtitle="The side panel stacks under the plot below md"
@@ -38,6 +40,31 @@ export function ChartLayoutDemos(): React.ReactElement {
                 }
             >
                 <BarHistogram bins={SKEWED} height={130} minBarFraction={0.06} ariaLabel="Elevation deviation, ΔZ mm, small bins raised" />
+            </ChartCard>
+            <ChartCard
+                title="Deviation by lot"
+                subtitle='footerSpan="plot" · asideWidth={{ xs: "20%", md: 220, lg: 260 }} · asideMaxWidth="45%" · asideScroll'
+                header="full"
+                height={150}
+                asideWidth={{ xs: "20%", md: 220, lg: 260 }}
+                asideMaxWidth="45%"
+                asideScroll
+                asideLabel="Failed points by lot"
+                aside={
+                    <Stack>
+                        {LOTS.map(l => (
+                            <ListRow key={l.id} title={l.id} size="sm" trailing={<StatusBadge label="Fail" value={String(l.fail)} tone={l.fail ? "error" : "neutral"} size="sm" />} />
+                        ))}
+                    </Stack>
+                }
+                footerSpan="plot"
+                footer={
+                    <Typography variant="caption" color="text.secondary">
+                        Under the plot only; the list beside it scrolls within the plot row.
+                    </Typography>
+                }
+            >
+                <BarHistogram bins={SKEWED} height={130} minBarFraction={0.06} ariaLabel="Elevation deviation by lot, ΔZ mm" />
             </ChartCard>
         </ShowcaseGroup>
     );

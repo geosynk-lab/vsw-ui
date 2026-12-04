@@ -107,7 +107,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | The chainage axis under / over tracks | `ChainageRuler` (`ticks`, `format`, `labelWidth`, `startLabel` / `endLabel`, `label` in the label column, `tickPlacement="above"` over the tracks) | hand-placed tick labels |
 | A cursor or boundary line across a chainage chart | `ChainageMarker` (`at` + `min` / `max` + `labelWidth`, or `px`; `variant="cursor" \| "boundary"`, `label`, `badge`, `tooltip`, `topOffset` / `bottomOffset`) inside the chart's `position: relative` box | a 1px `Box` with a border colour |
 | Details on hover / focus with a title and rich content | `RichTooltip` (`title`, `content`, `interactive`; never buttons or links inside: use `PopoverPanel`) | a dark `Tooltip` stuffed with layout |
-| A chart | Nivo `Responsive*` with `theme={useNivoTheme()}` and `chartColors()` inside `ChartCard` (`@geosynk/vsw-ui/charts`; legend items take DataColors, `legendAlign`, `showSingleLegend`, a side panel in `aside` with `header="full"` to span the title over it, `asideStackBelow="md"` to stack it under the plot on narrow viewports (media query, not card width), `footer` under both) |
+| A chart | Nivo `Responsive*` with `theme={useNivoTheme()}` and `chartColors()` inside `ChartCard` (`@geosynk/vsw-ui/charts`; legend items take DataColors, `legendAlign`, `showSingleLegend`, a side panel in `aside` with `header="full"` to span the title over it, `asideStackBelow="md"` to stack it under the plot on narrow viewports (media query, not card width), `footer` under both or `footerSpan="plot"` under the plot only; `asideWidth` / `asideMaxWidth` in px, a CSS length or per breakpoint; `asideScroll` + `asideLabel` to scroll a long aside within the plot row) |
 | Nivo colours from DataColors | `colors={dataColorAccessor(isDark)}` (reads `color` on each datum or series, or `colorOf`), `nivoColor(color, isDark)` for one hex, from `@geosynk/vsw-ui/charts` | `resolveDataColor(...).fill` mapped by hand |
 | A distribution with stacked parts (deviation histogram, results per range) | `BarHistogram` (`bins` of `{ label, segments: { value, color: DataColor }[] }`, `height`, `ariaLabel`, `legend`; per-bin `tooltip`; `minBarFraction={0.06}` so small bins stay visible) from `@geosynk/vsw-ui/charts` | flex `Box`es with heights by hand, an SVG `rect` per bar | a Nivo theme per repo, random colours |
 | Pass / fail colours in a chart | `CHART_STATUS` | series colours for status |
@@ -118,7 +118,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A list panel | `SidebarPanel` template (`title` optional for headerless panels, `headerVariant="header" \| "banner"`, `content="form" \| "list" \| "cards" \| "table"` sets the body padding so text lands on the panel gutter) | body padding by hand |
 | One item's details | `DetailPanel` template (`headerVariant="header" \| "banner"`, `content`) | |
 | An edit form in a panel | `FormPanel` template (`onSave`, `onCancel`, `dirty`, `valid`, `saving`, `saveError`; fields are its children) | a `<form>` + `FormFooter` composed by hand |
-| A sheet docked at the bottom over the map (charts, results) | `DockPanel` template (`label`, `header` / `headerCenter` / `headerEnd` slots, `actions`, `height` and `offset` (px, CSS length or per breakpoint), `minimised` + `onMinimisedChange` (`unmountWhenMinimised`), `onClose`, `actionSize`, `bodyOverflow`; stacks at the theme's drawer level; `position="static"` in a layout slot) | a fixed `Paper` with `zIndex` and a `Divider` by hand |
+| A sheet docked at the bottom over the map (charts, results) | `DockPanel` template (`label`, `header` / `headerCenter` / `headerEnd` slots, `actions`, `height` and `offset` (px, CSS length or per breakpoint), `minimised` + `onMinimisedChange` (`unmountWhenMinimised`), `onClose`, `actionSize`, `bodyOverflow`, `headerPadding` (a SPACE step or one per breakpoint) and `headerMinHeight` (px); stacks at the theme's drawer level; `position="static"` in a layout slot) | a fixed `Paper` with `zIndex` and a `Divider` by hand |
 | A panel that is one table | `TablePanel` template (the table fills it to the edges; `footer` for pagination) | `SidebarPanel` with zero padding by hand |
 
 ## Entry points
@@ -158,6 +158,20 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 - Text: use `Typography` variants (`body2` is the host's body text, `caption` its small text). Never set `fontSize`.
   One role per variant (`TEXT_ROLE`): `h5` panel title, `h6` dialog or card title, `subtitle1` section title, `subtitle2` row title, `body1` reading text, `body2` body, `caption` meta, `captionStrong` bold meta (a label or figure in caption-size text), `overline` eyebrow, `micro` dense metadata. `h1`–`h4` are not on the scale: they fail typecheck and lint.
 - Smaller text for a dense app is `VsuiThemeProvider textScale="compact"` (one step down, never below 11px), app-wide. Never step variants down by hand. Sizes are CSS variables (`FONT_SIZE`); canvas text reads `FONT_SIZE_PX` / `fontSizePx()`.
+
+## Changes in 0.18.0
+
+Everything is backward compatible: new optional props, and one widened type (`ChartCard` `asideWidth`). The defaults
+keep the 0.17 look.
+
+- `DockPanel`: `headerPadding` (the header's side padding: a SPACE step or one per breakpoint,
+  `{ xs: "sm", sm: "md", md: "lg" }`; default `"lg"`, the panel gutter) and `headerMinHeight` (px, default 40;
+  `actionSize="md"` does not change it, pass `48` yourself).
+- `ChartCard`: `footerSpan` (`"card"` default; `"plot"` puts `footer` under the plot column only, beside the aside, and
+  under the plot above the aside when stacked); `asideWidth` takes px, a CSS length (`"20%"`) or one per breakpoint
+  (`{ md: 280, lg: 320 }`, type `AsideLength`), and `asideMaxWidth` (default `"40%"`) the same; `asideScroll` caps the
+  aside to the plot row while it sits beside the plot and scrolls it as a ScrollArea named by `asideLabel` (default
+  "`title` details"); stacked it shows all its content.
 
 ## Changes in 0.17.0
 

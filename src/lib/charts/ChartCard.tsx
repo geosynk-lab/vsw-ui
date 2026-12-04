@@ -5,7 +5,11 @@ import type * as React from "react";
 import { EmptyState, ErrorState, LoadingState } from "../components/feedback";
 import { useIsDarkTheme } from "../theme/useIsDarkTheme";
 import { SPACE, resolveDataColor, type DataColor } from "../tokens";
+import { ChartCardAside } from "./ChartCardAside";
+import { atStack, type AsideLength } from "./chartCardLayout";
 import { chartClassRules } from "./charts.theme";
+
+export type { AsideLength } from "./chartCardLayout";
 
 export interface LegendItem {
     label: string;
@@ -31,8 +35,21 @@ export interface ChartCardProps {
     header?: "plot" | "full";
     /** A side panel to the right of the plot (key figures, a breakdown list). */
     aside?: React.ReactNode;
-    /** Width of `aside` in px. Default 240. */
-    asideWidth?: number;
+    /**
+     * Width of `aside`: px, a CSS length ("20%"), or one per breakpoint (`{ md: 280, lg: 320 }`; a missing step keeps
+     * the one below it, and steps below the first given one keep 240). Default 240.
+     */
+    asideWidth?: AsideLength;
+    /** Most the aside may take, same shapes as `asideWidth`. Default "40%" of the row. */
+    asideMaxWidth?: AsideLength;
+    /**
+     * While the aside sits beside the plot, cap its height to the plot row and let it scroll on its own (a long
+     * breakdown list beside a short chart), as a keyboard-focusable ScrollArea named by `asideLabel`. Stacked under the
+     * plot it shows all its content. Default false.
+     */
+    asideScroll?: boolean;
+    /** Name of the scrolling side panel with `asideScroll`. Default "`title` details". */
+    asideLabel?: string;
     /**
      * Below this breakpoint the side panel stacks under the plot at full width (a narrow dock on a tablet); from it up
      * it sits beside the plot. Best with `header="full"`. Default: always beside. It follows the viewport width (MUI
@@ -41,6 +58,12 @@ export interface ChartCardProps {
     asideStackBelow?: Breakpoint;
     /** Content under the plot and the side panel, full width (a note, a data source line, a Slider over the axis). */
     footer?: React.ReactNode;
+    /**
+     * With `aside`: card (default) puts `footer` under the plot and the side panel at full width; plot puts it under
+     * the plot column only, beside the side panel (a Slider that lines up with the plot's axis). Stacked under
+     * `asideStackBelow`, a plot footer stays under the plot, above the side panel.
+     */
+    footerSpan?: "card" | "plot";
     /** Plot height in px. Default 240. */
     height?: number;
     state?: "ready" | "loading" | "empty" | "error";
@@ -61,9 +84,13 @@ export function ChartCard({
     showSingleLegend = false,
     header = "plot",
     aside,
-    asideWidth = 240,
+    asideWidth,
+    asideMaxWidth,
+    asideScroll = false,
+    asideLabel,
     asideStackBelow,
     footer,
+    footerSpan = "card",
     height = 240,
     state = "ready",
     emptyTitle = "No data for this selection",
@@ -126,15 +153,27 @@ export function ChartCard({
             </div>
         </Stack>
     );
-    // asideStackBelow: column under the breakpoint, row from it; the side panel takes the full width when stacked.
-    const at = <T,>(below: T, from: T): T | Partial<Record<Breakpoint, T>> => (asideStackBelow ? { xs: below, [asideStackBelow]: from } : from);
     const side = aside !== undefined && aside !== null && aside !== false && (
-        <Box flex="none" width={at<number | string>("100%", asideWidth)} maxWidth={at("100%", "40%")} minWidth={0} className="vsui-chart-aside">
+        <ChartCardAside
+            width={asideWidth}
+            maxWidth={asideMaxWidth}
+            stackBelow={asideStackBelow}
+            scroll={asideScroll}
+            scrollLabel={asideLabel ?? `${title} details`}
+        >
             {aside}
-        </Box>
+        </ChartCardAside>
     );
     // No side panel: the title is always over the plot, as before.
     const fullHeader = header === "full" || !side;
+    const hasFooter = footer !== undefined && footer !== null && footer !== false;
+    const footerBox = hasFooter && (
+        <Box minWidth={0} className="vsui-chart-footer">
+            {footer}
+        </Box>
+    );
+    // A plot footer only differs with a side panel: without one the plot already spans the card.
+    const plotFooter = Boolean(side) && footerSpan === "plot";
     return (
         <Stack
             spacing={SPACE.sm}
@@ -142,17 +181,19 @@ export function ChartCard({
             className={["vsui-chart-card", className].filter(Boolean).join(" ")}
             data-header={side ? header : undefined}
             data-aside-stack={side && asideStackBelow ? asideStackBelow : undefined}
+            data-footer-span={side && hasFooter ? footerSpan : undefined}
         >
             <GlobalStyles styles={chartClassRules} />
             {fullHeader && heading}
             {side ? (
-                <Stack direction={at<"column" | "row">("column", "row")} spacing={SPACE.md} alignItems="stretch" minWidth={0}>
-                    {fullHeader ? (
+                <Stack direction={atStack<"column" | "row">(asideStackBelow, "column", "row")} spacing={SPACE.md} alignItems="stretch" minWidth={0}>
+                    {fullHeader && !plotFooter ? (
                         plot
                     ) : (
-                        <Stack spacing={SPACE.sm} flex={1} minWidth={0}>
-                            {heading}
+                        <Stack spacing={SPACE.sm} flex={1} minWidth={0} className="vsui-chart-plot-column">
+                            {!fullHeader && heading}
                             {plot}
+                            {plotFooter && footerBox}
                         </Stack>
                     )}
                     {side}
@@ -160,7 +201,7 @@ export function ChartCard({
             ) : (
                 plot
             )}
-            {footer !== undefined && footer !== null && footer !== false && <Box minWidth={0} className="vsui-chart-footer">{footer}</Box>}
+            {!plotFooter && footerBox}
         </Stack>
     );
 }

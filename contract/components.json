@@ -828,7 +828,7 @@
     {
       "name": "DockPanel",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A bottom sheet docked over the map (charts, results): top divider, theme drawer zIndex, `height`, `minimised` + `onMinimisedChange`, `header` slot, `actions`, `onClose`; body in an ErrorBoundary; `position` fixed / absolute / static (in a layout slot), responsive `height` and `offset`, `headerCenter` (centred grid header) + `headerEnd`, `bodyOverflow`, `unmountWhenMinimised`, `actionSize`, `minimiseLabel` / `closeLabel`",
+      "useFor": "A bottom sheet docked over the map (charts, results): top divider, theme drawer zIndex, `height`, `minimised` + `onMinimisedChange`, `header` slot, `actions`, `onClose`; body in an ErrorBoundary; `position` fixed / absolute / static (in a layout slot), responsive `height` and `offset`, `headerCenter` (centred grid header) + `headerEnd`, `bodyOverflow`, `unmountWhenMinimised`, `actionSize`, `minimiseLabel` / `closeLabel`; `headerPadding` (SPACE step or per breakpoint) and `headerMinHeight` (px)",
       "replaces": []
     },
     {
@@ -930,7 +930,7 @@
     {
       "name": "ChartCard",
       "entry": "@geosynk/vsw-ui/charts",
-      "useFor": "The frame for a Nivo chart (title, legend, states); use useNivoTheme() and chartColors(); legend items take a DataColor, `legendAlign`, `showSingleLegend`, `aside` side panel with `header=\"plot\" | \"full\"`, `asideStackBelow` (breakpoint under which the aside stacks under the plot), `footer` under both",
+      "useFor": "The frame for a Nivo chart (title, legend, states); use useNivoTheme() and chartColors(); legend items take a DataColor, `legendAlign`, `showSingleLegend`, `aside` side panel with `header=\"plot\" | \"full\"`, `asideStackBelow` (breakpoint under which the aside stacks under the plot), `footer` under both (`footerSpan=\"plot\"`: under the plot column only, beside the aside); `asideWidth` / `asideMaxWidth` take px, a CSS length or one per breakpoint; `asideScroll` caps the aside to the plot row as a named ScrollArea (`asideLabel`)",
       "replaces": [
         {
           "module": "@mui/x-charts"

@@ -3,7 +3,7 @@ import type { Breakpoint } from "@mui/material/styles";
 import * as React from "react";
 
 import { ErrorBoundary } from "../components/feedback";
-import type { ControlSize } from "../tokens";
+import type { ControlSize, SpaceStep } from "../tokens";
 import { DockPanelHeader } from "./DockPanelHeader";
 
 /** A length (px number or any CSS length) or one per breakpoint (`{ xs: "75vh", md: 420 }`); a missing step keeps the one below it. */
@@ -50,6 +50,13 @@ export interface DockPanelProps {
     position?: "fixed" | "absolute" | "static";
     /** Room left on either side: px, a CSS length, or one per breakpoint (`{ xs: 0, md: 360 }` beside a side panel). */
     offset?: { left?: DockLength; right?: DockLength };
+    /**
+     * Side padding of the header: a SPACE step or one per breakpoint (`{ xs: "sm", sm: "md", md: "lg" }`); a missing
+     * step keeps the one below it. Default "lg" (the panel gutter), as before.
+     */
+    headerPadding?: SpaceStep | Partial<Record<Breakpoint, SpaceStep>>;
+    /** Least height of the header row in px (48 beside md controls). Default 40, as before. */
+    headerMinHeight?: number;
     /** The body scrolls (auto, default) or clips (hidden: a chart that sizes itself to the body). */
     bodyOverflow?: "auto" | "hidden";
     children: React.ReactNode;
@@ -79,6 +86,8 @@ export function DockPanel({
     actionSize = "sm",
     position = "fixed",
     offset,
+    headerPadding,
+    headerMinHeight,
     bodyOverflow = "auto",
     children,
     className,
@@ -115,6 +124,8 @@ export function DockPanel({
                 closeLabel={closeLabel}
                 actionSize={actionSize}
                 bodyId={bodyId}
+                padding={headerPadding}
+                minHeight={headerMinHeight}
             />
             <Box id={bodyId} flex={1} minHeight={0} overflow={bodyOverflow} hidden={minimised} className="vsui-dock-body">
                 {minimised && unmountWhenMinimised ? null : <ErrorBoundary>{children}</ErrorBoundary>}
