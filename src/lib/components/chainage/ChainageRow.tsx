@@ -26,9 +26,10 @@ export interface ChainageRowProps {
     tooltip?: React.ReactNode;
     /**
      * Where the title starts. label (default): in the label column. track: at the track column's left edge, with the
-     * label column left empty (a group heading over its tracks, a title above a wide track).
+     * label column left empty (a group heading over its tracks, a title above a wide track). center: centred across
+     * the track column; a group draws its title between two dashed rules (a divider between groups of tracks).
      */
-    titleAlign?: "label" | "track";
+    titleAlign?: "label" | "track" | "center";
     children?: React.ReactNode;
     className?: string;
 }
@@ -46,7 +47,8 @@ export function ChainageRow({ title, subtitle, variant = "track", labelWidth, op
     };
     const style = { "--vsui-chainage-label-w": `${labelWidth}px` } as React.CSSProperties;
 
-    const onTrack = titleAlign === "track";
+    const onTrack = titleAlign === "track" || titleAlign === "center";
+    const centered = titleAlign === "center";
     const focusable = !collapsible && !tooltip;
     const plainTitles = (
         <Stack minWidth={0} flex={1}>
@@ -95,7 +97,15 @@ export function ChainageRow({ title, subtitle, variant = "track", labelWidth, op
             <Box className="vsui-chainage-row-label">{onTrack ? null : label}</Box>
             <Box className="vsui-chainage-row-track">
                 {onTrack ? (
-                    <Stack direction="row" alignItems="center" spacing={SPACE.sm} minWidth={0} className="vsui-chainage-row-track-title">
+                    <Stack
+                        direction="row"
+                        alignItems="center"
+                        justifyContent={centered ? "center" : undefined}
+                        spacing={SPACE.sm}
+                        minWidth={0}
+                        className="vsui-chainage-row-track-title"
+                    >
+                        {centered && group && rule}
                         {label}
                         {group && rule}
                     </Stack>

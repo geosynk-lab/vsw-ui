@@ -2,6 +2,7 @@ import { Box, Stack } from "@mui/material";
 import * as React from "react";
 
 import { DockPanelDemo } from "./DockAndLoadingDemos";
+import { DockLayoutDemo } from "./DockLayoutDemos";
 import { LOT_ROWS, STATUS_TONE } from "./sampleData";
 import type { SampleLot } from "./sampleData";
 import { DataTable, FormPanel, NumberField, Select, SPACE, StatusBadge, TablePanel, TextField, ToggleGroup } from "../../lib";
@@ -105,6 +106,7 @@ export function TemplatePanelsDemo(): React.ReactElement {
                 </Stack>
             </ShowcaseGroup>
             <DockPanelDemo />
+            <DockLayoutDemo />
         </>
     );
 }

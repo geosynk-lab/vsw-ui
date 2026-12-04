@@ -21,8 +21,8 @@ export interface StatusBadgeProps {
     color?: ThemeColor | DataColor;
     /** With `color`: solid, hatched (gap), dashed (error) or empty (not commenced), as on a ChainageTrack. */
     fill?: DataFill;
-    /** md (default) or sm: a smaller badge for dense rows and card corners (codes, ids). */
-    size?: "sm" | "md";
+    /** md (default) or sm: a smaller badge for dense rows and card corners (codes, ids); xs: smaller still, for code badges on dense cards. */
+    size?: "xs" | "sm" | "md";
     /** A second part after a divider: a two-part `label | value` pill ("Fail | 12", "IRI | 2.4"). */
     value?: string;
     /** Makes the badge a button (open the details it summarises). For a filter pill use Chip. */
@@ -43,6 +43,7 @@ export function StatusBadge({ label, tone = "neutral", solid, dot, color, fill, 
         color ? "vsui-theme-color" : `vsui-tone-${tone}`,
         solid && "vsui-solid",
         size === "sm" && "vsui-size-sm",
+        size === "xs" && "vsui-size-xs",
         value !== undefined && "vsui-badge-split",
         onClick && "vsui-clickable",
         className,

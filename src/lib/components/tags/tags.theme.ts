@@ -101,10 +101,21 @@ export const statusBadgeRules = {
         [HOVER]: { boxShadow: `inset 0 0 0 1px ${COLOR.text.secondary}` },
         [FOCUS]: focusRing,
         "&.vsui-size-sm": { height: inlineTarget(16) },
+        "&.vsui-size-xs": { height: inlineTarget(14) },
     },
     ".vsui-status-badge": {
         ...badgeBox,
         "&.vsui-size-sm": { height: 16, padding: `0 ${SPACE_PX.xs}`, fontSize: FONT_SIZE.micro, fontWeight: FONT_WEIGHT.medium },
+        // xs: code badges on dense cards; the same micro text in a tighter box, a smaller dot.
+        "&.vsui-size-xs": {
+            height: 14,
+            gap: 2,
+            padding: "0 2px",
+            fontSize: FONT_SIZE.micro,
+            fontWeight: FONT_WEIGHT.medium,
+            "& .vsui-status-dot": { width: 4, height: 4 },
+            "& .vsui-badge-value": { paddingLeft: 2 },
+        },
         // value: a two-part pill, label | value, split by a hairline in the badge's own text colour.
         "& .vsui-badge-value": {
             alignSelf: "stretch",

@@ -50,9 +50,9 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Active filter chips + Clear all | `ActiveFilters` | hand-built chip rows |
 | A choice applied later (Save / Apply) | `Checkbox` | Switch |
 | A setting that applies at once | `Switch` | Checkbox |
-| A number / range within limits (opacity, chainage) | `Slider` (`valueDisplay="ends"` under a chart: values under the track ends in `micro` text; `reversed` to match a reversed ChainageTrack; `ariaLabel` for a fuller thumb name; screen readers read `format` (or `valueText`), "10 m" not "10"; `valueDisplay="inline"` for label \| track \| value on one row (`labelWidth` lines stacked ones up), `"none"` for no value text) | two native range inputs |
+| A number / range within limits (opacity, chainage) | `Slider` (`valueDisplay="ends"` under a chart: values under the track ends in `micro` text; `reversed` to match a reversed ChainageTrack; `ariaLabel` for a fuller thumb name; screen readers read `format` (or `valueText`), "10 m" not "10"; `valueDisplay="inline"` for label \| track \| value on one row (`labelWidth` lines stacked ones up), `"none"` for no value text; `hideLabel` hides the label but keeps it as the name, so `valueDisplay="none" hideLabel` shows only the thumbs) | two native range inputs |
 | A filter pill, a picked value, an active filter | `Chip` (`selected`, `onRemove`) | `StatusBadge` |
-| A read-only status or count | `StatusBadge tone` (`size="sm"` in dense rows and card corners; `value` for a two-part `label \| value` pill) | `Chip`, coloured text |
+| A read-only status or count | `StatusBadge tone` (`size="sm"` in dense rows and card corners, `size="xs"` for code badges on dense cards; `value` for a two-part `label \| value` pill) | `Chip`, coloured text |
 | A badge that opens what it counts (12 failed lots) | `StatusBadge onClick` (it becomes a button that keeps the badge look; an `ariaLabel` must contain the visible text: "Fail 12, show failed lots") | a `Chip` styled as a badge, a `Box onClick` |
 | The colour of a thing in the data (a layer, a test result, a series) | a `DataColor`: `{ palette, key }` (app calls `registerPalettes` once at bootstrap; an entry is `"#hex"` or `{ fill, text }`), `{ status }` (CHART_STATUS), `{ series: 0–7 }`, `{ tone }`, `{ theme }`; `DataFill` `solid` · `hatched` (gap) · `dashed` (error) · `empty` (not commenced). For canvas / maps / Plotly: `resolveDataColor(c, isDark)` → `{ fill, text }` hex; any token or `cssFill` with host overrides: `resolveColorToRgba(colorOrCssVar, alpha?)` → `rgba(…)` (nested `var()` fallbacks) | hex in app code, a colour lookup table per repo |
 | A status or label in a data colour (layer code, lot result) | `StatusBadge color={DataColor} fill` | a `Chip` or `Box` coloured by hand |
@@ -93,7 +93,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A card in a list (lot, package, file, punch item) | `ItemCard` (`title`, `overline`, `code` / `codeSuffix`, `subtitle`, `status` + `statusStripe`, `indicator` + `indicatorTone`, `tintColor`, `badges`, `actions`, `selected`, `highlight`, `size="sm"`; `body` for an always-visible metadata grid that is not the expandable part; `onClick(event)` for Ctrl / Cmd / Shift multi-select) | `Card` + `CardActionArea` by hand |
 | A card with your own layout inside (a lot summary grid, a mini chart) that needs the card look: stripe, hover, selected | `SurfaceCard` (`statusStripe` tone or DataColor, `selected` + `selectedStyle="tint" \| "outline"`, `clickable`, `onClick(event)` + `ariaLabel` (the body is one button), `actions` outside it, `padding`) | ItemCard's internal `vsui-*` classes on a MUI `Card` |
 | A card that opens in place | `ItemCard` with `children` (click toggles, optional `hideChevron`) | `Collapse` by hand |
-| A KPI number | `StatCard` inside `StatGrid` (`columns={4}` or `{ xs: 2, md: 4 }` for a fixed grid) | a big `Typography` |
+| A KPI number | `StatCard` inside `StatGrid` (`columns={4}` or `{ xs: 2, md: 4 }` for a fixed grid; `gap="xs" | "sm" | "md"`) | a big `Typography` |
 | Groups inside groups (packages → layers → lots, disciplines → folders → files) | `GroupTree` (`variant="default" \| "category"`, `renderItem` returns ListRow or ItemCard; open state from `defaultOpen`, or controlled by `expanded` (group ids, any depth) + `onToggle(id, open)` when a store owns it) | a recursive list by hand |
 | A record ID above a name (project ref, reference number) | `overline` on `ItemCard` or `PanelBanner` | a caption `Typography` above the title by hand |
 | Search text marked in results | `highlight` on ItemCard, or `HighlightText` (`query` a phrase or a list of words; `tone="subtle"` for a neutral grey mark) | `<b>` by hand |
@@ -103,13 +103,13 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A small static table | `DataTable` | |
 | A heat-map matrix (pass rate by lot × layer) | `DataTable` column `cellColor: row => DataColor \| undefined` (filled cell, contrast-safe text) | cell `render` returning a coloured `Box` |
 | A table that is loading, failed or empty | the table's own `loading`, `error` (`ErrorStateProps`, `onRetry`) and `empty` (`EmptyStateProps`) props; the highlighted row is `activeKey` on all three tables | a spinner or message composed around the table |
-| Ranges along a chainage (pavement layers, conformance by lot, work status) | `ChainageTrack` (one Tab stop, arrows in screen order; `segments` with DataColor + fill, `boundaries`, `activeId`, `onSegmentClick(seg, el)`, `reversed`, `size` or `height` in px) inside `ChainageRow` (`variant="track" \| "group" \| "subgroup"`, `labelWidth`; group collapses with `open` / `onToggle`; `tooltip` on the title; `titleAlign="track"` starts the title at the track) | absolutely positioned `Box`es with hex backgrounds |
+| Ranges along a chainage (pavement layers, conformance by lot, work status) | `ChainageTrack` (one Tab stop, arrows in screen order; `segments` with DataColor + fill, `boundaries`, `activeId`, `onSegmentClick(seg, el)`, `reversed`, `size` or `height` in px) inside `ChainageRow` (`variant="track" \| "group" \| "subgroup"`, `labelWidth`; group collapses with `open` / `onToggle`; `tooltip` on the title; `titleAlign="track"` starts the title at the track, `titleAlign="center"` centres a group title between two dashed rules) | absolutely positioned `Box`es with hex backgrounds |
 | The chainage axis under / over tracks | `ChainageRuler` (`ticks`, `format`, `labelWidth`, `startLabel` / `endLabel`, `label` in the label column, `tickPlacement="above"` over the tracks) | hand-placed tick labels |
 | A cursor or boundary line across a chainage chart | `ChainageMarker` (`at` + `min` / `max` + `labelWidth`, or `px`; `variant="cursor" \| "boundary"`, `label`, `badge`, `tooltip`, `topOffset` / `bottomOffset`) inside the chart's `position: relative` box | a 1px `Box` with a border colour |
 | Details on hover / focus with a title and rich content | `RichTooltip` (`title`, `content`, `interactive`; never buttons or links inside: use `PopoverPanel`) | a dark `Tooltip` stuffed with layout |
-| A chart | Nivo `Responsive*` with `theme={useNivoTheme()}` and `chartColors()` inside `ChartCard` (`@geosynk/vsw-ui/charts`; legend items take DataColors, `legendAlign`, `showSingleLegend`, a side panel in `aside` with `header="full"` to span the title over it) |
+| A chart | Nivo `Responsive*` with `theme={useNivoTheme()}` and `chartColors()` inside `ChartCard` (`@geosynk/vsw-ui/charts`; legend items take DataColors, `legendAlign`, `showSingleLegend`, a side panel in `aside` with `header="full"` to span the title over it, `asideStackBelow="md"` to stack it under the plot on narrow widths, `footer` under both) |
 | Nivo colours from DataColors | `colors={dataColorAccessor(isDark)}` (reads `color` on each datum or series, or `colorOf`), `nivoColor(color, isDark)` for one hex, from `@geosynk/vsw-ui/charts` | `resolveDataColor(...).fill` mapped by hand |
-| A distribution with stacked parts (deviation histogram, results per range) | `BarHistogram` (`bins` of `{ label, segments: { value, color: DataColor }[] }`, `height`, `ariaLabel`, `legend`; per-bin `tooltip`) from `@geosynk/vsw-ui/charts` | flex `Box`es with heights by hand, an SVG `rect` per bar | a Nivo theme per repo, random colours |
+| A distribution with stacked parts (deviation histogram, results per range) | `BarHistogram` (`bins` of `{ label, segments: { value, color: DataColor }[] }`, `height`, `ariaLabel`, `legend`; per-bin `tooltip`; `minBarFraction={0.06}` so small bins stay visible) from `@geosynk/vsw-ui/charts` | flex `Box`es with heights by hand, an SVG `rect` per bar | a Nivo theme per repo, random colours |
 | Pass / fail colours in a chart | `CHART_STATUS` | series colours for status |
 | A custom Nivo `tooltip` / `sliceTooltip` renderer | return `ChartTooltip` (`title`, `rows` with DataColor dots, `children`) from `@geosynk/vsw-ui/charts` | a hand-styled `Paper` / `Box` |
 | A note with bold, italic, underline, bullets or numbering | `RichTextField` (`maxLength` caps the stored HTML, `minRows`; grows with its text, never scrolls) from `@geosynk/vsw-ui/rich-text`; `RichText` to show the value read-only; `richTextToPlain` for search and export | TipTap or Quill set up in the app, a `TextField` with Markdown, `dangerouslySetInnerHTML` by hand |
@@ -118,7 +118,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A list panel | `SidebarPanel` template (`title` optional for headerless panels, `headerVariant="header" \| "banner"`, `content="form" \| "list" \| "cards" \| "table"` sets the body padding so text lands on the panel gutter) | body padding by hand |
 | One item's details | `DetailPanel` template (`headerVariant="header" \| "banner"`, `content`) | |
 | An edit form in a panel | `FormPanel` template (`onSave`, `onCancel`, `dirty`, `valid`, `saving`, `saveError`; fields are its children) | a `<form>` + `FormFooter` composed by hand |
-| A sheet docked at the bottom over the map (charts, results) | `DockPanel` template (`label`, `header` slot, `actions`, `height`, `minimised` + `onMinimisedChange`, `onClose`, `offset`; stacks at the theme's drawer level) | a fixed `Paper` with `zIndex` and a `Divider` by hand |
+| A sheet docked at the bottom over the map (charts, results) | `DockPanel` template (`label`, `header` / `headerCenter` / `headerEnd` slots, `actions`, `height` and `offset` (px, CSS length or per breakpoint), `minimised` + `onMinimisedChange` (`unmountWhenMinimised`), `onClose`, `actionSize`, `bodyOverflow`; stacks at the theme's drawer level; `position="static"` in a layout slot) | a fixed `Paper` with `zIndex` and a `Divider` by hand |
 | A panel that is one table | `TablePanel` template (the table fills it to the edges; `footer` for pagination) | `SidebarPanel` with zero padding by hand |
 
 ## Entry points
@@ -158,6 +158,24 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 - Text: use `Typography` variants (`body2` is the host's body text, `caption` its small text). Never set `fontSize`.
   One role per variant (`TEXT_ROLE`): `h5` panel title, `h6` dialog or card title, `subtitle1` section title, `subtitle2` row title, `body1` reading text, `body2` body, `caption` meta, `captionStrong` bold meta (a label or figure in caption-size text), `overline` eyebrow, `micro` dense metadata. `h1`–`h4` are not on the scale: they fail typecheck and lint.
 - Smaller text for a dense app is `VsuiThemeProvider textScale="compact"` (one step down, never below 11px), app-wide. Never step variants down by hand. Sizes are CSS variables (`FONT_SIZE`); canvas text reads `FONT_SIZE_PX` / `fontSizePx()`.
+
+## Changes in 0.17.0
+
+Everything is backward compatible: new optional props, and three widened types (`DockPanel` `position`, `height` and
+`offset`; `ChainageRow` `titleAlign`; `StatusBadge` `size`).
+
+- `DockPanel`: `position="static"` (in the layout flow, full width, no drawer zIndex); `height` and `offset.left` /
+  `offset.right` take a CSS length or one per breakpoint (`{ xs: "75vh", md: 420 }`, type `DockLength`);
+  `headerCenter` (the header becomes a three-column grid, the middle centred) and `headerEnd`; `bodyOverflow`
+  (`"auto"` default, `"hidden"`); `unmountWhenMinimised`; `actionSize` (`"sm"` default, `"md"`). `minimiseLabel` /
+  `closeLabel` name the buttons; the minimise name stays the same, with `aria-expanded` and `aria-controls`.
+- `Slider`: `hideLabel` (visually hidden, still the accessible name); with `valueDisplay="none"` only the thumbs show.
+- `StatGrid`: `gap` `"xs" | "sm" | "md"` (SPACE steps; default stays 8px).
+- `BarHistogram`: `minBarFraction` (least height of a non-empty bin as a fraction of the plot height, e.g. `0.06`).
+- `ChainageRow`: `titleAlign="center"` centres the title across the track column; a group draws it between two dashed rules.
+- `ChartCard`: `asideStackBelow` (a breakpoint; below it `aside` stacks under the plot at full width) and `footer`
+  (under the plot and the side panel).
+- `StatusBadge`: `size="xs"` (14px, micro text, smaller dot) for code badges on dense cards.
 
 ## Changes in 0.16.0
 

@@ -72,6 +72,7 @@ export const chainageClassRules = {
     ".vsui-chainage-row-track": { minWidth: 0, padding: `${SPACE_PX.xs} 0` },
     ".vsui-chainage-row-rule": { height: 0, borderTop: `1px dashed ${COLOR.border.separator}` },
     // titleAlign="track": the title starts at the track's left edge; a group's rule runs on after it.
+    // titleAlign="center": the title keeps its own width, centred between two rules that share the rest.
     ".vsui-chainage-row-track-title": {
         "& > .vsui-chainage-row-rule": { flex: 1, minWidth: SPACE_PX.lg },
         "& > .vsui-chainage-row-toggle": { flex: "0 1 auto" },

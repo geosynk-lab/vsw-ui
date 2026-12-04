@@ -47,6 +47,7 @@ export function ChainageSection(): React.ReactElement {
                         <ChainageTrack {...scale} height={12} segments={CONFORMANCE.map(({ tooltip: _tooltip, ...s }) => s)} ariaLabel="Work status, CH 0 to 2400" />
                     </ChainageRow>
                     <ChainageRow title="Inspections (titleAlign track)" variant="group" titleAlign="track" labelWidth={LABEL_WIDTH} />
+                    <ChainageRow title="Northbound (titleAlign center)" variant="group" titleAlign="center" labelWidth={LABEL_WIDTH} />
                     <ChainageRuler {...scale} ticks={TICKS} format={ch} labelWidth={LABEL_WIDTH} startLabel="Start" endLabel="End" />
                     <ChainageMarker {...scale} labelWidth={LABEL_WIDTH} at={1150} variant="boundary" badge={{ label: "Lot 103", color: { status: "critical" } }} tooltip="Lot 103 ends at CH 1150" bottomOffset={40} />
                     <ChainageMarker {...scale} labelWidth={LABEL_WIDTH} at={1720} variant="cursor" label="CH 1720" bottomOffset={40} />

@@ -30,6 +30,11 @@ export interface SliderProps<V extends Value> {
      * "none": no visible value (the thumb's value label still shows while dragging); the label stays above.
      */
     valueDisplay?: "header" | "ends" | "inline" | "none";
+    /**
+     * Hides the label visually; it stays in the DOM as the slider's accessible name. With `valueDisplay="none"` only
+     * the track and thumbs show (a slider under a chart whose title already says what it is).
+     */
+    hideLabel?: boolean;
     /** inline only: width of the label in px, so stacked inline sliders line up. Default: the label's own width. */
     labelWidth?: number;
     /** What screen readers read for a value ("10 m", "CH 1450"). Default `format`. */
@@ -59,6 +64,7 @@ export function Slider<V extends Value>({
     marks,
     format = String,
     valueDisplay = "header",
+    hideLabel = false,
     labelWidth,
     ariaLabel,
     valueText,
@@ -85,10 +91,10 @@ export function Slider<V extends Value>({
             variant="caption"
             component="label"
             id={id}
-            className="vsui-field-label"
+            className={hideLabel ? "vsui-field-label vsui-visually-hidden" : "vsui-field-label"}
             noWrap={inline}
             flexShrink={0}
-            width={inline ? labelWidth : undefined}
+            width={inline && !hideLabel ? labelWidth : undefined}
         >
             {label}
         </Typography>

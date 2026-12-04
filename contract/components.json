@@ -302,7 +302,7 @@
     {
       "name": "Slider",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A number or range within limits; `reversed` for a reversed chainage axis; `ariaLabel`; aria-valuetext from `format` or `valueText`; `valueDisplay=\"inline\"` (label | track | value on one row, `labelWidth`) or `\"none\"`",
+      "useFor": "A number or range within limits; `reversed` for a reversed chainage axis; `ariaLabel`; aria-valuetext from `format` or `valueText`; `valueDisplay=\"inline\"` (label | track | value on one row, `labelWidth`) or `\"none\"`; `hideLabel` keeps the label as the accessible name only (with `\"none\"`: just the thumbs)",
       "replaces": [
         {
           "module": "@mui/material",
@@ -328,7 +328,7 @@
     {
       "name": "StatusBadge",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A read-only status or count; `color` takes a ThemeColor or a DataColor and `fill` (solid, hatched, dashed, empty); `value` for a two-part label | value pill; `onClick` + `ariaLabel` make it a button",
+      "useFor": "A read-only status or count; `color` takes a ThemeColor or a DataColor and `fill` (solid, hatched, dashed, empty); `value` for a two-part label | value pill; `onClick` + `ariaLabel` make it a button; `size` md / sm / xs (xs for code badges on dense cards)",
       "replaces": []
     },
     {
@@ -706,7 +706,7 @@
     {
       "name": "ChainageRow",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A row of a chainage chart: label column with separator and the track area; group rows collapse; `tooltip` on the title, `titleAlign=\"track\"` starts the title at the track column",
+      "useFor": "A row of a chainage chart: label column with separator and the track area; group rows collapse; `tooltip` on the title, `titleAlign=\"track\"` starts the title at the track column; `titleAlign=\"center\"` centres it across the track column (a group title between two dashed rules)",
       "replaces": []
     },
     {
@@ -761,7 +761,7 @@
     {
       "name": "StatGrid",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "The grid that holds StatCards; `columns` (a number or per breakpoint `{ xs, sm, md, lg }`)",
+      "useFor": "The grid that holds StatCards; `columns` (a number or per breakpoint `{ xs, sm, md, lg }`); `gap` xs / sm / md (SPACE steps)",
       "replaces": []
     },
     {
@@ -828,7 +828,7 @@
     {
       "name": "DockPanel",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A bottom sheet docked over the map (charts, results): top divider, theme drawer zIndex, `height`, `minimised` + `onMinimisedChange`, `header` slot, `actions`, `onClose`; body in an ErrorBoundary",
+      "useFor": "A bottom sheet docked over the map (charts, results): top divider, theme drawer zIndex, `height`, `minimised` + `onMinimisedChange`, `header` slot, `actions`, `onClose`; body in an ErrorBoundary; `position` fixed / absolute / static (in a layout slot), responsive `height` and `offset`, `headerCenter` (centred grid header) + `headerEnd`, `bodyOverflow`, `unmountWhenMinimised`, `actionSize`, `minimiseLabel` / `closeLabel`",
       "replaces": []
     },
     {
@@ -930,7 +930,7 @@
     {
       "name": "ChartCard",
       "entry": "@geosynk/vsw-ui/charts",
-      "useFor": "The frame for a Nivo chart (title, legend, states); use useNivoTheme() and chartColors(); legend items take a DataColor, `legendAlign`, `showSingleLegend`, `aside` side panel with `header=\"plot\" | \"full\"`",
+      "useFor": "The frame for a Nivo chart (title, legend, states); use useNivoTheme() and chartColors(); legend items take a DataColor, `legendAlign`, `showSingleLegend`, `aside` side panel with `header=\"plot\" | \"full\"`, `asideStackBelow` (breakpoint under which the aside stacks under the plot), `footer` under both",
       "replaces": [
         {
           "module": "@mui/x-charts"
@@ -964,7 +964,7 @@
     {
       "name": "BarHistogram",
       "entry": "@geosynk/vsw-ui/charts",
-      "useFor": "A histogram of stacked vertical bars in DataColors without a chart library (deviation distribution): `bins`, `height`, `ariaLabel` (role=img with a bin summary), `legend`, per-bin `tooltip`",
+      "useFor": "A histogram of stacked vertical bars in DataColors without a chart library (deviation distribution): `bins`, `height`, `ariaLabel` (role=img with a bin summary), `legend`, per-bin `tooltip`, `minBarFraction` (least visible height of a non-empty bin)",
       "replaces": []
     },
     {

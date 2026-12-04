@@ -47,13 +47,15 @@ export interface StatGridProps {
      * as fit the width.
      */
     columns?: StatGridColumns;
+    /** Space between the cards: xs 4px, sm 8px (default), md 12px (SPACE steps). */
+    gap?: "xs" | "sm" | "md";
     className?: string;
 }
 
 const track = (n: number | undefined): string | undefined => (n && n > 0 ? `repeat(${Math.floor(n)}, minmax(0, 1fr))` : undefined);
 
 /** A responsive grid of StatCards (fills the width, min 140px each, or `columns`). */
-export function StatGrid({ children, columns, className }: StatGridProps): React.ReactElement {
+export function StatGrid({ children, columns, gap, className }: StatGridProps): React.ReactElement {
     const template =
         columns === undefined
             ? undefined
@@ -61,7 +63,7 @@ export function StatGrid({ children, columns, className }: StatGridProps): React
               ? track(columns)
               : { xs: track(columns.xs), sm: track(columns.sm), md: track(columns.md), lg: track(columns.lg) };
     return (
-        <Box className={["vsui-stat-grid", className].filter(Boolean).join(" ")} gridTemplateColumns={template}>
+        <Box className={["vsui-stat-grid", className].filter(Boolean).join(" ")} gridTemplateColumns={template} gap={gap ? SPACE[gap] : undefined}>
             {children}
         </Box>
     );
