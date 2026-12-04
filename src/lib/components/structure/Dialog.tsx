@@ -10,7 +10,7 @@ export interface DialogProps {
     onClose: () => void;
     /** Dialog title. Required unless `headerless`; when headerless it becomes the dialog's `aria-label`. */
     title?: string;
-    /** Omits the title row and close button (Escape and backdrop click still call `onClose`). Default false. */
+    /** Omits the title row and close button (Escape and backdrop click still call `onClose`) and gives the content even padding on all sides. Default false. */
     headerless?: boolean;
     children: React.ReactNode;
     /** Footer buttons (secondary then primary), laid out by ButtonBar. */
@@ -36,7 +36,7 @@ export function Dialog({ open, onClose, title, headerless = false, children, act
                     <IconButton icon="close" label="Close" onClick={onClose} />
                 </Stack>
             )}
-            <DialogContent>{children}</DialogContent>
+            <DialogContent className={headerless ? "vsui-dialog-headerless" : undefined}>{children}</DialogContent>
             {(actions || startAction) && (
                 <DialogActions>
                     <Stack flex={1}>

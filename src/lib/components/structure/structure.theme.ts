@@ -60,7 +60,7 @@ export const structureThemeOverrides = {
         styleOverrides: { root: { fontSize: FONT_SIZE.h6, fontWeight: FONT_WEIGHT.semibold, padding: `${SPACE_PX.lg} ${SPACE_PX.lg} ${SPACE_PX.sm}` } },
     },
     MuiDialogContent: {
-        styleOverrides: { root: { padding: `${SPACE_PX.sm} ${SPACE_PX.lg}` } },
+        styleOverrides: { root: { padding: `${SPACE_PX.sm} ${SPACE_PX.lg}`, "&.vsui-dialog-headerless": { padding: SPACE_PX.lg } } },
     },
     MuiDialogActions: {
         styleOverrides: { root: { padding: `${SPACE_PX.md} ${SPACE_PX.lg} ${SPACE_PX.lg}` } },

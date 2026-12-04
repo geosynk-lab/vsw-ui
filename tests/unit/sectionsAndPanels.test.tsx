@@ -121,8 +121,18 @@ describe("Dialog", () => {
         expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
         expect(screen.queryByRole("heading")).toBeNull();
         expect(screen.getByText("body")).toBeTruthy();
+        expect(screen.getByText("body").closest(".MuiDialogContent-root")?.classList.contains("vsui-dialog-headerless")).toBe(true);
         expect(screen.getByRole("button", { name: "Done" })).toBeTruthy();
         await user.keyboard("{Escape}");
         expect(onClose).toHaveBeenCalled();
+    });
+
+    it("a dialog with a header keeps the default content padding", () => {
+        renderUi(
+            <Dialog open onClose={vi.fn()} title="Edit lot">
+                body
+            </Dialog>
+        );
+        expect(screen.getByText("body").closest(".MuiDialogContent-root")?.classList.contains("vsui-dialog-headerless")).toBe(false);
     });
 });

@@ -10,6 +10,7 @@ import {
     Dialog,
     KeyValueList,
     Legend,
+    PanelBanner,
     PopoverPanel,
     SelectionBar,
     Slider,
@@ -56,7 +57,7 @@ export function StructureExtrasGroup(): React.ReactElement {
             <ShowcaseGroup title="Dialog · ConfirmDialog · PopoverPanel">
                 <Stack direction="row" spacing={SPACE.sm} useFlexGap flexWrap="wrap">
                     <Button onClick={() => setDialog(true)}>Open form dialog</Button>
-                    <Button onClick={() => setHeaderlessOpen(true)}>Open headerless dialog</Button>
+                    <Button onClick={() => setHeaderlessOpen(true)}>Open headerless dialog (even padding)</Button>
                     <Button variant="danger" icon="delete" onClick={() => setConfirmOpen(true)}>
                         Open confirm dialog
                     </Button>
@@ -111,7 +112,10 @@ export function StructureExtrasGroup(): React.ReactElement {
                     title="Lot summary"
                     actions={<Button variant="primary" onClick={() => setHeaderlessOpen(false)}>Close</Button>}
                 >
-                    <Stack spacing={SPACE.md}>LOT-104 · CH 1450–1600</Stack>
+                    <Stack spacing={SPACE.md}>
+                        <PanelBanner title="Lot summary" subtitle="Package P-04" icon="map" />
+                        LOT-104 · CH 1450–1600
+                    </Stack>
                 </Dialog>
                 <ConfirmDialog
                     open={confirmOpen}

@@ -69,7 +69,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Read-only attribute pairs in a detail view | `KeyValueList` (`items`, `copyValue`, `dense`) | hand-built `Stack` pairs |
 | Views of the same item (Details / Tests / Files) | `Tabs` | ToggleGroup |
 | Tabular data in a panel | `DataTable` (sortable, numbers right) | MUI `Table` by hand |
-| A modal | `Dialog` (title, close, ButtonBar footer; sm / md / lg; `headerless` drops the title row and close button, `title` then becomes the `aria-label`) | MUI `Dialog` by hand |
+| A modal | `Dialog` (title, close, ButtonBar footer; sm / md / lg; `headerless` drops the title row and close button and gives the content even padding on all sides, so a `PanelBanner` first child sits inset evenly; `title` then becomes the `aria-label`) | MUI `Dialog` by hand |
 | A delete / confirmation prompt | `ConfirmDialog` (`danger`, `confirmLabel`); `Popconfirm` for a quick yes / no next to the button; `MenuAction.confirm` for a menu item | a full `Dialog` by hand; a confirm inside a toast |
 | Slide-over filter / sort sheet or slide-out drawer menu | `DrawerPanel` (`open`, `onClose`, `side="full" \| "left" \| "right"`, `footer`) | hand-positioned overlays |
 | Compact anchored filter / options popover | `PopoverPanel` (`anchorEl`, `onClose`, `title`, `footer`) | raw MUI `Popover` |
