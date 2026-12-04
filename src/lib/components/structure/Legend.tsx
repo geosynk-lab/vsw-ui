@@ -1,6 +1,7 @@
-import { Box, Stack, Typography, useTheme } from "@mui/material";
+import { Box, Stack, Typography } from "@mui/material";
 import type * as React from "react";
 
+import { useIsDarkTheme } from "../../theme/useIsDarkTheme";
 import { SPACE, resolveDataColor, type DataColor, type DataFill } from "../../tokens";
 import { RichTooltip } from "../blocks/RichTooltip";
 
@@ -9,8 +10,8 @@ export interface LegendItem {
     label: string;
     /**
      * A data colour (`{ palette, key }`, `{ status }`, `{ series }`, `{ tone }`, `{ theme }`), so the legend matches
-     * the chart, track or map it explains.
-     * @deprecated as a string (any CSS colour or token): pass a DataColor instead.
+     * the chart, track or map it explains. The string form (any CSS colour or token) is deprecated and will be
+     * removed in a later major version: pass a DataColor instead.
      */
     color: DataColor | string;
     /** dot (default), swatch or line. `line` alone implies the line mark. */
@@ -43,7 +44,7 @@ export interface LegendProps {
 
 /** Compact map or chart legend with dot/swatch/line symbols, optional counts, and click-to-toggle support. */
 export function Legend({ items, direction = "row", onToggle, className }: LegendProps): React.ReactElement {
-    const isDark = useTheme().palette.mode === "dark";
+    const isDark = useIsDarkTheme();
     return (
         <Stack
             direction={direction}
@@ -68,9 +69,9 @@ export function Legend({ items, direction = "row", onToggle, className }: Legend
                         key={key}
                         component={interactive ? "button" : "div"}
                         type={interactive ? "button" : undefined}
-                        role={!interactive && item.ariaLabel ? "group" : undefined}
+                        role={!interactive && (item.ariaLabel || item.tooltip) ? "group" : undefined}
                         tabIndex={!interactive && item.tooltip ? 0 : undefined}
-                        aria-label={item.ariaLabel}
+                        aria-label={item.ariaLabel ?? (!interactive && item.tooltip ? item.label : undefined)}
                         onClick={interactive ? handleClick : undefined}
                         aria-pressed={interactive ? !inactive : undefined}
                         className={["vsui-legend-item", interactive && "vsui-clickable", inactive && "vsui-legend-inactive"].filter(Boolean).join(" ")}

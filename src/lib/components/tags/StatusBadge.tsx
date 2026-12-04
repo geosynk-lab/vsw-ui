@@ -1,6 +1,6 @@
-import { useTheme } from "@mui/material";
 import type * as React from "react";
 
+import { useIsDarkTheme } from "../../theme/useIsDarkTheme";
 import { dataColorVars, isDataColor, themeColorVar, type BadgeTone, type DataColor, type DataFill, type ThemeColor } from "../../tokens";
 
 export interface StatusBadgeProps {
@@ -27,7 +27,7 @@ export interface StatusBadgeProps {
 
 /** A read-only status or count. Not clickable — for a clickable pill use Chip. */
 export function StatusBadge({ label, tone = "neutral", solid, dot, color, fill, size = "md", className }: StatusBadgeProps): React.ReactElement {
-    const isDark = useTheme().palette.mode === "dark";
+    const isDark = useIsDarkTheme();
     const classes = ["vsui-status-badge", color ? "vsui-theme-color" : `vsui-tone-${tone}`, solid && "vsui-solid", size === "sm" && "vsui-size-sm", className].filter(Boolean).join(" ");
     let style: React.CSSProperties | undefined;
     if (isDataColor(color)) {

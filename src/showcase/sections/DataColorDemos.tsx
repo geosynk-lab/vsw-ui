@@ -63,10 +63,11 @@ export function DataColorDemos(): React.ReactElement {
                     <ProgressBar
                         label="Lot conformance"
                         detail="57 of 60 tested"
+                        total={60}
                         segments={[
-                            { value: 70, color: { status: "good" }, label: "Pass" },
-                            { value: 15, color: { status: "critical" }, label: "Fail" },
-                            { value: 10, color: { tone: "neutral" }, label: "Missing" },
+                            { count: 42, color: { status: "good" }, label: "Pass" },
+                            { count: 9, color: { status: "critical" }, label: "Fail" },
+                            { count: 6, color: { tone: "neutral" }, label: "Missing" },
                         ]}
                     />
                 </Stack>

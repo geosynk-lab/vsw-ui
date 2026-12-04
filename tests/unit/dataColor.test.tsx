@@ -14,9 +14,34 @@ describe("data colours (0.15.0)", () => {
         expect(ac.text).toBe(chartContrastText("#2a78d6"));
         const base = resolveDataColor({ palette: "layer", key: "Base course" }, false);
         expect(base.fill).toBe("#ffffdd");
-        expect(base.cssFill).toBe("var(--vsuiPalette-layer-Base-course, #ffffdd)");
+        expect(base.cssFill).toBe("var(--vsuiPalette-layer-Base_20_course, #ffffdd)");
         expect(base.text).toBe("#000000");
+        expect(base.cssText).toBe("var(--vsuiPalette-layer-Base_20_course-text, #000000)");
         expect(paletteColor("layer", "AC")).toBe("#2a78d6");
+    });
+
+    it("takes an explicit text colour per entry and escapes names so they never collide", () => {
+        registerPalettes({ "a-b": { c: { fill: "#ffd54f", text: "#123" } }, a: { "b-c": "#ffd54f" } });
+        const one = resolveDataColor({ palette: "a-b", key: "c" }, false);
+        const two = resolveDataColor({ palette: "a", key: "b-c" }, false);
+        expect(one.text).toBe("#112233");
+        expect(one.cssText).toBe("var(--vsuiPalette-a_2d_b-c-text, #112233)");
+        expect(one.cssFill).not.toBe(two.cssFill);
+        expect(two.cssFill).toBe("var(--vsuiPalette-a-b_2d_c, #ffd54f)");
+    });
+
+    it("ignores non-object input without throwing", () => {
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+        expect(() => registerPalettes(null as unknown as Record<string, Record<string, string>>)).not.toThrow();
+        expect(() => registerPalettes({ layer: "nope" as unknown as Record<string, string>, ok: { A: "#000" } })).not.toThrow();
+        expect(paletteColor("ok", "A")).toBe("#000000");
+        expect(warn).toHaveBeenCalledTimes(2);
+        warn.mockRestore();
+    });
+
+    it("pairs theme colours with the host foreground variable", () => {
+        expect(resolveDataColor({ theme: "emphasizedButtonBackground" }, false).cssText).toContain("--emphasizedButtonForeground");
+        expect(resolveDataColor({ theme: "alertRedBackground" }, false).cssText).toContain("--alertRedForeground");
     });
 
     it("falls back to neutral for unknown palettes, keys and non-hex entries, and never throws", () => {

@@ -67,13 +67,13 @@ export function Slider<V extends Value>({
     const ends = valueDisplay === "ends";
     const shown = Array.isArray(value) ? `${format(value[0])} – ${format(value[1])}` : format(value);
     const [from, to] = Array.isArray(value) ? value : [min, max];
-    // Reversed: the MUI slider runs on mirrored numbers (min + max - v) and every value is mapped back.
+    // Reversed: the MUI slider runs on mirrored numbers (min + max - v); `scale` maps them back, so the thumb's
+    // aria-valuenow, aria-valuetext and value label all carry the real chainage. onChange values are mapped back too.
     const flip = (n: number): number => (reversed ? min + max - n : n);
     const flipValue = (v: number | number[]): V => {
         if (!reversed) return v as V;
         return (Array.isArray(v) ? [flip(v[1]), flip(v[0])] : flip(v)) as V;
     };
-    const shownFormat = (n: number): string => format(flip(n));
     return (
         <Field messageId={messageId} helperText={helperText} disabled={disabled} className={className}>
             {!ends && (
@@ -99,8 +99,11 @@ export function Slider<V extends Value>({
                 marks={reversed ? marks?.map(m => ({ ...m, value: flip(m.value) })) : marks}
                 disabled={disabled}
                 valueLabelDisplay="auto"
-                valueLabelFormat={shownFormat}
-                getAriaValueText={n => (valueText ?? format)(flip(n))}
+                scale={reversed ? flip : undefined}
+                // scale() also mirrors aria-valuemin / max; keep them as the real limits.
+                slotProps={reversed ? { input: { "aria-valuemin": min, "aria-valuemax": max } } : undefined}
+                valueLabelFormat={format}
+                getAriaValueText={n => (valueText ?? format)(n)}
                 disableSwap
             />
             {ends && (

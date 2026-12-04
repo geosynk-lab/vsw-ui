@@ -78,6 +78,28 @@ describe("ChainageTrack", () => {
         await expectNoAxeViolations();
     });
 
+    it("is one Tab stop; arrows move in screen order (also reversed), Home / End jump", async () => {
+        const onClick = vi.fn();
+        renderUi(
+            <>
+                <ChainageTrack min={0} max={1000} reversed segments={SEGMENTS} activeId="b" onSegmentClick={onClick} ariaLabel="Layers" />
+                <button type="button">after</button>
+            </>
+        );
+        const [a, gap, b] = ["AC14, CH 0 to 500", "Gap, CH 500 to 600", "Fail, CH 600 to 1000"].map(n => screen.getByRole("button", { name: n }));
+        expect([a.tabIndex, gap.tabIndex, b.tabIndex]).toEqual([-1, -1, 0]);
+        await userEvent.tab();
+        expect(document.activeElement).toBe(b);
+        await userEvent.keyboard("{ArrowRight}");
+        expect(document.activeElement).toBe(gap);
+        await userEvent.keyboard("{End}");
+        expect(document.activeElement).toBe(a);
+        await userEvent.keyboard("{Home}");
+        expect(document.activeElement).toBe(b);
+        await userEvent.tab();
+        expect(screen.getByRole("button", { name: "after" })).toBe(document.activeElement);
+    });
+
     it("keeps a segment with interactive=false out of the tab order", () => {
         renderUi(<ChainageTrack min={0} max={1000} segments={[{ ...SEGMENTS[0], interactive: false }]} onSegmentClick={vi.fn()} ariaLabel="Layers" />);
         expect(screen.queryByRole("button")).toBeNull();
@@ -114,7 +136,7 @@ describe("ChainageRow, ChainageRuler, ChainageMarker", () => {
         expect(screen.getByText("Start")).toBeTruthy();
     });
 
-    it("places a marker in the track area by chainage or by px", () => {
+    it("places a marker in the track area by chainage or by px", async () => {
         const { container } = renderUi(
             <>
                 <ChainageMarker variant="cursor" at={250} min={0} max={1000} labelWidth={100} label="CH 250" />
@@ -127,5 +149,12 @@ describe("ChainageRow, ChainageRuler, ChainageMarker", () => {
         expect(markers[1].dataset.variant).toBe("boundary");
         expect(screen.getByRole("img", { name: "Lot 12" })).toBeTruthy();
         fireEvent.focus(screen.getByRole("img", { name: "Lot 12" }));
+        await expectNoAxeViolations();
+    });
+
+    it("a track with tooltip-only segments has no axe violations", async () => {
+        renderUi(<ChainageTrack min={0} max={1000} segments={[{ ...SEGMENTS[0], tooltip: "AC14 · 40 mm" }, SEGMENTS[1]]} ariaLabel="Layers" />);
+        expect(screen.getByRole("img", { name: "AC14, CH 0 to 500" }).tabIndex).toBe(0);
+        await expectNoAxeViolations();
     });
 });

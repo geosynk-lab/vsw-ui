@@ -1,13 +1,13 @@
 import { ButtonBase, Collapse, Stack, Tooltip, Typography } from "@mui/material";
 import * as React from "react";
 
+import { HighlightText } from "./HighlightText";
 import { Icon } from "../../icons";
 import type { IconProp } from "../../icons";
 import { SPACE, themeColorVar, type BadgeTone, type ControlSize, type ThemeColor } from "../../tokens";
+import { TruncatedText } from "../blocks/TruncatedText";
 import { PanelIcon } from "../headers/PanelIcon";
 import type { PanelIconSource } from "../headers/PanelIcon";
-import { HighlightText } from "./HighlightText";
-import { TruncatedText } from "../blocks/TruncatedText";
 
 export interface ItemCardProps {
     /** Main line. */
@@ -47,10 +47,10 @@ export interface ItemCardProps {
     /** Search text to highlight in overline, code, title and subtitle. */
     highlight?: string;
     /**
-     * Click or Enter / Space on the card. The event carries Ctrl / Cmd / Shift, so a list can do multi-select
-     * (`event.ctrlKey || event.metaKey` toggles, `event.shiftKey` extends).
+     * Click or Enter / Space on the card (the browser turns both keys into a click). The event carries
+     * Ctrl / Cmd / Shift, so a list can do multi-select (`event.ctrlKey || event.metaKey` toggles, `event.shiftKey` extends).
      */
-    onClick?: (event: React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>) => void;
+    onClick?: (event: React.MouseEvent<HTMLElement>) => void;
     selected?: boolean;
     disabled?: boolean;
     /**

@@ -380,7 +380,7 @@
     {
       "name": "ProgressBar",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "Determinate progress with label and detail; `segments` (DataColor) for a stacked pass / fail / missing bar",
+      "useFor": "Determinate progress with label and detail; `segments` (DataColor, `value` percent or `count` with `total`) for a stacked pass / fail / missing bar",
       "replaces": [
         {
           "module": "@mui/material",

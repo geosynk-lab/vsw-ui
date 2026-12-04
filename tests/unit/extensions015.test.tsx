@@ -65,6 +65,24 @@ describe("0.15.0 extensions", () => {
         expect(bar.getAttribute("aria-valuetext")).toBe("75%, Pass 60%, Fail 15%");
     });
 
+    it("ProgressBar segments take counts, normalised to their sum or to total", () => {
+        const { container, unmount } = renderUi(<ProgressBar label="Lots" segments={[{ count: 3, color: { status: "good" }, label: "Pass" }, { count: 1, color: { status: "critical" }, label: "Fail" }]} />);
+        const parts = container.querySelectorAll<HTMLElement>(".vsui-progress-part");
+        expect(parts[0].style.width).toBe("75%");
+        expect(parts[1].style.width).toBe("25%");
+        expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toBe("100%, Pass 3, Fail 1");
+        unmount();
+        const again = renderUi(<ProgressBar label="Lots" total={8} segments={[{ count: 2, color: { status: "good" } }]} />);
+        expect(again.container.querySelector<HTMLElement>(".vsui-progress-part")?.style.width).toBe("25%");
+    });
+
+    it("Legend item with a tooltip and no click is a named, focusable group (axe clean)", async () => {
+        renderUi(<Legend items={[{ label: "IRI", color: { series: 0 }, tooltip: "Roughness index" }]} />);
+        const item = screen.getByRole("group", { name: "IRI" });
+        expect(item.tabIndex).toBe(0);
+        await expectNoAxeViolations();
+    });
+
     it("ProgressBar value / tone still works", () => {
         renderUi(<ProgressBar value={40} label="Upload" />);
         expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("40");
@@ -83,7 +101,8 @@ describe("0.15.0 extensions", () => {
         renderUi(<Slider label="Chainage" ariaLabel="Chainage window" value={200} onChange={onChange} min={0} max={1000} reversed format={n => `CH ${n}`} />);
         const input = screen.getByRole("slider", { name: "Chainage window" });
         expect(input.getAttribute("aria-valuetext")).toBe("CH 200");
-        expect(input.getAttribute("aria-valuenow")).toBe("800");
+        expect(input.getAttribute("aria-valuenow")).toBe("200");
+        expect([input.getAttribute("aria-valuemin"), input.getAttribute("aria-valuemax")]).toEqual(["0", "1000"]);
         fireEvent.change(input, { target: { value: 700 } });
         expect(onChange).toHaveBeenCalledWith(300);
         expect(screen.getByText("Chainage")).toBeTruthy();
@@ -134,6 +153,14 @@ describe("0.15.0 extensions", () => {
         expect(data[1].dataset.fill).toBe("hatched");
         expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("85");
         expect(screen.getByText("85")).toBeTruthy();
+    });
+
+    it("LoadingScreen folds more than 40 segments into 40, by the most common colour of each run", () => {
+        const many = Array.from({ length: 120 }, (_v, i) => ({ color: { status: (i % 3 === 0 ? "critical" : "good") as "critical" | "good" } }));
+        const { container } = renderUi(<LoadingScreen steps={[{ id: "a", label: "Lots", status: "received" }]} segments={many} />);
+        const drawn = container.querySelectorAll<HTMLElement>(".vsui-ls-seg");
+        expect(drawn).toHaveLength(40);
+        expect(drawn[0].style.getPropertyValue("--vsui-data-fill")).toBe("#0ca30c");
     });
 
     it("LoadingScreen without segments or progress keeps 40 neutral segments and the step share", () => {

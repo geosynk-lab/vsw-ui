@@ -10,7 +10,11 @@ export interface RichTooltipProps {
     content: React.ReactNode;
     /** The element it describes. It must take a ref and keyboard focus (a button, a focusable segment). */
     children: React.ReactElement;
-    /** The pointer can move into the card (to select text or follow a link). Default false: it closes on leave. */
+    /**
+     * The pointer can move into the card to read or select its text. Default false: it closes on leave. Tooltip
+     * content is never actionable, even when interactive: keyboard users cannot reach it. For buttons or links in a
+     * floating card use PopoverPanel.
+     */
     interactive?: boolean;
     placement?: "top" | "bottom" | "left" | "right";
     /** Controlled open state (optional). */

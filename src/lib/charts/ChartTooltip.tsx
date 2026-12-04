@@ -1,6 +1,7 @@
-import { Box, Stack, Typography, useTheme } from "@mui/material";
+import { Box, Stack, Typography } from "@mui/material";
 import type * as React from "react";
 
+import { useIsDarkTheme } from "../theme";
 import { SPACE, resolveDataColor, type DataColor } from "../tokens";
 import { chartTooltipSurface } from "./charts.theme";
 
@@ -26,7 +27,7 @@ export interface ChartTooltipProps {
  * (`useNivoTheme` only styles the built-in ones). Return it from the renderer; never style a tooltip box by hand.
  */
 export function ChartTooltip({ title, rows, children, className }: ChartTooltipProps): React.ReactElement {
-    const isDark = useTheme().palette.mode === "dark";
+    const isDark = useIsDarkTheme();
     return (
         <Stack spacing={SPACE.xs} role="tooltip" className={["vsui-chart-tooltip", className].filter(Boolean).join(" ")} style={chartTooltipSurface}>
             {title && (

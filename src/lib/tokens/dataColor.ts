@@ -51,7 +51,22 @@ const THEME_HEX_LIGHT: Record<ThemeColor, string> = {
 };
 const THEME_HEX_DARK: Partial<Record<ThemeColor, string>> = { primaryForeground: "#e8e8e8", secondaryForeground: "#a8b0bc" };
 
-const palettes = new Map<string, Map<string, string>>();
+/** Host foreground paired with each theme colour, so text follows the host when it restyles the fill. */
+const THEME_TEXT: Record<ThemeColor, string> = {
+    primaryAccent: COLOR.surface.primary,
+    primaryForeground: COLOR.surface.primary,
+    secondaryForeground: COLOR.surface.primary,
+    emphasizedButtonBackground: COLOR.emphasizedButton.fg,
+    alertRedBackground: COLOR.status.error.onSolid,
+    alertAmberBackground: COLOR.status.warning.onSolid,
+    alertGreenBackground: COLOR.status.success.onSolid,
+    alertGrayBackground: COLOR.status.info.onSolid,
+};
+
+/** A palette entry: a fill hex, or a fill with the text colour that reads on it (else black or white is picked). */
+export type PaletteEntry = string | { fill: string; text?: string };
+
+const palettes = new Map<string, Map<string, { fill: string; text: string }>>();
 
 /** Expands #abc to #aabbcc and lower-cases, so contrast and canvas code see one form. */
 function normalizeHex(hex: string): string {
@@ -59,28 +74,50 @@ function normalizeHex(hex: string): string {
     return h.length === 4 ? `#${h[1]}${h[1]}${h[2]}${h[2]}${h[3]}${h[3]}` : h;
 }
 
-/** A CSS custom-property-safe name part. */
-const cssName = (s: string): string => s.replace(/[^A-Za-z0-9_-]/g, "-");
+/**
+ * A CSS custom-property-safe name part. Letters and digits pass; every other character (including `-` and `_`)
+ * becomes `_<hex code point>_`, so two different names never map to the same variable ("a-b"+"c" vs "a"+"b-c").
+ */
+const cssName = (s: string): string => s.replace(/[^A-Za-z0-9]/g, ch => `_${(ch.codePointAt(0) ?? 0).toString(16)}_`);
+
+const isHex = (v: unknown): v is string => typeof v === "string" && HEX.test(v.trim());
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /**
- * Registers named palettes (`{ layer: { AC: "#2a78d6", DGB: "#8c6d3f" } }`), once at app bootstrap. Entries resolve
- * to `var(--vsuiPalette-<name>-<key>, <hex>)`, so a host or brand stylesheet can still override them. Values must be
- * hex (#rgb or #rrggbb); others are skipped with a warning. Registering a name again replaces that palette.
+ * Registers named palettes once at app bootstrap: `{ layer: { AC: "#2a78d6", DGB: { fill: "#ffd54f", text: "#000" } } }`.
+ * Entries resolve to `var(--vsuiPalette-<name>-<key>, <fill>)` and `var(--vsuiPalette-<name>-<key>-text, <text>)`,
+ * so a brand stylesheet can override both; name and key are escaped into the variable name (letters and digits
+ * stay as they are). Colours must be hex (#rgb or #rrggbb); bad input is skipped with a warning, never thrown.
+ * Registering a name again replaces that palette.
  */
-export function registerPalettes(p: Record<string, Record<string, string>>): void {
+export function registerPalettes(p: Record<string, Record<string, PaletteEntry>>): void {
+    if (!isRecord(p)) {
+        console.warn("[vsw-ui] registerPalettes expects an object of palettes; nothing was registered.");
+        return;
+    }
     for (const [name, entries] of Object.entries(p)) {
-        const map = new Map<string, string>();
+        if (!isRecord(entries)) {
+            console.warn(`[vsw-ui] registerPalettes: palette ${name} is not an object; skipped.`);
+            continue;
+        }
+        const map = new Map<string, { fill: string; text: string }>();
         for (const [key, value] of Object.entries(entries)) {
-            if (typeof value === "string" && HEX.test(value.trim())) map.set(key, normalizeHex(value));
-            else console.warn(`[vsw-ui] registerPalettes: ${name}.${key} is not a hex colour; it shows as neutral.`);
+            const fill = isHex(value) ? value : isRecord(value) && isHex(value.fill) ? value.fill : undefined;
+            if (!fill) {
+                console.warn(`[vsw-ui] registerPalettes: ${name}.${key} is not a hex colour; it shows as neutral.`);
+                continue;
+            }
+            const hex = normalizeHex(fill);
+            const text = isRecord(value) && isHex(value.text) ? normalizeHex(value.text) : chartContrastText(hex);
+            map.set(key, { fill: hex, text });
         }
         palettes.set(name, map);
     }
 }
 
-/** The registered hex for a palette entry, or undefined. */
+/** The registered fill hex for a palette entry, or undefined. */
 export function paletteColor(name: string, key: string): string | undefined {
-    return palettes.get(name)?.get(key);
+    return palettes.get(name)?.get(key)?.fill;
 }
 
 /** Forgets every registered palette (tests). */
@@ -111,10 +148,10 @@ const plain = (hex: string): ResolvedDataColor => {
 export function resolveDataColor(c: DataColor, isDark: boolean): ResolvedDataColor {
     const mode = isDark ? "dark" : "light";
     if ("palette" in c) {
-        const hex = paletteColor(c.palette, c.key);
-        if (!hex) return neutral(isDark);
-        const text = chartContrastText(hex);
-        return { fill: hex, text, cssFill: `var(--vsuiPalette-${cssName(c.palette)}-${cssName(c.key)}, ${hex})`, cssText: text };
+        const entry = palettes.get(c.palette)?.get(c.key);
+        if (!entry) return neutral(isDark);
+        const v = `--vsuiPalette-${cssName(c.palette)}-${cssName(c.key)}`;
+        return { fill: entry.fill, text: entry.text, cssFill: `var(${v}, ${entry.fill})`, cssText: `var(${v}-text, ${entry.text})` };
     }
     if ("tone" in c) {
         if (c.tone === "neutral" || !(c.tone in COLOR.status)) return neutral(isDark);
@@ -132,8 +169,7 @@ export function resolveDataColor(c: DataColor, isDark: boolean): ResolvedDataCol
     if ("theme" in c) {
         const hex = (isDark ? THEME_HEX_DARK[c.theme] : undefined) ?? THEME_HEX_LIGHT[c.theme];
         if (!hex) return neutral(isDark);
-        const text = chartContrastText(hex);
-        return { fill: hex, text, cssFill: themeColorVar(c.theme), cssText: text };
+        return { fill: hex, text: chartContrastText(hex), cssFill: themeColorVar(c.theme), cssText: THEME_TEXT[c.theme] };
     }
     return neutral(isDark);
 }

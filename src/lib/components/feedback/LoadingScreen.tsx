@@ -1,9 +1,11 @@
-import { Box, CircularProgress, Divider, Paper, Stack, Typography, useTheme } from "@mui/material";
-import type * as React from "react";
+import { Box, CircularProgress, Divider, Paper, Stack, Typography } from "@mui/material";
+import * as React from "react";
 
 import { Icon } from "../../icons";
+import { useIsDarkTheme } from "../../theme/useIsDarkTheme";
 import { SPACE, dataColorVars, type DataColor, type DataFill } from "../../tokens";
 import { Button } from "../Button";
+import { bucketStripSegments } from "./loadingStrip";
 
 export type LoadingStepStatus = "waiting" | "loading" | "received" | "error";
 
@@ -25,6 +27,7 @@ export interface LoadingScreenProps {
     /**
      * One strip segment per item (lots by pass / fail, for example), in place of the 40 neutral segments. Segments
      * fill left to right with progress, each in its own colour and fill (`{ status: "good" }`, `fill: "hatched"`).
+     * More than 40 items are folded into 40 drawn segments, each in the most common colour of its run.
      */
     segments?: readonly { color?: DataColor; fill?: DataFill }[];
     /**
@@ -100,9 +103,10 @@ export function LoadingScreen({
     const done = steps.length > 0 && received === steps.length;
     const stepPct = steps.length ? Math.round((received / steps.length) * 100) : 0;
     const pct = progress !== undefined && Number.isFinite(progress) ? Math.round(Math.max(0, Math.min(100, progress))) : stepPct;
-    const segmentCount = segments?.length || SEGMENTS;
+    const strip = React.useMemo(() => (segments ? bucketStripSegments(segments, SEGMENTS) : undefined), [segments]);
+    const segmentCount = strip?.length || SEGMENTS;
     const filledSegments = Math.round((pct / 100) * segmentCount);
-    const isDark = useTheme().palette.mode === "dark";
+    const isDark = useIsDarkTheme();
 
     const heading = title ?? (failed ? "Failed to load" : done ? "All data received" : "Loading data sources…");
     const sub =
@@ -184,7 +188,7 @@ export function LoadingScreen({
                                         : i === filledSegments && !done && !failed
                                           ? "next"
                                           : "idle";
-                                const data = segState === "done" ? segments?.[i] : undefined;
+                                const data = segState === "done" ? strip?.[i] : undefined;
                                 if (data) {
                                     const style = dataColorVars(data.color ?? { tone: "neutral" }, isDark);
                                     return <span key={i} className="vsui-ls-seg vsui-ls-seg-data" data-fill={data.fill ?? "solid"} style={style} />;

@@ -1,6 +1,7 @@
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TableSortLabel, useTheme } from "@mui/material";
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TableSortLabel } from "@mui/material";
 import * as React from "react";
 
+import { useIsDarkTheme } from "../../theme/useIsDarkTheme";
 import { dataColorVars, type ControlSize, type DataColor } from "../../tokens";
 import { BusyLine } from "../feedback";
 import { tableStateView } from "../feedback/tableState";
@@ -71,7 +72,7 @@ export function DataTable<R>({
     className,
 }: DataTableProps<R>): React.ReactElement {
     const [sort, setSort] = React.useState<Sort>(null);
-    const isDark = useTheme().palette.mode === "dark";
+    const isDark = useIsDarkTheme();
     const sorted = React.useMemo(() => {
         const col = sort && columns.find(c => c.key === sort.key);
         if (!sort || !col?.sortValue) return rows;

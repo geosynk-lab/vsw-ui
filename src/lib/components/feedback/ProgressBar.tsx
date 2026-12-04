@@ -1,40 +1,63 @@
-import { Box, LinearProgress, Stack, Typography, useTheme } from "@mui/material";
+import { Box, LinearProgress, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
+import { useIsDarkTheme } from "../../theme/useIsDarkTheme";
 import { SPACE, resolveDataColor, type DataColor } from "../../tokens";
 import { TruncatedText } from "../blocks/TruncatedText";
 
 export type ProgressTone = "accent" | "success" | "warning" | "error";
 
-export interface ProgressBarProps {
-    /** Progress percentage from 0 to 100. Optional when `segments` is given. */
-    value?: number;
+interface ProgressBarCommon {
     label?: string;
     /** Right-aligned summary (e.g. "42 / 60 lots"). Defaults to rounded percentage when label is set. */
     detail?: string;
     tone?: ProgressTone;
-    /**
-     * A stacked bar in place of `value` / `tone`: one part per outcome (pass, fail, missing), each a percentage of the
-     * whole bar in its data colour. Parts are drawn left to right; the total is capped at 100. Labels are read out.
-     */
-    segments?: readonly ProgressSegment[];
     className?: string;
 }
 
-export interface ProgressSegment {
-    /** Percentage of the whole bar (0–100). */
+/** One bar: `value` percent in the `tone` colour. */
+export interface ProgressBarValueProps extends ProgressBarCommon {
+    /** Progress percentage from 0 to 100. */
     value: number;
+    segments?: never;
+    total?: never;
+}
+
+/** A stacked bar: one part per outcome (pass, fail, missing) in its data colour, drawn left to right. */
+export interface ProgressBarSegmentsProps extends ProgressBarCommon {
+    segments: readonly ProgressSegment[];
+    /** With `count` parts: the count that fills the bar (60 lots). Default the sum of the counts, so the bar is full. */
+    total?: number;
+    value?: never;
+}
+
+export type ProgressBarProps = ProgressBarValueProps | ProgressBarSegmentsProps;
+
+/** A part of a stacked bar: a percentage (`value`) or a count (`count`, a share of `total` or of all counts). */
+export type ProgressSegment = {
     color: DataColor;
-    /** "Pass", "Fail", "Missing": read by screen readers with the value. */
+    /** "Pass", "Fail", "Missing": read by screen readers with the share. */
     label?: string;
+} & ({ value: number; count?: never } | { count: number; value?: never });
+
+/** Each part's share of the bar in percent. */
+function progressSegmentPercents(segments: readonly ProgressSegment[], total?: number): number[] {
+    const counted = segments.reduce((sum, s) => sum + (s.count !== undefined ? Math.max(0, s.count) : 0), 0);
+    const denom = total ?? counted;
+    return segments.map(s => {
+        const pct = s.count !== undefined ? (denom > 0 ? (Math.max(0, s.count) / denom) * 100 : 0) : Math.max(0, s.value);
+        return Math.min(100, pct);
+    });
 }
 
 /** Determinate progress bar for QA coverage, upload progress, or completion counts. */
-export function ProgressBar({ value = 0, label, detail, tone = "accent", segments, className }: ProgressBarProps): React.ReactElement {
+export function ProgressBar(props: ProgressBarProps): React.ReactElement {
+    const { label, detail, tone = "accent", segments, className } = props;
     const labelId = React.useId();
-    const isDark = useTheme().palette.mode === "dark";
-    const total = segments ? segments.reduce((sum, s) => sum + Math.max(0, s.value), 0) : value;
-    const clamped = Math.max(0, Math.min(100, total));
+    const isDark = useIsDarkTheme();
+    const percents = segments ? progressSegmentPercents(segments, props.total) : [];
+    const sum = segments ? percents.reduce((a, b) => a + b, 0) : (props.value ?? 0);
+    const clamped = Math.max(0, Math.min(100, sum));
     const summary = detail ?? `${Math.round(clamped)}%`;
     return (
         <Stack spacing={SPACE.xs} className={["vsui-progress", `vsui-progress-${tone}`, className].filter(Boolean).join(" ")}>
@@ -56,14 +79,14 @@ export function ProgressBar({ value = 0, label, detail, tone = "accent", segment
                     aria-valuenow={Math.round(clamped)}
                     aria-labelledby={label ? labelId : undefined}
                     aria-label={label ? undefined : "Progress"}
-                    aria-valuetext={[summary, ...segments.filter(s => s.label).map(s => `${s.label} ${Math.round(s.value)}%`)].join(", ")}
+                    aria-valuetext={[summary, ...segments.flatMap((s, i) => (s.label ? [`${s.label} ${s.count ?? `${Math.round(percents[i])}%`}`] : []))].join(", ")}
                     className="vsui-progress-stack"
                 >
                     {segments.map((s, i) => (
                         <Box
                             key={`${s.label ?? ""}-${i}`}
                             className="vsui-progress-part"
-                            style={{ width: `${Math.max(0, Math.min(100, s.value))}%`, "--vsui-data-fill": resolveDataColor(s.color, isDark).cssFill } as React.CSSProperties}
+                            style={{ width: `${percents[i]}%`, "--vsui-data-fill": resolveDataColor(s.color, isDark).cssFill } as React.CSSProperties}
                         />
                     ))}
                 </Box>
