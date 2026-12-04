@@ -1,4 +1,4 @@
-import { COLOR, MOTION } from "../tokens";
+import { COLOR } from "../tokens";
 
 /** Rules of the panel templates on top of the shared panel chrome (components/structure/panelChrome.theme.ts). */
 export const templateClassRules = {
@@ -11,7 +11,6 @@ export const templateClassRules = {
         backgroundColor: COLOR.surface.primary,
         color: COLOR.text.primary,
         borderTop: `1px solid ${COLOR.border.primary}`,
-        transition: `height ${MOTION.normal} ${MOTION.ease}`,
     },
     ".vsui-dock-panel:not([data-minimised]) .vsui-dock-header": { borderBottom: `1px solid ${COLOR.border.secondary}`, flexShrink: 0 },
 } as const;

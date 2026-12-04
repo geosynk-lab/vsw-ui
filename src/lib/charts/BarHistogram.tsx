@@ -21,7 +21,7 @@ export interface HistogramBin {
     label: string;
     /** Stacked from the baseline up, in order. */
     segments: readonly HistogramSegment[];
-    /** Details on hover and focus (the bin's range and counts). Bins with a tooltip become focusable. */
+    /** Details on hover and focus (the bin's range and counts). A non-empty bin with a tooltip becomes focusable. */
     tooltip?: React.ReactNode;
 }
 
@@ -51,7 +51,8 @@ function binSummary(bin: HistogramBin, fmt: (n: number) => string): string {
 /**
  * A histogram of stacked vertical bars drawn from tokens and DataColors (no chart library): a deviation
  * distribution, results per range. One image to assistive technology, named by `ariaLabel` and described by a
- * summary of every bin; with per-bin tooltips each bar is its own focusable image instead.
+ * summary of every bin; with per-bin tooltips each bar is its own named image instead, and the non-empty bars
+ * that have a tooltip take focus.
  */
 export function BarHistogram({ bins, height = 160, ariaLabel, legend, max, formatValue, className }: BarHistogramProps): React.ReactElement {
     const isDark = useIsDarkTheme();
@@ -63,6 +64,8 @@ export function BarHistogram({ bins, height = 160, ariaLabel, legend, max, forma
 
     const columns = bins.map((bin, i) => {
         const binTotal = total(bin);
+        // Only a drawn bar with a tooltip takes focus: an empty bin has no height to show a focus ring on.
+        const focusable = perBin && bin.tooltip !== undefined && binTotal > 0;
         const bar = (
             <Stack
                 justifyContent="flex-end"
@@ -70,7 +73,7 @@ export function BarHistogram({ bins, height = 160, ariaLabel, legend, max, forma
                 height={`${(binTotal / top) * 100}%`}
                 minHeight={binTotal > 0 ? 2 : 0}
                 className="vsui-histogram-bar"
-                {...(perBin ? { role: "img", "aria-label": binSummary(bin, fmt), tabIndex: 0 } : {})}
+                {...(perBin ? { role: "img", "aria-label": binSummary(bin, fmt), tabIndex: focusable ? 0 : undefined } : {})}
             >
                 {[...bin.segments].reverse().map((seg, j) =>
                     seg.value > 0 ? (
@@ -81,7 +84,7 @@ export function BarHistogram({ bins, height = 160, ariaLabel, legend, max, forma
         );
         return (
             <Stack key={`${bin.label}-${i}`} flex="1 1 0" minWidth={0} height="100%" justifyContent="flex-end" alignItems="center">
-                {perBin && bin.tooltip !== undefined ? (
+                {focusable ? (
                     <RichTooltip title={bin.label} content={bin.tooltip}>
                         {bar}
                     </RichTooltip>

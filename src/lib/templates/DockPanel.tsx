@@ -1,5 +1,5 @@
 import { Box, Stack } from "@mui/material";
-import type * as React from "react";
+import * as React from "react";
 
 import { IconButton } from "../components/IconButton";
 import { ErrorBoundary } from "../components/feedback";
@@ -16,9 +16,14 @@ export interface DockPanelProps {
     height: number | string;
     /** Only the header shows; the body stays mounted (its state survives) but hidden. */
     minimised?: boolean;
-    /** Shows a minimise / restore button in the header. */
+    /** Shows a minimise toggle in the header (one name, `aria-expanded` says whether the body shows). */
     onMinimisedChange?: (minimised: boolean) => void;
-    /** Shows a close button in the header. */
+    /** Name of the minimise toggle; it stays the same in both states. Default "Minimise" (say what: "Minimise charts"). */
+    minimiseLabel?: string;
+    /**
+     * Shows a close button in the header. The dock unmounts when the app closes it, so the app must move focus back
+     * to the control that opened it (keep a ref to that button and call `focus()` here).
+     */
     onClose?: () => void;
     closeLabel?: string;
     /** fixed (default): docked to the bottom of the window. absolute: to the bottom of the nearest positioned parent (a map container). */
@@ -32,7 +37,8 @@ export interface DockPanelProps {
 /**
  * A bottom sheet docked over the map (charts, a results table): a top divider, a header row, and a body that fills
  * the given height. It stacks at the theme's drawer level, below popovers, menus and dialogs. The body sits in an
- * ErrorBoundary, so a failing chart does not take the map down.
+ * ErrorBoundary, so a failing chart does not take the map down. Minimising switches the height at once (no animation
+ * to or from `auto`). On close the app returns focus to the control that opened the dock.
  */
 export function DockPanel({
     label,
@@ -41,6 +47,7 @@ export function DockPanel({
     height,
     minimised = false,
     onMinimisedChange,
+    minimiseLabel = "Minimise",
     onClose,
     closeLabel = "Close",
     position = "fixed",
@@ -48,6 +55,7 @@ export function DockPanel({
     children,
     className,
 }: DockPanelProps): React.ReactElement {
+    const bodyId = React.useId();
     return (
         <Box
             component="section"
@@ -72,15 +80,16 @@ export function DockPanel({
                 {onMinimisedChange && (
                     <IconButton
                         icon={minimised ? "expand" : "collapse"}
-                        label={minimised ? "Restore" : "Minimise"}
+                        label={minimiseLabel}
                         size="sm"
                         expanded={!minimised}
+                        aria-controls={bodyId}
                         onClick={() => onMinimisedChange(!minimised)}
                     />
                 )}
                 {onClose && <IconButton icon="close" label={closeLabel} size="sm" onClick={onClose} />}
             </Stack>
-            <Box flex={1} minHeight={0} overflow="auto" hidden={minimised} className="vsui-dock-body">
+            <Box id={bodyId} flex={1} minHeight={0} overflow="auto" hidden={minimised} className="vsui-dock-body">
                 <ErrorBoundary>{children}</ErrorBoundary>
             </Box>
         </Box>

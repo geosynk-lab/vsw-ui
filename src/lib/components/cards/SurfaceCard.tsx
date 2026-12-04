@@ -20,6 +20,8 @@ export interface SurfaceCardProps {
     onClick?: (event: React.MouseEvent<HTMLElement>) => void;
     /** The button's accessible name when the children alone do not say it well ("Lot 12, failed, CH 1200 to 1450"). */
     ariaLabel?: string;
+    /** What a screen reader adds to a clickable selected card's name. Default "selected". */
+    selectedText?: string;
     disabled?: boolean;
     /** IconButtons at the top right, outside the card's click target. */
     actions?: React.ReactNode;
@@ -44,6 +46,7 @@ export function SurfaceCard({
     clickable,
     onClick,
     ariaLabel,
+    selectedText = "selected",
     disabled,
     actions,
     padding = "md",
@@ -64,9 +67,12 @@ export function SurfaceCard({
     ]
         .filter(Boolean)
         .join(" ");
+    // The selected state is said as part of the button's name (it is a selection, not a toggle or a page).
+    const cue = onClick && selected;
     const body = (
         <Box flex={1} minWidth={0} padding={PAD[padding]} paddingRight={actions && padding !== "none" ? SPACE.xs : undefined}>
             {children}
+            {cue && !ariaLabel && <span className="vsui-visually-hidden">, {selectedText}</span>}
         </Box>
     );
     return (
@@ -82,8 +88,7 @@ export function SurfaceCard({
                         disableRipple
                         disabled={disabled}
                         onClick={onClick}
-                        aria-label={ariaLabel}
-                        aria-current={selected ? "true" : undefined}
+                        aria-label={ariaLabel && cue ? `${ariaLabel}, ${selectedText}` : ariaLabel}
                         className="vsui-card-hit"
                     >
                         {body}

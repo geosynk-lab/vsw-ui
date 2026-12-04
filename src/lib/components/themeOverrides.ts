@@ -55,6 +55,18 @@ export const globalClassRules = {
     // Custom (ReactElement) icons fill the size box Icon gives them, whatever width/height the SVG carries.
     ".vsui-custom-icon": { display: "inline-flex", flex: "none", alignItems: "center", justifyContent: "center" },
     ".vsui-custom-icon > svg": { width: "100%", height: "100%" },
+    // Read by screen readers, not drawn (BarHistogram's bin summary, SurfaceCard's selected cue).
+    ".vsui-visually-hidden": {
+        position: "absolute",
+        width: 1,
+        height: 1,
+        padding: 0,
+        margin: -1,
+        overflow: "hidden",
+        clip: "rect(0 0 0 0)",
+        whiteSpace: "nowrap",
+        border: 0,
+    },
     ...reducedMotionRules,
 };
 

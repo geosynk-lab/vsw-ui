@@ -92,7 +92,7 @@ export function LoadingScreen({
     const filledSegments = Math.round((pct / 100) * segmentCount);
     const isDark = useIsDarkTheme();
     const countFigure = failed && failureFigure === "count";
-    const figure = useEasedNumber(countFigure ? received : pct, figureMotion === "eased");
+    const figure = useEasedNumber(countFigure ? received : pct, figureMotion === "eased", countFigure ? "count" : "percent");
 
     const heading = title ?? (failed ? "Failed to load" : done ? "All data received" : "Loading data sources…");
     const sub =

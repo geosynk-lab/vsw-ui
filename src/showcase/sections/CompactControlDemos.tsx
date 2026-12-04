@@ -40,7 +40,7 @@ export function CompactControlDemos(): React.ReactElement {
             <ShowcaseGroup title="StatusBadge value (label | value) · onClick · Icon tone / color · captionStrong">
                 <Stack direction="row" spacing={SPACE.sm} alignItems="center" useFlexGap flexWrap="wrap">
                     <StatusBadge label="IRI" value="2.4" />
-                    <StatusBadge label="Fail" value="12" tone="error" onClick={() => setOpened(n => n + 1)} ariaLabel="Show 12 failed lots" />
+                    <StatusBadge label="Fail" value="12" tone="error" onClick={() => setOpened(n => n + 1)} ariaLabel="Fail 12, show failed lots" />
                     <StatusBadge label="Lot 7" color={{ status: "good" }} fill="solid" size="sm" onClick={() => undefined} />
                     <Icon name="check" tone="success" title="Pass" />
                     <Icon name="close" color={{ status: "critical" }} title="Fail" />

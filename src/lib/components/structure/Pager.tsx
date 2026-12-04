@@ -66,11 +66,14 @@ export function Pager({ count, active, onChange, label, labels, showCurrent, onC
             </Stack>
             {showCurrent &&
                 (onCurrentClick ? (
-                    <ButtonBase disableRipple onClick={onCurrentClick} className="vsui-pager-current vsui-clickable">
-                        <Typography variant="captionStrong" noWrap>
-                            {currentText}
-                        </Typography>
-                    </ButtonBase>
+                    // The live region wraps the button, so the new page name is announced in both modes.
+                    <span aria-live="polite" className="vsui-pager-live">
+                        <ButtonBase disableRipple onClick={onCurrentClick} className="vsui-pager-current vsui-clickable">
+                            <Typography variant="captionStrong" noWrap>
+                                {currentText}
+                            </Typography>
+                        </ButtonBase>
+                    </span>
                 ) : (
                     <Typography variant="captionStrong" noWrap aria-live="polite" className="vsui-pager-current">
                         {currentText}

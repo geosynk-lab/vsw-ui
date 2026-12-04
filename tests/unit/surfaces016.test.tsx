@@ -19,8 +19,8 @@ describe("SurfaceCard (0.16.0)", () => {
         expect(card?.className).toContain("vsui-selected");
         expect(card?.className).toContain("vsui-clickable");
         expect(card?.dataset.selectedStyle).toBe("tint");
-        const hit = screen.getByRole("button", { name: "Lot 12, failed" });
-        expect(hit.getAttribute("aria-current")).toBe("true");
+        const hit = screen.getByRole("button", { name: "Lot 12, failed, selected" });
+        expect(hit.getAttribute("aria-current")).toBeNull();
         fireEvent.click(hit, { shiftKey: true });
         expect(onClick.mock.calls[0][0].shiftKey).toBe(true);
         hit.focus();
@@ -43,6 +43,15 @@ describe("SurfaceCard (0.16.0)", () => {
         expect(card?.dataset.selectedStyle).toBe("outline");
         expect(card?.className).toContain("vsui-clickable");
         expect(screen.queryByRole("button")).toBeNull();
+    });
+
+    it("a clickable selected card without ariaLabel says 'selected' through hidden text", () => {
+        renderUi(
+            <SurfaceCard selected onClick={vi.fn()}>
+                <span>Lot 9</span>
+            </SurfaceCard>
+        );
+        expect(screen.getByRole("button", { name: "Lot 9 , selected" })).toBeTruthy();
     });
 });
 
@@ -100,6 +109,7 @@ describe("Pager (0.16.0)", () => {
         expect(onChange).toHaveBeenLastCalledWith(0);
         const current = document.querySelector<HTMLElement>(".vsui-pager-current");
         expect(current?.textContent).toBe("Deviation");
+        expect(current?.closest("[aria-live='polite']")).toBeTruthy();
         await userEvent.click(current as HTMLElement);
         expect(onCurrentClick).toHaveBeenCalled();
         await expectNoAxeViolations();
@@ -108,7 +118,7 @@ describe("Pager (0.16.0)", () => {
     it("names pages by number without labels and shows 'n of count'", () => {
         renderUi(<Pager count={4} active={1} onChange={vi.fn()} label="Pages" showCurrent />);
         expect(screen.getByRole("button", { name: "Page 2 of 4" }).getAttribute("aria-current")).toBe("page");
-        expect(screen.getByText("2 of 4")).toBeTruthy();
+        expect(screen.getByText("2 of 4").closest("[aria-live='polite']")).toBeTruthy();
     });
 });
 
@@ -131,11 +141,11 @@ describe("StatusBadge onClick / value (0.16.0)", () => {
         const onClick = vi.fn();
         const { container } = renderUi(
             <>
-                <StatusBadge label="Fail" value="12" tone="error" onClick={onClick} ariaLabel="Show 12 failed lots" />
+                <StatusBadge label="Fail" value="12" tone="error" onClick={onClick} ariaLabel="Fail 12, show failed lots" />
                 <StatusBadge label="IRI" value="2.4" />
             </>
         );
-        const btn = screen.getByRole("button", { name: "Show 12 failed lots" });
+        const btn = screen.getByRole("button", { name: "Fail 12, show failed lots" });
         expect(btn.className).toContain("vsui-clickable");
         await userEvent.click(btn);
         expect(onClick).toHaveBeenCalled();
@@ -194,7 +204,10 @@ describe("DockPanel (0.16.0)", () => {
         const region = screen.getByRole("region", { name: "Charts" });
         expect(getComputedStyle(region).position).toBe("fixed");
         expect(getComputedStyle(region).height).toBe("320px");
-        await userEvent.click(screen.getByRole("button", { name: "Minimise" }));
+        const toggle = screen.getByRole("button", { name: "Minimise" });
+        expect(toggle.getAttribute("aria-expanded")).toBe("true");
+        expect(document.getElementById(toggle.getAttribute("aria-controls") ?? "")?.textContent).toBe("Chart body");
+        await userEvent.click(toggle);
         expect(onMin).toHaveBeenCalledWith(true);
         await userEvent.click(screen.getByRole("button", { name: "Close" }));
         expect(onClose).toHaveBeenCalled();
@@ -205,6 +218,7 @@ describe("DockPanel (0.16.0)", () => {
             </DockPanel>
         );
         expect(screen.getByText("Chart body").closest(".vsui-dock-body")?.hasAttribute("hidden")).toBe(true);
-        expect(screen.getByRole("button", { name: "Restore" })).toBeTruthy();
+        // One stable name; the state is aria-expanded.
+        expect(screen.getByRole("button", { name: "Minimise" }).getAttribute("aria-expanded")).toBe("false");
     });
 });

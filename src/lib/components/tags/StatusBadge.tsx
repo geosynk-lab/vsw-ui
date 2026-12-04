@@ -27,7 +27,10 @@ export interface StatusBadgeProps {
     value?: string;
     /** Makes the badge a button (open the details it summarises). For a filter pill use Chip. */
     onClick?: (event: React.MouseEvent<HTMLElement>) => void;
-    /** With `onClick`: the button's name when the text alone is not enough ("Show 12 failed lots"). */
+    /**
+     * With `onClick`: the button's name when the text alone is not enough. It must contain the visible text, so
+     * voice users can say what they see (WCAG 2.5.3): label "Fail", value "12" → "Fail 12, show failed lots".
+     */
     ariaLabel?: string;
     className?: string;
 }

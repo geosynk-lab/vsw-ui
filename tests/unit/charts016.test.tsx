@@ -1,10 +1,11 @@
-import { screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { renderHook, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { expectNoAxeViolations, renderUi } from "./render";
 import { Legend, resolveColorToRgba, resolveCssValue } from "../../src/lib";
 import { BarHistogram, ChartCard, dataColorAccessor, nivoColor } from "../../src/lib/charts";
 import type { HistogramBin } from "../../src/lib/charts";
+import { useEasedNumber } from "../../src/lib/components/feedback/useEasedNumber";
 
 const BINS: HistogramBin[] = [
     { label: "-10", segments: [{ value: 6, color: { status: "good" }, label: "Pass" }, { value: 2, color: { status: "critical" }, label: "Fail" }] },
@@ -37,6 +38,8 @@ describe("BarHistogram (0.16.0)", () => {
         expect(screen.getByRole("group", { name: "Deviation" })).toBeTruthy();
         const bar = screen.getByRole("img", { name: "-10: 8 (Pass 6, Fail 2)" });
         expect(bar.tabIndex).toBe(0);
+        // An empty bin is still named but takes no focus (nothing drawn to ring).
+        expect(screen.getByRole("img", { name: "10: 0" }).hasAttribute("tabindex")).toBe(false);
         await expectNoAxeViolations();
     });
 });
@@ -118,6 +121,31 @@ describe("resolveColorToRgba (0.16.0)", () => {
     it("never throws: an unknown value is transparent", () => {
         expect(resolveColorToRgba("var(--vsuiNope)")).toBe("rgba(0, 0, 0, 0)");
         expect(resolveColorToRgba("not a colour")).toBe("rgba(0, 0, 0, 0)");
+        expect(resolveColorToRgba(undefined as unknown as string)).toBe("rgba(0, 0, 0, 0)");
+    });
+
+    it("parses color(srgb …), the computed form of color-mix()", () => {
+        expect(resolveColorToRgba("color(srgb 1 0.5 0)")).toBe("rgba(255, 128, 0, 1)");
+        expect(resolveColorToRgba("color(srgb 0 0 100% / 0.5)", 0.5)).toBe("rgba(0, 0, 255, 0.25)");
+    });
+
+    it("resolves a color-mix() token (COLOR.border.separator form) by painting it on a canvas", () => {
+        const painted = { style: "#000000" };
+        const ctx = {
+            get fillStyle() {
+                return painted.style;
+            },
+            set fillStyle(v: string) {
+                // A browser canvas accepts color-mix() and keeps the sentinel for junk.
+                if (v.startsWith("#") || v.startsWith("color-mix(")) painted.style = v;
+            },
+            clearRect: (): void => undefined,
+            fillRect: (): void => undefined,
+            getImageData: () => ({ data: new Uint8ClampedArray([33, 33, 33, 46]) }),
+        };
+        const spy = vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(ctx as unknown as CanvasRenderingContext2D);
+        expect(resolveColorToRgba("color-mix(in srgb, var(--vsuiNope, #212121) 18%, transparent)")).toBe("rgba(33, 33, 33, 0.18)");
+        spy.mockRestore();
     });
 });
 
@@ -139,5 +167,14 @@ describe("Legend ariaLabel / columns / grow (0.16.0)", () => {
         const grown = container.querySelectorAll(".vsui-legend-grow");
         expect(grown).toHaveLength(2);
         await expectNoAxeViolations();
+    });
+});
+
+describe("useEasedNumber (0.16.0)", () => {
+    it("jumps without easing when the unit changes (percent to count)", () => {
+        const { result, rerender } = renderHook(({ v, unit }: { v: number; unit: string }) => useEasedNumber(v, true, unit), { initialProps: { v: 50, unit: "percent" } });
+        expect(result.current).toBe(50);
+        rerender({ v: 1, unit: "count" });
+        expect(result.current).toBe(1);
     });
 });

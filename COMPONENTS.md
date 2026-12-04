@@ -53,7 +53,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A number / range within limits (opacity, chainage) | `Slider` (`valueDisplay="ends"` under a chart: values under the track ends in `micro` text; `reversed` to match a reversed ChainageTrack; `ariaLabel` for a fuller thumb name; screen readers read `format` (or `valueText`), "10 m" not "10"; `valueDisplay="inline"` for label \| track \| value on one row (`labelWidth` lines stacked ones up), `"none"` for no value text) | two native range inputs |
 | A filter pill, a picked value, an active filter | `Chip` (`selected`, `onRemove`) | `StatusBadge` |
 | A read-only status or count | `StatusBadge tone` (`size="sm"` in dense rows and card corners; `value` for a two-part `label \| value` pill) | `Chip`, coloured text |
-| A badge that opens what it counts (12 failed lots) | `StatusBadge onClick` (+ `ariaLabel`: it becomes a button that keeps the badge look) | a `Chip` styled as a badge, a `Box onClick` |
+| A badge that opens what it counts (12 failed lots) | `StatusBadge onClick` (it becomes a button that keeps the badge look; an `ariaLabel` must contain the visible text: "Fail 12, show failed lots") | a `Chip` styled as a badge, a `Box onClick` |
 | The colour of a thing in the data (a layer, a test result, a series) | a `DataColor`: `{ palette, key }` (app calls `registerPalettes` once at bootstrap; an entry is `"#hex"` or `{ fill, text }`), `{ status }` (CHART_STATUS), `{ series: 0–7 }`, `{ tone }`, `{ theme }`; `DataFill` `solid` · `hatched` (gap) · `dashed` (error) · `empty` (not commenced). For canvas / maps / Plotly: `resolveDataColor(c, isDark)` → `{ fill, text }` hex; any token or `cssFill` with host overrides: `resolveColorToRgba(colorOrCssVar, alpha?)` → `rgba(…)` (nested `var()` fallbacks) | hex in app code, a colour lookup table per repo |
 | A status or label in a data colour (layer code, lot result) | `StatusBadge color={DataColor} fill` | a `Chip` or `Box` coloured by hand |
 | A status colour set in config (project or review status) | `StatusBadge color` / `ItemCard status.color` with a name from `THEME_COLORS` (check with `isThemeColor`) | a hex or rgb value from config, `sx` colour |
@@ -158,6 +158,15 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 - Text: use `Typography` variants (`body2` is the host's body text, `caption` its small text). Never set `fontSize`.
   One role per variant (`TEXT_ROLE`): `h5` panel title, `h6` dialog or card title, `subtitle1` section title, `subtitle2` row title, `body1` reading text, `body2` body, `caption` meta, `captionStrong` bold meta (a label or figure in caption-size text), `overline` eyebrow, `micro` dense metadata. `h1`–`h4` are not on the scale: they fail typecheck and lint.
 - Smaller text for a dense app is `VsuiThemeProvider textScale="compact"` (one step down, never below 11px), app-wide. Never step variants down by hand. Sizes are CSS variables (`FONT_SIZE`); canvas text reads `FONT_SIZE_PX` / `fontSizePx()`.
+
+## Changes in 0.16.0
+
+Everything is backward compatible. Two types were widened, which matters only if your code reads them back:
+
+- `ChartCard` legend `LegendItem.color` (charts entry) is now `string | DataColor` (was `string`).
+- `ItemCard` `highlight` and `HighlightText` `query` are now `string | readonly string[]` (were `string`).
+- `ListRow` `size` adds `"xs"`; `Slider` `valueDisplay` adds `"inline"` and `"none"`; column `align` adds `"center"` on
+  DataTable, DataGrid and AdvancedTable `meta`; `ROW_HEIGHT_PX.list` gains `xs`.
 
 ## Writing
 

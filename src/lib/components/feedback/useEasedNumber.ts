@@ -10,14 +10,18 @@ function prefersReducedMotion(): boolean {
 /**
  * The number to draw while `target` changes: eases from the last drawn value to the new one over 600 ms when
  * `enabled`. Jumps straight to the target when disabled, under prefers-reduced-motion, or without
- * requestAnimationFrame. Only for what is drawn: ARIA values use the real target.
+ * requestAnimationFrame, and when `unit` changes (a count must not ease from a percentage). Only for what is drawn:
+ * ARIA values use the real target.
  */
-export function useEasedNumber(target: number, enabled: boolean): number {
+export function useEasedNumber(target: number, enabled: boolean, unit?: string): number {
     const [shown, setShown] = React.useState(target);
     const shownRef = React.useRef(target);
+    const unitRef = React.useRef(unit);
     React.useEffect(() => {
         const from = shownRef.current;
-        if (!enabled || from === target || prefersReducedMotion() || typeof requestAnimationFrame === "undefined") {
+        const unitChanged = unitRef.current !== unit;
+        unitRef.current = unit;
+        if (!enabled || unitChanged || from === target || prefersReducedMotion() || typeof requestAnimationFrame === "undefined") {
             shownRef.current = target;
             setShown(target);
             return undefined;
@@ -33,6 +37,6 @@ export function useEasedNumber(target: number, enabled: boolean): number {
         };
         frame = requestAnimationFrame(tick);
         return () => cancelAnimationFrame(frame);
-    }, [target, enabled]);
+    }, [target, enabled, unit]);
     return enabled ? shown : target;
 }
