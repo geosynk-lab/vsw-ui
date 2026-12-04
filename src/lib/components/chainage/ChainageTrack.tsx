@@ -23,6 +23,8 @@ export interface ChainageTrackProps {
     boundaries?: readonly number[];
     /** sm 16px (no sublabels) · md 24px (default) · lg 32px. */
     size?: "sm" | "md" | "lg";
+    /** Track height in px; overrides `size` (sublabels show from 24px). */
+    height?: number;
     /** Names the track: "Pavement layers, CH 0 to 2400". */
     ariaLabel: string;
     className?: string;
@@ -34,14 +36,22 @@ export interface ChainageTrackProps {
  * they fit. The track is one Tab stop: arrow keys move between segments in screen order, Home / End to the ends.
  * Put it in a ChainageRow to line it up with a ChainageRuler and ChainageMarkers.
  */
-export function ChainageTrack({ min, max, reversed = false, segments, activeId, onSegmentClick, boundaries, size = "md", ariaLabel, className }: ChainageTrackProps): React.ReactElement {
+export function ChainageTrack({ min, max, reversed = false, segments, activeId, onSegmentClick, boundaries, size = "md", height, ariaLabel, className }: ChainageTrackProps): React.ReactElement {
     const [ref, width] = useElementWidth<HTMLDivElement>();
     const isDark = useIsDarkTheme();
     const interactiveOf = React.useCallback((seg: ChainageSegment): boolean => seg.interactive ?? Boolean(onSegmentClick), [onSegmentClick]);
     const isFocusable = React.useCallback((seg: ChainageSegment): boolean => interactiveOf(seg) || Boolean(seg.tooltip), [interactiveOf]);
     const roving = useSegmentRoving({ segments, min, max, reversed, activeId, isFocusable });
     return (
-        <Box ref={ref} role="group" aria-label={ariaLabel} data-size={size} className={["vsui-chainage-track", className].filter(Boolean).join(" ")} onKeyDown={roving.onKeyDown}>
+        <Box
+            ref={ref}
+            role="group"
+            aria-label={ariaLabel}
+            data-size={size}
+            className={["vsui-chainage-track", className].filter(Boolean).join(" ")}
+            style={height !== undefined && height > 0 ? { height } : undefined}
+            onKeyDown={roving.onKeyDown}
+        >
             <Box className="vsui-chainage-rail" aria-hidden />
             {boundaries?.map(b => (
                 <Box key={b} className="vsui-chainage-gridline" aria-hidden style={{ left: `${chainagePct(b, min, max, reversed)}%` }} />
@@ -58,7 +68,7 @@ export function ChainageTrack({ min, max, reversed = false, segments, activeId, 
                     trackWidth={width}
                     active={seg.id === activeId}
                     interactive={interactiveOf(seg)}
-                    showSublabel={size !== "sm"}
+                    showSublabel={height !== undefined && height > 0 ? height >= 24 : size !== "sm"}
                     tabIndex={roving.tabIndexOf(seg.id)}
                     onFocus={roving.onFocus}
                     onClick={onSegmentClick}

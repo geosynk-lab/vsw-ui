@@ -90,7 +90,7 @@ export const typographyVariants = docs => ({
                 if (OFF_SCALE.has(variant)) {
                     context.report({
                         node,
-                        message: `Typography variant="${variant}" is not on the vsw-ui type scale: use h5 (panel title), h6 (dialog or card title), subtitle1 / subtitle2 (section and row titles), body1 / body2, caption or micro. See ${docs}.`,
+                        message: `Typography variant="${variant}" is not on the vsw-ui type scale: use h5 (panel title), h6 (dialog or card title), subtitle1 / subtitle2 (section and row titles), body1 / body2, caption, captionStrong or micro. See ${docs}.`,
                     });
                 }
             },

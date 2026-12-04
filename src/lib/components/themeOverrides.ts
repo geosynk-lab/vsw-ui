@@ -1,3 +1,4 @@
+import { iconClassRules } from "../icons/icon.theme";
 import { scrollbarClassRules } from "../theme/scrollbarRules";
 import { reducedMotionRules } from "../tokens";
 import { buttonThemeOverrides } from "./Button/Button.theme";
@@ -16,6 +17,8 @@ import { searchClassRules } from "./inputs/inputsControls.theme";
 import { listBoxClassRules } from "./inputs/listbox/listbox.theme";
 import { strokeClassRules } from "./stroke/stroke.theme";
 import { dataTableClassRules } from "./structure/dataTable.theme";
+import { legendClassRules } from "./structure/legend.theme";
+import { pagerClassRules } from "./structure/pager.theme";
 import { panelChromeClassRules } from "./structure/panelChrome.theme";
 import { sectionClassRules } from "./structure/section.theme";
 import { structureClassRules, structureThemeOverrides } from "./structure/structure.theme";
@@ -26,6 +29,7 @@ import { treeClassRules } from "./tree/tree.theme";
 /** Class rules for vsw-ui pieces that are not MUI components (injected once by VsuiThemeProvider). */
 export const globalClassRules = {
     ...scrollbarClassRules,
+    ...iconClassRules,
     ...iconButtonClassRules,
     ...toolGroupButtonClassRules,
     ...toolRailClassRules,
@@ -33,6 +37,8 @@ export const globalClassRules = {
     ...stateViewRules,
     ...structureClassRules,
     ...dataTableClassRules,
+    ...legendClassRules,
+    ...pagerClassRules,
     ...sectionClassRules,
     ...panelChromeClassRules,
     ...templateClassRules,

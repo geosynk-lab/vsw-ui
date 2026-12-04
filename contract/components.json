@@ -115,7 +115,7 @@
     {
       "name": "ToggleGroup",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "Pick one of 2-4 short options (view, unit)",
+      "useFor": "Pick one of 2-4 short options (view, unit); option `ariaLabel` (spoken name, tooltip then describes); `variant=\"separate\"` for gapped full-width buttons",
       "replaces": [
         {
           "module": "@mui/material",
@@ -302,7 +302,7 @@
     {
       "name": "Slider",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A number or range within limits; `reversed` for a reversed chainage axis; `ariaLabel`; aria-valuetext from `format` or `valueText`",
+      "useFor": "A number or range within limits; `reversed` for a reversed chainage axis; `ariaLabel`; aria-valuetext from `format` or `valueText`; `valueDisplay=\"inline\"` (label | track | value on one row, `labelWidth`) or `\"none\"`",
       "replaces": [
         {
           "module": "@mui/material",
@@ -328,7 +328,7 @@
     {
       "name": "StatusBadge",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A read-only status or count; `color` takes a ThemeColor or a DataColor and `fill` (solid, hatched, dashed, empty)",
+      "useFor": "A read-only status or count; `color` takes a ThemeColor or a DataColor and `fill` (solid, hatched, dashed, empty); `value` for a two-part label | value pill; `onClick` + `ariaLabel` make it a button",
       "replaces": []
     },
     {
@@ -407,7 +407,7 @@
     {
       "name": "LoadingScreen",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "Multi-source startup loading page with checklist; `segments` (DataColor per strip segment) and `progress` (0-100) for batched downloads",
+      "useFor": "Multi-source startup loading page with checklist; `segments` (DataColor per strip segment) and `progress` (0-100) for batched downloads; `segmentFold` (majority / worst), `failureFigure` (count / percent), `figureMotion=\"eased\"` (reduced-motion aware), `retryPlacement` (actions / heading)",
       "replaces": []
     },
     {
@@ -488,7 +488,7 @@
     {
       "name": "Section",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A titled or collapsible group",
+      "useFor": "A titled or collapsible group; `icon` before the title",
       "replaces": [
         {
           "module": "@mui/material",
@@ -503,7 +503,7 @@
     {
       "name": "ListRow",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "An item in a list (title, meta, icon, badges, actions, selected)",
+      "useFor": "An item in a list (title, meta, icon, badges, actions, selected); `size=\"xs\"` (28px) for one-line dense tool lists",
       "replaces": [
         {
           "module": "@mui/material",
@@ -580,6 +580,12 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Pager",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Dots for a few pages of one view: one Tab stop, arrows / Home / End, `labels` per page, `showCurrent` with an optional clickable current label (`onCurrentClick`)",
+      "replaces": []
     },
     {
       "name": "Dialog",
@@ -688,25 +694,25 @@
     {
       "name": "Legend",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "Map or chart legend (dot, swatch or line; DataColor `color`, `fill`, dashed `line`); `off`, `onToggle`, `ariaLabel` and `tooltip` per item for toggleable chart legends",
+      "useFor": "Map or chart legend (dot, swatch or line; DataColor `color`, `fill`, dashed `line`); `off`, `onToggle`, `ariaLabel` and `tooltip` per item for toggleable chart legends; Legend `ariaLabel` names the whole legend, `columns` for a grid, `grow` for equal-width items",
       "replaces": []
     },
     {
       "name": "ChainageTrack",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "Coloured ranges along a chainage (layers, conformance, work status) with DataColor and fill (solid, hatched gap, dashed error, empty not-commenced), keyboard-clickable segments",
+      "useFor": "Coloured ranges along a chainage (layers, conformance, work status) with DataColor and fill (solid, hatched gap, dashed error, empty not-commenced), keyboard-clickable segments; `height` (px) overrides `size`",
       "replaces": []
     },
     {
       "name": "ChainageRow",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A row of a chainage chart: label column with separator and the track area; group rows collapse",
+      "useFor": "A row of a chainage chart: label column with separator and the track area; group rows collapse; `tooltip` on the title, `titleAlign=\"track\"` starts the title at the track column",
       "replaces": []
     },
     {
       "name": "ChainageRuler",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "The chainage axis (ticks, formatted labels, start / end labels) lined up with ChainageRows",
+      "useFor": "The chainage axis (ticks, formatted labels, start / end labels) lined up with ChainageRows; `label` in the label column, `tickPlacement=\"above\"` for a ruler over the tracks",
       "replaces": []
     },
     {
@@ -730,7 +736,7 @@
     {
       "name": "ItemCard",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A card in a list (lot, package, file) or a card that opens in place; `body` for always-visible content (metadata grid); `onClick(event)` carries Ctrl / Cmd / Shift",
+      "useFor": "A card in a list (lot, package, file) or a card that opens in place; `body` for always-visible content (metadata grid); `onClick(event)` carries Ctrl / Cmd / Shift; `highlight` takes a list of words",
       "replaces": [
         {
           "module": "@mui/material",
@@ -741,6 +747,12 @@
       ]
     },
     {
+      "name": "SurfaceCard",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "The ItemCard surface around your own layout: `statusStripe` (tone or DataColor), `selected` with `selectedStyle` tint or outline, `clickable` / `onClick(event)` + `ariaLabel` (one button), `actions` outside the click target",
+      "replaces": []
+    },
+    {
       "name": "StatCard",
       "entry": "@geosynk/vsw-ui",
       "useFor": "A KPI number",
@@ -749,7 +761,7 @@
     {
       "name": "StatGrid",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "The grid that holds StatCards",
+      "useFor": "The grid that holds StatCards; `columns` (a number or per breakpoint `{ xs, sm, md, lg }`)",
       "replaces": []
     },
     {
@@ -765,13 +777,13 @@
     {
       "name": "HighlightText",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "Search text marked in results",
+      "useFor": "Search text marked in results; `query` takes a list of words, `tone=\"subtle\"` for a neutral grey mark",
       "replaces": []
     },
     {
       "name": "DataTable",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A small static table (sortable, numbers right); column `rowHeader` (th scope=row) and `cellColor(row)` (DataColor fill with contrast-safe text) for heat-map matrices",
+      "useFor": "A small static table (sortable, numbers right); column `rowHeader` (th scope=row) and `cellColor(row)` (DataColor fill with contrast-safe text) for heat-map matrices; column `align=\"center\"`",
       "replaces": [
         {
           "module": "@mui/material",
@@ -814,9 +826,15 @@
       "replaces": []
     },
     {
+      "name": "DockPanel",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A bottom sheet docked over the map (charts, results): top divider, theme drawer zIndex, `height`, `minimised` + `onMinimisedChange`, `header` slot, `actions`, `onClose`; body in an ErrorBoundary",
+      "replaces": []
+    },
+    {
       "name": "Icon",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "Standard UI icons by registry name (domain-specific lucide-react icons may be passed as a ReactElement)",
+      "useFor": "Standard UI icons by registry name (domain-specific lucide-react icons may be passed as a ReactElement); `tone` (success / error / warning / info / neutral) or a DataColor `color` for status icons (green pass, red fail)",
       "replaces": [
         {
           "module": "@mui/icons-material"
@@ -853,7 +871,7 @@
     {
       "name": "DataGrid",
       "entry": "@geosynk/vsw-ui/data-grid",
-      "useFor": "A data table with filters, columns, drag-reorder, settings, editable cells or many rows",
+      "useFor": "A data table with filters, columns, drag-reorder, settings, editable cells or many rows; column `align=\"center\"`",
       "replaces": [
         {
           "module": "@mui/x-data-grid"
@@ -884,7 +902,7 @@
     {
       "name": "AdvancedTable",
       "entry": "@geosynk/vsw-ui/advanced-table",
-      "useFor": "A table built with TanStack: grouping with totals, tree rows, pinned columns, header groups, server-side sorting/filtering/paging or any other TanStack feature (useAdvancedTable + AdvancedTable; TanStack helpers are re-exported here). For a plain list of records use DataGrid from @geosynk/vsw-ui/data-grid",
+      "useFor": "A table built with TanStack: grouping with totals, tree rows, pinned columns, header groups, server-side sorting/filtering/paging or any other TanStack feature (useAdvancedTable + AdvancedTable; TanStack helpers are re-exported here). For a plain list of records use DataGrid from @geosynk/vsw-ui/data-grid; column `meta.align=\"center\"`",
       "replaces": [
         {
           "module": "@tanstack/react-table"
@@ -912,7 +930,7 @@
     {
       "name": "ChartCard",
       "entry": "@geosynk/vsw-ui/charts",
-      "useFor": "The frame for a Nivo chart (title, legend, states); use useNivoTheme() and chartColors()",
+      "useFor": "The frame for a Nivo chart (title, legend, states); use useNivoTheme() and chartColors(); legend items take a DataColor, `legendAlign`, `showSingleLegend`, `aside` side panel with `header=\"plot\" | \"full\"`",
       "replaces": [
         {
           "module": "@mui/x-charts"
@@ -942,6 +960,12 @@
           "module": "react-apexcharts"
         }
       ]
+    },
+    {
+      "name": "BarHistogram",
+      "entry": "@geosynk/vsw-ui/charts",
+      "useFor": "A histogram of stacked vertical bars in DataColors without a chart library (deviation distribution): `bins`, `height`, `ariaLabel` (role=img with a bin summary), `legend`, per-bin `tooltip`",
+      "replaces": []
     },
     {
       "name": "ChartTooltip",
@@ -988,5 +1012,30 @@
       "replaces": []
     }
   ],
+  "helpers": {
+    "$comment": "Public non-component functions apps should use instead of hand-written equivalents. Checked by scripts/check-contract.mjs (each must be a value export of its entry).",
+    "items": [
+      {
+        "name": "resolveColorToRgba",
+        "entry": "@geosynk/vsw-ui",
+        "useFor": "`resolveColorToRgba(colorOrCssVar, alpha?)` → `rgba(r, g, b, a)`: a colour or `var(--x, var(--y, #hex))` token resolved against the document, for map symbols and canvas"
+      },
+      {
+        "name": "resolveCssValue",
+        "entry": "@geosynk/vsw-ui",
+        "useFor": "`resolveCssValue(value)`: replaces nested `var()` with the host's values or fallbacks"
+      },
+      {
+        "name": "nivoColor",
+        "entry": "@geosynk/vsw-ui/charts",
+        "useFor": "`nivoColor(color: DataColor, isDark)`: the fill hex for Nivo `colors` / `color` props"
+      },
+      {
+        "name": "dataColorAccessor",
+        "entry": "@geosynk/vsw-ui/charts",
+        "useFor": "`dataColorAccessor(isDark, colorOf?)`: a Nivo `colors` function reading the DataColor on each datum or series"
+      }
+    ]
+  },
   "internal": {}
 }

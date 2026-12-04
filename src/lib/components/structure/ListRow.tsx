@@ -27,8 +27,8 @@ export interface ListRowProps {
     onDoubleClick?: (event: React.MouseEvent<HTMLElement>) => void;
     selected?: boolean;
     disabled?: boolean;
-    /** sm (36px, dense) · md (48px, default). */
-    size?: ControlSize;
+    /** xs (28px, one line in a dense tool list) · sm (36px, dense) · md (48px, default). */
+    size?: ControlSize | "xs";
     /** @deprecated Use `size`. */
     density?: ControlSize;
     /** Shows a text box in place of the title (inline rename). The row is not clickable while editing. */
@@ -64,9 +64,19 @@ export function ListRow({
     const classes = ["vsui-list-row", clickable && "vsui-clickable", selected && "vsui-selected", disabled && "vsui-disabled", className]
         .filter(Boolean)
         .join(" ");
+    const rowSize = size ?? density ?? "md";
     const body = (
-        <Stack direction="row" alignItems="center" spacing={SPACE.md} flex={1} minWidth={0} paddingX={SPACE_ROLE.rowInset} minHeight={rowHeight(ROW_HEIGHT_PX.list[size ?? density ?? "md"])}>
-            {(leading ?? icon) && <span className="vsui-row-leading">{leading ?? (icon && <Icon name={icon} size="md" />)}</span>}
+        <Stack
+            direction="row"
+            alignItems="center"
+            spacing={rowSize === "xs" ? SPACE.sm : SPACE.md}
+            flex={1}
+            minWidth={0}
+            paddingX={SPACE_ROLE.rowInset}
+            minHeight={rowHeight(ROW_HEIGHT_PX.list[rowSize])}
+            data-size={rowSize}
+        >
+            {(leading ?? icon) && <span className="vsui-row-leading">{leading ?? (icon && <Icon name={icon} size={rowSize === "xs" ? "sm" : "md"} />)}</span>}
             <Stack flex={1} minWidth={0}>
                 {editing ? (
                     <RowRenameInput title={title} onRename={onRename} onEditEnd={onEditEnd} label={`Rename ${title}`} />

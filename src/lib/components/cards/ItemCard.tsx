@@ -44,8 +44,8 @@ export interface ItemCardProps {
     indicatorLabel?: string;
     /** Hide the automatic expand chevron (e.g. when a trailing tile replaces it). */
     hideChevron?: boolean;
-    /** Search text to highlight in overline, code, title and subtitle. */
-    highlight?: string;
+    /** Search text to highlight in overline, code, title and subtitle: a phrase or a list of words. */
+    highlight?: string | readonly string[];
     /**
      * Click or Enter / Space on the card (the browser turns both keys into a click). The event carries
      * Ctrl / Cmd / Shift, so a list can do multi-select (`event.ctrlKey || event.metaKey` toggles, `event.shiftKey` extends).

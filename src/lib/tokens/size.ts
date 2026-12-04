@@ -29,7 +29,7 @@ export const rowHeight = (px: number): string => `max(${px}px, var(${DENSITY_VAR
 export const ROW_HEIGHT_PX = {
     table: { sm: 28, md: 36 },
     tableHead: 32,
-    list: { sm: 36, md: 48 },
+    list: { xs: 28, sm: 36, md: 48 },
     treeHeader: 32,
 } as const;
 

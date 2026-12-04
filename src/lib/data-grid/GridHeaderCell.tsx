@@ -6,6 +6,7 @@ import type { DataGridColumn } from "./types";
 import { SPACE } from "../index";
 import { ColumnFilter } from "../table-core/ColumnFilter";
 import { ColumnResizer } from "../table-core/ColumnResizer";
+import { justifyFor } from "../table-core/align";
 
 export interface GridHeaderCellProps<R> {
     header: Header<R, unknown>;
@@ -83,7 +84,7 @@ export function GridHeaderCell<R>({
                     alignItems="center"
                     flex={1}
                     minWidth={0}
-                    justifyContent={def?.align === "right" ? "flex-end" : "flex-start"}
+                    justifyContent={justifyFor(def?.align)}
                 >
                     {h.column.getCanSort() ? (
                         <TableSortLabel active={Boolean(sorted)} direction={sorted || "asc"} onClick={h.column.getToggleSortingHandler()}>

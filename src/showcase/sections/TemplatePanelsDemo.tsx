@@ -1,6 +1,7 @@
 import { Box, Stack } from "@mui/material";
 import * as React from "react";
 
+import { DockPanelDemo } from "./DockAndLoadingDemos";
 import { LOT_ROWS, STATUS_TONE } from "./sampleData";
 import type { SampleLot } from "./sampleData";
 import { DataTable, FormPanel, NumberField, Select, SPACE, StatusBadge, TablePanel, TextField, ToggleGroup } from "../../lib";
@@ -103,6 +104,7 @@ export function TemplatePanelsDemo(): React.ReactElement {
                     <Note>DataTable, DataGrid and AdvancedTable all take size, activeKey, loading, error and empty.</Note>
                 </Stack>
             </ShowcaseGroup>
+            <DockPanelDemo />
         </>
     );
 }

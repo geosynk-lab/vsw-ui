@@ -13,11 +13,15 @@ interface ToggleOptionBase<T extends string> {
     disabled?: boolean;
 }
 
-/** An option needs a name: visible `label`, or `tooltip` for an icon-only / preview-only option. */
+/**
+ * An option needs a name: visible `label`, `tooltip` for an icon-only / preview-only option, or `ariaLabel` when the
+ * spoken name differs from the tooltip ("Small dock height" spoken, "S · 240 px" shown on hover).
+ */
 export type ToggleOption<T extends string> = ToggleOptionBase<T> &
     (
-        | { /** Visible text. */ label: string; /** Optional extra tooltip. */ tooltip?: string }
-        | { label?: undefined; /** Tooltip and accessible name of an icon-only or preview-only option. */ tooltip: string }
+        | { /** Visible text. */ label: string; /** Optional extra tooltip. */ tooltip?: string; /** Spoken name in place of the label. */ ariaLabel?: string }
+        | { label?: undefined; /** Tooltip and accessible name of an icon-only or preview-only option. */ tooltip: string; /** Spoken name; the tooltip then describes it. */ ariaLabel?: string }
+        | { label?: undefined; /** Optional hover text; it describes the option. */ tooltip?: string; /** Accessible name of an icon-only or preview-only option. */ ariaLabel: string }
     );
 
 interface ToggleGroupCommon<T extends string> {
@@ -29,6 +33,11 @@ interface ToggleGroupCommon<T extends string> {
     fullWidth?: boolean;
     /** Separate buttons that wrap onto more rows instead of one joined segmented bar (many options, narrow panel). */
     wrap?: boolean;
+    /**
+     * joined (default): one segmented bar. separate: gapped buttons that share the full width equally (a choice
+     * that fills a panel row, e.g. S / M / L).
+     */
+    variant?: "joined" | "separate";
     disabled?: boolean;
     className?: string;
 }
@@ -56,7 +65,8 @@ export type ToggleGroupProps<T extends string> = ToggleGroupSingleProps<T> | Tog
 export function ToggleGroup<T extends string>(props: ToggleGroupMultipleProps<T>): React.ReactElement;
 export function ToggleGroup<T extends string>(props: ToggleGroupSingleProps<T>): React.ReactElement;
 export function ToggleGroup<T extends string>(props: ToggleGroupProps<T>): React.ReactElement {
-    const { options, label, size = "md", fullWidth, wrap, disabled, className } = props;
+    const { options, label, size = "md", fullWidth, wrap, variant = "joined", disabled, className } = props;
+    const separate = variant === "separate";
     const onGroupChange = (_e: React.MouseEvent<HTMLElement>, next: T | T[] | null): void => {
         if (props.multiple === true) {
             props.onChange(Array.isArray(next) ? next : []);
@@ -71,9 +81,9 @@ export function ToggleGroup<T extends string>(props: ToggleGroupProps<T>): React
             value={props.multiple ? [...props.value] : props.value}
             onChange={onGroupChange}
             aria-label={label}
-            fullWidth={fullWidth}
+            fullWidth={fullWidth || separate}
             disabled={disabled}
-            className={["vsui-toggle-group", wrap && "vsui-toggle-wrap", className].filter(Boolean).join(" ")}
+            className={["vsui-toggle-group", wrap && "vsui-toggle-wrap", separate && "vsui-toggle-separate", className].filter(Boolean).join(" ")}
         >
             {options.map(o => {
                 const iconOnly = !o.label;
@@ -83,7 +93,7 @@ export function ToggleGroup<T extends string>(props: ToggleGroupProps<T>): React
                         key={o.value}
                         value={o.value}
                         disabled={isDisabled}
-                        aria-label={o.label ?? o.tooltip}
+                        aria-label={o.ariaLabel ?? o.label ?? o.tooltip}
                         className={["vsui-toggle", `vsui-size-${size}`, iconOnly && "vsui-icon-only", o.preview !== undefined && "vsui-has-preview"]
                             .filter(Boolean)
                             .join(" ")}
@@ -99,7 +109,8 @@ export function ToggleGroup<T extends string>(props: ToggleGroupProps<T>): React
                     </ToggleButton>
                 );
                 return o.tooltip ? (
-                    <Tooltip key={o.value} title={o.tooltip} placement="top">
+                    // With its own ariaLabel the tooltip is a description, not the name.
+                    <Tooltip key={o.value} title={o.tooltip} placement="top" describeChild={o.ariaLabel !== undefined}>
                         {isDisabled ? <span className="vsui-tooltip-anchor">{button}</span> : button}
                     </Tooltip>
                 ) : (

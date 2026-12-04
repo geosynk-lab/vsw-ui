@@ -2,10 +2,13 @@ import { Box, ButtonBase, Collapse, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
 import { Icon } from "../../icons";
+import type { IconProp } from "../../icons";
 import { CONTROL_HEIGHT, SPACE, SPACE_ROLE } from "../../tokens";
 
 export interface SectionProps {
     title: string;
+    /** An icon before the title (registry name or a lucide element). */
+    icon?: IconProp;
     /** Number of items, shown after the title. */
     count?: number;
     /** Controls on the right of the header (an IconButton or a ghost Button). */
@@ -22,7 +25,7 @@ export interface SectionProps {
 }
 
 /** A titled, optionally collapsible group inside a panel. Replaces hand-built ButtonBase group headers. */
-export function Section({ title, count, action, defaultOpen, open, onToggle, flush, children, className }: SectionProps): React.ReactElement {
+export function Section({ title, icon, count, action, defaultOpen, open, onToggle, flush, children, className }: SectionProps): React.ReactElement {
     const collapsible = defaultOpen !== undefined || open !== undefined;
     const [inner, setInner] = React.useState(defaultOpen ?? true);
     const isOpen = open ?? inner;
@@ -37,6 +40,11 @@ export function Section({ title, count, action, defaultOpen, open, onToggle, flu
             {collapsible && (
                 <span className="vsui-section-chevron">
                     <Icon name="expand" size="sm" />
+                </span>
+            )}
+            {icon && (
+                <span className="vsui-section-icon" aria-hidden>
+                    <Icon name={icon} size="sm" />
                 </span>
             )}
             <Typography variant="subtitle1" component="span" flex={1}>

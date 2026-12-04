@@ -8,6 +8,7 @@ export * from "./KeyValueList";
 export * from "./Legend";
 export * from "./ListRow";
 export * from "./MenuButton";
+export * from "./Pager";
 export * from "./PanelHeader";
 export * from "./PopoverPanel";
 export * from "./SectionHeader";
