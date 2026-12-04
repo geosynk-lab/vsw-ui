@@ -91,7 +91,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Radio-style selectable mode / format card | `OptionCardGroup` + `OptionCard` (`value`, `title`, `description`, `icon`) | hand-built selectable `Paper` |
 | The brand header of a widget or form | `PanelBanner` (icon left; with `onBack` the icon moves right; `overline`, `subtitle`, `actions`) | a yellow `Paper` by hand |
 | A card in a list (lot, package, file, punch item) | `ItemCard` (`title`, `overline`, `code` / `codeSuffix`, `subtitle`, `status` + `statusStripe`, `indicator` + `indicatorTone`, `tintColor`, `badges`, `actions`, `selected`, `highlight`, `size="sm"`; `body` for an always-visible metadata grid that is not the expandable part; `onClick(event)` for Ctrl / Cmd / Shift multi-select) | `Card` + `CardActionArea` by hand |
-| A card with your own layout inside (a lot summary grid, a mini chart) that needs the card look: stripe, hover, selected | `SurfaceCard` (`statusStripe` tone or DataColor, `selected` + `selectedStyle="tint" \| "outline"`, `clickable`, `onClick(event)` + `ariaLabel` (the body is one button), `actions` outside it, `padding` (`"xs"` 4px to `"md"`, or per axis `{ x, y }`), `fill` to stretch to the parent's height) | ItemCard's internal `vsui-*` classes on a MUI `Card` |
+| A card with your own layout inside (a lot summary grid, a mini chart) that needs the card look: stripe, hover, selected | `SurfaceCard` (`statusStripe` tone or DataColor, `selected` + `selectedStyle="tint" \| "outline"`, `clickable`, `onClick(event)` + `ariaLabel` (the body is one button), `actions` outside it, `padding` (`"xs"` 4px to `"md"`, or per axis `{ x, y }`), `fill` to stretch to the parent's height, `gap` between body children, `clip={false}` to let content spill) | ItemCard's internal `vsui-*` classes on a MUI `Card` |
 | An outlined surface: a group of fields, a thin bordered strip (`padding="xs"` or `{ x: "sm", y: "xs" }`), the frame of an iframe or map canvas that fills its parent (`padding="none"` + `fill`, the content `flex: 1`) | `SurfaceCard` | `Paper variant="outlined"` with padding / border `sx` |
 | A sheet that opens inline under a toolbar and pushes the list down (filters, options) | `SurfaceCard` `open` (height transition, unmounted while closed) | `Collapse` + outlined `Paper` by hand |
 | A card that opens in place | `ItemCard` with `children` (click toggles, optional `hideChevron`) | `Collapse` by hand |
@@ -172,7 +172,21 @@ keep the 0.18 look.
   100% of its height) and makes the body a column, so a child with `flex: 1` (a chart, an iframe, a map canvas) takes
   the rest; `open` makes it an inline sheet that opens and closes with a height transition (`timeout="auto"`) and is
   unmounted while closed; `details` + `detailsOpen` (controlled) show a region under the body after a divider,
-  unmounted while closed, with `detailsId` for the opener's `aria-controls`.
+  unmounted while closed, with `detailsId` for the opener's `aria-controls`; `gap` (a SPACE step) makes the body a
+  spaced column (with `fill`, a child with `mt: "auto"` sits at the bottom); `clip={false}` sets `overflow: visible`
+  (default `true`, clipped); the root gets `minWidth: 0` (it shrinks in a flex row) only with `padding="xs"`, per-axis
+  padding or `fill`, so 0.18 cards keep their sizing.
+
+SurfaceCard caveats:
+
+- `fill` sets `minHeight: 100%`: in a definite-height column that also holds siblings, the card plus its siblings
+  overflow the column. There, leave `fill` out and give the card `flex: 1` + `minHeight: 0` through a layout wrapper.
+- `fill` inside `open` has no effect: the transition wrapper sits between the card and its parent.
+- The default `overflow: hidden` clips focus rings, a slider's value label and thumb halo, and popover-like children
+  that are not portalled; pass `clip={false}`. Only do that on a card that is neither clickable nor selected, where
+  the hover / selected fill and the stripe no longer need clipping to the corners.
+- The `detailsId` element exists only while the details are open (or closing), so set the opener's `aria-controls`
+  only while `detailsOpen` is true.
 
 ## Changes in 0.18.0
 

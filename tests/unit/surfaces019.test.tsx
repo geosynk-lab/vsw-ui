@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { expectNoAxeViolations, renderUi } from "./render";
-import { SurfaceCard } from "../../src/lib";
+import { Slider, SurfaceCard } from "../../src/lib";
 
 /** The card root and its body (the first child of the row). */
 function parts(container: HTMLElement): { card: HTMLElement; row: HTMLElement; body: HTMLElement } {
@@ -119,5 +119,59 @@ describe("SurfaceCard open (inline sheet) and details (0.19.0)", () => {
         expect(region.querySelector("hr")).toBeTruthy();
         expect(region.parentElement).toBe(container.querySelector(".vsui-surface-card"));
         await expectNoAxeViolations();
+    });
+});
+
+describe("SurfaceCard clip, gap and minWidth (0.19.0)", () => {
+    it("clips by default; clip={false} lets a slider's label and halo spill past the padding (axe clean)", async () => {
+        const { container } = renderUi(
+            <>
+                <SurfaceCard>
+                    <span>Clipped</span>
+                </SurfaceCard>
+                <SurfaceCard clip={false} gap="sm">
+                    <Slider label="Chainage" value={[1200, 1450]} min={1000} max={2000} onChange={() => undefined} />
+                </SurfaceCard>
+            </>
+        );
+        const [clipped, open] = Array.from(container.querySelectorAll<HTMLElement>(".vsui-surface-card"));
+        expect(getComputedStyle(clipped).overflow).toBe("hidden");
+        expect(open.className).toContain("vsui-no-clip");
+        expect(getComputedStyle(open).overflow).toBe("visible");
+        await expectNoAxeViolations();
+    });
+
+    it("gap makes the body a spaced column; with fill an mt:auto child keeps its auto margin in that column", () => {
+        const { container } = renderUi(
+            <SurfaceCard fill padding="sm" gap="sm">
+                <span>Header</span>
+                <span style={{ marginTop: "auto" }}>Footer</span>
+            </SurfaceCard>
+        );
+        const { body } = parts(container);
+        const b = getComputedStyle(body);
+        expect([b.display, b.flexDirection, b.gap]).toEqual(["flex", "column", "8px"]);
+        expect(getComputedStyle(screen.getByText("Footer")).marginTop).toBe("auto");
+    });
+
+    it("sets minWidth 0 only with the 0.19 layout options (xs, per axis, fill)", () => {
+        const { container } = renderUi(
+            <>
+                <SurfaceCard>
+                    <span>a</span>
+                </SurfaceCard>
+                <SurfaceCard padding="xs">
+                    <span>b</span>
+                </SurfaceCard>
+                <SurfaceCard padding={{ x: "sm", y: "xs" }}>
+                    <span>c</span>
+                </SurfaceCard>
+                <SurfaceCard fill>
+                    <span>d</span>
+                </SurfaceCard>
+            </>
+        );
+        const mins = Array.from(container.querySelectorAll<HTMLElement>(".vsui-surface-card")).map(c => getComputedStyle(c).minWidth);
+        expect(mins).toEqual(["", "0", "0", "0"]);
     });
 });

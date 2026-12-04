@@ -49,6 +49,8 @@ export const cardClassRules = {
             boxShadow: `inset 0 0 0 1px ${COLOR.accent.primary}`,
             "&.vsui-clickable:hover, &.vsui-force-hover": { backgroundColor: SURFACE_HOVER },
         },
+        // clip={false}: content (a slider's value label, a focus ring) may spill past the padding.
+        "&.vsui-no-clip": { overflow: "visible" },
     },
     ".vsui-item-card": {
         ...surfaceRules,

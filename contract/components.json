@@ -749,7 +749,7 @@
     {
       "name": "SurfaceCard",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "The ItemCard surface around your own layout: `statusStripe` (tone or DataColor), `selected` with `selectedStyle` tint or outline, `clickable` / `onClick(event)` + `ariaLabel` (one button), `actions` outside the click target; any outlined surface (field group, thin strip with `padding` `xs` or `{ x, y }`, an iframe / map frame with `fill`); an inline sheet with `open`; a controlled detail area with `details` + `detailsOpen`",
+      "useFor": "The ItemCard surface around your own layout: `statusStripe` (tone or DataColor), `selected` with `selectedStyle` tint or outline, `clickable` / `onClick(event)` + `ariaLabel` (one button), `actions` outside the click target; any outlined surface (field group, thin strip with `padding` `xs` or `{ x, y }`, an iframe / map frame with `fill`, `gap` between body children, `clip={false}` for spilling content); an inline sheet with `open`; a controlled detail area with `details` + `detailsOpen`",
       "replaces": []
     },
     {

@@ -2,7 +2,7 @@ import { Box, ButtonBase, Collapse, Divider, Stack } from "@mui/material";
 import type * as React from "react";
 
 import { useIsDarkTheme } from "../../theme/useIsDarkTheme";
-import { SPACE, isDataColor, resolveDataColor, type BadgeTone, type DataColor } from "../../tokens";
+import { SPACE, isDataColor, resolveDataColor, type BadgeTone, type DataColor, type SpaceStep } from "../../tokens";
 
 /** A SurfaceCard padding step: none (the children pad themselves), xs 4px, sm 8px, md 12px. */
 export type SurfacePaddingStep = "none" | "xs" | "sm" | "md";
@@ -37,6 +37,14 @@ export interface SurfaceCardProps {
      * that fills the card, so a child with `flex: 1` (a chart, an iframe, a map canvas) takes the rest of the height.
      */
     fill?: boolean;
+    /** Space between the body's children (a SPACE step). The body becomes a flex column; with `fill` a child with `mt: auto` sits at the bottom. */
+    gap?: SpaceStep;
+    /**
+     * Clip the content to the rounded surface (default true). `false` lets a slider's value label or thumb halo, a focus
+     * ring or a popover-like child spill past the padding. Only safe on a card that is neither clickable nor selected:
+     * the hover / selected fill and the stripe then no longer clip to the corners.
+     */
+    clip?: boolean;
     /**
      * Inline sheet: with `open` set, the card opens and closes with a height transition (pushing what follows down) and
      * is unmounted while closed. Leave it out for a card that is always shown.
@@ -56,7 +64,7 @@ export interface SurfaceCardProps {
 const PAD = { none: SPACE.none, xs: SPACE.xs, sm: SPACE.sm, md: SPACE.md } as const;
 
 // fill: the card stretches to its parent (as a flex child and to at least its height); the row and body fill the card.
-const FILL_ROOT = { display: "flex", flexDirection: "column", flex: 1, minHeight: "100%", minWidth: 0 } as const;
+const FILL_ROOT = { display: "flex", flexDirection: "column", flex: 1, minHeight: "100%" } as const;
 const FILL_ROW = { flex: 1, minHeight: 0 } as const;
 
 function padAxes(padding: SurfacePadding): { x: SurfacePaddingStep; y: SurfacePaddingStep } {
@@ -80,6 +88,8 @@ export function SurfaceCard({
     actions,
     padding = "md",
     fill,
+    gap,
+    clip = true,
     open,
     details,
     detailsOpen = false,
@@ -97,6 +107,7 @@ export function SurfaceCard({
         toneStripe && `vsui-status-stripe vsui-stripe-${toneStripe}`,
         dataStripe && "vsui-status-stripe vsui-stripe-theme",
         disabled && "vsui-disabled",
+        !clip && "vsui-no-clip",
         className,
     ]
         .filter(Boolean)
@@ -111,8 +122,9 @@ export function SurfaceCard({
             paddingX={PAD[pad.x]}
             paddingY={PAD[pad.y]}
             paddingRight={actions && pad.x !== "none" ? SPACE.xs : undefined}
-            display={fill ? "flex" : undefined}
-            flexDirection={fill ? "column" : undefined}
+            display={fill || gap ? "flex" : undefined}
+            flexDirection={fill || gap ? "column" : undefined}
+            gap={gap ? SPACE[gap] : undefined}
             minHeight={fill ? 0 : undefined}
         >
             {children}
@@ -124,6 +136,8 @@ export function SurfaceCard({
             className={classes}
             data-selected-style={selected ? selectedStyle : undefined}
             style={dataStripe ? ({ "--vsui-card-stripe": dataStripe } as React.CSSProperties) : undefined}
+            // minWidth 0 (shrink in a flex row) only with the 0.19 layout options, so 0.18 cards keep their sizing.
+            minWidth={fill || padding === "xs" || typeof padding === "object" ? 0 : undefined}
             {...(fill ? FILL_ROOT : undefined)}
         >
             <Stack direction="row" alignItems={fill ? "stretch" : "flex-start"} {...(fill ? FILL_ROW : undefined)}>

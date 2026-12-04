@@ -1,7 +1,7 @@
 import { Box, Stack, Typography } from "@mui/material";
 import * as React from "react";
 
-import { Button, HighlightText, IconButton, KeyValueList, Pager, SPACE, StatCard, StatGrid, StatusBadge, SurfaceCard } from "../../lib";
+import { Button, HighlightText, IconButton, KeyValueList, Pager, SPACE, Slider, StatCard, StatGrid, StatusBadge, SurfaceCard } from "../../lib";
 import { ShowcaseGroup, ShowcaseNote as Note } from "../parts/ShowcaseSection";
 
 const LOTS = [
@@ -16,6 +16,7 @@ export function SurfaceCardDemos(): React.ReactElement {
     const [selected, setSelected] = React.useState("LOT-102");
     const [style, setStyle] = React.useState<"tint" | "outline">("tint");
     const [page, setPage] = React.useState(0);
+    const [chainage, setChainage] = React.useState<[number, number]>([1200, 1450]);
     const [sheetOpen, setSheetOpen] = React.useState(true);
     const [openLot, setOpenLot] = React.useState<string | undefined>("LOT-101");
     return (
@@ -66,9 +67,12 @@ export function SurfaceCardDemos(): React.ReactElement {
                         </Stack>
                     </SurfaceCard>
                     <Stack direction="row" spacing={SPACE.sm} height={160}>
-                        <SurfaceCard padding="sm" fill>
+                        <SurfaceCard padding="sm" fill gap="sm">
                             <Typography variant="caption" color="text.secondary">
                                 fill: the card takes the height of the row
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary" marginTop="auto">
+                                gap sm; this line has mt: auto
                             </Typography>
                         </SurfaceCard>
                         <SurfaceCard padding="none" fill>
@@ -79,6 +83,9 @@ export function SurfaceCardDemos(): React.ReactElement {
                             </Box>
                         </SurfaceCard>
                     </Stack>
+                    <SurfaceCard clip={false} gap="sm">
+                        <Slider label="Chainage" value={chainage} min={1000} max={2000} onChange={setChainage} />
+                    </SurfaceCard>
                     <Box>
                         <Button size="sm" variant="ghost" onClick={() => setSheetOpen(o => !o)} aria-expanded={sheetOpen}>
                             {sheetOpen ? "Hide filters" : "Show filters"}
