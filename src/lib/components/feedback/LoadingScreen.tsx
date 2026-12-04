@@ -1,8 +1,8 @@
-import { Box, CircularProgress, Divider, Paper, Stack, Typography } from "@mui/material";
+import { Box, CircularProgress, Divider, Paper, Stack, Typography, useTheme } from "@mui/material";
 import type * as React from "react";
 
 import { Icon } from "../../icons";
-import { SPACE } from "../../tokens";
+import { SPACE, dataColorVars, type DataColor, type DataFill } from "../../tokens";
 import { Button } from "../Button";
 
 export type LoadingStepStatus = "waiting" | "loading" | "received" | "error";
@@ -22,6 +22,16 @@ export interface LoadingScreenProps {
     stripStartLabel?: string;
     stripEndLabel?: string;
     stripCaption?: string;
+    /**
+     * One strip segment per item (lots by pass / fail, for example), in place of the 40 neutral segments. Segments
+     * fill left to right with progress, each in its own colour and fill (`{ status: "good" }`, `fill: "hatched"`).
+     */
+    segments?: readonly { color?: DataColor; fill?: DataFill }[];
+    /**
+     * 0–100: drives the big figure, the strip and `aria-valuenow` in place of the share of received steps (a batched
+     * download after every source has answered, for example). Omit it to follow the steps.
+     */
+    progress?: number;
     /** Shows a Retry button when any step has status "error" and none are loading. */
     onRetry?: () => void;
     retryLabel?: string;
@@ -76,6 +86,8 @@ export function LoadingScreen({
     stripStartLabel = "Start",
     stripEndLabel = "Ready",
     stripCaption,
+    segments,
+    progress,
     onRetry,
     retryLabel = "Retry",
     onExit,
@@ -86,8 +98,11 @@ export function LoadingScreen({
     const anyLoading = steps.some(s => s.status === "loading");
     const failed = steps.some(s => s.status === "error") && !anyLoading;
     const done = steps.length > 0 && received === steps.length;
-    const pct = steps.length ? Math.round((received / steps.length) * 100) : 0;
-    const filledSegments = Math.round((pct / 100) * SEGMENTS);
+    const stepPct = steps.length ? Math.round((received / steps.length) * 100) : 0;
+    const pct = progress !== undefined && Number.isFinite(progress) ? Math.round(Math.max(0, Math.min(100, progress))) : stepPct;
+    const segmentCount = segments?.length || SEGMENTS;
+    const filledSegments = Math.round((pct / 100) * segmentCount);
+    const isDark = useTheme().palette.mode === "dark";
 
     const heading = title ?? (failed ? "Failed to load" : done ? "All data received" : "Loading data sources…");
     const sub =
@@ -160,7 +175,7 @@ export function LoadingScreen({
                         className="vsui-ls-strip"
                     >
                         <Box className="vsui-ls-lots">
-                            {Array.from({ length: SEGMENTS }, (_v, i) => {
+                            {Array.from({ length: segmentCount }, (_v, i) => {
                                 const segState =
                                     i < filledSegments
                                         ? failed && i === filledSegments - 1
@@ -169,6 +184,11 @@ export function LoadingScreen({
                                         : i === filledSegments && !done && !failed
                                           ? "next"
                                           : "idle";
+                                const data = segState === "done" ? segments?.[i] : undefined;
+                                if (data) {
+                                    const style = dataColorVars(data.color ?? { tone: "neutral" }, isDark) as React.CSSProperties;
+                                    return <span key={i} className="vsui-ls-seg vsui-ls-seg-data" data-fill={data.fill ?? "solid"} style={style} />;
+                                }
                                 return <span key={i} className={`vsui-ls-seg vsui-ls-seg-${segState}`} />;
                             })}
                         </Box>

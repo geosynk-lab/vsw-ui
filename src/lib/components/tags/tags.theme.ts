@@ -1,3 +1,4 @@
+import { dataFillRules } from "../../theme/dataFillRules";
 import { CONTROL_HOVER, DISABLED_OPACITY, FOCUS, HOVER, focusRing } from "../../theme/states";
 import { COLOR, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SPACE_PX, inlineTarget } from "../../tokens";
 
@@ -107,7 +108,9 @@ export const statusBadgeRules = {
             borderColor: tint("var(--vsui-badge-color)", 45),
             color: COLOR.text.primary,
             "& .vsui-status-dot": { backgroundColor: "var(--vsui-badge-color)" },
-            "&.vsui-solid": { backgroundColor: "var(--vsui-badge-color)", borderColor: "var(--vsui-badge-color)", color: COLOR.surface.primary },
+            "&.vsui-solid": { backgroundColor: "var(--vsui-badge-color)", borderColor: "var(--vsui-badge-color)", color: `var(--vsui-badge-on, ${COLOR.surface.primary})` },
+            // A data colour with a fill (StatusBadge `fill`): the same look as a ChainageTrack segment.
+            ...dataFillRules("var(--vsui-badge-color)", `var(--vsui-badge-on, ${COLOR.surface.primary})`),
         },
     },
 } as const;

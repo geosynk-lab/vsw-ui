@@ -1,28 +1,49 @@
-import { Box, Stack, Typography } from "@mui/material";
+import { Box, Stack, Typography, useTheme } from "@mui/material";
 import type * as React from "react";
 
-import { SPACE } from "../../tokens";
+import { SPACE, resolveDataColor, type DataColor, type DataFill } from "../../tokens";
+import { RichTooltip } from "../blocks/RichTooltip";
 
 export interface LegendItem {
     id?: string;
     label: string;
-    /** Any CSS colour or token string. */
-    color: string;
+    /**
+     * A data colour (`{ palette, key }`, `{ status }`, `{ series }`, `{ tone }`, `{ theme }`), so the legend matches
+     * the chart, track or map it explains.
+     * @deprecated as a string (any CSS colour or token): pass a DataColor instead.
+     */
+    color: DataColor | string;
+    /** dot (default), swatch or line. `line` alone implies the line mark. */
     variant?: "dot" | "swatch" | "line";
+    /** Line mark style: solid (default) or dashed (a target, a limit, a forecast). */
+    line?: "solid" | "dashed";
+    /** How the mark is filled, as on a ChainageTrack: solid (default), hatched, dashed or empty. Best with `variant="swatch"`. */
+    fill?: DataFill;
     count?: number | string;
-    /** When false, dims the item (useful for toggleable map/chart layers). */
+    /** The series is hidden: the item is dimmed and struck through (and `aria-pressed="false"` when toggleable). */
+    off?: boolean;
+    /** @deprecated Use `off` (`active: false` is `off: true`). */
     active?: boolean;
+    /** What a screen reader says, when the label alone is not enough ("Show Lot 12 pass rate"). */
+    ariaLabel?: string;
+    /** Rich content on hover and focus (what the series means, its source). */
+    tooltip?: React.ReactNode;
+    /** Click-to-toggle for this item (the Legend's `onToggle` applies when this is not set). */
+    onToggle?: (item: LegendItem) => void;
     onClick?: () => void;
 }
 
 export interface LegendProps {
     items: readonly LegendItem[];
     direction?: "row" | "column";
+    /** Makes every item a toggle (show / hide a series); flip the item's `off` in your state. */
+    onToggle?: (item: LegendItem) => void;
     className?: string;
 }
 
 /** Compact map or chart legend with dot/swatch/line symbols, optional counts, and click-to-toggle support. */
-export function Legend({ items, direction = "row", className }: LegendProps): React.ReactElement {
+export function Legend({ items, direction = "row", onToggle, className }: LegendProps): React.ReactElement {
+    const isDark = useTheme().palette.mode === "dark";
     return (
         <Stack
             direction={direction}
@@ -32,22 +53,33 @@ export function Legend({ items, direction = "row", className }: LegendProps): Re
             className={["vsui-legend", className].filter(Boolean).join(" ")}
         >
             {items.map((item, idx) => {
-                const interactive = Boolean(item.onClick);
-                const inactive = item.active === false;
-                return (
+                const key = item.id ?? `${item.label}-${idx}`;
+                const toggle = item.onToggle ?? onToggle;
+                const interactive = Boolean(item.onClick || toggle);
+                const inactive = item.off ?? item.active === false;
+                const variant = item.variant ?? (item.line ? "line" : "dot");
+                const color = typeof item.color === "string" ? item.color : resolveDataColor(item.color, isDark).cssFill;
+                const handleClick = (): void => {
+                    item.onClick?.();
+                    toggle?.(item);
+                };
+                const node = (
                     <Box
-                        key={item.id ?? `${item.label}-${idx}`}
+                        key={key}
                         component={interactive ? "button" : "div"}
                         type={interactive ? "button" : undefined}
-                        onClick={item.onClick}
+                        role={!interactive && item.ariaLabel ? "group" : undefined}
+                        tabIndex={!interactive && item.tooltip ? 0 : undefined}
+                        aria-label={item.ariaLabel}
+                        onClick={interactive ? handleClick : undefined}
                         aria-pressed={interactive ? !inactive : undefined}
-                        className={["vsui-legend-item", interactive && "vsui-clickable", inactive && "vsui-legend-inactive"]
-                            .filter(Boolean)
-                            .join(" ")}
+                        className={["vsui-legend-item", interactive && "vsui-clickable", inactive && "vsui-legend-inactive"].filter(Boolean).join(" ")}
                     >
                         <span
-                            className={`vsui-legend-mark vsui-legend-${item.variant ?? "dot"}`}
-                            style={{ "--vsui-legend-color": item.color } as React.CSSProperties}
+                            className={`vsui-legend-mark vsui-legend-${variant}`}
+                            data-fill={item.fill}
+                            data-line={variant === "line" ? (item.line ?? "solid") : undefined}
+                            style={{ "--vsui-legend-color": color } as React.CSSProperties}
                         />
                         <Typography variant="caption" noWrap>
                             {item.label}
@@ -58,6 +90,13 @@ export function Legend({ items, direction = "row", className }: LegendProps): Re
                             </Typography>
                         )}
                     </Box>
+                );
+                return item.tooltip ? (
+                    <RichTooltip key={key} title={item.label} content={item.tooltip}>
+                        {node}
+                    </RichTooltip>
+                ) : (
+                    node
                 );
             })}
         </Stack>

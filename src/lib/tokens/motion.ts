@@ -7,10 +7,10 @@ export const MOTION = {
 
 export const reducedMotionRules = {
     "@media (prefers-reduced-motion: reduce)": {
-        ".vsui-item-card, .vsui-option-card, .vsui-card-chevron, .vsui-section-chevron, .vsui-tree-chevron, .vsui-ls-seg, .vsui-cal-day, .MuiCollapse-root": {
+        ".vsui-item-card, .vsui-option-card, .vsui-card-chevron, .vsui-section-chevron, .vsui-tree-chevron, .vsui-ls-seg, .vsui-cal-day, .vsui-chainage-seg, .vsui-chainage-row-chevron, .MuiCollapse-root": {
             transition: "none",
         },
-        ".vsui-drawer-side, .vsui-ls-seg-done, .vsui-ls-seg-error, .vsui-ls-seg-next, .vsui-ls-centre-move::before": {
+        ".vsui-drawer-side, .vsui-ls-seg-done, .vsui-ls-seg-error, .vsui-ls-seg-data, .vsui-ls-seg-next, .vsui-ls-centre-move::before": {
             animation: "none",
         },
         ".vsui-busy-icon-fill, .vsui-ls-sweep, .MuiCircularProgress-svg, .MuiCircularProgress-circle, .MuiLinearProgress-bar1, .MuiLinearProgress-bar2": {

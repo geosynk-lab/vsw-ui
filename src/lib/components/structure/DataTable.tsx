@@ -1,7 +1,7 @@
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TableSortLabel } from "@mui/material";
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TableSortLabel, useTheme } from "@mui/material";
 import * as React from "react";
 
-import type { ControlSize } from "../../tokens";
+import { dataColorVars, type ControlSize, type DataColor } from "../../tokens";
 import { BusyLine } from "../feedback";
 import { tableStateView } from "../feedback/tableState";
 import type { TableStateProps } from "../feedback/tableState";
@@ -16,6 +16,13 @@ export interface Column<R> {
     align?: "left" | "right";
     /** Fixed width, e.g. 96. */
     width?: number;
+    /** This column names the row (the lot, the layer): its cells are `<th scope="row">`, so screen readers announce it with every cell. */
+    rowHeader?: boolean;
+    /**
+     * Fills the cell in a data colour with contrast-safe text, for heat-map style matrices (pass rate by lot and
+     * layer). Return undefined to leave a cell plain.
+     */
+    cellColor?: (row: R) => DataColor | undefined;
 }
 
 export interface DataTableProps<R> extends TableStateProps {
@@ -64,6 +71,7 @@ export function DataTable<R>({
     className,
 }: DataTableProps<R>): React.ReactElement {
     const [sort, setSort] = React.useState<Sort>(null);
+    const isDark = useTheme().palette.mode === "dark";
     const sorted = React.useMemo(() => {
         const col = sort && columns.find(c => c.key === sort.key);
         if (!sort || !col?.sortValue) return rows;
@@ -122,11 +130,21 @@ export function DataTable<R>({
                                 }
                                 className={onRowClick ? "vsui-clickable" : undefined}
                             >
-                                {columns.map(c => (
-                                    <TableCell key={c.key} align={c.align}>
-                                        {c.render ? c.render(r) : cellText((r as Record<string, unknown>)[c.key])}
-                                    </TableCell>
-                                ))}
+                                {columns.map(c => {
+                                    const color = c.cellColor?.(r);
+                                    return (
+                                        <TableCell
+                                            key={c.key}
+                                            align={c.align}
+                                            {...(c.rowHeader ? { component: "th", scope: "row" } : {})}
+                                            className={color ? "vsui-data-cell" : undefined}
+                                            data-fill={color ? "solid" : undefined}
+                                            style={color ? dataColorVars(color, isDark) : undefined}
+                                        >
+                                            {c.render ? c.render(r) : cellText((r as Record<string, unknown>)[c.key])}
+                                        </TableCell>
+                                    );
+                                })}
                             </TableRow>
                         );
                     })}

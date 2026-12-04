@@ -53,7 +53,7 @@
     {
       "name": "IconButton",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "An action with only an icon; label is required; optional count badge",
+      "useFor": "An action with only an icon; label is required; optional count badge; `expanded` for collapse / expand controls (aria-expanded only); `tooltip` text or content separate from the label, `tooltipPlacement`",
       "replaces": [
         {
           "module": "@mui/material",
@@ -302,7 +302,7 @@
     {
       "name": "Slider",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A number or range within limits",
+      "useFor": "A number or range within limits; `reversed` for a reversed chainage axis; `ariaLabel`; aria-valuetext from `format` or `valueText`",
       "replaces": [
         {
           "module": "@mui/material",
@@ -328,7 +328,7 @@
     {
       "name": "StatusBadge",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A read-only status or count",
+      "useFor": "A read-only status or count; `color` takes a ThemeColor or a DataColor and `fill` (solid, hatched, dashed, empty)",
       "replaces": []
     },
     {
@@ -380,7 +380,7 @@
     {
       "name": "ProgressBar",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "Determinate progress with label and detail",
+      "useFor": "Determinate progress with label and detail; `segments` (DataColor) for a stacked pass / fail / missing bar",
       "replaces": [
         {
           "module": "@mui/material",
@@ -407,7 +407,7 @@
     {
       "name": "LoadingScreen",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "Multi-source startup loading page with checklist",
+      "useFor": "Multi-source startup loading page with checklist; `segments` (DataColor per strip segment) and `progress` (0-100) for batched downloads",
       "replaces": []
     },
     {
@@ -521,6 +521,12 @@
       "name": "TruncatedText",
       "entry": "@geosynk/vsw-ui",
       "useFor": "One line cut with … that shows the full text in a tooltip only when cut (instead of title=)",
+      "replaces": []
+    },
+    {
+      "name": "RichTooltip",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A light card tooltip with a title and rich content (segment or chart mark details); plain Tooltip for one-line hints",
       "replaces": []
     },
     {
@@ -682,7 +688,31 @@
     {
       "name": "Legend",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "Map or chart legend (dot, swatch or line)",
+      "useFor": "Map or chart legend (dot, swatch or line; DataColor `color`, `fill`, dashed `line`); `off`, `onToggle`, `ariaLabel` and `tooltip` per item for toggleable chart legends",
+      "replaces": []
+    },
+    {
+      "name": "ChainageTrack",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "Coloured ranges along a chainage (layers, conformance, work status) with DataColor and fill (solid, hatched gap, dashed error, empty not-commenced), keyboard-clickable segments",
+      "replaces": []
+    },
+    {
+      "name": "ChainageRow",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A row of a chainage chart: label column with separator and the track area; group rows collapse",
+      "replaces": []
+    },
+    {
+      "name": "ChainageRuler",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "The chainage axis (ticks, formatted labels, start / end labels) lined up with ChainageRows",
+      "replaces": []
+    },
+    {
+      "name": "ChainageMarker",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A vertical cursor or boundary line across a chainage chart, with a label, a DataColor badge and a tooltip",
       "replaces": []
     },
     {
@@ -700,7 +730,7 @@
     {
       "name": "ItemCard",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A card in a list (lot, package, file) or a card that opens in place",
+      "useFor": "A card in a list (lot, package, file) or a card that opens in place; `body` for always-visible content (metadata grid); `onClick(event)` carries Ctrl / Cmd / Shift",
       "replaces": [
         {
           "module": "@mui/material",
@@ -741,7 +771,7 @@
     {
       "name": "DataTable",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A small static table (sortable, numbers right)",
+      "useFor": "A small static table (sortable, numbers right); column `rowHeader` (th scope=row) and `cellColor(row)` (DataColor fill with contrast-safe text) for heat-map matrices",
       "replaces": [
         {
           "module": "@mui/material",
@@ -912,6 +942,12 @@
           "module": "react-apexcharts"
         }
       ]
+    },
+    {
+      "name": "ChartTooltip",
+      "entry": "@geosynk/vsw-ui/charts",
+      "useFor": "The surface for a custom Nivo tooltip renderer (title, rows with DataColor dots), styled like Nivo's own tooltips",
+      "replaces": []
     },
     {
       "name": "ColorField",

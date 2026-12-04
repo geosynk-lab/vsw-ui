@@ -1,3 +1,4 @@
+import { dataFillRules } from "../../theme/dataFillRules";
 import { COLOR, FONT_SIZE, FONT_WEIGHT, RADIUS_ROLE, SHADOW, SPACE_PX, Z_INDEX } from "../../tokens";
 
 const alertTone = (c: { subtle: string; text: string; border: string }) => ({
@@ -57,6 +58,9 @@ export const stateViewRules = {
     ".vsui-progress.vsui-progress-success .MuiLinearProgress-bar": { backgroundColor: COLOR.status.success.solid },
     ".vsui-progress.vsui-progress-warning .MuiLinearProgress-bar": { backgroundColor: COLOR.status.warning.solid },
     ".vsui-progress.vsui-progress-error .MuiLinearProgress-bar": { backgroundColor: COLOR.status.error.solid },
+    // ProgressBar `segments`: a stacked bar on the same track as LinearProgress.
+    ".vsui-progress-stack": { display: "flex", height: 4, overflow: "hidden", borderRadius: RADIUS_ROLE.chip, backgroundColor: COLOR.border.secondary },
+    ".vsui-progress-part": { flex: "none", height: "100%", backgroundColor: "var(--vsui-data-fill)" },
     ".vsui-busy-overlay": {
         position: "absolute",
         inset: 0,
@@ -140,6 +144,8 @@ export const stateViewRules = {
     },
     ".vsui-ls-seg-done": { backgroundColor: COLOR.status.success.solid, animation: "vsui-pl-pop 0.45s ease-out" },
     ".vsui-ls-seg-error": { backgroundColor: COLOR.status.error.solid, animation: "vsui-pl-pop 0.45s ease-out" },
+    // LoadingScreen `segments`: each revealed segment in its own data colour and fill.
+    ".vsui-ls-seg-data": { backgroundColor: "var(--vsui-data-fill)", animation: "vsui-pl-pop 0.45s ease-out", ...dataFillRules("var(--vsui-data-fill)", "var(--vsui-data-text)") },
     ".vsui-ls-seg-next": { animation: "vsui-pl-pulse 1s ease-in-out infinite" },
     ".vsui-ls-centre": {
         position: "absolute",
