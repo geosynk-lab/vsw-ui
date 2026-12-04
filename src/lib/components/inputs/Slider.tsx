@@ -86,6 +86,8 @@ export function Slider<V extends Value>({
         return (Array.isArray(v) ? [flip(v[1]), flip(v[0])] : flip(v)) as V;
     };
     const inline = valueDisplay === "inline";
+    // hideLabel: the label leaves every spaced row (so it takes no gap) and goes last in the field, out of flow.
+    const shownLabel = (el: React.ReactElement): React.ReactElement | null => (hideLabel ? null : el);
     const labelEl = (
         <Typography
             variant="caption"
@@ -131,7 +133,7 @@ export function Slider<V extends Value>({
                     minWidth={0}
                     className="vsui-slider-inline"
                 >
-                    {labelEl}
+                    {shownLabel(labelEl)}
                     <Stack flex={1} minWidth={0} justifyContent="center">
                         {slider}
                     </Stack>
@@ -145,15 +147,22 @@ export function Slider<V extends Value>({
                         {shown}
                     </Typography>
                 </Stack>
+                {hideLabel && labelEl}
             </Field>
         );
     }
     return (
         <Field messageId={messageId} helperText={helperText} disabled={disabled} className={className}>
-            {valueDisplay === "none" && labelEl}
+            {valueDisplay === "none" && shownLabel(labelEl)}
             {valueDisplay === "header" && (
-                <Stack direction="row" justifyContent="space-between" alignItems="baseline" spacing={SPACE.sm}>
-                    {labelEl}
+                <Stack
+                    direction="row"
+                    justifyContent={hideLabel ? "flex-end" : "space-between"}
+                    alignItems="baseline"
+                    spacing={SPACE.sm}
+                    className="vsui-slider-header"
+                >
+                    {shownLabel(labelEl)}
                     <Typography variant="caption" color="text.secondary">
                         {shown}
                     </Typography>
@@ -176,6 +185,7 @@ export function Slider<V extends Value>({
                     </Typography>
                 </Stack>
             )}
+            {hideLabel && !ends && labelEl}
         </Field>
     );
 }

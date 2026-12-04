@@ -59,7 +59,11 @@ describe("DockPanel (0.17.0)", () => {
         expect(rules).not.toContain("left:");
         const header = region.querySelector<HTMLElement>(".vsui-dock-header");
         expect(header?.dataset.layout).toBe("grid");
-        expect(getComputedStyle(header as HTMLElement).gridTemplateColumns).toBe("minmax(0, 1fr) auto minmax(0, 1fr)");
+        // The right column grows rather than clip; below sm the header is a flex row.
+        expect(getComputedStyle(header as HTMLElement).gridTemplateColumns).toBe("minmax(0, 1fr) auto minmax(min-content, 1fr)");
+        expect(rulesFor(header as HTMLElement)).toMatch(/@media\(min-width:0px\)\{[^}]*display:flex/);
+        expect(rulesFor(header as HTMLElement)).toMatch(/@media\(min-width:600px\)\{[^}]*display:grid/);
+        expect(rulesFor(header?.querySelector(".vsui-dock-header-start") as HTMLElement)).toContain("overflow:clip");
         expect(header?.querySelector(".vsui-dock-header-center")?.textContent).toBe("Page 1 of 3");
         const end = header?.querySelector(".vsui-dock-header-end");
         expect(end?.textContent).toContain("Fail 3");
@@ -83,6 +87,8 @@ describe("DockPanel (0.17.0)", () => {
         expect(getComputedStyle(region).right).toBe("16px");
         expect(rulesFor(region)).toMatch(/@media\(min-width:900px\)\{[^}]*left:360px/);
         expect(region.querySelector<HTMLElement>(".vsui-dock-header")?.dataset.layout).toBeUndefined();
+        // Nothing on the right: no empty end group.
+        expect(region.querySelector(".vsui-dock-header-end")).toBeNull();
         expect(getComputedStyle(region.querySelector(".vsui-dock-body") as HTMLElement).overflow).toBe("auto");
     });
 
@@ -109,6 +115,27 @@ describe("DockPanel (0.17.0)", () => {
 });
 
 describe("Slider hideLabel (0.17.0)", () => {
+    it("header: the hidden label leaves the value row, so the value stays right", () => {
+        const { container } = renderUi(<Slider label="Opacity" value={40} onChange={vi.fn()} min={0} max={100} hideLabel format={n => `${n}%`} />);
+        const row = container.querySelector<HTMLElement>(".vsui-slider-header");
+        expect(row?.children).toHaveLength(1);
+        expect(row?.textContent).toBe("40%");
+        expect(getComputedStyle(row as HTMLElement).justifyContent).toBe("flex-end");
+        expect(row?.querySelector(".vsui-field-label")).toBeNull();
+        expect(container.querySelector(".vsui-field-label.vsui-visually-hidden")).toBeTruthy();
+        expect(screen.getByRole("slider", { name: "Opacity" })).toBeTruthy();
+    });
+
+    it("inline: the row holds only track and value, so the track starts at the edge (axe clean)", async () => {
+        const { container } = renderUi(<Slider label="Opacity" value={40} onChange={vi.fn()} min={0} max={100} valueDisplay="inline" labelWidth={80} hideLabel format={n => `${n}%`} />);
+        const row = container.querySelector<HTMLElement>(".vsui-slider-inline");
+        expect(row?.children).toHaveLength(2);
+        expect(row?.querySelector(".vsui-field-label")).toBeNull();
+        expect(row?.querySelector(".vsui-slider-inline-value")?.textContent).toBe("40%");
+        expect(screen.getByRole("slider", { name: "Opacity" })).toBeTruthy();
+        await expectNoAxeViolations();
+    });
+
     it("hides the label visually but keeps it as the thumb's name; with none only the slider shows (axe clean)", async () => {
         const { container } = renderUi(<Slider label="Chainage window" value={[400, 1600] as [number, number]} onChange={vi.fn()} min={0} max={2400} valueDisplay="none" hideLabel />);
         const label = container.querySelector(".vsui-field-label");
@@ -237,6 +264,9 @@ describe("StatusBadge size xs (0.17.0)", () => {
         const button = screen.getByRole("button", { name: "Fail 2, show failed lots" });
         expect(button.className).toContain("vsui-size-xs");
         expect(getComputedStyle(screen.getByText("DGB")).height).toBe("14px");
+        // WCAG 2.5.8: the clickable xs badge has a 24 x 24px hit area around it.
+        expect(cssText()).toMatch(/\.MuiButtonBase-root\.vsui-status-badge\.vsui-size-xs::before\{[^}]*width:max\(100%,24px\);height:max\(100%,24px\)/);
+        expect(getComputedStyle(button).position).toBe("relative");
         await expectNoAxeViolations();
     });
 });

@@ -107,7 +107,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | The chainage axis under / over tracks | `ChainageRuler` (`ticks`, `format`, `labelWidth`, `startLabel` / `endLabel`, `label` in the label column, `tickPlacement="above"` over the tracks) | hand-placed tick labels |
 | A cursor or boundary line across a chainage chart | `ChainageMarker` (`at` + `min` / `max` + `labelWidth`, or `px`; `variant="cursor" \| "boundary"`, `label`, `badge`, `tooltip`, `topOffset` / `bottomOffset`) inside the chart's `position: relative` box | a 1px `Box` with a border colour |
 | Details on hover / focus with a title and rich content | `RichTooltip` (`title`, `content`, `interactive`; never buttons or links inside: use `PopoverPanel`) | a dark `Tooltip` stuffed with layout |
-| A chart | Nivo `Responsive*` with `theme={useNivoTheme()}` and `chartColors()` inside `ChartCard` (`@geosynk/vsw-ui/charts`; legend items take DataColors, `legendAlign`, `showSingleLegend`, a side panel in `aside` with `header="full"` to span the title over it, `asideStackBelow="md"` to stack it under the plot on narrow widths, `footer` under both) |
+| A chart | Nivo `Responsive*` with `theme={useNivoTheme()}` and `chartColors()` inside `ChartCard` (`@geosynk/vsw-ui/charts`; legend items take DataColors, `legendAlign`, `showSingleLegend`, a side panel in `aside` with `header="full"` to span the title over it, `asideStackBelow="md"` to stack it under the plot on narrow viewports (media query, not card width), `footer` under both) |
 | Nivo colours from DataColors | `colors={dataColorAccessor(isDark)}` (reads `color` on each datum or series, or `colorOf`), `nivoColor(color, isDark)` for one hex, from `@geosynk/vsw-ui/charts` | `resolveDataColor(...).fill` mapped by hand |
 | A distribution with stacked parts (deviation histogram, results per range) | `BarHistogram` (`bins` of `{ label, segments: { value, color: DataColor }[] }`, `height`, `ariaLabel`, `legend`; per-bin `tooltip`; `minBarFraction={0.06}` so small bins stay visible) from `@geosynk/vsw-ui/charts` | flex `Box`es with heights by hand, an SVG `rect` per bar | a Nivo theme per repo, random colours |
 | Pass / fail colours in a chart | `CHART_STATUS` | series colours for status |
@@ -169,13 +169,20 @@ Everything is backward compatible: new optional props, and three widened types (
   `headerCenter` (the header becomes a three-column grid, the middle centred) and `headerEnd`; `bodyOverflow`
   (`"auto"` default, `"hidden"`); `unmountWhenMinimised`; `actionSize` (`"sm"` default, `"md"`). `minimiseLabel` /
   `closeLabel` name the buttons; the minimise name stays the same, with `aria-expanded` and `aria-controls`.
-- `Slider`: `hideLabel` (visually hidden, still the accessible name); with `valueDisplay="none"` only the thumbs show.
+  DOM change: the header's right side (`actions`, minimise and close) is now wrapped in `.vsui-dock-header-end`
+  (rendered only when it has content), and `header` in `.vsui-dock-header-start`; a selector that expected the
+  buttons as direct children of `.vsui-dock-header` must target `.vsui-dock-header-end`. With `headerCenter` the
+  header is a grid from `sm` up (the right column grows rather than clip, the start truncates) and a flex row below.
+- `Slider`: `hideLabel` (visually hidden, still the accessible name, and out of the layout: the header value stays
+  right, the inline track starts at the edge); with `valueDisplay="none"` only the thumbs show.
 - `StatGrid`: `gap` `"xs" | "sm" | "md"` (SPACE steps; default stays 8px).
 - `BarHistogram`: `minBarFraction` (least height of a non-empty bin as a fraction of the plot height, e.g. `0.06`).
 - `ChainageRow`: `titleAlign="center"` centres the title across the track column; a group draws it between two dashed rules.
 - `ChartCard`: `asideStackBelow` (a breakpoint; below it `aside` stacks under the plot at full width) and `footer`
-  (under the plot and the side panel).
-- `StatusBadge`: `size="xs"` (14px, micro text, smaller dot) for code badges on dense cards.
+  (under the plot and the side panel). The breakpoint follows the viewport width, not the card's width.
+- `StatusBadge`: `size="xs"` (14px, micro text, smaller dot) for code badges on dense cards; a clickable xs badge
+  keeps a 24 × 24px hit area (WCAG 2.5.8).
+- Tokens: `SPACE_PX.xxs` (`"2px"`, CSS only, no `SPACE` step) for insets inside tiny chips.
 
 ## Changes in 0.16.0
 

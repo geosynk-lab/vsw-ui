@@ -35,7 +35,8 @@ export interface ChartCardProps {
     asideWidth?: number;
     /**
      * Below this breakpoint the side panel stacks under the plot at full width (a narrow dock on a tablet); from it up
-     * it sits beside the plot. Best with `header="full"`. Default: always beside.
+     * it sits beside the plot. Best with `header="full"`. Default: always beside. It follows the viewport width (MUI
+     * breakpoints are media queries), not the card's own width: a narrow card on a wide screen keeps its aside beside.
      */
     asideStackBelow?: Breakpoint;
     /** Content under the plot and the side panel, full width (a note, a data source line, a Slider over the axis). */
