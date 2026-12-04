@@ -4,6 +4,8 @@
  * Plotly (plain hex). Apps never write a colour: they name a tone, a chart status, a series slot, a host theme
  * colour, or a key in a palette registered once at bootstrap.
  */
+import type * as React from "react";
+
 import { CHART_STATUS, chartColors, chartContrastText } from "./chartPalette";
 import { COLOR, type StatusTone } from "./color";
 import { themeColorVar, type ThemeColor } from "./themeColor";
@@ -136,8 +138,11 @@ export function resolveDataColor(c: DataColor, isDark: boolean): ResolvedDataCol
     return neutral(isDark);
 }
 
+/** The two custom properties data-fill rules read; typed so the object can go straight into `style`. */
+export type DataColorVars = React.CSSProperties & Record<"--vsui-data-fill" | "--vsui-data-text", string>;
+
 /** CSS custom properties `--vsui-data-fill` / `--vsui-data-text` for a library element styled by data-fill rules. */
-export function dataColorVars(c: DataColor, isDark: boolean): Record<"--vsui-data-fill" | "--vsui-data-text", string> {
+export function dataColorVars(c: DataColor, isDark: boolean): DataColorVars {
     const r = resolveDataColor(c, isDark);
     return { "--vsui-data-fill": r.cssFill, "--vsui-data-text": r.cssText };
 }

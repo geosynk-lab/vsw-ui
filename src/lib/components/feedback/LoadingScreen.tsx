@@ -186,7 +186,7 @@ export function LoadingScreen({
                                           : "idle";
                                 const data = segState === "done" ? segments?.[i] : undefined;
                                 if (data) {
-                                    const style = dataColorVars(data.color ?? { tone: "neutral" }, isDark) as React.CSSProperties;
+                                    const style = dataColorVars(data.color ?? { tone: "neutral" }, isDark);
                                     return <span key={i} className="vsui-ls-seg vsui-ls-seg-data" data-fill={data.fill ?? "solid"} style={style} />;
                                 }
                                 return <span key={i} className={`vsui-ls-seg vsui-ls-seg-${segState}`} />;

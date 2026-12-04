@@ -25,7 +25,7 @@ export function ChainageSegmentView({ segment, min, max, reversed, trackWidth, a
     const px = (width / 100) * trackWidth;
     const labelFits = Boolean(segment.label) && px >= labelWidthPx(segment.label ?? "");
     const sublabelFits = labelFits && showSublabel && Boolean(segment.sublabel) && px >= labelWidthPx(segment.sublabel ?? "", 6);
-    const style = { left: `${left}%`, width: `${width}%`, ...dataColorVars(segment.color ?? { tone: "neutral" }, isDark) } as React.CSSProperties;
+    const style: React.CSSProperties = { left: `${left}%`, width: `${width}%`, ...dataColorVars(segment.color ?? { tone: "neutral" }, isDark) };
 
     const node = (
         <Box
