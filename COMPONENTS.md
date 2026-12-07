@@ -104,7 +104,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A table DataGrid cannot do: grouping with totals, tree rows, pinned columns, header groups, server-side sort / filter / paging, any other TanStack feature | `useAdvancedTable` + `AdvancedTable` from `@geosynk/vsw-ui/advanced-table` (`AdvancedTableToolbar`, `AdvancedTablePagination`, `selectColumn()`, `rowNumberColumn()`; see "AdvancedTable") | `useReactTable` by hand, `@tanstack/react-table` imports |
 | Cells the user edits in place (rename, change type, fix a length) | `DataGrid` column `edit` (`"text" \| "number" \| "select" \| "date"`, `editOptions`, `editable(row)`) + `onCellEdit` (see "DataGrid editing") | an input in a `cell` renderer |
 | A small static table | `DataTable` | |
-| A heat-map matrix (pass rate by lot × layer) | `DataTable` column `cellColor: row => DataColor \| undefined` (filled cell, contrast-safe text) | cell `render` returning a coloured `Box` |
+| A heat-map matrix (pass rate by lot × layer) | `DataTable` column `cellColor: row => DataColor \| undefined` (filled cell, contrast-safe text); on the table `cellGap` (fills as tiles, 2px apart) and `columnLines` (rule between columns) | cell `render` returning a coloured `Box` |
 | A table that is loading, failed or empty | the table's own `loading`, `error` (`ErrorStateProps`, `onRetry`) and `empty` (`EmptyStateProps`) props; the highlighted row is `activeKey` on all three tables | a spinner or message composed around the table |
 | Ranges along a chainage (pavement layers, conformance by lot, work status) | `ChainageTrack` (one Tab stop, arrows in screen order; `segments` with DataColor + fill, `boundaries`, `activeId`, `onSegmentClick(seg, el)`, `reversed`, `size` or `height` in px) inside `ChainageRow` (`variant="track" \| "group" \| "subgroup"`, `labelWidth`; group collapses with `open` / `onToggle`; `tooltip` on the title; `titleAlign="track"` starts the title at the track, `titleAlign="center"` centres a group title between two dashed rules) | absolutely positioned `Box`es with hex backgrounds |
 | The chainage axis under / over tracks | `ChainageRuler` (`ticks`, `format`, `labelWidth`, `startLabel` / `endLabel`, `label` in the label column, `tickPlacement="above"` over the tracks) | hand-placed tick labels |
@@ -161,6 +161,13 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 - Text: use `Typography` variants (`body2` is the host's body text, `caption` its small text). Never set `fontSize`.
   One role per variant (`TEXT_ROLE`): `h5` panel title, `h6` dialog or card title, `subtitle1` section title, `subtitle2` row title, `body1` reading text, `body2` body, `caption` meta, `captionStrong` bold meta (a label or figure in caption-size text), `overline` eyebrow, `micro` dense metadata. `h1`–`h4` are not on the scale: they fail typecheck and lint.
 - Smaller text for a dense app is `VsuiThemeProvider textScale="compact"` (one step down, never below 11px), app-wide. Never step variants down by hand. Sizes are CSS variables (`FONT_SIZE`); canvas text reads `FONT_SIZE_PX` / `fontSizePx()`.
+
+## Changes in 0.21.0
+
+Backward compatible: two new optional props, both off by default.
+
+- `DataTable`: `cellGap` draws `cellColor` fills as tiles with a 2px gap in the panel colour, so neighbouring cells in a
+  heat-map matrix read apart. `columnLines` draws a thin separator between columns, header included.
 
 ## Changes in 0.20.0
 

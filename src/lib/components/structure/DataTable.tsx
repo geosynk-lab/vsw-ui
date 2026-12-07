@@ -42,6 +42,10 @@ export interface DataTableProps<R> extends TableStateProps {
     size?: ControlSize;
     /** @deprecated Use `size="sm"`. */
     dense?: boolean;
+    /** Filled cells (`cellColor`) drawn as tiles with a small gap between them, for a heat-map matrix. Default off. */
+    cellGap?: boolean;
+    /** A thin line between columns, header included. Default off. */
+    columnLines?: boolean;
     /** Max height before the body scrolls (header stays). */
     maxHeight?: number;
     className?: string;
@@ -65,6 +69,8 @@ export function DataTable<R>({
     selectedKey,
     size,
     dense,
+    cellGap,
+    columnLines,
     loading,
     error,
     empty,
@@ -88,18 +94,39 @@ export function DataTable<R>({
     const small = size ? size === "sm" : Boolean(dense);
 
     return (
-        <TableContainer className={["vsui-table", className].filter(Boolean).join(" ")} style={maxHeight ? { maxHeight } : undefined}>
+        <TableContainer
+            className={[
+                "vsui-table",
+                cellGap && "vsui-table-cell-gap",
+                columnLines && "vsui-table-column-lines",
+                className,
+            ]
+                .filter(Boolean)
+                .join(" ")}
+            style={maxHeight ? { maxHeight } : undefined}
+        >
             <BusyLine open={Boolean(loading)} label="Loading rows…" />
             <Table size={small ? "small" : "medium"} stickyHeader aria-label={label} aria-busy={loading || undefined}>
                 <TableHead>
                     <TableRow>
                         {columns.map(c => (
-                            <TableCell key={c.key} align={c.align} width={c.width} sortDirection={sort?.key === c.key ? sort.dir : false}>
+                            <TableCell
+                                key={c.key}
+                                align={c.align}
+                                width={c.width}
+                                sortDirection={sort?.key === c.key ? sort.dir : false}
+                            >
                                 {c.sortValue ? (
                                     <TableSortLabel
                                         active={sort?.key === c.key}
                                         direction={sort?.key === c.key ? sort.dir : "asc"}
-                                        onClick={() => setSort(s => (s?.key === c.key && s.dir === "asc" ? { key: c.key, dir: "desc" } : { key: c.key, dir: "asc" }))}
+                                        onClick={() =>
+                                            setSort(s =>
+                                                s?.key === c.key && s.dir === "asc"
+                                                    ? { key: c.key, dir: "desc" }
+                                                    : { key: c.key, dir: "asc" }
+                                            )
+                                        }
                                     >
                                         {c.header}
                                     </TableSortLabel>

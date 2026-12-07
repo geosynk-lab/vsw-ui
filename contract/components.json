@@ -783,7 +783,7 @@
     {
       "name": "DataTable",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A small static table (sortable, numbers right); column `rowHeader` (th scope=row) and `cellColor(row)` (DataColor fill with contrast-safe text) for heat-map matrices; column `align=\"center\"`",
+      "useFor": "A small static table (sortable, numbers right); column `rowHeader` (th scope=row) and `cellColor(row)` (DataColor fill with contrast-safe text) for heat-map matrices; `cellGap` draws the fills as tiles with a 2px gap, `columnLines` a thin rule between columns; column `align=\"center\"`",
       "replaces": [
         {
           "module": "@mui/material",

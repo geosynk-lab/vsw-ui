@@ -58,6 +58,9 @@ export function DataColorDemos(): React.ReactElement {
             <ShowcaseGroup title="DataTable rowHeader · cellColor (heat map)">
                 <DataTable label="Pass rate by lot and layer" size="sm" columns={PASS_COLUMNS} rows={PASS_ROWS} rowKey={r => r.lot} className="vsui-narrow" />
             </ShowcaseGroup>
+            <ShowcaseGroup title="DataTable cellGap · columnLines (heat map as tiles)">
+                <DataTable label="Pass rate by lot and layer, tiles" size="sm" columns={PASS_COLUMNS} rows={PASS_ROWS} rowKey={r => r.lot} cellGap columnLines className="vsui-narrow" />
+            </ShowcaseGroup>
             <ShowcaseGroup title="ProgressBar segments (stacked)">
                 <Stack spacing={SPACE.md} className="vsui-narrow">
                     <ProgressBar
