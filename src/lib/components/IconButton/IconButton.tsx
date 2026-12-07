@@ -76,6 +76,8 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
     },
     ref
 ) => {
+    const tipId = React.useId();
+    const [tipOpen, setTipOpen] = React.useState(false);
     const classes = [
         "vsui-icon-btn",
         `vsui-variant-${variant}`,
@@ -99,6 +101,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
             disabled={disabled}
             aria-label={accessibleLabel}
             aria-pressed={selected}
+            aria-describedby={tooltip !== true && tipOpen ? tipId : rest["aria-describedby"]}
             aria-expanded={open ?? expanded}
             aria-haspopup={rest["aria-haspopup"] ?? (open === undefined ? undefined : true)}
             className={classes}
@@ -108,9 +111,16 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
         </MuiIconButton>
     );
     const withTooltip = tooltip === false || tooltip === null || tooltip === undefined || tooltip === "" ? button : (
-        <Tooltip title={tooltipText} placement={tooltipPlacement} describeChild={tooltip !== true}>
-            {/* A disabled button fires no events, so the tooltip listens on a wrapper. */}
-            {disabled ? <span className="vsui-tooltip-anchor">{button}</span> : button}
+        <Tooltip id={tipId} title={tooltipText} placement={tooltipPlacement} onOpen={() => setTipOpen(true)} onClose={() => setTipOpen(false)}>
+            {/*
+              A disabled button fires no events, so the tooltip listens on a wrapper. The wrapper is always there:
+              if it appeared only when disabled, a click that disables the button would swap the Tooltip's child, the
+              new wrapper would never get mouseleave and the tooltip would stay open. The name and description sit on
+              the button (a custom tooltip describes it while open), so the wrapper drops the aria-label the Tooltip would put on it.
+            */}
+            <span className="vsui-tooltip-anchor" aria-label={undefined} aria-labelledby={undefined}>
+                {button}
+            </span>
         </Tooltip>
     );
     if (!hasBadge) return withTooltip;

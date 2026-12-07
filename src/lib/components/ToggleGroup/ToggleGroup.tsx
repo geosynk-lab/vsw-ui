@@ -1,5 +1,5 @@
 import { Stack, ToggleButton, ToggleButtonGroup, Tooltip } from "@mui/material";
-import type * as React from "react";
+import * as React from "react";
 
 import { Icon } from "../../icons";
 import type { IconProp } from "../../icons";
@@ -67,6 +67,12 @@ export function ToggleGroup<T extends string>(props: ToggleGroupSingleProps<T>):
 export function ToggleGroup<T extends string>(props: ToggleGroupProps<T>): React.ReactElement {
     const { options, label, size = "md", fullWidth, wrap, variant = "joined", disabled, className } = props;
     const separate = variant === "separate";
+    // An option's Tooltip child changes (button <-> wrapper span) when it is disabled. The ToggleButtonGroup hands
+    // `selected` and `onChange` to its direct children, so the wrapper cannot always be there. A tooltip open at that
+    // moment would never get its mouseleave: close it whenever an option's disabled state changes.
+    const [tipOpen, setTipOpen] = React.useState<string | null>(null);
+    const disabledKey = options.map(o => Boolean(disabled || o.disabled)).join();
+    React.useEffect(() => setTipOpen(null), [disabledKey]);
     const onGroupChange = (_e: React.MouseEvent<HTMLElement>, next: T | T[] | null): void => {
         if (props.multiple === true) {
             props.onChange(Array.isArray(next) ? next : []);
@@ -110,7 +116,15 @@ export function ToggleGroup<T extends string>(props: ToggleGroupProps<T>): React
                 );
                 return o.tooltip ? (
                     // With its own ariaLabel the tooltip is a description, not the name.
-                    <Tooltip key={o.value} title={o.tooltip} placement="top" describeChild={o.ariaLabel !== undefined}>
+                    <Tooltip
+                        key={o.value}
+                        title={o.tooltip}
+                        placement="top"
+                        describeChild={o.ariaLabel !== undefined}
+                        open={tipOpen === o.value}
+                        onOpen={() => setTipOpen(o.value)}
+                        onClose={() => setTipOpen(c => (c === o.value ? null : c))}
+                    >
                         {isDisabled ? <span className="vsui-tooltip-anchor">{button}</span> : button}
                     </Tooltip>
                 ) : (

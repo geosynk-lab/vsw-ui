@@ -755,13 +755,13 @@
     {
       "name": "StatCard",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A KPI number",
+      "useFor": "A KPI number; `wrap` (`true` or `\"label\"`) lets the label (and detail) wrap to 2 lines instead of being cut",
       "replaces": []
     },
     {
       "name": "StatGrid",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "The grid that holds StatCards; `columns` (a number or per breakpoint `{ xs, sm, md, lg }`); `gap` xs / sm / md (SPACE steps)",
+      "useFor": "The grid that holds StatCards; `columns` (a number or per breakpoint `{ xs, sm, md, lg }`); `gap` xs / sm / md (SPACE steps); `wrap` for all cards (see StatCard)",
       "replaces": []
     },
     {

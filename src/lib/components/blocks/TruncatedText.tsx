@@ -15,6 +15,11 @@ export interface TruncatedTextProps {
      * is itself focusable (a focusable element inside another is not allowed); its accessible name has the full text.
      */
     focusable?: boolean;
+    /**
+     * Wrap to at most 2 lines (then cut with "…") instead of one line. The cut is detected on the height, so the
+     * tooltip still shows the full text. Default false (one line).
+     */
+    wrap?: boolean;
     id?: string;
     "aria-current"?: "page";
     className?: string;
@@ -24,24 +29,24 @@ export interface TruncatedTextProps {
  * One line of text cut with "…". Only when it is cut, it shows the full text in a tooltip (hover, touch and
  * keyboard focus). A native title= tooltip is mouse-only, so vsw-ui never uses one.
  */
-export function TruncatedText({ text, children, variant = "body2", color, component, focusable = true, className, ...rest }: TruncatedTextProps): React.ReactElement {
+export function TruncatedText({ text, children, variant = "body2", color, component, focusable = true, wrap = false, className, ...rest }: TruncatedTextProps): React.ReactElement {
     const ref = React.useRef<HTMLElement>(null);
     const [clipped, setClipped] = React.useState(false);
 
     React.useLayoutEffect(() => {
         const el = ref.current;
         if (!el) return undefined;
-        const measure = (): void => setClipped(el.scrollWidth > el.clientWidth + 1);
+        const measure = (): void => setClipped(wrap ? el.scrollHeight > el.clientHeight + 1 : el.scrollWidth > el.clientWidth + 1);
         measure();
         if (typeof ResizeObserver === "undefined") return undefined;
         const observer = new ResizeObserver(measure);
         observer.observe(el);
         return () => observer.disconnect();
-    }, [text]);
+    }, [text, wrap]);
 
     return (
         <Tooltip title={clipped ? text : ""} placement="top" enterTouchDelay={0}>
-            <Typography ref={ref} variant={variant} color={color} noWrap tabIndex={clipped && focusable ? 0 : undefined} className={className} {...rest} {...(component ? { component } : {})}>
+            <Typography ref={ref} variant={variant} color={color} noWrap={!wrap} tabIndex={clipped && focusable ? 0 : undefined} className={className} {...rest} {...(component ? { component } : {})}>
                 {children ?? text}
             </Typography>
         </Tooltip>

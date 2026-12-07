@@ -98,6 +98,10 @@ export function CardsTreeSection(): React.ReactElement {
                     <StatCard label="Passed" value="31" detail="+3 this week" tone="success" />
                     <StatCard label="Failed" value="5" detail="needs action" tone="error" />
                 </StatGrid>
+                <StatGrid columns={2} wrap>
+                    <StatCard label="Min. points achieved" value="12 / 15" detail="Tolerance window ±5 mm on design level" tone="success" />
+                    <StatCard label="Tolerance window" value="±5 mm" detail="Applies to every surveyed lot in the package" />
+                </StatGrid>
             </ShowcaseGroup>
 
             <SurfaceCardDemos />

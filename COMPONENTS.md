@@ -162,6 +162,19 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
   One role per variant (`TEXT_ROLE`): `h5` panel title, `h6` dialog or card title, `subtitle1` section title, `subtitle2` row title, `body1` reading text, `body2` body, `caption` meta, `captionStrong` bold meta (a label or figure in caption-size text), `overline` eyebrow, `micro` dense metadata. `h1`–`h4` are not on the scale: they fail typecheck and lint.
 - Smaller text for a dense app is `VsuiThemeProvider textScale="compact"` (one step down, never below 11px), app-wide. Never step variants down by hand. Sizes are CSS variables (`FONT_SIZE`); canvas text reads `FONT_SIZE_PX` / `fontSizePx()`.
 
+## Changes in 0.20.0
+
+Backward compatible: one new optional prop, and two fixes with no API change.
+
+- Fix: a tooltip no longer stays open when a click disables its button ("Move up" at the top of a list, "Next" at the
+  last step). `IconButton` always renders its tooltip anchor (an inline-flex `span.vsui-tooltip-anchor`; it was only
+  there while disabled, so the button remounted and the tooltip never got its mouse-leave); the accessible name and
+  description stay on the button. `ToggleGroup` closes an option's tooltip when that option's disabled state changes.
+- `StatCard`: `wrap` (`true` | `"label"`, default off) lets the label (and with `true` also the detail) wrap to at most
+  2 lines, then cut with "…", instead of one cut line; the value stays on one line. Use it in narrow 2-column grids
+  where "MIN. POINTS ACHIEVED" is cut. `StatGrid` takes the same `wrap` for all its cards; a card's own `wrap` wins.
+- `TruncatedText`: `wrap` (default off) allows 2 lines; the tooltip then shows when the text is cut by height.
+
 ## Changes in 0.19.0
 
 Everything is backward compatible: new optional props, and one widened type (`SurfaceCard` `padding`). The defaults

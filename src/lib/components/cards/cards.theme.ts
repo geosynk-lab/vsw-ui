@@ -116,6 +116,15 @@ export const cardClassRules = {
         borderRadius: RADIUS_ROLE.surface,
         backgroundColor: COLOR.surface.primary,
         "& .vsui-stat-label, & .vsui-stat-detail": { color: COLOR.text.secondary },
+        // wrap: label / detail break onto at most 2 lines, then are cut with "…" (the value stays on one line).
+        "&.vsui-stat-wrap-label .vsui-stat-label, &.vsui-stat-wrap-detail .vsui-stat-detail": {
+            display: "-webkit-box",
+            WebkitBoxOrient: "vertical",
+            WebkitLineClamp: 2,
+            overflow: "hidden",
+            whiteSpace: "normal",
+            overflowWrap: "anywhere",
+        },
         "& .vsui-stat-value": { fontWeight: FONT_WEIGHT.bold, lineHeight: 1.1, fontVariantNumeric: "tabular-nums" },
         "&.vsui-tone-info .vsui-stat-value": { color: COLOR.status.info.text },
         "&.vsui-tone-success .vsui-stat-value": { color: COLOR.status.success.text },
