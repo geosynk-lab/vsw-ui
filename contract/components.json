@@ -552,7 +552,7 @@
     {
       "name": "Thumbnail",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A small image in a bordered frame (photo, plan page)",
+      "useFor": "A small image in a bordered frame (photo, plan page); `size=\"xs\"` (20px, no frame) for a symbol beside a title",
       "replaces": []
     },
     {

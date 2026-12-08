@@ -83,7 +83,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Text on the map (measurement, feature name) | `MapLabel` (`scale`, `tone`) | `transform: scale()` on a label |
 | A person (author, presence, assignee) | `Avatar` (`name`, `src`, `size`; `label` for "Assigned to …", `interactive={false}` inside a clickable row) | a `StatusBadge` + `Tooltip` faking initials |
 | Text that may not fit on one line | `TruncatedText` (tooltip only when cut, keyboard-reachable) | native `title=` (mouse only) |
-| A small picture, a drag grip, a scrolling box | `Thumbnail`, `DragHandle` (spread the drag library's props), `ScrollArea` | `<img>` / `<svg>` / `overflow: auto` by hand |
+| A small picture, a drag grip, a scrolling box | `Thumbnail` (`xs` 20 for a symbol beside a title), `DragHandle` (spread the drag library's props), `ScrollArea` | `<img>` / `<svg>` / `overflow: auto` by hand |
 | Line width, dash and arrowheads | `StrokePicker` (`arrows`); `StrokePreview` for a line sample | option SVGs and a width popover by hand |
 | Hierarchical drill-down path (3+ levels) | `Breadcrumbs` (`items`, `maxItems`) | hand-joined `/` strings |
 | Contextual bulk actions for selected rows/cards | `SelectionBar` (`count`, `onClear`, actions) | custom selection banner |
@@ -162,6 +162,14 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 - Text: use `Typography` variants (`body2` is the host's body text, `caption` its small text). Never set `fontSize`.
   One role per variant (`TEXT_ROLE`): `h5` panel title, `h6` dialog or card title, `subtitle1` section title, `subtitle2` row title, `body1` reading text, `body2` body, `caption` meta, `captionStrong` bold meta (a label or figure in caption-size text), `overline` eyebrow, `micro` dense metadata. `h1`–`h4` are not on the scale: they fail typecheck and lint.
 - Smaller text for a dense app is `VsuiThemeProvider textScale="compact"` (one step down, never below 11px), app-wide. Never step variants down by hand. Sizes are CSS variables (`FONT_SIZE`); canvas text reads `FONT_SIZE_PX` / `fontSizePx()`.
+
+## Changes in 0.24.0
+
+Backward compatible: one new optional value.
+
+- `Thumbnail` `size="xs"`: a 20px square for a symbol beside a list-group or row title, where a colour swatch or 20px
+  icon sits. It draws no outlined frame (no border, no padding): the bare image fills the 20px box, `fit` is respected,
+  and the small control radius stays. `alt` works as before; `""` keeps it decorative.
 
 ## Changes in 0.23.0
 

@@ -31,6 +31,8 @@ export const blockClassRules = {
         "&[data-scrolled-top='true'][data-scrolled-bottom='true']": { boxShadow: `inset 0 8px 8px -8px ${edge}, inset 0 -8px 8px -8px ${edge}` },
     },
     ".vsui-thumbnail": { flex: "none", overflow: "hidden", borderRadius: RADIUS_ROLE.control },
+    // xs: the bare image; Paper only contains it, so it paints no surface.
+    ".MuiPaper-root.vsui-thumbnail-xs": { display: "block", background: "transparent", backgroundImage: "none", boxShadow: "none" },
     // Doubled with the MUI class so the circle wins over Paper's rounded corners and outline.
     ".MuiPaper-root.vsui-avatar": {
         display: "inline-flex",

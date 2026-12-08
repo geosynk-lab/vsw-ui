@@ -133,6 +133,13 @@ export function BlocksSection(): React.ReactElement {
                 </Box>
             </ShowcaseGroup>
 
+            <ShowcaseGroup title="Thumbnail · size xs beside a title (20px, no frame)">
+                <Box maxWidth={360}>
+                    <ListRow title="Revision cloud" size="sm" leading={<Thumbnail src={PLAN} alt="" size="xs" />} />
+                    <ListRow title="Arrow to kerb" meta="Symbol" size="sm" leading={<Thumbnail src={PLAN} alt="Arrow symbol" size="xs" fit="contain" />} />
+                </Box>
+            </ShowcaseGroup>
+
             <ShowcaseGroup title="DropIndicator (drag-to-reorder: before and after)">
                 <Box maxWidth={360}>
                     {["Revision cloud", "Arrow to kerb", "Area A"].map((t, i) => (
