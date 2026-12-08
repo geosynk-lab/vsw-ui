@@ -23,6 +23,16 @@ export function TagsSection(): React.ReactElement {
                     <Chip label="Disabled" onClick={() => undefined} disabled />
                 </Stack>
             </ShowcaseGroup>
+            <ShowcaseGroup title="Chip · size sm (dense counts)">
+                <Stack direction="row" spacing={SPACE.sm} useFlexGap flexWrap="wrap" alignItems="center">
+                    {["7", "42", "99+"].map(n => (
+                        <Chip key={n} label={n} size="sm" />
+                    ))}
+                    <Chip label="42" size="sm" onClick={() => undefined} />
+                    <Chip label="99+" size="sm" selected onClick={() => undefined} />
+                    <Chip label="7" size="sm" onClick={() => undefined} disabled />
+                </Stack>
+            </ShowcaseGroup>
             <ShowcaseGroup title="Chip · removable · with icon">
                 <Stack direction="row" spacing={SPACE.sm} useFlexGap flexWrap="wrap">
                     {picked.map(p => (

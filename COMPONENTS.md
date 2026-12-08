@@ -51,7 +51,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A choice applied later (Save / Apply) | `Checkbox` | Switch |
 | A setting that applies at once | `Switch` | Checkbox |
 | A number / range within limits (opacity, chainage) | `Slider` (`valueDisplay="ends"` under a chart: values under the track ends in `micro` text; `reversed` to match a reversed ChainageTrack; `ariaLabel` for a fuller thumb name; screen readers read `format` (or `valueText`), "10 m" not "10"; `valueDisplay="inline"` for label \| track \| value on one row (`labelWidth` lines stacked ones up), `"none"` for no value text; `hideLabel` hides the label but keeps it as the name, so `valueDisplay="none" hideLabel` shows only the thumbs) | two native range inputs |
-| A filter pill, a picked value, an active filter | `Chip` (`selected`, `onRemove`) | `StatusBadge` |
+| A filter pill, a picked value, an active filter | `Chip` (`selected`, `onRemove`; `size="sm"` for dense counts such as "7", "99+" in a list-group header) | `StatusBadge` |
 | A read-only status or count | `StatusBadge tone` (`size="sm"` in dense rows and card corners, `size="xs"` for code badges on dense cards; `value` for a two-part `label \| value` pill) | `Chip`, coloured text |
 | A badge that opens what it counts (12 failed lots) | `StatusBadge onClick` (it becomes a button that keeps the badge look; an `ariaLabel` must contain the visible text: "Fail 12, show failed lots") | a `Chip` styled as a badge, a `Box onClick` |
 | The colour of a thing in the data (a layer, a test result, a series) | a `DataColor`: `{ palette, key }` (app calls `registerPalettes` once at bootstrap; an entry is `"#hex"` or `{ fill, text }`), `{ status }` (CHART_STATUS), `{ series: 0–7 }`, `{ tone }`, `{ theme }`; `DataFill` `solid` · `hatched` (gap) · `dashed` (error) · `empty` (not commenced). For canvas / maps / Plotly: `resolveDataColor(c, isDark)` → `{ fill, text }` hex; any token or `cssFill` with host overrides: `resolveColorToRgba(colorOrCssVar, alpha?)` → `rgba(…)` (nested `var()` fallbacks) | hex in app code, a colour lookup table per repo |
@@ -68,7 +68,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A panel could not load | `ErrorState onRetry` | an InlineMessage in place of content |
 | The top of a panel | `PanelHeader` (≤ 3 ghost IconButtons, `onBack` for drill-down) | a custom header |
 | Search + view controls under the header | `Toolbar` | |
-| A titled / collapsible group | `Section` (`icon` before the title; `defaultOpen` makes it collapsible: a line above, the body indented under the title; `flush` keeps a list full width) | `ButtonBase` + `Collapse` |
+| A titled / collapsible group | `Section` (`icon` before the title; `defaultOpen` makes it collapsible: a line above, the body indented under the title; `flush` keeps a list full width; `disabled` mutes the header, blocks toggling and keeps the body collapsed, `disabledHint` is its tooltip, and the `action` slot stays live for an on / off eye) | `ButtonBase` + `Collapse` |
 | An item in a list | `ListRow` (title, meta, icon, badges, trailing, actions, selected; `size="xs"` (28px) for one-line dense tool lists; `onClick(event)` for Ctrl / Shift; `editing` + `onRename` for inline rename; `""` means the name was cleared) | `ButtonBase` rows, `ListItemButton`, a wrapper div to read modifier keys |
 | Read-only attribute pairs in a detail view | `KeyValueList` (`items`, `copyValue`, `dense`) | hand-built `Stack` pairs |
 | Views of the same item (Details / Tests / Files) | `Tabs` | ToggleGroup |
@@ -161,6 +161,15 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 - Text: use `Typography` variants (`body2` is the host's body text, `caption` its small text). Never set `fontSize`.
   One role per variant (`TEXT_ROLE`): `h5` panel title, `h6` dialog or card title, `subtitle1` section title, `subtitle2` row title, `body1` reading text, `body2` body, `caption` meta, `captionStrong` bold meta (a label or figure in caption-size text), `overline` eyebrow, `micro` dense metadata. `h1`–`h4` are not on the scale: they fail typecheck and lint.
 - Smaller text for a dense app is `VsuiThemeProvider textScale="compact"` (one step down, never below 11px), app-wide. Never step variants down by hand. Sizes are CSS variables (`FONT_SIZE`); canvas text reads `FONT_SIZE_PX` / `fontSizePx()`.
+
+## Changes in 0.22.0
+
+Backward compatible: two new optional props.
+
+- `Section`: `disabled` (title and chevron muted with the theme's disabled colour and opacity, `aria-disabled` on the header,
+  click does not call `onToggle`, body stays collapsed whatever `open` says; a disabled section shows the chevron even
+  without `defaultOpen` / `open`) and `disabledHint` (a tooltip on the header). The `action` slot stays interactive.
+- `Chip`: `size="sm"` (20px, micro text, 4px label padding) for dense counts in a list-group header; fits "99+".
 
 ## Changes in 0.21.0
 

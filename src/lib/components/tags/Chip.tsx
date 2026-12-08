@@ -13,11 +13,13 @@ export interface ChipProps {
     /** Removable chips (active filters, picked items) show an × that calls this. */
     onRemove?: () => void;
     disabled?: boolean;
+    /** md (default) or sm: a compact chip for dense counts, such as in a list-group header. Fits "99+". */
+    size?: "md" | "sm";
     className?: string;
 }
 
 /** A pill for a filter, a picked value or an active filter. For a status or count use StatusBadge. */
-export function Chip({ label, icon, selected, onClick, onRemove, disabled, className }: ChipProps): React.ReactElement {
+export function Chip({ label, icon, selected, onClick, onRemove, disabled, size = "md", className }: ChipProps): React.ReactElement {
     return (
         <MuiChip
             label={label}
@@ -27,7 +29,7 @@ export function Chip({ label, icon, selected, onClick, onRemove, disabled, class
             deleteIcon={onRemove ? <Icon name="close" size="sm" title={`Remove ${label}`} /> : undefined}
             disabled={disabled}
             aria-pressed={onClick && selected !== undefined ? selected : undefined}
-            className={["vsui-chip", selected && "vsui-chip-selected", className].filter(Boolean).join(" ")}
+            className={["vsui-chip", selected && "vsui-chip-selected", size === "sm" && "vsui-chip-sm", className].filter(Boolean).join(" ")}
         />
     );
 }

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { Avatar, Dialog, FloatingPanel, ListBox, MenuButton, PickerSelect, Section } from "../../src/lib";
+import { Avatar, Chip, Dialog, FloatingPanel, IconButton, ListBox, MenuButton, PickerSelect, Section } from "../../src/lib";
 import { expectNoAxeViolations, renderUi } from "./render";
 
 describe("Section", () => {
@@ -18,6 +18,43 @@ describe("Section", () => {
         const header = screen.getByRole("button", { name: "Review" });
         await user.click(header);
         expect(header.getAttribute("aria-expanded")).toBe("false");
+    });
+});
+
+describe("Section disabled", () => {
+    it("does not toggle, stays collapsed, keeps the action live and shows the hint", async () => {
+        const user = userEvent.setup();
+        const onToggle = vi.fn();
+        const onAction = vi.fn();
+        renderUi(
+            <Section title="Leaders" open disabled disabledHint="Turn on with the eye to edit" onToggle={onToggle} action={<IconButton icon="show" label="Turn on" onClick={onAction} />}>
+                <p>Body</p>
+            </Section>
+        );
+        const header = screen.getByRole("button", { name: "Leaders" });
+        expect(header.getAttribute("aria-disabled")).toBe("true");
+        expect(header.getAttribute("aria-expanded")).toBe("false");
+        await user.click(header);
+        expect(onToggle).not.toHaveBeenCalled();
+        expect(header.getAttribute("aria-expanded")).toBe("false");
+        await user.click(screen.getByRole("button", { name: "Turn on" }));
+        expect(onAction).toHaveBeenCalledTimes(1);
+        await user.hover(header);
+        expect((await screen.findByRole("tooltip")).textContent).toBe("Turn on with the eye to edit");
+    });
+});
+
+describe("Chip sm", () => {
+    it("renders a compact chip that stays clickable and disableable", async () => {
+        const user = userEvent.setup();
+        const onClick = vi.fn();
+        const { rerender } = renderUi(<Chip label="99+" size="sm" onClick={onClick} />);
+        const chip = screen.getByRole("button", { name: "99+" });
+        expect(chip.classList.contains("vsui-chip-sm")).toBe(true);
+        await user.click(chip);
+        expect(onClick).toHaveBeenCalledTimes(1);
+        rerender(<Chip label="99+" size="sm" onClick={onClick} disabled />);
+        expect(screen.getByText("99+").closest(".MuiChip-root")?.classList.contains("Mui-disabled")).toBe(true);
     });
 });
 

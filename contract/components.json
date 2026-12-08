@@ -315,7 +315,7 @@
     {
       "name": "Chip",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A filter pill, a picked value or an active filter",
+      "useFor": "A filter pill, a picked value or an active filter; `size=\"sm\"` is a compact chip for dense counts (\"99+\") in a list-group header",
       "replaces": [
         {
           "module": "@mui/material",
@@ -488,7 +488,7 @@
     {
       "name": "Section",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "A titled or collapsible group; `icon` before the title",
+      "useFor": "A titled or collapsible group; `icon` before the title; `disabled` + `disabledHint` mute the header and keep the body collapsed while `action` (an on / off eye) stays live",
       "replaces": [
         {
           "module": "@mui/material",

@@ -35,6 +35,13 @@ export const tagThemeOverrides = {
                     "&.MuiChip-clickable:hover, &.MuiChip-clickable.vsui-force-hover": { backgroundColor: COLOR.emphasizedButton.bgHover },
                 },
                 "&.Mui-disabled": { opacity: DISABLED_OPACITY },
+                // sm: a compact chip for dense counts (list-group headers); micro text, 4px padding, 20px tall (target size on touch).
+                "&.vsui-chip-sm": {
+                    height: 20,
+                    fontSize: FONT_SIZE.micro,
+                    "&.MuiChip-clickable, &.MuiChip-deletable": { height: inlineTarget(20) },
+                    "& .MuiChip-label": { paddingLeft: SPACE_PX.xs, paddingRight: SPACE_PX.xs, overflow: "visible" },
+                },
             },
         },
     },

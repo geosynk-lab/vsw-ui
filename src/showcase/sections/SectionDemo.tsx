@@ -14,6 +14,7 @@ export function SectionDemo(): React.ReactElement {
     const [placement, setPlacement] = React.useState<"along" | "above" | "below">("along");
     const [review, setReview] = React.useState("");
     const [colour, setColour] = React.useState("#212121");
+    const [leadersOn, setLeadersOn] = React.useState(false);
     return (
         <ShowcaseGroup title="Section (collapsible)">
             <Stack direction="row" spacing={SPACE.lg} useFlexGap flexWrap="wrap" alignItems="flex-start">
@@ -25,6 +26,15 @@ export function SectionDemo(): React.ReactElement {
                     </Section>
                     <Section title="Review" defaultOpen>
                         <Select label="Status" value={review} onChange={setReview} placeholder="No review" options={[{ value: "open", label: "Open" }, { value: "done", label: "Resolved" }]} size="sm" />
+                    </Section>
+                    <Section
+                        title="Leaders"
+                        disabled={!leadersOn}
+                        disabledHint="Turn on with the eye to edit"
+                        defaultOpen
+                        action={<IconButton icon={leadersOn ? "show" : "hide"} label={leadersOn ? "Turn leaders off" : "Turn leaders on"} size="sm" onClick={() => setLeadersOn(v => !v)} />}
+                    >
+                        <Typography variant="body2">Leader line settings</Typography>
                     </Section>
                     <Section title="Label style & placement" defaultOpen>
                         <Stack spacing={SPACE.sm}>
