@@ -70,6 +70,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | Search + view controls under the header | `Toolbar` | |
 | A titled / collapsible group | `Section` (`icon` before the title; `defaultOpen` makes it collapsible: a line above, the body indented under the title; `flush` keeps a list full width; `disabled` mutes the header, blocks toggling and keeps the body collapsed, `disabledHint` is its tooltip, and the `action` slot stays live for an on / off eye) | `ButtonBase` + `Collapse` |
 | An item in a list | `ListRow` (title, meta, icon, badges, trailing, actions, selected; `size="xs"` (28px) for one-line dense tool lists; `onClick(event)` for Ctrl / Shift; `editing` + `onRename` for inline rename; `""` means the name was cleared) | `ButtonBase` rows, `ListItemButton`, a wrapper div to read modifier keys |
+| A drop line in a drag-to-reorder list | `DropIndicator` (`placement="before" \| "after"` on the row's top or bottom edge, in a `position: relative` row; `inset` in SPACE steps for nested rows) | a `Divider` or a hand-drawn line |
 | Read-only attribute pairs in a detail view | `KeyValueList` (`items`, `copyValue`, `dense`) | hand-built `Stack` pairs |
 | Views of the same item (Details / Tests / Files) | `Tabs` | ToggleGroup |
 | A few pages of one view (chart pages, steps of a tour) shown as dots | `Pager` (`count`, `active`, `onChange`, `label`, `labels` per page; one Tab stop, arrows / Home / End; `showCurrent` + `onCurrentClick` for a clickable current label) | a row of dot `Box`es with `onClick` |
@@ -117,7 +118,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A custom Nivo `tooltip` / `sliceTooltip` renderer | return `ChartTooltip` (`title`, `rows` with DataColor dots, `children`) from `@geosynk/vsw-ui/charts` | a hand-styled `Paper` / `Box` |
 | A note with bold, italic, underline, bullets or numbering | `RichTextField` (`maxLength` caps the stored HTML, `minRows`; grows with its text, never scrolls) from `@geosynk/vsw-ui/rich-text`; `RichText` to show the value read-only; `richTextToPlain` for search and export | TipTap or Quill set up in the app, a `TextField` with Markdown, `dangerouslySetInnerHTML` by hand |
 | A colour input (with alpha) | `ColorField` (`alpha` default true) from `@geosynk/vsw-ui/color` | `react-colorful` or `<input type="color">` by hand |
-| An inline GIS annotation swatch bar | `ColorSwatchBar` (`variant="circle" \| "square"`, `+` alpha picker) from `@geosynk/vsw-ui/color` | hand-built swatch strips |
+| An inline GIS annotation swatch bar | `ColorSwatchBar` (`variant="circle" \| "square"`, `size="xs" \| "sm" \| "md"`, `+` alpha picker with an eyedropper where the browser has one; `eyeDropper={false}` turns it off) from `@geosynk/vsw-ui/color` | hand-built swatch strips |
 | A list panel | `SidebarPanel` template (`title` optional for headerless panels, `headerVariant="header" \| "banner"`, `content="form" \| "list" \| "cards" \| "table"` sets the body padding so text lands on the panel gutter) | body padding by hand |
 | One item's details | `DetailPanel` template (`headerVariant="header" \| "banner"`, `content`) | |
 | An edit form in a panel | `FormPanel` template (`onSave`, `onCancel`, `dirty`, `valid`, `saving`, `saveError`; fields are its children) | a `<form>` + `FormFooter` composed by hand |
@@ -161,6 +162,19 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 - Text: use `Typography` variants (`body2` is the host's body text, `caption` its small text). Never set `fontSize`.
   One role per variant (`TEXT_ROLE`): `h5` panel title, `h6` dialog or card title, `subtitle1` section title, `subtitle2` row title, `body1` reading text, `body2` body, `caption` meta, `captionStrong` bold meta (a label or figure in caption-size text), `overline` eyebrow, `micro` dense metadata. `h1`–`h4` are not on the scale: they fail typecheck and lint.
 - Smaller text for a dense app is `VsuiThemeProvider textScale="compact"` (one step down, never below 11px), app-wide. Never step variants down by hand. Sizes are CSS variables (`FONT_SIZE`); canvas text reads `FONT_SIZE_PX` / `fontSizePx()`.
+
+## Changes in 0.23.0
+
+Backward compatible: new optional props and one new component.
+
+- `ColorSwatchBar` `size="xs"`: the chip and circle are painted 14px (about 2/3 of `sm`), inside the same 20px touch
+  target as `sm`, so only the look shrinks. Works for `variant` circle and square, and for `trigger="swatch"`.
+- Eyedropper in the colour picker of `ColorSwatchBar` and `ColorField`: an `IconButton` ("Pick a colour from the screen")
+  that uses the browser EyeDropper API. The picked colour is applied like a typed hex, keeping the current alpha.
+  It renders only where `window.EyeDropper` exists (Chromium, Edge); cancelling is silent. `eyeDropper={false}` turns it off.
+- `DropIndicator` (`placement="before" | "after"`, `inset` in SPACE steps, `className`): the drop line of a drag-to-reorder
+  list. A 2px accent line with a small circle at its start, absolutely positioned on the top or bottom edge of a
+  `position: relative` parent, with `pointer-events: none` and `aria-hidden`.
 
 ## Changes in 0.22.0
 

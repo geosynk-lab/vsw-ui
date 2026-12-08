@@ -3,6 +3,7 @@ import * as React from "react";
 import { HexAlphaColorPicker, HexColorInput, HexColorPicker } from "react-colorful";
 
 import { DEFAULT_COLOR_PRESETS } from "./ColorField";
+import { EyeDropperButton } from "./EyeDropperButton";
 import { colorClassRules } from "./color.theme";
 import { Field } from "../components/inputs";
 import { Icon } from "../icons";
@@ -29,8 +30,10 @@ export interface ColorSwatchBarProps {
     /** Custom-colour button: "plus" (default) always shows +; "swatch" shows only the custom colour once one is set. */
     trigger?: "plus" | "swatch";
     variant?: "circle" | "square";
-    /** sm (20px) for dense single-row toolbars · md (24px, default). */
-    size?: "sm" | "md";
+    /** xs (14px look in a 20px touch target) · sm (20px) for dense single-row toolbars · md (24px, default). */
+    size?: "xs" | "sm" | "md";
+    /** Shows an eyedropper in the custom picker where the browser supports it (Chromium, Edge). Default true. */
+    eyeDropper?: boolean;
     helperText?: string;
     disabled?: boolean;
     className?: string;
@@ -66,6 +69,7 @@ export function ColorSwatchBar({
     trigger = "plus",
     variant = "circle",
     size = "md",
+    eyeDropper = true,
     helperText,
     disabled,
     className,
@@ -100,7 +104,7 @@ export function ColorSwatchBar({
     };
     const Picker = alpha ? HexAlphaColorPicker : HexColorPicker;
     const shapeClass = variant === "circle" ? "vsui-color-bar-circle" : "";
-    const sizeClass = size === "sm" ? "vsui-color-bar-sm" : "";
+    const sizeClass = size === "md" ? "" : `vsui-color-bar-${size}`;
 
     const content = (
         <>
@@ -149,6 +153,7 @@ export function ColorSwatchBar({
                                 {alphaPct(value)}%
                             </Typography>
                         )}
+                        {eyeDropper && <EyeDropperButton onPick={hex => onChange(alpha ? `${baseRgb(hex)}${currentAlpha}` : baseRgb(hex))} />}
                     </Stack>
                     <Stack spacing={SPACE.xs}>
                         <Typography variant="caption" color="text.secondary">

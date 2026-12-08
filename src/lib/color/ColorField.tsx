@@ -5,6 +5,7 @@ import { HexAlphaColorPicker, HexColorInput, HexColorPicker } from "react-colorf
 import { Field } from "../components/inputs";
 import type { FieldLayout } from "../components/inputs";
 import { SPACE } from "../tokens";
+import { EyeDropperButton } from "./EyeDropperButton";
 import { colorClassRules } from "./color.theme";
 
 /** Default presets: the chart categorical colours plus black, grey, white and the brand yellow. */
@@ -50,6 +51,8 @@ export interface ColorFieldProps {
     presets?: string[];
     /** Remembers the last colours picked (this browser only). Default true. */
     recent?: boolean;
+    /** Shows an eyedropper in the picker where the browser supports it (Chromium, Edge). Default true. */
+    eyeDropper?: boolean;
     helperText?: string;
     error?: string;
     disabled?: boolean;
@@ -57,7 +60,7 @@ export interface ColorFieldProps {
 }
 
 /** The one colour input: swatch + hex field; the swatch opens presets, a picker with alpha, and recent colours. */
-export function ColorField({ label, layout, labelWidth, value, onChange, alpha = true, presets = DEFAULT_COLOR_PRESETS, recent = true, helperText, error, disabled, className }: ColorFieldProps): React.ReactElement {
+export function ColorField({ label, layout, labelWidth, value, onChange, alpha = true, presets = DEFAULT_COLOR_PRESETS, recent = true, eyeDropper = true, helperText, error, disabled, className }: ColorFieldProps): React.ReactElement {
     const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
     const [recents, setRecents] = React.useState<string[]>(() => (recent ? loadRecent() : []));
     const id = React.useId();
@@ -73,6 +76,10 @@ export function ColorField({ label, layout, labelWidth, value, onChange, alpha =
     const close = (): void => {
         remember(value);
         setAnchor(null);
+    };
+    const pickScreenColor = (hex: string): void => {
+        const rgb = hex.toLowerCase();
+        onChange(alpha ? `${rgb}${value.length === 9 ? value.slice(7, 9) : "ff"}` : rgb);
     };
     const Picker = alpha ? HexAlphaColorPicker : HexColorPicker;
     const swatch = (c: string, onPick: () => void, labelText: string): React.ReactElement => (
@@ -110,9 +117,12 @@ export function ColorField({ label, layout, labelWidth, value, onChange, alpha =
                 <Stack spacing={SPACE.md} padding={SPACE.md} width={232} className="vsui-color-popover">
                     <Picker color={value} onChange={onChange} />
                     <Stack spacing={SPACE.xs}>
-                        <Typography variant="caption" className="vsui-muted">
-                            Presets
-                        </Typography>
+                        <Stack direction="row" alignItems="center" justifyContent="space-between">
+                            <Typography variant="caption" className="vsui-muted">
+                                Presets
+                            </Typography>
+                            {eyeDropper && <EyeDropperButton onPick={pickScreenColor} />}
+                        </Stack>
                         <div className="vsui-color-grid">{presets.map(c => swatch(c, () => onChange(alpha && c.length === 7 ? `${c}ff` : c), `Preset ${c}`))}</div>
                     </Stack>
                     {recents.length > 0 && (

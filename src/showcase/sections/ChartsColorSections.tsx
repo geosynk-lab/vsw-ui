@@ -119,6 +119,10 @@ export function ColorSection(): React.ReactElement {
     const [barSquare, setBarSquare] = React.useState("#1baf7aff");
     const [fill, setFill] = React.useState("transparent");
     const [custom, setCustom] = React.useState("#3a7d8c99");
+    const [xsCircle, setXsCircle] = React.useState("#2a78d6ff");
+    const [xsSquare, setXsSquare] = React.useState("#e34948ff");
+    const [xsCustom, setXsCustom] = React.useState("#3a7d8c99");
+    const eyeDropperSupported = typeof window !== "undefined" && "EyeDropper" in window;
     return (
         <ShowcaseSection
             id="color"
@@ -151,6 +155,26 @@ export function ColorSection(): React.ReactElement {
                         size="sm"
                     />
                     <ColorSwatchBar label="Custom shown as a swatch" value={custom} onChange={setCustom} trigger="swatch" size="sm" />
+                </Stack>
+            </ShowcaseGroup>
+            <ShowcaseGroup title="ColorSwatchBar · size xs (14px look, 20px touch target)">
+                <Stack direction="row" spacing={SPACE.xl} useFlexGap flexWrap="wrap" alignItems="flex-start">
+                    <ColorSwatchBar label="xs circles" value={xsCircle} onChange={setXsCircle} variant="circle" size="xs" allowNone />
+                    <ColorSwatchBar label="xs squares" value={xsSquare} onChange={setXsSquare} variant="square" size="xs" allowNone />
+                    <ColorSwatchBar label="xs custom as a swatch" value={xsCustom} onChange={setXsCustom} trigger="swatch" size="xs" />
+                    <ColorSwatchBar label="sm for comparison" value={xsCircle} onChange={setXsCircle} size="sm" />
+                </Stack>
+            </ShowcaseGroup>
+            <ShowcaseGroup title="Eyedropper in the picker">
+                <Stack spacing={SPACE.sm}>
+                    <Typography variant="body2" color="text.secondary">
+                        {eyeDropperSupported ? "This browser has the EyeDropper API: open a picker to see the eyedropper button." : "This browser has no EyeDropper API (Firefox, Safari), so the button is not shown."}
+                    </Typography>
+                    <Stack direction="row" spacing={SPACE.xl} useFlexGap flexWrap="wrap" alignItems="flex-start">
+                        <ColorField label="Colour field" value={a} onChange={setA} />
+                        <ColorSwatchBar label="Swatch bar" value={barCircle} onChange={setBarCircle} />
+                        <ColorSwatchBar label="eyeDropper={false}" value={barSquare} onChange={setBarSquare} variant="square" eyeDropper={false} />
+                    </Stack>
                 </Stack>
             </ShowcaseGroup>
         </ShowcaseSection>

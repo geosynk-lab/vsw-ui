@@ -15,6 +15,11 @@ const fill = {
     boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${COLOR.text.primary} 24%, transparent)`,
 } as const;
 
+/** The xs chip paints 14px (about 2/3 of sm) in the middle of the same touch target sm has. */
+const XS_VISUAL = 14;
+const XS_CENTER = { position: "absolute", inset: "auto", top: "50%", left: "50%", width: XS_VISUAL, height: XS_VISUAL, transform: "translate(-50%, -50%)", borderRadius: "inherit" } as const;
+const NONE_BG = `linear-gradient(to top right, transparent calc(50% - 1px), ${COLOR.status.error.text} calc(50% - 1px), ${COLOR.status.error.text} calc(50% + 1px), transparent calc(50% + 1px)), ${COLOR.surface.primary}`;
+
 export const colorClassRules = {
     ".vsui-color-swatch, .vsui-color-chip": {
         position: "relative",
@@ -39,7 +44,7 @@ export const colorClassRules = {
     },
     // "None": the panel colour with a diagonal strike, the usual no-fill symbol.
     ".vsui-color-chip.vsui-color-none": {
-        background: `linear-gradient(to top right, transparent calc(50% - 1px), ${COLOR.status.error.text} calc(50% - 1px), ${COLOR.status.error.text} calc(50% + 1px), transparent calc(50% + 1px)), ${COLOR.surface.primary}`,
+        background: NONE_BG,
     },
     ".vsui-color-pct": { fontVariantNumeric: "tabular-nums", flex: "none" },
     ".vsui-color-bar.vsui-disabled": { opacity: DISABLED_OPACITY },
@@ -62,6 +67,21 @@ export const colorClassRules = {
         },
         "&.vsui-selected > span": { outline: `2px solid ${COLOR.text.primary}`, outlineOffset: 1 },
     },
+    // xs: same touch target as sm (20px), only the look shrinks to 14px; circle and square, colour / None / "+" chips alike.
+    ".vsui-color-bar.vsui-color-bar-xs .vsui-color-chip": {
+        width: inlineTarget(20),
+        height: inlineTarget(20),
+        background: "transparent",
+        boxShadow: "none",
+        overflow: "visible",
+        "&.vsui-selected": { outline: "none" },
+        "& > span": { ...XS_CENTER, background: `linear-gradient(var(--vsui-color), var(--vsui-color)), ${checker}` },
+        "&:not(:has(> span))::before": { ...XS_CENTER, content: '""', boxShadow: fill.boxShadow },
+        "&.vsui-selected > span, &.vsui-selected:not(:has(> span))::before": { outline: `2px solid ${COLOR.text.primary}`, outlineOffset: 1 },
+        "& .vsui-color-plus-icon": { width: 10, height: 10 },
+    },
+    ".vsui-color-bar.vsui-color-bar-xs .vsui-color-chip.vsui-color-none:not(:has(> span))::before": { background: NONE_BG },
+    ".vsui-color-bar.vsui-color-bar-xs .vsui-color-chip.vsui-color-plus:not(:has(> span))::before": { background: COLOR.surface.secondary },
     ".vsui-color-grid": {
         display: "grid",
         gridTemplateColumns: "repeat(6, 1fr)",

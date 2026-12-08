@@ -518,6 +518,12 @@
       ]
     },
     {
+      "name": "DropIndicator",
+      "entry": "@geosynk/vsw-ui",
+      "useFor": "A drop line in a drag-to-reorder list (`placement` before / after, `inset`); instead of a Divider or a hand-drawn line",
+      "replaces": []
+    },
+    {
       "name": "TruncatedText",
       "entry": "@geosynk/vsw-ui",
       "useFor": "One line cut with … that shows the full text in a tooltip only when cut (instead of title=)",
@@ -986,7 +992,7 @@
     {
       "name": "ColorSwatchBar",
       "entry": "@geosynk/vsw-ui/color",
-      "useFor": "Inline GIS annotation swatch bar with alpha picker",
+      "useFor": "Inline GIS annotation swatch bar with alpha picker; `size=\"xs\"` (14px look, 20px touch target) for dense toolbars; an eyedropper in the picker where the browser has one (`eyeDropper`)",
       "replaces": []
     },
     {

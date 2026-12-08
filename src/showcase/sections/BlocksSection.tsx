@@ -5,6 +5,7 @@ import {
     Avatar,
     Button,
     DragHandle,
+    DropIndicator,
     FloatingPanel,
     IconButton,
     ListRow,
@@ -129,6 +130,18 @@ export function BlocksSection(): React.ReactElement {
                             <ListRow key={t} title={t} size="sm" leading={<DragHandle label={`Reorder ${t}`} />} trailing={<Avatar name="Kim Lee" label="Assigned to Kim Lee" size="sm" interactive={false} />} onClick={() => undefined} />
                         ))}
                     </ScrollArea>
+                </Box>
+            </ShowcaseGroup>
+
+            <ShowcaseGroup title="DropIndicator (drag-to-reorder: before and after)">
+                <Box maxWidth={360}>
+                    {["Revision cloud", "Arrow to kerb", "Area A"].map((t, i) => (
+                        <Box key={t} position="relative">
+                            <ListRow title={t} size="sm" leading={<DragHandle label={`Reorder ${t}`} />} />
+                            {i === 0 && <DropIndicator placement="before" />}
+                            {i === 1 && <DropIndicator placement="after" inset={3} />}
+                        </Box>
+                    ))}
                 </Box>
             </ShowcaseGroup>
 

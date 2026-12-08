@@ -4,6 +4,7 @@ export * from "./ConfirmDialog";
 export * from "./DataTable";
 export * from "./Dialog";
 export * from "./DrawerPanel";
+export * from "./DropIndicator";
 export * from "./KeyValueList";
 export * from "./Legend";
 export * from "./ListRow";

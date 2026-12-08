@@ -17,6 +17,7 @@ import { searchClassRules } from "./inputs/inputsControls.theme";
 import { listBoxClassRules } from "./inputs/listbox/listbox.theme";
 import { strokeClassRules } from "./stroke/stroke.theme";
 import { dataTableClassRules } from "./structure/dataTable.theme";
+import { dropIndicatorClassRules } from "./structure/dropIndicator.theme";
 import { legendClassRules } from "./structure/legend.theme";
 import { pagerClassRules } from "./structure/pager.theme";
 import { panelChromeClassRules } from "./structure/panelChrome.theme";
@@ -40,6 +41,7 @@ export const globalClassRules = {
     ...legendClassRules,
     ...pagerClassRules,
     ...sectionClassRules,
+    ...dropIndicatorClassRules,
     ...panelChromeClassRules,
     ...templateClassRules,
     ...headerClassRules,
