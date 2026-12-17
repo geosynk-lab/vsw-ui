@@ -113,6 +113,7 @@ When a project depends on `@geosynk/vsw-ui`:
 | Script | What it does |
 |---|---|
 | `DEV_HTTP=1 PORT=3011 npm start` | Showcase at http://localhost:3011 (runs inside the VertiGIS viewer, so it needs network access) |
+| `./start.sh` | Showcase on a free port: `PORT` exactly if set (fails if taken), otherwise 3001, or the first free port from 3000 up. Never stops other servers |
 | `npm run build:lib` | Library build to `dist/` (tsup and `tsc -p tsconfig.lib.json`); runs on `prepack` |
 | `npm run build` | Showcase production build to `build/` |
 | `npm run typecheck` / `npm run lint` | Types; ESLint (the showcase is held to the same import gate as apps) |
@@ -130,8 +131,8 @@ repo's overrides in `.vertigis-rules.json` and known debt in `.vertigis-baseline
 ### Dev server options
 
 `npm start` passes options after `--` to webpack-dev-server, for example `npm start -- --host 0.0.0.0 --allowed-hosts auto`
-(also `--port`, `--type`, `--key`, `--cert`, `--ca`; see the
-[VertiGIS Web SDK docs](https://developers.vertigis.com/docs/web/sdk-overview/)).
+(also `--type`, `--key`, `--cert`, `--ca`; see the
+[VertiGIS Web SDK docs](https://developers.vertigis.com/docs/web/sdk-overview/)). `--port` has no effect, because `webpack.config.js` sets the port. Set the `PORT` environment variable instead.
 
 ### Releasing
 
