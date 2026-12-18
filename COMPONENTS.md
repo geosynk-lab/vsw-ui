@@ -61,7 +61,7 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 | A transient confirmation ("Saved", "Copied") | `useToast().show({ message, tone, action })` under one `ToastProvider` (queued, one at a time; `position="top-center"` etc. on the provider or per toast, default bottom-right); `Toast` for a single controlled one | MUI `Snackbar` by hand; toast state and timers in app code |
 | Determinate progress / QA coverage | `ProgressBar` (`value`, `label`, `detail`, `tone`; `segments` with DataColors for a stacked pass / fail / missing bar: each part a `value` percent or a `count`, normalised to `total` or to the sum) | bare `LinearProgress` |
 | A panel or list is loading | `LoadingState` (skeleton for lists, spinner for panels, linear for refresh) | a bare `CircularProgress` |
-| Multi-source startup loading page (animated strip + checklist) | `LoadingScreen` (`steps`, `onRetry`, `onExit`; `segments` colours the strip per item with DataColors, folded to 40 drawn segments by the most common colour of each run, or the most severe with `segmentFold="worst"`; `progress` 0–100 drives the figure for batched downloads; `failureFigure="percent"`, `figureMotion="eased"` (reduced-motion aware), `retryPlacement="heading"`) | custom `PavementLoading` / `DataLoadingCard` |
+| Multi-source startup loading page (animated strip + checklist) | `LoadingScreen` (`steps`, `onRetry`, `onExit`; `segments` colours the strip per item with DataColors, folded to 40 drawn segments by the most common colour of each run, or the most severe with `segmentFold="worst"`; `progress` 0–100 drives the figure for batched downloads; `failureFigure="percent"`, `figureMotion="eased"` (reduced-motion aware); on failure Retry sits under the figure (count or percent) and Exit in a footer row at the bottom left; the screen fills its container's height, so in a SidebarPanel Exit sits at the very bottom; `retryPlacement="actions"` / `"heading"` move Retry) | custom `PavementLoading` / `DataLoadingCard` |
 | Blocking wait overlay for Save / PDF / Export (animated icon + optional progress/facts/cancel) | `BusyOverlay` (`icon="save" \| "print"`, `progress`, `facts`, `onCancel`) or `BusyLine` | custom `SavingOverlay` / `PrintProgressOverlay` |
 | Catching runtime errors in a panel | `ErrorBoundary` (renders `ErrorState` + Retry) | per-repo error boundaries |
 | Nothing to show / no results | `EmptyState` (`icon="search"` for no results) | "No data" text |
@@ -162,6 +162,21 @@ Rules for people and AI agents building VertiGIS Web panels. Everything here is 
 - Text: use `Typography` variants (`body2` is the host's body text, `caption` its small text). Never set `fontSize`.
   One role per variant (`TEXT_ROLE`): `h5` panel title, `h6` dialog or card title, `subtitle1` section title, `subtitle2` row title, `body1` reading text, `body2` body, `caption` meta, `captionStrong` bold meta (a label or figure in caption-size text), `overline` eyebrow, `micro` dense metadata. `h1`–`h4` are not on the scale: they fail typecheck and lint.
 - Smaller text for a dense app is `VsuiThemeProvider textScale="compact"` (one step down, never below 11px), app-wide. Never step variants down by hand. Sizes are CSS variables (`FONT_SIZE`); canvas text reads `FONT_SIZE_PX` / `fontSizePx()`.
+
+## Changes in 0.25.0
+
+Backward compatible: one new value, and a new default layout for the failure state.
+
+- `LoadingScreen` failure state: Retry sits directly under the big figure (the `1/3` count or the percent), centred
+  to it, and Exit sits in a footer row at the bottom left, outside the card.
+- `LoadingScreen` fills its container's height: it grows in a flex column (a `SidebarPanel` body) and takes
+  `min-height: 100%` in a parent with a set height. The card stays at the top and the Exit row sits at the very bottom
+  of the panel. Content taller than the panel scrolls, with Exit after it. Consumers inside a `SidebarPanel` (or another
+  flex column) get this on update, with no code change. A consumer that wraps the screen in its own block element
+  with `height: auto` must let that wrapper fill too (a flex column with `flex: 1`, or `height: 100%`).
+- `retryPlacement` gains `"figure"`, the new default, for both `failureFigure` values. `"actions"` (under the text) and
+  `"heading"` (beside the title) still work, and now place Retry only: Exit is always in the footer row. To match the
+  other apps, drop an explicit `retryPlacement`.
 
 ## Changes in 0.24.0
 
