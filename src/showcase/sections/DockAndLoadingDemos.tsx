@@ -6,7 +6,7 @@ import { ShowcaseGroup, ShowcaseNote as Note } from "../parts/ShowcaseSection";
 
 const LOTS: { color: DataColor }[] = Array.from({ length: 120 }, (_v, i) => ({ color: { status: i === 7 || i === 61 ? "critical" : "good" } }));
 
-/** LoadingScreen 0.16 options: worst fold, percent failure figure, eased figure, Retry beside the heading. */
+/** LoadingScreen 0.16 options: worst fold, percent failure figure, eased figure, Retry beside the heading; Exit in the footer (0.25). */
 export function LoadingOptionsDemo(): React.ReactElement {
     const [failed, setFailed] = React.useState(false);
     const [progress, setProgress] = React.useState(35);
@@ -33,9 +33,10 @@ export function LoadingOptionsDemo(): React.ReactElement {
                     failureFigure="percent"
                     retryPlacement="heading"
                     onRetry={() => setFailed(false)}
+                    onExit={() => setFailed(false)}
                 />
             </Stack>
-            <Note>120 lots fold into 40 segments; with worst the two failed lots still show red. The figure eases to each new value (instant under reduced motion).</Note>
+            <Note>120 lots fold into 40 segments; with worst the two failed lots still show red. The figure eases to each new value (instant under reduced motion). On failure, Exit sits in the footer row at the bottom left; with a count figure (the default, see the LoadingScreen demo above) Retry sits under the figure.</Note>
         </ShowcaseGroup>
     );
 }

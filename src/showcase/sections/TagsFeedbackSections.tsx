@@ -172,7 +172,7 @@ export function FeedbackSection(): React.ReactElement {
                         onExit={() => setScreenMode("loading")}
                     />
                 </Stack>
-                <Note>Standardized animated startup screen (replaces PavementLoading / DataLoadingCard across Pavement, ITP, Design, and Annotator).</Note>
+                <Note>Standardized animated startup screen (replaces PavementLoading / DataLoadingCard across Pavement, ITP, Design, and Annotator). On failure, Retry sits under the count figure and Exit in the footer row at the bottom left.</Note>
             </ShowcaseGroup>
             <LoadingOptionsDemo />
             <ShowcaseGroup title="BusyOverlay &amp; BusyLine (saving / PDF wait overlay)">

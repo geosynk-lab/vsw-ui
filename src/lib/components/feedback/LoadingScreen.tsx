@@ -4,6 +4,7 @@ import * as React from "react";
 import { useIsDarkTheme } from "../../theme/useIsDarkTheme";
 import { SPACE, dataColorVars, type DataColor, type DataFill } from "../../tokens";
 import { Button } from "../Button";
+import { FormFooter } from "../ButtonBar/FormFooter";
 import { LoadingSteps } from "./LoadingSteps";
 import { bucketStripSegments, type SegmentFold } from "./loadingStrip";
 import { useEasedNumber } from "./useEasedNumber";
@@ -40,8 +41,12 @@ export interface LoadingScreenProps {
     failureFigure?: "count" | "percent";
     /** eased: the big figure counts up smoothly to each new value (instant under prefers-reduced-motion). Default instant. */
     figureMotion?: "instant" | "eased";
-    /** Where Retry / Exit sit when loading fails: actions (default) under the text, or heading beside the title. */
-    retryPlacement?: "actions" | "heading";
+    /**
+     * Where Retry sits when loading fails: figure (default) under the count figure, centred to it; actions under the
+     * text; heading beside the title. Without a count figure (`failureFigure="percent"`), figure falls back to actions.
+     * Exit always sits in the footer row, bottom left.
+     */
+    retryPlacement?: "figure" | "actions" | "heading";
     /**
      * 0–100: drives the big figure, the strip and `aria-valuenow` in place of the share of received steps (a batched
      * download after every source has answered, for example). Omit it to follow the steps.
@@ -50,7 +55,7 @@ export interface LoadingScreenProps {
     /** Shows a Retry button when any step has status "error" and none are loading. */
     onRetry?: () => void;
     retryLabel?: string;
-    /** Shows an Exit button next to Retry when loading fails. */
+    /** Shows an Exit button in a footer row at the bottom left of the screen when loading fails. */
     onExit?: () => void;
     exitLabel?: string;
     className?: string;
@@ -73,7 +78,7 @@ export function LoadingScreen({
     segmentFold = "majority",
     failureFigure = "count",
     figureMotion = "instant",
-    retryPlacement = "actions",
+    retryPlacement = "figure",
     progress,
     onRetry,
     retryLabel = "Retry",
@@ -103,19 +108,13 @@ export function LoadingScreen({
               ? "Opening your workspace…"
               : "Connecting to layers and project services…");
 
-    const retry = failed && (onRetry || onExit) && (
-        <Stack direction="row" spacing={SPACE.sm} flex="none">
-            {onRetry && (
-                <Button icon="refresh" size="sm" onClick={onRetry}>
-                    {retryLabel}
-                </Button>
-            )}
-            {onExit && (
-                <Button icon="exit" size="sm" onClick={onExit}>
-                    {exitLabel}
-                </Button>
-            )}
-        </Stack>
+    const retryAt = retryPlacement === "figure" && !countFigure ? "actions" : retryPlacement;
+    const retry = failed && onRetry && (
+        <Box flex="none">
+            <Button icon="refresh" size="sm" onClick={onRetry}>
+                {retryLabel}
+            </Button>
+        </Box>
     );
 
     return (
@@ -123,7 +122,7 @@ export function LoadingScreen({
             variant="outlined"
             className={["vsui-loading-screen", className].filter(Boolean).join(" ")}
         >
-            <Stack spacing={SPACE.lg} padding={SPACE.lg}>
+            <Stack spacing={SPACE.lg} padding={SPACE.lg} flex="1 0 auto">
                 <Stack direction="row" spacing={SPACE.md} alignItems="flex-start" justifyContent="space-between">
                     <Stack spacing={SPACE.xs} flex={1} minWidth={0} alignItems="flex-start">
                         <Stack direction="row" alignItems="flex-start" spacing={SPACE.md} width="100%" minWidth={0}>
@@ -135,17 +134,20 @@ export function LoadingScreen({
                                     {sub}
                                 </Typography>
                             </Box>
-                            {retryPlacement === "heading" && retry}
+                            {retryAt === "heading" && retry}
                         </Stack>
-                        {retryPlacement === "actions" && retry && <Box paddingTop={SPACE.xs}>{retry}</Box>}
+                        {retryAt === "actions" && retry && <Box paddingTop={SPACE.xs}>{retry}</Box>}
                     </Stack>
-                    <Stack direction="row" alignItems="baseline" spacing={SPACE.xs} className={["vsui-ls-figure", failed && "vsui-ls-figure-err"].filter(Boolean).join(" ")}>
-                        <Typography variant="h5" component="span" className="vsui-ls-num">
-                            {`${figure}`}
-                        </Typography>
-                        <Typography variant="body2" component="span" className="vsui-ls-unit">
-                            {countFigure ? `/${steps.length}` : "%"}
-                        </Typography>
+                    <Stack spacing={SPACE.sm} alignItems="center" flex="none">
+                        <Stack direction="row" alignItems="baseline" spacing={SPACE.xs} className={["vsui-ls-figure", failed && "vsui-ls-figure-err"].filter(Boolean).join(" ")}>
+                            <Typography variant="h5" component="span" className="vsui-ls-num">
+                                {`${figure}`}
+                            </Typography>
+                            <Typography variant="body2" component="span" className="vsui-ls-unit">
+                                {countFigure ? `/${steps.length}` : "%"}
+                            </Typography>
+                        </Stack>
+                        {retryAt === "figure" && retry}
                     </Stack>
                 </Stack>
 
@@ -197,6 +199,7 @@ export function LoadingScreen({
 
                 <LoadingSteps steps={steps} />
             </Stack>
+            {failed && onExit && <FormFooter inset size="sm" onExit={onExit} exitLabel={exitLabel} />}
         </Paper>
     );
 }
