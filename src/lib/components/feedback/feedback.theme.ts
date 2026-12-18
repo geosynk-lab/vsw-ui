@@ -115,8 +115,10 @@ export const stateViewRules = {
         height: 3,
         borderRadius: 0,
     },
-    // A flex column, so the failure footer (Exit) stays at the bottom when the screen is stretched to its container.
-    ".vsui-loading-screen": { width: "100%", boxSizing: "border-box", overflow: "hidden", display: "flex", flexDirection: "column" },
+    // Fills its container's height (flex grow in a flex column such as a SidebarPanel body, min-height in a parent with a
+    // set height), so the failure footer (Exit) sits at the very bottom of the panel.
+    ".vsui-loading-screen": { width: "100%", boxSizing: "border-box", flex: "1 0 auto", minHeight: "100%" },
+    ".vsui-ls-card": { width: "100%", boxSizing: "border-box", overflow: "hidden", flex: "none" },
     ".vsui-ls-figure": { fontVariantNumeric: "tabular-nums", color: COLOR.status.warning.text, flex: "none" },
     ".vsui-ls-figure-err": { color: COLOR.status.error.text },
     ".vsui-ls-num, .MuiTypography-root.vsui-ls-num": { fontSize: "4.25rem", fontWeight: FONT_WEIGHT.bold, lineHeight: 0.8, color: "inherit" },

@@ -1,7 +1,7 @@
 import { Box, Stack } from "@mui/material";
 import * as React from "react";
 
-import { LoadingOptionsDemo } from "./DockAndLoadingDemos";
+import { LoadingInPanelDemo, LoadingOptionsDemo } from "./DockAndLoadingDemos";
 import { BusyLine, BusyOverlay, Button, Chip, EmptyState, ErrorState, InlineMessage, LoadingScreen, LoadingState, ProgressBar, SPACE, StatusBadge, TextField, Toast, ToggleGroup } from "../../lib";
 import type { BadgeTone, LoadingScreenStep, StatusTone, ToastPosition } from "../../lib";
 import { ShowcaseGroup, ShowcaseNote as Note, ShowcaseSection } from "../parts/ShowcaseSection";
@@ -172,9 +172,10 @@ export function FeedbackSection(): React.ReactElement {
                         onExit={() => setScreenMode("loading")}
                     />
                 </Stack>
-                <Note>Standardized animated startup screen (replaces PavementLoading / DataLoadingCard across Pavement, ITP, Design, and Annotator). On failure, Retry sits under the count figure and Exit in the footer row at the bottom left.</Note>
+                <Note>Standardized animated startup screen (replaces PavementLoading / DataLoadingCard across Pavement, ITP, Design, and Annotator). On failure, Retry sits under the figure and Exit in the footer row at the bottom left of the container.</Note>
             </ShowcaseGroup>
             <LoadingOptionsDemo />
+            <LoadingInPanelDemo />
             <ShowcaseGroup title="BusyOverlay &amp; BusyLine (saving / PDF wait overlay)">
                 <Stack spacing={SPACE.sm} className="vsui-narrow-wide">
                     <ToggleGroup

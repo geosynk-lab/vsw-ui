@@ -407,7 +407,7 @@
     {
       "name": "LoadingScreen",
       "entry": "@geosynk/vsw-ui",
-      "useFor": "Multi-source startup loading page with checklist; `segments` (DataColor per strip segment) and `progress` (0-100) for batched downloads; `segmentFold` (majority / worst), `failureFigure` (count / percent), `figureMotion=\"eased\"` (reduced-motion aware), `retryPlacement` (figure under the count, default / actions / heading); Exit in a footer row on failure",
+      "useFor": "Multi-source startup loading page with checklist; `segments` (DataColor per strip segment) and `progress` (0-100) for batched downloads; `segmentFold` (majority / worst), `failureFigure` (count / percent), `figureMotion=\"eased\"` (reduced-motion aware), `retryPlacement` (figure under the count or percent, default / actions / heading); fills its container's height, Exit in a footer row at the bottom left on failure",
       "replaces": []
     },
     {

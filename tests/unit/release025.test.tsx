@@ -25,7 +25,8 @@ describe("LoadingScreen failure layout (0.25.0)", () => {
         expect(figureColumn(container).contains(retry)).toBe(true);
         expect(figureColumn(container).contains(exit)).toBe(false);
         expect(footer(container)?.contains(exit)).toBe(true);
-        expect(footer(container)?.className).toContain("vsui-panel-footer");
+        // Exit sits outside the card, last in the screen's column, so it lands at the bottom of the host panel.
+        expect(container.querySelector(".vsui-ls-card")?.contains(exit)).toBe(false);
         expect(container.querySelector(".vsui-loading-screen")?.lastElementChild).toBe(footer(container));
         await userEvent.click(retry);
         await userEvent.click(exit);
@@ -34,12 +35,17 @@ describe("LoadingScreen failure layout (0.25.0)", () => {
         await expectNoAxeViolations();
     });
 
-    it("falls back to under the text without a count figure; Exit stays in the footer", () => {
+    it("puts Retry under the percent figure too; Exit stays in the footer", () => {
         const { container } = renderUi(<LoadingScreen steps={failedSteps} failureFigure="percent" onRetry={vi.fn()} onExit={vi.fn()} />);
+        expect(container.querySelector(".vsui-ls-unit")?.textContent).toBe("%");
         const retry = screen.getByRole("button", { name: "Retry" });
-        expect(figureColumn(container).contains(retry)).toBe(false);
-        expect(retry.closest("div")?.parentElement?.contains(screen.getByRole("heading", { name: "Failed to load" }))).toBe(false);
+        expect(figureColumn(container).contains(retry)).toBe(true);
         expect(footer(container)?.contains(screen.getByRole("button", { name: "Exit" }))).toBe(true);
+    });
+
+    it("actions placement puts Retry under the text", () => {
+        const { container } = renderUi(<LoadingScreen steps={failedSteps} failureFigure="percent" retryPlacement="actions" onRetry={vi.fn()} />);
+        expect(figureColumn(container).contains(screen.getByRole("button", { name: "Retry" }))).toBe(false);
     });
 
     it("explicit heading placement moves Retry only", () => {

@@ -4,10 +4,10 @@ import * as React from "react";
 import { useIsDarkTheme } from "../../theme/useIsDarkTheme";
 import { SPACE, dataColorVars, type DataColor, type DataFill } from "../../tokens";
 import { Button } from "../Button";
-import { FormFooter } from "../ButtonBar/FormFooter";
 import { LoadingSteps } from "./LoadingSteps";
 import { bucketStripSegments, type SegmentFold } from "./loadingStrip";
 import { useEasedNumber } from "./useEasedNumber";
+import { FormFooter } from "../ButtonBar/FormFooter";
 
 export type LoadingStepStatus = "waiting" | "loading" | "received" | "error";
 
@@ -42,9 +42,8 @@ export interface LoadingScreenProps {
     /** eased: the big figure counts up smoothly to each new value (instant under prefers-reduced-motion). Default instant. */
     figureMotion?: "instant" | "eased";
     /**
-     * Where Retry sits when loading fails: figure (default) under the count figure, centred to it; actions under the
-     * text; heading beside the title. Without a count figure (`failureFigure="percent"`), figure falls back to actions.
-     * Exit always sits in the footer row, bottom left.
+     * Where Retry sits when loading fails: figure (default) under the big figure (count or percent), centred to it;
+     * actions under the text; heading beside the title. Exit always sits in the footer row, bottom left.
      */
     retryPlacement?: "figure" | "actions" | "heading";
     /**
@@ -55,7 +54,10 @@ export interface LoadingScreenProps {
     /** Shows a Retry button when any step has status "error" and none are loading. */
     onRetry?: () => void;
     retryLabel?: string;
-    /** Shows an Exit button in a footer row at the bottom left of the screen when loading fails. */
+    /**
+     * Shows an Exit button when loading fails, in a footer row at the bottom left. The screen fills its container's
+     * height (a SidebarPanel body, a flex column, or a parent with a set height), so Exit sits at the very bottom.
+     */
     onExit?: () => void;
     exitLabel?: string;
     className?: string;
@@ -108,7 +110,6 @@ export function LoadingScreen({
               ? "Opening your workspace…"
               : "Connecting to layers and project services…");
 
-    const retryAt = retryPlacement === "figure" && !countFigure ? "actions" : retryPlacement;
     const retry = failed && onRetry && (
         <Box flex="none">
             <Button icon="refresh" size="sm" onClick={onRetry}>
@@ -118,88 +119,87 @@ export function LoadingScreen({
     );
 
     return (
-        <Paper
-            variant="outlined"
-            className={["vsui-loading-screen", className].filter(Boolean).join(" ")}
-        >
-            <Stack spacing={SPACE.lg} padding={SPACE.lg} flex="1 0 auto">
-                <Stack direction="row" spacing={SPACE.md} alignItems="flex-start" justifyContent="space-between">
-                    <Stack spacing={SPACE.xs} flex={1} minWidth={0} alignItems="flex-start">
-                        <Stack direction="row" alignItems="flex-start" spacing={SPACE.md} width="100%" minWidth={0}>
-                            <Box role="status" aria-live="polite" flex={1} minWidth={0}>
-                                <Typography variant="h6" component="h2">
-                                    {heading}
+        <Stack spacing={SPACE.lg} justifyContent="space-between" className={["vsui-loading-screen", className].filter(Boolean).join(" ")}>
+            <Paper variant="outlined" className="vsui-ls-card">
+                <Stack spacing={SPACE.lg} padding={SPACE.lg}>
+                    <Stack direction="row" spacing={SPACE.md} alignItems="flex-start" justifyContent="space-between">
+                        <Stack spacing={SPACE.xs} flex={1} minWidth={0} alignItems="flex-start">
+                            <Stack direction="row" alignItems="flex-start" spacing={SPACE.md} width="100%" minWidth={0}>
+                                <Box role="status" aria-live="polite" flex={1} minWidth={0}>
+                                    <Typography variant="h6" component="h2">
+                                        {heading}
+                                    </Typography>
+                                    <Typography variant="body2" color="text.secondary">
+                                        {sub}
+                                    </Typography>
+                                </Box>
+                                {retryPlacement === "heading" && retry}
+                            </Stack>
+                            {retryPlacement === "actions" && retry && <Box paddingTop={SPACE.xs}>{retry}</Box>}
+                        </Stack>
+                        <Stack spacing={SPACE.sm} alignItems="center" flex="none">
+                            <Stack direction="row" alignItems="baseline" spacing={SPACE.xs} className={["vsui-ls-figure", failed && "vsui-ls-figure-err"].filter(Boolean).join(" ")}>
+                                <Typography variant="h5" component="span" className="vsui-ls-num">
+                                    {`${figure}`}
                                 </Typography>
-                                <Typography variant="body2" color="text.secondary">
-                                    {sub}
+                                <Typography variant="body2" component="span" className="vsui-ls-unit">
+                                    {countFigure ? `/${steps.length}` : "%"}
                                 </Typography>
+                            </Stack>
+                            {retryPlacement === "figure" && retry}
+                        </Stack>
+                    </Stack>
+
+                    <Stack spacing={SPACE.xs}>
+                        <Stack direction="row" justifyContent="space-between" alignItems="center">
+                            <Typography variant="caption" color="text.secondary">
+                                {stripStartLabel}
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary" className="vsui-ls-caption">
+                                {stripCaption ?? (failed ? "Indexing stopped" : `${received} of ${steps.length} sources received`)}
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                                {stripEndLabel}
+                            </Typography>
+                        </Stack>
+                        <Box
+                            role="progressbar"
+                            aria-label={heading}
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            aria-valuenow={pct}
+                            className="vsui-ls-strip"
+                        >
+                            <Box className="vsui-ls-lots">
+                                {Array.from({ length: segmentCount }, (_v, i) => {
+                                    const segState =
+                                        i < filledSegments
+                                            ? failed && i === filledSegments - 1
+                                                ? "error"
+                                                : "done"
+                                            : i === filledSegments && !done && !failed
+                                              ? "next"
+                                              : "idle";
+                                    const data = segState === "done" ? strip?.[i] : undefined;
+                                    if (data) {
+                                        const style = dataColorVars(data.color ?? { tone: "neutral" }, isDark);
+                                        return <span key={i} className="vsui-ls-seg vsui-ls-seg-data" data-fill={data.fill ?? "solid"} style={style} />;
+                                    }
+                                    return <span key={i} className={`vsui-ls-seg vsui-ls-seg-${segState}`} />;
+                                })}
                             </Box>
-                            {retryAt === "heading" && retry}
-                        </Stack>
-                        {retryAt === "actions" && retry && <Box paddingTop={SPACE.xs}>{retry}</Box>}
-                    </Stack>
-                    <Stack spacing={SPACE.sm} alignItems="center" flex="none">
-                        <Stack direction="row" alignItems="baseline" spacing={SPACE.xs} className={["vsui-ls-figure", failed && "vsui-ls-figure-err"].filter(Boolean).join(" ")}>
-                            <Typography variant="h5" component="span" className="vsui-ls-num">
-                                {`${figure}`}
-                            </Typography>
-                            <Typography variant="body2" component="span" className="vsui-ls-unit">
-                                {countFigure ? `/${steps.length}` : "%"}
-                            </Typography>
-                        </Stack>
-                        {retryAt === "figure" && retry}
-                    </Stack>
-                </Stack>
-
-                <Stack spacing={SPACE.xs}>
-                    <Stack direction="row" justifyContent="space-between" alignItems="center">
-                        <Typography variant="caption" color="text.secondary">
-                            {stripStartLabel}
-                        </Typography>
-                        <Typography variant="caption" color="text.secondary" className="vsui-ls-caption">
-                            {stripCaption ?? (failed ? "Indexing stopped" : `${received} of ${steps.length} sources received`)}
-                        </Typography>
-                        <Typography variant="caption" color="text.secondary">
-                            {stripEndLabel}
-                        </Typography>
-                    </Stack>
-                    <Box
-                        role="progressbar"
-                        aria-label={heading}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-valuenow={pct}
-                        className="vsui-ls-strip"
-                    >
-                        <Box className="vsui-ls-lots">
-                            {Array.from({ length: segmentCount }, (_v, i) => {
-                                const segState =
-                                    i < filledSegments
-                                        ? failed && i === filledSegments - 1
-                                            ? "error"
-                                            : "done"
-                                        : i === filledSegments && !done && !failed
-                                          ? "next"
-                                          : "idle";
-                                const data = segState === "done" ? strip?.[i] : undefined;
-                                if (data) {
-                                    const style = dataColorVars(data.color ?? { tone: "neutral" }, isDark);
-                                    return <span key={i} className="vsui-ls-seg vsui-ls-seg-data" data-fill={data.fill ?? "solid"} style={style} />;
-                                }
-                                return <span key={i} className={`vsui-ls-seg vsui-ls-seg-${segState}`} />;
-                            })}
+                            <span className="vsui-ls-centre" aria-hidden="true" />
+                            {!done && !failed && <span className="vsui-ls-centre-move" aria-hidden="true" />}
+                            {!done && !failed && <span className="vsui-ls-sweep" aria-hidden="true" />}
                         </Box>
-                        <span className="vsui-ls-centre" aria-hidden="true" />
-                        {!done && !failed && <span className="vsui-ls-centre-move" aria-hidden="true" />}
-                        {!done && !failed && <span className="vsui-ls-sweep" aria-hidden="true" />}
-                    </Box>
+                    </Stack>
+
+                    <Divider />
+
+                    <LoadingSteps steps={steps} />
                 </Stack>
-
-                <Divider />
-
-                <LoadingSteps steps={steps} />
-            </Stack>
-            {failed && onExit && <FormFooter inset size="sm" onExit={onExit} exitLabel={exitLabel} />}
-        </Paper>
+            </Paper>
+            {failed && onExit && <FormFooter size="sm" onExit={onExit} exitLabel={exitLabel} />}
+        </Stack>
     );
 }
